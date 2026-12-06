@@ -218,6 +218,16 @@
         "findingSha256": "db031b653b469121a3562e14c5eb70d1e349ea7e45f41179082ace2080f788b2",
         "receiptSha256": "730d5889de8ad3ee5c9a8de2945b81084b00de26ec3a98224fface95a2495dff",
         "reason": "将有约束的可变参数示例与同次请求的实际值混用会误拒合法收件。与独立测试保持同次转录错误及 query/body 错位的拒绝。"
+      },
+      {
+        "job": "T0803-review-02",
+        "role": "independent_review",
+        "actor": "01a24d1b-63e3-7be3-be22-667c12faf975",
+        "result": "FAIL",
+        "candidate": "a84d86b89be23c61f27971e4adb23ad7b4128314",
+        "receiptSha256": "2fd6174a485504b81e7ec8fb0a68bfc4b67708cef3507812f384c219a23f9c14",
+        "findingSha256": "fae344f4042eff59e349c7b6afb6b7fc4645e5954da19c7b3036c0f799d5027e",
+        "reason": "文档和交接稿一致时，原规则可能漏掉同次请求原件的服务路径或方法不符。"
       }
     ]
   },
@@ -229,6 +239,18 @@
       "signedInputsUnchanged": true,
       "receipt": "6c5659c3f4897b31c174ac179820cd4e03d07288a3145798073e13524084550b",
       "red": "53444c42a4eadf8113b8031a8537f31724a3f6332e9b745c05de31885fa41627"
-    }
+    },
+    "failedAttempts": [
+      {
+        "job": "T0202-review-01",
+        "role": "independent_review",
+        "actor": "01a24d17-6734-7b12-a101-da798ff03bc2",
+        "result": "FAIL",
+        "candidate": "80961b2227ba812157b8ed2242ba9b4dacb027c7",
+        "receiptSha256": "716af8faf4cd61fbe182921797401a3751500f4aa00f7eda4791056479840ce5",
+        "findingSha256": "55c39574c18ae22a5ef44f11a7138ff8145bb7acd62b5028309a5e8f75d6c184",
+        "reason": "4 项 P1、6 项 P2。包括显式表区域、工作簿类型、中文文本、单元格值与输入位置以及歧义处理。独立 Review 留存 18 个原样观察。"
+      }
+    ]
   }
 }
