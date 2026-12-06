@@ -207,7 +207,19 @@
       "receiptSha256": "e35581591f5b3d8454bd19e2ee556ec345ede071405aaf81c11facf4599067a2",
       "reason": "旧提议要求尚未实现且未被方案指定的独立 CLI。按预签的正常资料准备入口对八个原始请求使用原生 Skill，继续保留原断言和原驱动回执。",
       "affectedCandidate": null
-    }
+    },
+    "failedAttempts": [
+      {
+        "job": "T0803-review-01",
+        "role": "independent_review",
+        "actor": "01a24d13-7eb1-7c60-8c32-3b9eba3dce59",
+        "result": "FAIL",
+        "candidate": "34c8928c2756115ace28718706d5c07ab9e59faf",
+        "findingSha256": "db031b653b469121a3562e14c5eb70d1e349ea7e45f41179082ace2080f788b2",
+        "receiptSha256": "730d5889de8ad3ee5c9a8de2945b81084b00de26ec3a98224fface95a2495dff",
+        "reason": "将有约束的可变参数示例与同次请求的实际值混用会误拒合法收件。与独立测试保持同次转录错误及 query/body 错位的拒绝。"
+      }
+    ]
   },
   "T02.02": {
     "preImplementationHarness": {

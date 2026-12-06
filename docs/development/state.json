@@ -236,14 +236,15 @@
       "evidence": "docs/development/m1/T01.03.json"
     },
     "T02.02": {
-      "status": "IN_PROGRESS",
+      "status": "REVIEWING",
       "attempt": 1,
       "readyAt": "2026-12-07T04:21:41.813+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T02.02",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-02/app-builder",
-      "updatedAt": "2026-12-07T04:34:56.394+08:00",
-      "expectedVersion": "2026-12-06T20:25:25+00:00"
+      "updatedAt": "2026-12-07T04:41:20.649+08:00",
+      "expectedVersion": "2026-12-06T20:25:25+00:00",
+      "candidate": "80961b2227ba812157b8ed2242ba9b4dacb027c7"
     },
     "T02.03": {
       "status": "PENDING",
@@ -406,14 +407,16 @@
       "attempt": 0
     },
     "T08.03": {
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "attempt": 1,
       "readyAt": "2026-12-07T04:21:41.718+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T08.03",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03/app-builder",
-      "updatedAt": "2026-12-07T04:32:42.875+08:00",
-      "expectedVersion": "2026-12-06T20:23:48.157217+00:00"
+      "updatedAt": "2026-12-07T04:40:27.638+08:00",
+      "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
+      "candidate": "34c8928c2756115ace28718706d5c07ab9e59faf",
+      "rejectedCandidate": "34c8928c2756115ace28718706d5c07ab9e59faf"
     },
     "T01.04": {
       "status": "PENDING",
@@ -870,6 +873,24 @@
       "task": "T02.02",
       "status": "IN_PROGRESS",
       "event": "独立测试预期已签；按卡派发研发工作区"
+    },
+    {
+      "time": "2026-12-07T04:37:06.789+08:00",
+      "task": "T08.03",
+      "status": "REVIEWING",
+      "event": "专业研发已自测并封存候选"
+    },
+    {
+      "time": "2026-12-07T04:40:27.638+08:00",
+      "task": "T08.03",
+      "status": "REWORK",
+      "event": "独立审查发现将可变参数在文档中的示例或默认值与本次实际请求按严格相等比较，可能误拒正确资料。"
+    },
+    {
+      "time": "2026-12-07T04:41:20.649+08:00",
+      "task": "T02.02",
+      "status": "REVIEWING",
+      "event": "已形成实际候选及开发岗位自测"
     }
   ],
   "preflight": {
