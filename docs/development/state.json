@@ -1,6 +1,6 @@
 {
   "phase": "DEVELOPMENT",
-  "status": "M1_IN_PROGRESS",
+  "status": "M1_BLOCKED",
   "baseline": "ZZ-V1.0-R01-REV03",
   "formalM1Authorized": true,
   "tasks": {
@@ -1150,6 +1150,12 @@
       "task": "T02.02",
       "status": "DONE",
       "event": "候选独立收件；指定 develop 合入提交已重新实测通过"
+    },
+    {
+      "time": "2026-12-07T05:55:07.630+08:00",
+      "milestone": "M1",
+      "status": "BLOCKED",
+      "event": "6 张任务已验收合入并通过回归。唯一未关闭阻塞 T08.03 达三轮自主整改上限，其余 13 张 M1 卡均经依赖链等待。"
     }
   ],
   "preflight": {
@@ -1168,6 +1174,6 @@
     "tag": "preflight-20261207-evidence",
     "verifiedIntegrationCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
   },
-  "nextDecision": "负责人验收 M1 与单独授权 M2",
+  "nextDecision": "负责人决定是否授权由 DEV-A 对 T08.03 的人工资料设计绑定再定向修正一轮",
   "milestone": "M1"
 }

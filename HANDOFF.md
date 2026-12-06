@@ -1,6 +1,12 @@
 # 智造 Skill V1.0 · 总协调接续
 
-**M1 正式研发已启动。** 负责人已授权 20 张 M1 卡按依赖逐项开展，协调者以[研发台账](docs/development/state.json)接续。[T00.01](docs/development/m1/T00.01.json) 已通过独立验收并合入，合入后 30 个隔离检查全部通过。[T00.02](docs/development/m1/T00.02.json) 已合入并通过回归。其第三版候选通过三项六例独立验收，保留此前失败和补证。[T01.02](docs/development/m1/T01.02.json) 已合入并通过六个原样请求的集成回归。可从 [Skill 入口](skills/app-builder/SKILL.md) 取得当前指引和三个 1.1 契约。[T03.01](docs/development/m1/T03.01.json) 已完成。亮色查询布局在 390、639、640、641、1440 CSS px 的十组点击、提交与令牌复验均通过。[T01.03](docs/development/m1/T01.03.json) 第四版已通过独立验收并完成合入回归。需求理解的 10 个原样、22 项断言和上游入口的 6 个原样已在集成提交重新执行。T02.02 进入第三轮自主整改，核 Excel 筛选区域边界。T08.03 第四候选在原生收件的 13 例中通过 12 例，独立测试和 Eval 均拒收。第三候选的失败合入已回退，原三份运行资源已逐项核对恢复。当前按 DEV-04 [待负责人决定是否授权一次定向换岗修正](docs/development/m1/T08.03-decision.md)，T02.03 保持依赖等待。[M1 研发与验收记录](docs/development/m1/report.md)。[T02.02](docs/development/m1/T02.02.json) 已合入并通过本卡回归。其余卡按[台账](docs/development/state.json)解锁。冻结基线为 ZZ-V1.0-R01-REV03，启动提交 `8a315d6ebebaf21520c875844dc43f6e69a1beb1`。负责人指定从 hydro-databank 取样，抽中行政区划面雨量监测月统计；首次有界查询出现网络错误。[真实项记录](docs/development/m1/real-status.json) · [里程碑](docs/development/m1/milestone.json)。[启动登记](docs/development/m1/authorization.md) · [35 项实施取证登记](docs/development/m1/implementation.json)
+**M1 等待 T08.03 续修决定。** 负责人已授权 M1 的 20 张任务卡。当前 6 张 DONE、1 张 BLOCKED、13 张 PENDING。十三张待执行卡均经依赖链等待 T08.03，当前可派发数为零。[研发与验收记录](docs/development/m1/report.md) · [状态台账](docs/development/state.json) · [里程碑退出项](docs/development/m1/milestone.json)
+
+已完成用例登记 T00.01、样本家族隔离 T00.02、Skill 入口 T01.02、需求理解 T01.03、基础亮色布局 T03.01 及静态输入剖析 T02.02。最新一项集成提交为 `599d410e42353aaeb7f4c7b0eda47b3c86a6150f`，合入回归覆盖 38 个用例。各任务的候选、验收和回归摘要见[证据总表](docs/development/m1/report.md)。
+
+T08.03 第四候选通过代码复审，两名独立岗位对同组 13 次原生运行均判为 12 项符合、1 项失败。三轮自主整改已用完。第三候选失败的合入已安全回退，第四候选保留在 `task/T08.03`。待负责人决定是否授权由 DEV-A 对人工资料设计绑定再修正一轮。[决定与复验范围](docs/development/m1/T08.03-decision.md) · [尝试与回退](docs/development/m1/rework-records.json)
+
+正式基线为 ZZ-V1.0-R01-REV03，启动提交为 `8a315d6ebebaf21520c875844dc43f6e69a1beb1`。指定 hydro-databank 抽中的行政区划面雨量监测月统计接口已登记，首次有界查询报网络错误，TCP 连接超时，浏览器 Real 为未验证。受控 Mock 已用于工具测试，正式交付示例、同摘要复验和端到端基线尚待后续任务。[接口取证](docs/development/m1/real-status.json) · [35 项实施取证](docs/development/m1/implementation.json) · [启动授权](docs/development/m1/authorization.md)
 
 ## 目标与送审输入
 
