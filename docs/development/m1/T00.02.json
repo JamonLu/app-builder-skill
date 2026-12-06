@@ -1,0 +1,69 @@
+{
+  "task": "T00.02",
+  "baseCommit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
+  "candidate": "8ea3b3b007cee7d8d9e16c97ea8e35cb290f1e52",
+  "mergeCommit": "987cb080292257e5e9eb4ff3ab18e40c837657fb",
+  "developer": "01a24c9f-6689-7c50-8e5d-2639aa8eced0",
+  "tests": [
+    "TC-002",
+    "TC-003",
+    "TC-080"
+  ],
+  "receipts": {
+    "review": {
+      "commit": "8ea3b3b007cee7d8d9e16c97ea8e35cb290f1e52",
+      "actor": "01a24ca1-eebd-7f81-ab17-7a54a94b5bbe",
+      "role": "independent_review",
+      "result": "PASS",
+      "digest": "e235a6f80883c950ec88110357935116d3cdc124f3aff42619d21c218ab2dde5",
+      "job": "T0002-review-03",
+      "logSha256": "036732447b9fedf24dba3c3082bcabaaf83f91db8b64da4ad8031bcfb4240a3d"
+    },
+    "test": {
+      "commit": "8ea3b3b007cee7d8d9e16c97ea8e35cb290f1e52",
+      "actor": "01a24cac-0b85-7a13-a558-25d4ae855348",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "bb262f53d1ae2e786c11c3767a100302db33bbbf833839dba20b5dd2fc24c57d",
+      "job": "T0002-test-03-signed",
+      "logSha256": "064dab55643108c3e3cb9814b5ad8a58afa655590d74e786f0ac422bad6e5085"
+    },
+    "eval": {
+      "commit": "8ea3b3b007cee7d8d9e16c97ea8e35cb290f1e52",
+      "actor": "01a24caa-4e16-7100-bab5-fea36ac2d885",
+      "role": "independent_eval",
+      "result": "PASS",
+      "digest": "d515ee983480d63052476cdfcf30746a978a47fefde2fbd3fa56858e817a4597",
+      "job": "T0002-signed-permission-independent_eval",
+      "logSha256": "2f6f88cfda7416414a9eff749ed5a75ec3301af6c6d7d1419908d57376704fb0"
+    },
+    "acceptance": {
+      "commit": "8ea3b3b007cee7d8d9e16c97ea8e35cb290f1e52",
+      "actor": "01a24cae-9d86-7ed1-ab67-23f2b3a94de6",
+      "role": "independent_acceptance",
+      "result": "PASS",
+      "digest": "010873f498503603133ea702c9d4637a27fdfe6811f87cc81ac4a1821fd85bb7",
+      "job": "T0002-accept-03",
+      "logSha256": "eceaf8d9e29d53d02f7b2075bedbf3a75c6e24acc8957627f4bde0fd5c3d7ac8"
+    }
+  },
+  "mergedRegression": {
+    "commit": "987cb080292257e5e9eb4ff3ab18e40c837657fb",
+    "result": "PASS",
+    "digest": "ed3f248217e13767dda21cb4f7394c87a493b0b57c4fd6049d986e79f38f5fbc",
+    "cases": 4,
+    "upstreamT0001": {
+      "digest": "1dbf41b728f9608fb9d66014a14f9337f4ce353b7e7d7a8e3459d7a6f5049bc5",
+      "slots": 30
+    },
+    "expectedVersion": "ea195b2e90dedcb937548d53c0c4c99e72c166455777cbd4b6f3aed062c0ba49"
+  },
+  "signedExpectations": "ea195b2e90dedcb937548d53c0c4c99e72c166455777cbd4b6f3aed062c0ba49",
+  "details": {
+    "firstCandidate": "aeed4b3f14a3e9a87a88998b1659a89eecd1b013",
+    "firstReview": "FAIL",
+    "remainingObligations": [
+      "I-38"
+    ]
+  }
+}
