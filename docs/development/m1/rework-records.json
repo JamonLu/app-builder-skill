@@ -156,7 +156,16 @@
           "T0103-omission-eval"
         ]
       }
-    ]
+    ],
+    "acceptedAfterThirdCorrection": {
+      "candidate": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
+      "mergeCommit": "6761c722ef1c04158e019858684bf62e4569fe90",
+      "review": "ee0db0d85325a9e21d73c15bcf96c767aeaf14ed2e3c0402975109f5863b1120",
+      "test": "17cd15c39c2452258874800d827c1cbc6ceb66241ea6201e5051598a85c09aa0",
+      "evaluation": "6f8bc669d1cd5ff27af8dba9e83e3c9fb33b6c0cae9ece21666c67d2ec14e4db",
+      "acceptance": "765dbf0cc45dd3eef7b8608ad328eee9820a10cad210c284547899b1761e5ab6",
+      "regression": "38e6a8b4b3b291f616680588d729942eab7bc3acd3f8738375081f15f2906ae1"
+    }
   },
   "T03.01": {
     "firstCandidate": "20176d4402081f4359d41b67ffef062139e9dff6",

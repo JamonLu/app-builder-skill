@@ -360,7 +360,19 @@
         "T07.05",
         "T08.07"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "stage": "M1",
+          "task": "T01.03",
+          "candidate": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
+          "mergeCommit": "6761c722ef1c04158e019858684bf62e4569fe90",
+          "result": "需求理解适用断言已通过",
+          "scope": "自然语言目标、模式、交互、明确或缺省视觉约束、逐行可回查的呈现理由。",
+          "remaining": "M2 核计划至实际页面的可辨性、组件指引和生命周期等其余验收路径。",
+          "regression": "38e6a8b4b3b291f616680588d729942eab7bc3acd3f8738375081f15f2906ae1",
+          "reference": "docs/development/m1/T01.03.json"
+        }
+      ]
     },
     "I-05": {
       "status": "IMPLEMENTATION_PENDING",
