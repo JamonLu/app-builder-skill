@@ -5,6 +5,7 @@ import csv
 import codecs
 import io
 import json
+import operator
 import os
 import posixpath
 import re
@@ -12,6 +13,7 @@ import sys
 import tempfile
 import zipfile
 from decimal import Decimal
+from functools import lru_cache
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -178,9 +180,13 @@ def inspect_json(path):
             result.update(table(columns, rows, problems))
     elif records and all(isinstance(row, list) for row in records):
         columns = records[0]
-        if columns and all(type(name) is str for name in columns) and all(
+        if any(type(name) is str for name in columns) and all(
+                type(name) is str or name is None for name in columns) and all(
                 not isinstance(v, (list, JsonObject)) for row in records[1:] for v in row):
             problems = header_problem(columns, "/0")
+            missing = [pointer("/0", i) for i, name in enumerate(columns) if name is None or not name.strip()]
+            if missing:
+                problems[0]["keyLocations"] = missing
             rows = []
             for index, row in enumerate(records[1:], 1):
                 base = pointer("", index)
@@ -254,7 +260,64 @@ def column_letters(number):
     return letters
 
 
-def temporal_format(format_id, code):
+FORMAT_TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|\\.|_.|\*.|\[[^\]]*\]|;|[^"\\_*\[;]+')
+CONDITION = re.compile(r"(<=|<>|>=|<|=|>)\s*(" + DECIMAL.pattern + r")")
+COMPARE = {"<": operator.lt, "<=": operator.le, "=": operator.eq, "<>": operator.ne,
+           ">=": operator.ge, ">": operator.gt}
+
+
+@lru_cache(maxsize=256)
+def format_sections(code):
+    """Return numeric sections as (condition, unquoted display tokens)."""
+    sections = []
+    condition = None
+    tokens = []
+    pos = 0
+    while pos < len(code):
+        match = FORMAT_TOKEN.match(code, pos)
+        if not match:
+            return None
+        part = match[0].lower()
+        pos = match.end()
+        if part == ";":
+            sections.append((condition, "".join(tokens)))
+            condition, tokens = None, []
+        elif part.startswith("[") and part[1:-1].lstrip().startswith(("<", "=", ">")):
+            guard = CONDITION.fullmatch(part[1:-1].strip())
+            if guard is None or condition is not None or len(sections) >= 2:
+                return None
+            condition = (COMPARE[guard[1]], Decimal(guard[2]))
+        elif part.startswith("["):
+            if re.fullmatch(r"\[(?:h+|m+|s+)\]", part):
+                tokens.append(part)
+        elif part[0] not in '"\\_*':
+            tokens.append(part)
+    sections.append((condition, "".join(tokens)))
+    if len(sections) > 4:
+        return None
+    if len(sections) == 4 or (len(sections) > 1 and "@" in sections[-1][1]):
+        sections.pop()
+    return sections
+
+
+def active_tokens(code, value):
+    sections = format_sections(code)
+    if sections is None:
+        return None
+    if any(guard for guard, _ in sections):
+        for guard, tokens in sections:
+            if guard and guard[0](value, guard[1]):
+                return tokens
+        defaults = {tokens for guard, tokens in sections if guard is None}
+        return defaults.pop() if len(defaults) == 1 else None
+    if value == 0 and len(sections) == 3:
+        return sections[2][1]
+    if value < 0 and len(sections) >= 2:
+        return sections[1][1]
+    return sections[0][1]
+
+
+def temporal_format(format_id, code, value):
     if code is None:
         if format_id in (18, 19, 20, 21, 32, 33, 34, 35, 45, 46, 47, 55, 56):
             return "time"
@@ -262,14 +325,41 @@ def temporal_format(format_id, code):
             return "datetime"
         if format_id in (*range(14, 18), *range(27, 32), 36, *range(50, 55), 57, 58):
             return "date"
+        if format_id >= 164:
+            return "unresolved"
         return None
-    # Ignore literal text, spacing, colors, conditions and locale tags.
-    tokens = re.sub(r'"[^"]*"|\\.|_.|\*.|\[(?![hms]+\])[^\]]*\]', "", code.lower())
-    has_time = re.search(r"[hs]|am/pm|a/p|\[m+\]", tokens)
-    has_date = re.search(r"[yd]", tokens)
+    tokens = active_tokens(code, value)
+    if tokens is None:
+        return "unresolved"
+    symbols = re.findall(r"am/pm|a/p|\[[hms]+\]|y+|d+|h+|m+|s+", tokens)
+    has_date = has_time = False
+    for index, symbol in enumerate(symbols):
+        if symbol.startswith("m"):
+            after_hour = index > 0 and symbols[index - 1].lstrip("[").startswith("h")
+            before_second = index + 1 < len(symbols) and symbols[index + 1].lstrip("[").startswith("s")
+            if len(symbol) <= 2 and (after_hour or before_second):
+                has_time = True
+            else:
+                has_date = True
+        elif symbol[0] in "yd":
+            has_date = True
+        else:
+            has_time = True
     if has_time:
         return "datetime" if has_date else "time"
-    return "date" if has_date or "m" in tokens else None
+    return "date" if has_date else None
+
+
+def apply_number_format(cell, fmt, code, raw):
+    temporal = temporal_format(fmt, code, Decimal(str(raw)))
+    if temporal or code is not None or cell.get("sourceType") == "date":
+        cell.update(numFmtId=fmt, rawValue=raw)
+    if code is not None:
+        cell["formatCode"] = code
+    if temporal == "unresolved":
+        cell["formatUnresolved"] = True
+    elif temporal:
+        cell["sourceType"] = temporal
 
 
 def read_styles(root, ns):
@@ -286,7 +376,7 @@ def read_styles(root, ns):
             fmt = bases[index].get("numFmtId")
         fmt = int(fmt or 0)
         code = formats.get(fmt)
-        styles.append((fmt, code, temporal_format(fmt, code)))
+        styles.append((fmt, code))
     return styles
 
 
@@ -318,11 +408,8 @@ def decode_cell(node, ns, strings, location, styles):
         index = int(node.get("s", "0"))
         if not 0 <= index < len(styles):
             raise ValueError(f"{location} 的单元格样式索引无效")
-        fmt, code, temporal = styles[index]
-        if temporal:
-            cell.update(sourceType=temporal, numFmtId=fmt, rawValue=raw)
-            if code is not None:
-                cell["formatCode"] = code
+        fmt, code = styles[index]
+        apply_number_format(cell, fmt, code, raw)
     elif kind in ("d", "e"):
         cell = field(raw, "text", location)
         cell["sourceType"] = "date" if kind == "d" else "error"
@@ -377,8 +464,10 @@ def referenced_tables(archive, part, sheet, ns, rel_ns):
             bounds = rectangle(ref)
             headers = None
             if definition.get("headerRowCount") == "0":
-                headers = [decode_xstring(c.attrib["name"]) for c in
-                           definition.findall(ns + "tableColumns/" + ns + "tableColumn")]
+                columns = definition.findall(ns + "tableColumns/" + ns + "tableColumn")
+                headers = [dict(field(decode_xstring(c.attrib["name"]), "text",
+                                      f"{target}#tableColumns/tableColumn[{i}]/@name"),
+                                sourceType="tableColumn") for i, c in enumerate(columns, 1)]
                 if len(headers) != bounds[3] - bounds[1] + 1:
                     raise ValueError(f"{ref} 隐藏表头的列定义不完整")
             tables.append((decode_xstring(definition.get("displayName", ref)), ref, bounds, headers))
@@ -415,11 +504,26 @@ def sheet_table(archive, part, name, ns, rel_ns, strings, styles):
     merges = [m.attrib["ref"] for m in sheet.findall(ns + "mergeCells/" + ns + "mergeCell")]
     tables = referenced_tables(archive, part, sheet, ns, rel_ns)
     if not tables:
-        return profile_region(source, name, merges)
+        auto_filter = sheet.find(ns + "autoFilter")
+        if auto_filter is None or not auto_filter.get("ref"):
+            return profile_region(source, name, merges)
+        ref = auto_filter.attrib["ref"]
+        cell_ref = r"\$?[A-Z]{1,3}\$?[1-9][0-9]*"
+        if not re.fullmatch(fr"{cell_ref}(?::{cell_ref})?", ref):
+            raise ValueError(f"筛选区域地址无效 {ref}")
+        bounds = rectangle(ref.replace("$", ""))
+        tables = [(None, ref, bounds, None)]
     profiles = []
     for title, ref, bounds, headers in tables:
-        profile = profile_region(source, name, merges, bounds, headers)
-        profile.update(tableName=title, ref=ref)
+        region = bounds
+        if title is None:
+            # Filters can extend far below the stored rows.
+            first, left, last, right = bounds
+            region = first, left, min(last, max(source, default=first)), right
+        profile = profile_region(source, name, merges, region, headers)
+        profile["ref"] = ref
+        if title is not None:
+            profile["tableName"] = title
         profiles.append(profile)
     if len(profiles) == 1:
         result = profiles[0]
@@ -465,13 +569,17 @@ def profile_region(source, name, merges, bounds=None, headers=None):
         return [cells.get(col) or dict(field(None, "blank-cell", f"{name}!{column_letters(col)}{index}"),
                                        sourceType="blank-cell") for col in range(start, stop + 1)]
 
-    columns = headers if headers is not None else [c["value"] for c in materialize(first, left, right)]
-    problems = header_problem(columns, f"{name}!{column_letters(left)}{first}")
+    header_fields = headers if headers is not None else materialize(first, left, right)
+    columns = [c["value"] for c in header_fields]
+    problems = header_problem(columns, header_fields[0]["location"])
     rows = []
     for index in range(first, last + 1):
         cells = source.get(index, {})
         extras = []
         for col, cell in cells.items():
+            if cell.get("formatUnresolved") and (bounds is None or left <= col <= right):
+                problems.append(issue(cell["location"], [cell["rawValue"], cell.get("formatCode", cell["numFmtId"])],
+                                      "请确认此数值适用的格式段及其含义。"))
             if "formula" in cell and cell["kind"] == "blank-cell" and (bounds is None or left <= col <= right):
                 problems.append(issue(cell["location"], [cell["formula"]], "请提供公式已计算的值。"))
             if bounds is None and not left <= col <= right and populated(cell):
@@ -490,7 +598,7 @@ def profile_region(source, name, merges, bounds=None, headers=None):
             continue
         observed = [c["value"] for c in materialize(row, left, right)]
         problems.append(issue(f"{name}!{anchor}", observed, f"请拆分合并区域 {ref} 并明确每个单元格的归属。"))
-    return table(columns, rows, problems)
+    return dict(table(columns, rows, problems), headerFields=header_fields)
 
 
 def inspect_xlsx(path):
@@ -509,7 +617,7 @@ def inspect_xlsx(path):
         rels = relationships(archive, roots[0])
         properties = workbook.find(namespace + "workbookPr")
         date1904 = properties is not None and properties.get("date1904") in ("true", "1")
-        styles = [(0, None, None)]
+        styles = [(0, None)]
         strings = []
         for kind, target, mode in rels.values():
             if kind == "styles" and mode == "Internal":
@@ -565,13 +673,15 @@ def biff_sheet(book, sheet, xlrd):
                 value = xlrd.error_text_from_code.get(value, value)
             item = field(value, kind, f"{sheet.name}!{column_letters(c + 1)}{r + 1}")
             item["sourceType"] = types[cell.ctype]
-            if cell.ctype == xlrd.XL_CELL_DATE:
+            if cell.ctype in (xlrd.XL_CELL_DATE, xlrd.XL_CELL_NUMBER):
                 fmt = book.xf_list[cell.xf_index].format_key
                 fmt_info = book.format_map.get(fmt)
                 code = fmt_info.format_str if fmt_info else None
-                item.update(rawValue=cell.value, numFmtId=fmt, sourceType=temporal_format(fmt, code) or "date")
-                if code is not None:
-                    item["formatCode"] = code
+                # xlrd's date ctype applies to the entire format, before section selection.
+                if code is not None or fmt >= 164:
+                    item["sourceType"] = "number"
+                if fmt or cell.ctype == xlrd.XL_CELL_DATE:
+                    apply_number_format(item, fmt, code, cell.value)
             elif cell.ctype == xlrd.XL_CELL_ERROR:
                 item["rawValue"] = cell.value
             cells[c + 1] = item
