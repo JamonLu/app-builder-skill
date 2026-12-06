@@ -1,0 +1,74 @@
+{
+  "resources": [
+    {
+      "id": "guide.data-understanding",
+      "path": "references/data-understanding.md",
+      "type": "guide",
+      "dependencies": [],
+      "version": "1.0",
+      "sha256": "fac6c1267054088a9ea0b8cdaf42a22b0f0ae6a9ce5ddeb485bbfffe228846ae",
+      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
+      "usage": {
+        "reference": true,
+        "inline": false,
+        "redistributable": true
+      }
+    },
+    {
+      "id": "guide.api-integration",
+      "path": "references/api-integration.md",
+      "type": "guide",
+      "dependencies": [],
+      "version": "1.0",
+      "sha256": "72b6ff415494db07f86b49c42d085b3ecbcb977928abaab340b7efcc38d64f82",
+      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
+      "usage": {
+        "reference": true,
+        "inline": false,
+        "redistributable": true
+      }
+    },
+    {
+      "id": "contract.semantic-model",
+      "path": "references/contracts/semantic-model.schema.json",
+      "type": "json-schema",
+      "dependencies": [],
+      "version": "1.1",
+      "sha256": "6f0aae35b2a5c539667bc50f5303f243b8963ff6f817ec1d073dade3ee64d41b",
+      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
+      "usage": {
+        "reference": true,
+        "inline": false,
+        "redistributable": true
+      }
+    },
+    {
+      "id": "contract.app-plan",
+      "path": "references/contracts/app-plan.schema.json",
+      "type": "json-schema",
+      "dependencies": [],
+      "version": "1.1",
+      "sha256": "577fce9bef7d073358aa4a110dacaeb1c5f76fe3812832bc3dfd35f41f4a178d",
+      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
+      "usage": {
+        "reference": true,
+        "inline": false,
+        "redistributable": true
+      }
+    },
+    {
+      "id": "contract.validation-result",
+      "path": "references/contracts/validation-result.schema.json",
+      "type": "json-schema",
+      "dependencies": [],
+      "version": "1.1",
+      "sha256": "3310a34a62a746c5737d51990b03968ead16bff7a3257ac154c2933354d71f06",
+      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
+      "usage": {
+        "reference": true,
+        "inline": false,
+        "redistributable": true
+      }
+    }
+  ]
+}
