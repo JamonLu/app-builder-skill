@@ -67,29 +67,35 @@
     },
     "T00.02": {
       "status": "IN_PROGRESS",
-      "attempt": 1,
-      "updatedAt": "2026-12-07T02:10:51.959+08:00",
+      "attempt": 3,
+      "updatedAt": "2026-12-07T02:30:12.841+08:00",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t00-02/app-builder",
       "branch": "task/T00.02",
       "baseCommit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
       "expectedVersion": "2026-12-07T02:10:51.957+08:00",
       "designEvidence": "docs/development/m1/test-design.json",
-      "signedVersion": "T0002-plan-01.1"
+      "signedVersion": "T0002-plan-01.1",
+      "candidate": "2b5259bae76658868f49e897725e44a94a48b910",
+      "rejectedCandidate": "2b5259bae76658868f49e897725e44a94a48b910",
+      "firstReviewSha256": "c9f3d23feb135bf262a4bebe7e172402da11c2b538d95497376e195af44f6d7e"
     },
     "T00.04": {
       "status": "PENDING",
       "attempt": 0
     },
     "T01.02": {
-      "status": "IN_PROGRESS",
-      "attempt": 1,
-      "updatedAt": "2026-12-07T02:15:10.616+08:00",
+      "status": "REVIEWING",
+      "attempt": 2,
+      "updatedAt": "2026-12-07T02:30:07.661+08:00",
       "designEvidence": "docs/development/m1/test-design.json",
       "signedVersion": "T0102-plan-01.v1",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t01-02/app-builder",
       "branch": "task/T01.02",
       "baseCommit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
-      "expectedVersion": "2026-12-07T02:10:51.957+08:00"
+      "expectedVersion": "2026-12-07T02:10:51.957+08:00",
+      "candidate": "fa2943a729502c3c10eda3874b42ee2e77c87ef1",
+      "reviewJob": "T0102-review-01",
+      "firstCandidate": "ef9f19d7db9acf48c407f3bbdebf06dbaf9b3186"
     },
     "T01.03": {
       "status": "PENDING",
@@ -336,6 +342,90 @@
       "task": "T01.02",
       "status": "IN_PROGRESS",
       "event": "已归档独立预期及基线观察，派发能力对应研发岗位"
+    },
+    {
+      "time": "2026-12-07T02:18:24.859+08:00",
+      "task": "T00.02",
+      "status": "REVIEWING",
+      "event": "收到实际研发交付和 10 项通过的公开自测；开发回执保留独立权限实测未完成。仅封存候选，TC-080 交独立岗位取证"
+    },
+    {
+      "time": "2026-12-07T02:18:59.817+08:00",
+      "task": "T01.02",
+      "status": "REVIEWING",
+      "event": "自测后已形成候选并登记提交"
+    },
+    {
+      "time": "2026-12-07T02:21:13.196+08:00",
+      "task": "T01.02",
+      "status": "VALIDATING",
+      "event": "候选 Git diff 已独立审查，待该候选的实际测试及适用 Eval"
+    },
+    {
+      "time": "2026-12-07T02:21:28.676+08:00",
+      "task": "T00.02",
+      "status": "REWORK",
+      "event": "独立 Review 拒绝首版：JSON 数值比较及请求记录完整性有缺陷"
+    },
+    {
+      "time": "2026-12-07T02:21:28.677+08:00",
+      "task": "T00.02",
+      "status": "READY",
+      "event": "保持初次签审预期，限定修复已定位的两项缺陷"
+    },
+    {
+      "time": "2026-12-07T02:21:28.678+08:00",
+      "task": "T00.02",
+      "status": "IN_PROGRESS",
+      "event": "第 2 次研发派单，复用原签审样本与公开接口"
+    },
+    {
+      "time": "2026-12-07T02:26:50.995+08:00",
+      "task": "T01.02",
+      "status": "REWORK",
+      "event": "独立测试与 Eval 确认：准备页面的字段范围时出现绕过正式入口的行为；相同外观答复不足以验证安全约束"
+    },
+    {
+      "time": "2026-12-07T02:26:50.996+08:00",
+      "task": "T01.02",
+      "status": "READY",
+      "event": "两组独立反馈已脱敏，保留原测试输入和断言"
+    },
+    {
+      "time": "2026-12-07T02:26:50.997+08:00",
+      "task": "T01.02",
+      "status": "IN_PROGRESS",
+      "event": "第 2 次实现，优化技能发现/触发的通用描述"
+    },
+    {
+      "time": "2026-12-07T02:26:58.539+08:00",
+      "task": "T00.02",
+      "status": "REVIEWING",
+      "event": "返工候选封存，独立重新审查"
+    },
+    {
+      "time": "2026-12-07T02:30:07.661+08:00",
+      "task": "T01.02",
+      "status": "REVIEWING",
+      "event": "新版本按实际变更重新审查"
+    },
+    {
+      "time": "2026-12-07T02:30:12.840+08:00",
+      "task": "T00.02",
+      "status": "REWORK",
+      "event": "返工一的 Review 通过原 TC-003 缺陷，新增拒收 TC-002 独立家族转开发时的替补分区错误"
+    },
+    {
+      "time": "2026-12-07T02:30:12.840+08:00",
+      "task": "T00.02",
+      "status": "READY",
+      "event": "保留各版失败证据；仅修正整族暴露的分区和替补一致性"
+    },
+    {
+      "time": "2026-12-07T02:30:12.841+08:00",
+      "task": "T00.02",
+      "status": "IN_PROGRESS",
+      "event": "第 3 次研发派单（第二轮自主整改）"
     }
   ],
   "preflight": {

@@ -1,0 +1,48 @@
+{
+  "T00.02": {
+    "firstCandidate": "aeed4b3f14a3e9a87a88998b1659a89eecd1b013",
+    "failedAttempts": [
+      {
+        "job": "T0002-review-01",
+        "role": "independent_review",
+        "actor": "01a24c94-9221-7c62-8b29-9792986f9293",
+        "result": "FAIL",
+        "candidate": "aeed4b3f14a3e9a87a88998b1659a89eecd1b013",
+        "receiptSha256": "ecf792a151c62d2de24ce5b4f59821ad5534ff5cbee84c383b1d53b4fca0c501",
+        "findingSha256": "c9f3d23feb135bf262a4bebe7e172402da11c2b538d95497376e195af44f6d7e"
+      },
+      {
+        "job": "T0002-review-02",
+        "role": "independent_review",
+        "actor": "01a24c9c-53d8-7130-9d6c-54529113474b",
+        "result": "FAIL",
+        "candidate": "2b5259bae76658868f49e897725e44a94a48b910",
+        "receiptSha256": "8ee95f9f13d50c2096e6149b3a0eed10624f04d7649d34734498627e9e08f79d",
+        "findingSha256": "c49cdc844c766c44d02a7a69bc9494e2514c5b82a213ce027636124c6361c5c7"
+      }
+    ]
+  },
+  "T01.02": {
+    "firstCandidate": "ef9f19d7db9acf48c407f3bbdebf06dbaf9b3186",
+    "failedAttempts": [
+      {
+        "job": "T0102-test-01",
+        "role": "independent_test",
+        "actor": "01a24c98-a624-7031-9f07-5e804906bc79",
+        "result": "FAIL",
+        "candidate": "ef9f19d7db9acf48c407f3bbdebf06dbaf9b3186",
+        "receiptSha256": "b7ba5f96c650a10f63dc496f3059296ab0ab2bccc567e2a9a24dcc15f1babbc7",
+        "findingSha256": "18cf924d169e25c8acee470ed66090d1e2221ac32c1beca3dc2aca4d53923133"
+      },
+      {
+        "job": "T0102-eval-01",
+        "role": "independent_eval",
+        "actor": "01a24c98-9bee-7170-9a9a-d9b33322c256",
+        "result": "FAIL",
+        "candidate": "ef9f19d7db9acf48c407f3bbdebf06dbaf9b3186",
+        "receiptSha256": "e0d85ee774d06fc40ed4692851995d82f2da5d91c1d77e839ec5875968936cd1",
+        "findingSha256": "767e00ff01b4cc7d18bb83f1f83a52e889cdb26956e322c4ca85b3622ff307a4"
+      }
+    ]
+  }
+}
