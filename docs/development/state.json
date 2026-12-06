@@ -182,14 +182,16 @@
       "evidence": "docs/development/m1/T01.02.json"
     },
     "T01.03": {
-      "status": "IN_PROGRESS",
-      "attempt": 1,
+      "status": "REVIEWING",
+      "attempt": 2,
       "readyAt": "2026-12-07T03:00:24.211+08:00",
       "baseCommit": "daa4b39d014cd18224475da069c067c871a066cb",
       "branch": "task/T01.03",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t01-03/app-builder",
-      "updatedAt": "2026-12-07T03:09:01.348+08:00",
-      "expectedVersion": "2026-12-06T19:03:00+00:00"
+      "updatedAt": "2026-12-07T03:18:32.624+08:00",
+      "expectedVersion": "2026-12-06T19:03:00+00:00",
+      "candidate": "758be5bac1c8cd14a7e22089c56a3c968d9b03db",
+      "rejectedCandidate": "dc81dfa641983627f90b7e689a2340dbca8800a0"
     },
     "T02.02": {
       "status": "PENDING",
@@ -208,14 +210,15 @@
       "attempt": 0
     },
     "T03.01": {
-      "status": "IN_PROGRESS",
+      "status": "VALIDATING",
       "attempt": 1,
       "readyAt": "2026-12-07T03:00:24.289+08:00",
       "baseCommit": "daa4b39d014cd18224475da069c067c871a066cb",
       "branch": "task/T03.01",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t03-01/app-builder",
-      "updatedAt": "2026-12-07T03:08:04.887+08:00",
-      "expectedVersion": "2026-12-06T19:02:54+00:00"
+      "updatedAt": "2026-12-07T03:14:05.669+08:00",
+      "expectedVersion": "2026-12-06T19:02:54+00:00",
+      "candidate": "20176d4402081f4359d41b67ffef062139e9dff6"
     },
     "T03.07": {
       "status": "PENDING",
@@ -588,6 +591,48 @@
       "task": "T01.03",
       "status": "IN_PROGRESS",
       "event": "独立测试预期已签；按卡派发研发工作区"
+    },
+    {
+      "time": "2026-12-07T03:11:21.732+08:00",
+      "task": "T03.01",
+      "status": "REVIEWING",
+      "event": "已形成实际候选及开发岗位自测"
+    },
+    {
+      "time": "2026-12-07T03:13:05.759+08:00",
+      "task": "T01.03",
+      "status": "REVIEWING",
+      "event": "已形成实际候选及开发岗位自测"
+    },
+    {
+      "time": "2026-12-07T03:14:05.669+08:00",
+      "task": "T03.01",
+      "status": "VALIDATING",
+      "event": "已通过该候选的独立 Code Review，进行独立验证"
+    },
+    {
+      "time": "2026-12-07T03:16:22.956+08:00",
+      "task": "T01.03",
+      "status": "REWORK",
+      "event": "独立审查发现字段准备快捷入口漏处理影响绑定的来源歧义"
+    },
+    {
+      "time": "2026-12-07T03:16:22.957+08:00",
+      "task": "T01.03",
+      "status": "READY",
+      "event": "保留首版候选及审查证据，按同一已签标准修正入口"
+    },
+    {
+      "time": "2026-12-07T03:16:22.958+08:00",
+      "task": "T01.03",
+      "status": "IN_PROGRESS",
+      "event": "第一轮自主整改，修复来源澄清分支"
+    },
+    {
+      "time": "2026-12-07T03:18:32.624+08:00",
+      "task": "T01.03",
+      "status": "REVIEWING",
+      "event": "已修复并封存第二版候选"
     }
   ],
   "preflight": {

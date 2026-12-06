@@ -98,5 +98,33 @@
         "evidenceSha256": "a0b2fe5e0f9524f5d8365849f99f5a480e920b4ddc61ddd072b7140f68911047"
       }
     ]
+  },
+  "T01.03": {
+    "firstCandidate": "dc81dfa641983627f90b7e689a2340dbca8800a0",
+    "failedAttempts": [
+      {
+        "job": "T0103-review-01",
+        "role": "independent_review",
+        "actor": "01a24cc6-8c5e-79b3-97d6-0c8a99356d1d",
+        "result": "FAIL",
+        "candidate": "dc81dfa641983627f90b7e689a2340dbca8800a0",
+        "receiptSha256": "cc75ccbfb2d4e21b43f855d267426655457e287aba16945880da0031d2f66e72",
+        "findingSha256": "9566c22ba5586b94d23ae47530338d42d019c3bbe9e5aa1fe072bc7eab403523",
+        "reason": "当本地与在线资料并存且实际来源不明确，字段准备入口应先澄清再绑定"
+      }
+    ]
+  },
+  "T03.01": {
+    "firstCandidate": "20176d4402081f4359d41b67ffef062139e9dff6",
+    "evidenceSupplements": [
+      {
+        "job": "T0301-candidate-v1-test",
+        "result": "FAIL",
+        "candidate": "20176d4402081f4359d41b67ffef062139e9dff6",
+        "receiptSha256": "b73389ade1636d4eb57a25babc35f4e88d0b17f80802c68fc8171a81ddb54fb6",
+        "findingSha256": "2db88dc14ade16040d20bede11a3920ee3ff34ce8ec6414119acaf07451d27bf",
+        "reason": "旧观察未覆盖每个视口的条件切换、真实提交及祖先裁切；已对该候选按原断言重测"
+      }
+    ]
   }
 }

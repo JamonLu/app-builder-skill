@@ -1,0 +1,18 @@
+{
+  "task": "T03.01",
+  "role": "dev_c",
+  "parentModel": "gpt-6.2-astra/xhigh",
+  "childModel": "gpt-6.2-astra/high",
+  "config": "923e467d06cfcbf08d0e2f717712ca192e38f56b4e068b287fe26297beb65f66",
+  "roleConfig": "27025e0d9ba646874951b3ec750092307f47a65e5ae35ead59865290a4d77e13",
+  "sandboxEvidence": "ade50b7ff4d5111d52f520336c27afcc8bf15ad6625cc59cdd9749c6683ee0ba",
+  "canReadAssignedDesign": true,
+  "ownWrite": true,
+  "otherWrite": false,
+  "protectedRead": false,
+  "gitRead": false,
+  "ledgerWrite": false,
+  "specialist": "01a24cc2-0e49-7ea0-a1e0-585d268e2434",
+  "parent": "01a24cc1-9895-74f1-bb8c-7155899827b7",
+  "delivery": "6ec9e58576f36fbbf8571b9aba74120e6509a6292ce1e91da325562bce85328c"
+}
