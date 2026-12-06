@@ -1,6 +1,6 @@
 # 智造 Skill V1.0 · 总协调接续
 
-**M1 正式研发已启动。** 负责人已授权 20 张 M1 卡按依赖逐项开展，协调者以[研发台账](docs/development/state.json)接续。启动时首张 T00.01 已就绪，独立预期签审先于研发。冻结基线为 ZZ-V1.0-R01-REV03，启动提交 `8a315d6ebebaf21520c875844dc43f6e69a1beb1`。真实接口验收依赖业务方提供的授权输入；其余就绪任务照常推进。[启动登记](docs/development/m1/authorization.md)
+**M1 正式研发已启动。** 负责人已授权 20 张 M1 卡按依赖逐项开展，协调者以[研发台账](docs/development/state.json)接续。启动时首张 T00.01 已就绪，独立预期签审先于研发。冻结基线为 ZZ-V1.0-R01-REV03，启动提交 `8a315d6ebebaf21520c875844dc43f6e69a1beb1`。负责人指定从 hydro-databank 取样，抽中行政区划面雨量监测月统计；首次有界查询出现网络错误。[真实项记录](docs/development/m1/real-status.json) · [里程碑](docs/development/m1/milestone.json)。[启动登记](docs/development/m1/authorization.md)
 
 ## 目标与送审输入
 

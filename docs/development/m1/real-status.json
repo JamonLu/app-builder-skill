@@ -1,0 +1,26 @@
+{
+  "status": "UNVERIFIED",
+  "owner": "项目负责人指定 hydro-databank 接口，业务/环境方提供可达打开方式",
+  "service": "行政区划面雨量监测月统计",
+  "serviceId": "1895020820199448577",
+  "upstreamVersion": "5 / 0.1.0-alpha.2",
+  "method": "POST",
+  "route": "/servers/monitor01/dws_area_rainfall_monitor_month/api",
+  "scope": "第 1 页 1 条；行政区名/码、月份、月雨量和；只读",
+  "attempts": [
+    {
+      "time": "2026-12-07T01:33:09.478+08:00",
+      "source": "hydro-databank 有界业务查询",
+      "category": "network_error",
+      "attempts": 1,
+      "responseRows": null
+    },
+    {
+      "time": "2026-12-07T01:34:19.780+08:00",
+      "source": "同一文档端点的 TCP 可达性",
+      "result": "TIMEOUT"
+    }
+  ],
+  "browser": "未执行本版 HTML 真实验收",
+  "evidenceRequired": "可达的授权浏览器、同摘要 HTML、真实查询及可见值独立核对"
+}

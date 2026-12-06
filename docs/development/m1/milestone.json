@@ -1,0 +1,38 @@
+{
+  "milestone": "M1",
+  "status": "IN_PROGRESS",
+  "authorizedBase": "8a315d6ebebaf21520c875844dc43f6e69a1beb1",
+  "taskIds": [
+    "T00.01",
+    "T00.02",
+    "T01.02",
+    "T01.03",
+    "T02.02",
+    "T02.03",
+    "T02.04",
+    "T03.01",
+    "T04.06",
+    "T04.04",
+    "T05.02",
+    "T06.02",
+    "T06.03",
+    "T06.04",
+    "T06.08",
+    "T07.03",
+    "T08.04",
+    "T08.10",
+    "T08.03",
+    "T01.04"
+  ],
+  "source": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/DOC-03.md §2",
+  "realStatusFile": "real-status.json",
+  "exit": {
+    "staticOffline": "NOT_RUN",
+    "dynamicBrowserReal": "UNVERIFIED",
+    "deliveredSha256": "NOT_RUN",
+    "postGenerationRuntime": "NOT_RUN",
+    "formalSkillEval": "NOT_RUN",
+    "chromiumMeasurement": "NOT_RUN"
+  },
+  "nextMilestoneAuthorized": false
+}
