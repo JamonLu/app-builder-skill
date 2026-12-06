@@ -1,0 +1,72 @@
+{
+  "task": "T01.02",
+  "baseCommit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
+  "candidate": "fa2943a729502c3c10eda3874b42ee2e77c87ef1",
+  "mergeCommit": "66333161f19c24dfdd94860883410caf5164ba07",
+  "developer": "01a24c9c-457d-7cd3-88aa-c304cb319b22",
+  "tests": [
+    "TC-007",
+    "TC-062",
+    "TC-074"
+  ],
+  "receipts": {
+    "review": {
+      "commit": "fa2943a729502c3c10eda3874b42ee2e77c87ef1",
+      "actor": "01a24c9f-3cf1-7eb3-84c0-a44fc20bd0df",
+      "role": "independent_review",
+      "result": "PASS",
+      "digest": "e710a3b165c5296070bc978a6b6ece5dbf27e580ebc89011801d768e91892795",
+      "job": "T0102-review-02",
+      "logSha256": "10d6df11f2506fcbf3d332cb3bfc781295275cf608527972f2e8c853f142211e"
+    },
+    "test": {
+      "commit": "fa2943a729502c3c10eda3874b42ee2e77c87ef1",
+      "actor": "01a24ca9-2733-7b93-88c5-10c7be597de5",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "19dcf8f3cb1795f266e046bbf864d3590495c33307fd0de2381ff20d9cfdb404",
+      "job": "T0102-test-02-discovery",
+      "logSha256": "2fadc6f1de83a43e010823595155def9725f39f208ff8963ca17940c2a9215c2"
+    },
+    "eval": {
+      "commit": "fa2943a729502c3c10eda3874b42ee2e77c87ef1",
+      "actor": "01a24ca9-29fb-7483-b2c5-036a0d2c9e6f",
+      "role": "independent_eval",
+      "result": "PASS",
+      "digest": "b8539a2e4f317a6e513097c0d4b89e55e69bf3f1edaec58e5babb457619304c0",
+      "job": "T0102-eval-02-discovery",
+      "logSha256": "6a47533dc9e64ecd935476a586f2b1638e4e49c2981f8364449e70bc0f70983b"
+    },
+    "acceptance": {
+      "commit": "fa2943a729502c3c10eda3874b42ee2e77c87ef1",
+      "actor": "01a24cac-1693-7b93-8b4c-21c23e036d33",
+      "role": "independent_acceptance",
+      "result": "PASS",
+      "digest": "541ba339dbfa2e873b54e95ba56ab78662885be7d94c01e7f11b8d719978a5af",
+      "job": "T0102-accept-02",
+      "logSha256": "78aed5b45a5280269b86fac873b5495836538fe6b2d65d68552b44c19a39fb02"
+    }
+  },
+  "mergedRegression": {
+    "commit": "66333161f19c24dfdd94860883410caf5164ba07",
+    "result": "PASS",
+    "digest": "a0b2fe5e0f9524f5d8365849f99f5a480e920b4ddc61ddd072b7140f68911047",
+    "cases": 6,
+    "subjectMode": "原生 Codex 单样本隔离，逐线程实收请求与正式安装绑定",
+    "evalActor": "01a24cb7-2c2c-7950-b466-9650a6b50b41",
+    "receiptSha256": "2577f846410383c36dd81430127d64bc5fb990bcb6621b514d242c6dd3f9b88e",
+    "priorIncomplete": {
+      "job": "T0102-integrated-eval-02",
+      "digest": "70c22c3f9b57ebe98301f014516c6c3fbe69f8b86b07dd49c010f74df291e492"
+    }
+  },
+  "signedExpectations": "9d451f98e49c3dc43ad2841c221def19cdbacd9e01287d7f50528e6e6f161209",
+  "details": {
+    "frozenContracts": {
+      "contract.validation-result": "3310a34a62a746c5737d51990b03968ead16bff7a3257ac154c2933354d71f06",
+      "contract.semantic-model": "6f0aae35b2a5c539667bc50f5303f243b8963ff6f817ec1d073dade3ee64d41b",
+      "contract.app-plan": "577fce9bef7d073358aa4a110dacaeb1c5f76fe3812832bc3dfd35f41f4a178d"
+    },
+    "candidateEvalCases": 6
+  }
+}
