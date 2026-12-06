@@ -1,0 +1,207 @@
+{
+  "phase": "DEVELOPMENT_PREPARATION",
+  "status": "PREFLIGHT_RUNNING",
+  "baseline": "ZZ-V1.0-R01-REV03",
+  "formalM1Authorized": false,
+  "tasks": {
+    "T00.01": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T00.02": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T00.04": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T01.02": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T01.03": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T02.02": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T02.03": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T02.04": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T02.05": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T03.01": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T03.07": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T04.06": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T04.04": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T04.01": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T05.02": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T05.01": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T06.02": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T06.03": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T06.04": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T06.08": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T06.01": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T06.06": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T07.03": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T07.05": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T07.09": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T07.08": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T08.04": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T08.07": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T08.10": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T08.11": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T08.01": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T08.09": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T08.08": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T08.12": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T01.10": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T04.11": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T08.03": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T01.04": {
+      "status": "PENDING",
+      "attempt": 0
+    },
+    "T08.13": {
+      "status": "PENDING",
+      "attempt": 0
+    }
+  },
+  "implementation": {
+    "I-06": "IMPLEMENTATION_PENDING",
+    "I-08": "IMPLEMENTATION_PENDING",
+    "I-09": "IMPLEMENTATION_PENDING",
+    "I-10": "IMPLEMENTATION_PENDING",
+    "I-12": "IMPLEMENTATION_PENDING",
+    "I-13": "IMPLEMENTATION_PENDING",
+    "I-14": "IMPLEMENTATION_PENDING",
+    "I-18": "IMPLEMENTATION_PENDING",
+    "I-27": "IMPLEMENTATION_PENDING",
+    "I-28": "IMPLEMENTATION_PENDING",
+    "I-31": "IMPLEMENTATION_PENDING",
+    "I-32": "IMPLEMENTATION_PENDING",
+    "I-33": "IMPLEMENTATION_PENDING",
+    "I-36": "IMPLEMENTATION_PENDING",
+    "I-37": "IMPLEMENTATION_PENDING",
+    "I-38": "IMPLEMENTATION_PENDING",
+    "I-39": "IMPLEMENTATION_PENDING",
+    "I-01": "IMPLEMENTATION_PENDING",
+    "I-05": "IMPLEMENTATION_PENDING",
+    "I-07": "IMPLEMENTATION_PENDING",
+    "I-11": "IMPLEMENTATION_PENDING",
+    "I-17": "IMPLEMENTATION_PENDING",
+    "I-19": "IMPLEMENTATION_PENDING",
+    "I-20": "IMPLEMENTATION_PENDING",
+    "I-21": "IMPLEMENTATION_PENDING",
+    "I-22": "IMPLEMENTATION_PENDING",
+    "I-23": "IMPLEMENTATION_PENDING",
+    "I-24": "IMPLEMENTATION_PENDING",
+    "I-25": "IMPLEMENTATION_PENDING",
+    "I-26": "IMPLEMENTATION_PENDING",
+    "I-29": "IMPLEMENTATION_PENDING",
+    "I-34": "IMPLEMENTATION_PENDING",
+    "I-35": "IMPLEMENTATION_PENDING",
+    "N-01": "IMPLEMENTATION_PENDING",
+    "N-02": "IMPLEMENTATION_PENDING"
+  },
+  "history": [
+    {
+      "time": "2026-12-07T01:03:45.312+08:00",
+      "event": "负责人批准 DEV-01 至 DEV-07，初始化及合成预检"
+    }
+  ]
+}

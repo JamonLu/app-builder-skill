@@ -1,11 +1,11 @@
 # 智造 Skill V1.0 工程协作
 
-V1.0 设计评审已结束，REV03 已冻结。当前为研发准备阶段，等待负责人确认研发工程建设方案；最新授权以 HANDOFF.md 和正式台账为准。以下评审角色和派发约定保留供查阅。总协调维护基线、角色、台账与收件记录，项目负责人决定启动、整改取舍及最终冻结。收到“继续”时先核对当前任务和放行记录。
+正式设计基线 ZZ-V1.0-R01-REV03。[冻结登记](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md)保存摘要与变更审批规则。先读 [HANDOFF.md](HANDOFF.md)、[研发状态](docs/development/state.json)及本次任务卡。当前授权限研发准备与合成 Preflight，M1 启动须由负责人批准。
 
-- 负责人明确确认本轮输入与启动后，总协调才派发正式评审。按 [执行手册](docs/05-review/execution-guide.md) 操作。启动评审的授权仅适用于本轮评审。
-- 四份 DOC、基线清单与原分发包作为本轮输入保存。范围沿用单 HTML、查数 Skill 提供数据或文档、页面直连已授权 API 的既定前提。
-- 七个角色共用指定模型，各用独立上下文和受限执行环境。第一轮仅分发手册白名单。总协调预审线索、其他角色结果、父聊天历史与状态台账均留在协调侧。
-- 总协调是台账及归档的唯一写入人。派发单写原协调聊天链接和用户直接授权位置。完成、受阻或切换任务前主动回报状态、交付物、验证结果及待办。跨聊天不可用时，接手人在执行聊天留下完整回执，总协调主动收取并按验收条件核对原任务。
-- 所有操作限本项目。研发、整改及设计冻结另行授权。新增 Java 类、DTO、VO、常量类、测试类等的类注释使用 `@author JamonLu`。普通修改保留历史作者。Git 提交说明使用中文，历史说明仅在用户明确要求时重写。
+- 总协调维护台账、证据和集成分支。派单注明原协调聊天及直接授权。接手者在完成、阻塞或切换前回报状态、交付、验证和待办；跨聊天不可用时由协调者收取执行回执。
+- 按[角色与权限](docs/development/agent-roles.md)使用任务级独立上下文和 macOS 受限目录。研发仅在本人 Worktree 的授权范围内修改；受控数据、独立预期及原始评估结果归获准角色。
+- 按[研发协作](docs/development/workflow.md)及[三级验收](docs/development/acceptance.md)处理依赖、独立 Review、测试、Eval、验收与合入回归。不绕过测试、不修改独立答案、不擅自扩大范围。
+- [Skill 规范](docs/development/skill-standard.md)、[测试](docs/development/testing.md)、[Eval](docs/development/evaluation.md)按任务加载。冻结基线的改动须另存候选并取得负责人批准。
+- 新增 Java 类、DTO、VO、常量及测试类的作者标记为 @author JamonLu，普通修改保留原作者。任务提交按类别和任务号附中文说明，保留历史提交。
 
-正式工程使用本目录的 [HANDOFF.md](HANDOFF.md) 接续。第一轮采用 macOS 命名权限配置；总协调、角色父线程、综合阶段为 Astra / xhigh，专项为 Astra / high。模型不可用时记录阻塞。每次尝试在 `.workspace/review/round-01/Rxx/attempt-NN/` 独立执行，验收前核对真实权限与归档摘要。
+历史设计评审依据及隔离证据见[原执行手册](docs/05-review/execution-guide.md)。
