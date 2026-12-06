@@ -1,0 +1,58 @@
+{
+  "task": "T00.01",
+  "baseline": "ZZ-V1.0-R01-REV03",
+  "module": "MOD-09",
+  "workPackage": "WP00",
+  "milestone": "M1",
+  "version": "M1-T00.01-v1",
+  "signedAt": "2026-12-07T01:43:23.496+08:00",
+  "references": {
+    "suite": "controlled:T00.01/registry-policy-v1",
+    "businessOracle": "controlled:T00.01/independent-business-v1"
+  },
+  "cases": [
+    {
+      "caseId": "TC-001",
+      "task": "T00.01",
+      "module": "MOD-09",
+      "version": "M1-T00.01-v1",
+      "type": "L1 / 常规",
+      "requirements": ["NFR-11"],
+      "subject": "登记、筛选与报告反查",
+      "expectationRef": "controlled:T00.01/registry-policy-v1#TC-001",
+      "policyRef": "controlled:T00.01/registry-policy-v1"
+    },
+    {
+      "caseId": "TC-056",
+      "task": "T00.01",
+      "module": "MOD-09",
+      "version": "M1-T00.01-v1",
+      "type": "L1 / 关键",
+      "requirements": ["NFR-06"],
+      "subject": "五类证据副本的授权读取与到期处置",
+      "expectationRef": "controlled:T00.01/registry-policy-v1#TC-056",
+      "policyRef": "controlled:T00.01/registry-policy-v1"
+    },
+    {
+      "caseId": "TC-072",
+      "task": "T00.01",
+      "module": "MOD-09",
+      "version": "M1-T00.01-v1",
+      "type": "L1 / 关键",
+      "requirements": ["NFR-01", "NFR-11"],
+      "subject": "业务原样独立复算与版本审签",
+      "expectationRef": "controlled:T00.01/independent-business-v1",
+      "policyRef": "controlled:T00.01/registry-policy-v1"
+    }
+  ],
+  "changeLog": [
+    {
+      "version": "M1-T00.01-v1",
+      "signedAt": "2026-12-07T01:43:23.496+08:00",
+      "baseline": "ZZ-V1.0-R01-REV03",
+      "cases": ["TC-001", "TC-056", "TC-072"],
+      "source": "approved.json",
+      "change": "首次登记审签版本及其受控引用。"
+    }
+  ]
+}
