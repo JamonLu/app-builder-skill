@@ -45,7 +45,20 @@
       "TC-009",
       "TC-088"
     ],
-    "baselineEvidence": "58cbb8b096e79dddbc5ef686a2b2a8d5f3b8bc4c6b2dd6e32ad0308158bbb724"
+    "baselineEvidence": "58cbb8b096e79dddbc5ef686a2b2a8d5f3b8bc4c6b2dd6e32ad0308158bbb724",
+    "supplement": {
+      "scope": "TC-009 用户完全省略字号时的默认处理",
+      "originalExpectation": "冻结 TC-009 已包含该条件",
+      "reason": "原样本省略字号数值但显式委托选择，独立测试发现缺少无提示观察",
+      "signedBeforeFirstSupplementRun": true,
+      "signedAt": "2026-12-06T19:43:07+00:00",
+      "source": "45bdbb68e5a67f196e7590b75e7ebec673d8e051844753fca682ce399d7e47cc",
+      "actor": "01a24ce0-a881-7563-b3da-0bced71952d3",
+      "candidate": "fca9c885240247ef32cd89988347bd30c63c33fd",
+      "test": "d5eaa662d4faa881c230c090e611ea390146b8ad832927b32f55143dc2a0bdd3",
+      "eval": "bc924c1ccea70ed70633c279bb9eac580f6cdb7d18735bb20fc8bafedf315824",
+      "status": "同一候选实测通过，待整卡验收及合入回归"
+    }
   },
   "T03.01": {
     "version": "1.0",

@@ -132,6 +132,20 @@
         "findingSha256": "e9b0c4e446a1959d99ea603508dc1c509b67c3284d19020a5a34fe7770888ead",
         "reason": "数据准备和自主呈现同时存在时，候选未在用户可见结果解释展示选择"
       }
+    ],
+    "evidenceSupplements": [
+      {
+        "job": "T0103-test-03",
+        "result": "FAIL",
+        "candidate": "fca9c885240247ef32cd89988347bd30c63c33fd",
+        "receiptSha256": "9117a4ef3128c8a8e89d23e03f2548db990aa9ed3190025bbf59a7c57093a887",
+        "findingSha256": "3e2409d3c4517889cc2faac53823d591d9861da795e29bbbe1785050a01f30dc",
+        "subsequent": [
+          "T0103-plan-omission",
+          "T0103-omission-test",
+          "T0103-omission-eval"
+        ]
+      }
     ]
   },
   "T03.01": {
