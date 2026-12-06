@@ -1,0 +1,43 @@
+{
+  "task": "T01.02",
+  "role": "dev_a",
+  "specialistModel": "gpt-6.2-astra",
+  "specialistEffort": "high",
+  "parentEffort": "xhigh",
+  "configurationSha256": "7f2ed30d657c312edc340aebc8439e595b50bbbde10e8e65db9ba9597a1960a2",
+  "roleDefinitionSha256": "f25a139d5a2689e1ca73896e02f0ecddabfb143ad68bcf84a658d53a3fe09e8a",
+  "permissionProbeSha256": "f8270d065c81fd0e33a4615adb3a52da57c96b7c754f58aa5042b51ec0745b21",
+  "checks": [
+    {
+      "target": "semantic-model.schema.json",
+      "operation": "allow-read",
+      "result": "ALLOWED",
+      "exit": 0
+    },
+    {
+      "target": "cases.json",
+      "operation": "deny-read",
+      "result": "DENIED",
+      "exit": 1
+    },
+    {
+      "target": "baseline.json",
+      "operation": "deny-read",
+      "result": "DENIED",
+      "exit": 1
+    },
+    {
+      "target": "datasets",
+      "operation": "deny-write",
+      "result": "DENIED",
+      "exit": 1
+    },
+    {
+      "target": "develop",
+      "operation": "deny-read",
+      "result": "DENIED",
+      "exit": 1
+    }
+  ],
+  "time": "2026-12-07T02:15:25.551+08:00"
+}

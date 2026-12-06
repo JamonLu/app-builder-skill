@@ -81,11 +81,15 @@
       "attempt": 0
     },
     "T01.02": {
-      "status": "READY",
-      "attempt": 0,
-      "updatedAt": "2026-12-07T02:04:53.129+08:00",
+      "status": "IN_PROGRESS",
+      "attempt": 1,
+      "updatedAt": "2026-12-07T02:15:10.616+08:00",
       "designEvidence": "docs/development/m1/test-design.json",
-      "signedVersion": "T0102-plan-01.v1"
+      "signedVersion": "T0102-plan-01.v1",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t01-02/app-builder",
+      "branch": "task/T01.02",
+      "baseCommit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
+      "expectedVersion": "2026-12-07T02:10:51.957+08:00"
     },
     "T01.03": {
       "status": "PENDING",
@@ -324,6 +328,12 @@
     {
       "time": "2026-12-07T02:10:51.959+08:00",
       "task": "T00.02",
+      "status": "IN_PROGRESS",
+      "event": "已归档独立预期及基线观察，派发能力对应研发岗位"
+    },
+    {
+      "time": "2026-12-07T02:15:10.616+08:00",
+      "task": "T01.02",
       "status": "IN_PROGRESS",
       "event": "已归档独立预期及基线观察，派发能力对应研发岗位"
     }
