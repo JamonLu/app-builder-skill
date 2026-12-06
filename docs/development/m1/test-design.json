@@ -101,6 +101,15 @@
         "signedAt": "2026-12-06T20:55:45+00:00",
         "signature": "c7ede4cf3f7ec0397b30a19dab0ffb1ae57b0ec8adfe417ea547af4fe3d78b2e",
         "samples": 20
+      },
+      {
+        "job": "T0202-header-regression",
+        "actor": "01a24d34-029a-7d01-ad84-68539014d39c",
+        "signedAt": "2026-12-06T21:15:36+00:00",
+        "signature": "1227a73b0dcbc4be993962390318883a64d293b371681a21bb360599bad4028c",
+        "samples": 7,
+        "sourceReview": "cc1d8a8951236d131f2905b5062a145c016cbfd0ec8cf44f5dfc8bd7c807a5a6",
+        "previousObservation": "647008bc36dc8af0b0427abca431bf80070b73ef4f2f155ddad445bc9843e92f"
       }
     ],
     "firstCandidateRegressionObservation": "8a5335bc00be337b46698e32b4321732fb6774ac34d74b81ced66568bb757cf4"

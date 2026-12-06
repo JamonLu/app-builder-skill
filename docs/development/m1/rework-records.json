@@ -228,6 +228,16 @@
         "receiptSha256": "2fd6174a485504b81e7ec8fb0a68bfc4b67708cef3507812f384c219a23f9c14",
         "findingSha256": "fae344f4042eff59e349c7b6afb6b7fc4645e5954da19c7b3036c0f799d5027e",
         "reason": "文档和交接稿一致时，原规则可能漏掉同次请求原件的服务路径或方法不符。"
+      },
+      {
+        "job": "T0803-regression-T0803-v3",
+        "role": "independent_eval",
+        "actor": "01a24d3a-92df-7340-b845-5bccac213f9b",
+        "result": "FAIL",
+        "candidate": "d07a9ea8d385553ac38a124502ccbb171235a586",
+        "receiptSha256": "51bde8a699d976480e55ae30346f51ca15da178a7c89aed5e3fe2a8a6301c2f7",
+        "findingSha256": "f8d1e0e404a471859e2418ec681cc256bf641266e38177459078dc9084f66912",
+        "reason": "合入后 13 条正常入口的新运行中 12 条符合。人工文档与样本足以设计字段绑定时，仍将未获实际调用记录误报为设计缺项。未解锁 T02.03。"
       }
     ]
   },
@@ -260,6 +270,16 @@
         "receiptSha256": "e6e6347cf2e252e82565309f1ba2cad1c1a0f1193915995162d8ada8bd92cffa",
         "findingSha256": "cc1d8a8951236d131f2905b5062a145c016cbfd0ec8cf44f5dfc8bd7c807a5a6",
         "reason": "JSON 矩阵表头缺项、Excel autoFilter 上方标题、空表头地址和实际生效的数字格式段。前版修正和独立源码核验均保留。"
+      },
+      {
+        "job": "T0202-review-03",
+        "role": "independent_review",
+        "actor": "01a24d3a-059d-7cc2-9721-4b7b41c5e5ff",
+        "result": "FAIL",
+        "candidate": "8ee368c5e710903943c2490f1eb198d0d4fd91c4",
+        "receiptSha256": "d2afc71bd681da7c31bd896b23071e1f50dca10178b1640b62eb30bff845cb70",
+        "findingSha256": "577a07995132a16b20aafa490bfc8cbdc9e8cb002eb77f724b690c0266dc6cd6",
+        "reason": "前四项已修复。较长筛选区域内，范围外只有样式或备注的位置能改变真实业务行数。"
       }
     ]
   }

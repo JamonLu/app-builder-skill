@@ -237,15 +237,15 @@
     },
     "T02.02": {
       "status": "IN_PROGRESS",
-      "attempt": 3,
+      "attempt": 4,
       "readyAt": "2026-12-07T04:21:41.813+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T02.02",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-02/app-builder",
-      "updatedAt": "2026-12-07T05:13:01.638+08:00",
+      "updatedAt": "2026-12-07T05:25:38.538+08:00",
       "expectedVersion": "2026-12-06T20:25:25+00:00",
-      "candidate": "bb1c8bbc1e2668f9a585cdc7b90f795800ef35cc",
-      "rejectedCandidate": "bb1c8bbc1e2668f9a585cdc7b90f795800ef35cc"
+      "candidate": "8ee368c5e710903943c2490f1eb198d0d4fd91c4",
+      "rejectedCandidate": "8ee368c5e710903943c2490f1eb198d0d4fd91c4"
     },
     "T02.03": {
       "status": "PENDING",
@@ -408,16 +408,16 @@
       "attempt": 0
     },
     "T08.03": {
-      "status": "MERGING",
-      "attempt": 3,
+      "status": "IN_PROGRESS",
+      "attempt": 4,
       "readyAt": "2026-12-07T04:21:41.718+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T08.03",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03/app-builder",
-      "updatedAt": "2026-12-07T05:14:34.803+08:00",
+      "updatedAt": "2026-12-07T05:25:09.155+08:00",
       "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
       "candidate": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
-      "rejectedCandidate": "a84d86b89be23c61f27971e4adb23ad7b4128314",
+      "rejectedCandidate": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
       "receipts": {
         "review": {
           "commit": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
@@ -455,7 +455,10 @@
           "job": "T0803-accept-03",
           "logSha256": "5c4ab83b43b19013c2a506ae6a1cbf432a99a674eec875b5ecc50e077a26cc70"
         }
-      }
+      },
+      "failedMerge": "d07a9ea8d385553ac38a124502ccbb171235a586",
+      "regression": "FAIL",
+      "failedRegressionDigest": "f8d1e0e404a471859e2418ec681cc256bf641266e38177459078dc9084f66912"
     },
     "T01.04": {
       "status": "PENDING",
@@ -1026,6 +1029,48 @@
       "task": "T08.03",
       "status": "MERGING",
       "event": "独立验收已按候选签收，准备合入和回归"
+    },
+    {
+      "time": "2026-12-07T05:19:07.234+08:00",
+      "task": "T02.02",
+      "status": "REVIEWING",
+      "event": "新候选已封存；上次审查及验收结果保留"
+    },
+    {
+      "time": "2026-12-07T05:25:09.113+08:00",
+      "task": "T08.03",
+      "status": "REWORK",
+      "event": "合入提交实测 12/13。完整人工资料的字段设计可用性与真实运行证据混淆，启动第三轮自主整改；下游继续受依赖门禁控制。"
+    },
+    {
+      "time": "2026-12-07T05:25:09.154+08:00",
+      "task": "T08.03",
+      "status": "READY",
+      "event": "前置、签署、授权可写范围复核完成"
+    },
+    {
+      "time": "2026-12-07T05:25:09.155+08:00",
+      "task": "T08.03",
+      "status": "IN_PROGRESS",
+      "event": "第 3 轮自主整改；保留候选及失败证据"
+    },
+    {
+      "time": "2026-12-07T05:25:38.536+08:00",
+      "task": "T02.02",
+      "status": "REWORK",
+      "event": "校正已声明筛选范围的实际末条原始记录边界。范围外的备注和空样式单元格不能改变范围内的数据行数；范围内有真实数据的行之间保留原始空行及地址。尊重明确定义的结构化表边界，独立处理范围外来源和歧义。保持已有 JSON、表头来源、格式段、日期、静态解析和版本化脚本交付行为。"
+    },
+    {
+      "time": "2026-12-07T05:25:38.537+08:00",
+      "task": "T02.02",
+      "status": "READY",
+      "event": "前置、签署、授权可写范围复核完成"
+    },
+    {
+      "time": "2026-12-07T05:25:38.538+08:00",
+      "task": "T02.02",
+      "status": "IN_PROGRESS",
+      "event": "第 3 轮自主整改；保留候选及失败证据"
     }
   ],
   "preflight": {
