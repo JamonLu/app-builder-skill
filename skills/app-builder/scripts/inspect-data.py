@@ -2,6 +2,8 @@
 """Inspect one local source and write its structural profile in the current run."""
 import argparse
 import csv
+import codecs
+import io
 import json
 import os
 import posixpath
@@ -59,23 +61,36 @@ def header_problem(columns, location):
 
 
 def inspect_delimited(path, delimiter):
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        reader = csv.reader(stream, delimiter=delimiter, strict=True)
-        columns = next(reader, None)
-        if not columns:
-            raise ValueError("缺少表头记录")
-        problems = header_problem(columns, 1)
-        rows = []
-        if delimiter == "\t" and len(columns) == 1 and re.search(r"[\s|，,]", columns[0].strip()):
-            problems.append(issue(1, columns, "请确认列界，用制表符分隔每列，或说明这是单列文本。"))
-        for record, values in enumerate(reader, 2):
-            if not values and len(columns) == 1:
-                values = [""]
-            if len(values) != len(columns):
-                problems.append(issue(record, values, "请按表头列序标明各字段归属，并保留空字段的分隔符。"))
-                continue
-            rows.append([field(value, "text" if value else "empty-field", [record, col])
-                         for col, value in enumerate(values, 1)])
+    with path.open("rb") as raw:
+        bom = raw.peek(2)[:2]
+        encoding = "utf-16" if bom in (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE) else "utf-8-sig"
+        size = os.fstat(raw.fileno()).st_size
+        previous_limit = csv.field_size_limit()
+        with io.TextIOWrapper(raw, encoding=encoding, newline="") as stream:
+            try:
+                csv.field_size_limit(max(previous_limit, size))
+                return delimited_table(stream, delimiter)
+            finally:
+                csv.field_size_limit(previous_limit)
+
+
+def delimited_table(stream, delimiter):
+    reader = csv.reader(stream, delimiter=delimiter, strict=True)
+    columns = next(reader, None)
+    if not columns:
+        raise ValueError("缺少表头记录")
+    problems = header_problem(columns, 1)
+    rows = []
+    if delimiter == "\t" and len(columns) == 1 and re.search(r"[\s|，,]", columns[0].strip()):
+        problems.append(issue(1, columns, "请确认列界，用制表符分隔每列，或说明这是单列文本。"))
+    for record, values in enumerate(reader, 2):
+        if not values and len(columns) == 1:
+            values = [""]
+        if len(values) != len(columns):
+            problems.append(issue(record, values, "请按表头列序标明各字段归属，并保留空字段的分隔符。"))
+            continue
+        rows.append([field(value, "text" if value else "empty-field", [record, col])
+                     for col, value in enumerate(values, 1)])
     return table(columns, rows, problems)
 
 
@@ -95,27 +110,41 @@ def json_field(value, location):
     return field(value, kind, location)
 
 
-def collect(value, location, result):
-    if isinstance(value, list):
-        result["arrays"].append({"location": location, "length": len(value)})
-        children = enumerate(value)
-    elif isinstance(value, dict):
-        result["objects"].append({"location": location, "keys": list(value)})
-        children = value.items()
+class JsonObject:
+    def __init__(self, pairs):
+        self.pairs = pairs
+
+
+def collect(value, location, result, occurrences=()):
+    if isinstance(value, JsonObject):
+        positions = {}
+        for index, (key, _) in enumerate(value.pairs, 1):
+            positions.setdefault(key, []).append(index)
+        entry = {"location": location, "keys": [key for key, _ in value.pairs]}
+        result["objects"].append(entry)
+        for key, indices in positions.items():
+            if len(indices) > 1:
+                problem = issue(location, entry["keys"], "请为同一对象的重复成员提供唯一键名，并确认各值归属。")
+                problem.update(key=key, keyLocation=pointer(location, key), memberPositions=indices)
+                if occurrences:
+                    problem["occurrences"] = list(occurrences)
+                result.setdefault("ambiguities", []).append(problem)
+        for index, (key, child) in enumerate(value.pairs, 1):
+            path = pointer(location, key)
+            chain = occurrences
+            if len(positions[key]) > 1:
+                chain += ({"location": path, "memberPosition": index},)
+            collect(child, path, result, chain)
+    elif isinstance(value, list):
+        entry = {"location": location, "length": len(value)}
+        result["arrays"].append(entry)
+        for index, child in enumerate(value):
+            collect(child, pointer(location, index), result, occurrences)
     else:
-        result["leaves"].append(json_field(value, location))
-        return
-    for key, child in children:
-        collect(child, pointer(location, key), result)
-
-
-def unique_object(pairs):
-    obj = {}
-    for key, value in pairs:
-        if key in obj:
-            raise ValueError("JSON 对象含重复键，无法唯一定位其值")
-        obj[key] = value
-    return obj
+        entry = json_field(value, location)
+        result["leaves"].append(entry)
+    if occurrences:
+        entry["occurrences"] = list(occurrences)
 
 
 def invalid_number(token):
@@ -124,25 +153,33 @@ def invalid_number(token):
 
 def inspect_json(path):
     with path.open(encoding="utf-8-sig") as stream:
-        source = json.load(stream, object_pairs_hook=unique_object, parse_int=Number,
+        source = json.load(stream, object_pairs_hook=JsonObject, parse_int=Number,
                            parse_float=Number, parse_constant=invalid_number)
     result = {"status": "profiled", "arrays": [], "objects": [], "leaves": []}
     collect(source, "", result)
+    if result.get("ambiguities"):
+        result["status"] = "needs_clarification"
+        return result
     # A rectangular collection of scalar records has an ordered table view as well.
     records = source if isinstance(source, list) else [source]
-    if records and all(isinstance(record, dict) for record in records):
+    if records and all(isinstance(record, JsonObject) for record in records):
+        records = [dict(record.pairs) for record in records]
         columns = list(records[0])
         if all(record.keys() == records[0].keys() and
-               all(not isinstance(v, (list, dict)) for v in record.values()) for record in records):
+               all(not isinstance(v, (list, JsonObject)) for v in record.values()) for record in records):
             rows = []
             for index, record in enumerate(records):
                 base = pointer("", index) if isinstance(source, list) else ""
                 rows.append([json_field(record[name], pointer(base, name)) for name in columns])
-            result.update(table(columns, rows, []))
+            header_location = "/0" if isinstance(source, list) else ""
+            problems = header_problem(columns, header_location)
+            for problem in problems:
+                problem["keyLocations"] = [pointer(header_location, key) for key in columns if not key.strip()]
+            result.update(table(columns, rows, problems))
     elif records and all(isinstance(row, list) for row in records):
         columns = records[0]
         if columns and all(type(name) is str for name in columns) and all(
-                not isinstance(v, (list, dict)) for row in records[1:] for v in row):
+                not isinstance(v, (list, JsonObject)) for row in records[1:] for v in row):
             problems = header_problem(columns, "/0")
             rows = []
             for index, row in enumerate(records[1:], 1):
@@ -187,14 +224,25 @@ def relationships(archive, part):
     return found
 
 
+XSTRING_ESCAPE = re.compile(r"_x([0-9a-fA-F]{4})_")
+
+
+def decode_xstring(text):
+    # A substituted underscore is literal and must not start a second substitution.
+    decoded = XSTRING_ESCAPE.sub(lambda m: chr(int(m[1], 16)), text)
+    if any(0xD800 <= ord(ch) <= 0xDFFF for ch in decoded):
+        return decoded.encode("utf-16-le", "surrogatepass").decode("utf-16-le", "surrogatepass")
+    return decoded
+
+
 def rich_text(node, ns):
     # Phonetic runs are pronunciation annotations, separate from the cell value.
     pieces = []
     for child in node:
         if child.tag == ns + "t":
-            pieces.append(child.text or "")
+            pieces.append(decode_xstring(child.text or ""))
         elif child.tag == ns + "r":
-            pieces.extend(t.text or "" for t in child.findall(ns + "t"))
+            pieces.extend(decode_xstring(t.text or "") for t in child.findall(ns + "t"))
     return "".join(pieces)
 
 
@@ -206,7 +254,43 @@ def column_letters(number):
     return letters
 
 
-def decode_cell(node, ns, strings, location):
+def temporal_format(format_id, code):
+    if code is None:
+        if format_id in (18, 19, 20, 21, 32, 33, 34, 35, 45, 46, 47, 55, 56):
+            return "time"
+        if format_id == 22:
+            return "datetime"
+        if format_id in (*range(14, 18), *range(27, 32), 36, *range(50, 55), 57, 58):
+            return "date"
+        return None
+    # Ignore literal text, spacing, colors, conditions and locale tags.
+    tokens = re.sub(r'"[^"]*"|\\.|_.|\*.|\[(?![hms]+\])[^\]]*\]', "", code.lower())
+    has_time = re.search(r"[hs]|am/pm|a/p|\[m+\]", tokens)
+    has_date = re.search(r"[yd]", tokens)
+    if has_time:
+        return "datetime" if has_date else "time"
+    return "date" if has_date or "m" in tokens else None
+
+
+def read_styles(root, ns):
+    formats = {int(n.attrib["numFmtId"]): n.attrib["formatCode"]
+               for n in root.findall(ns + "numFmts/" + ns + "numFmt")}
+    bases = root.findall(ns + "cellStyleXfs/" + ns + "xf")
+    styles = []
+    for xf in root.findall(ns + "cellXfs/" + ns + "xf"):
+        fmt = xf.get("numFmtId")
+        if xf.get("xfId") is not None and (fmt is None or xf.get("applyNumberFormat") in ("0", "false")):
+            index = int(xf.attrib["xfId"])
+            if not 0 <= index < len(bases):
+                raise ValueError("单元格基础样式索引无效")
+            fmt = bases[index].get("numFmtId")
+        fmt = int(fmt or 0)
+        code = formats.get(fmt)
+        styles.append((fmt, code, temporal_format(fmt, code)))
+    return styles
+
+
+def decode_cell(node, ns, strings, location, styles):
     kind = node.get("t", "n")
     raw = node.findtext(ns + "v")
     formula = node.find(ns + "f")
@@ -219,7 +303,7 @@ def decode_cell(node, ns, strings, location):
             value = rich_text(inline, ns)
         cell = field(value, "text", location)
     elif kind == "str" and raw is not None:
-        cell = field(raw, "text", location)
+        cell = field(decode_xstring(raw), "text", location)
     elif raw is None or raw == "":
         cell = field(None, "blank-cell", location)
     elif kind == "s":
@@ -231,6 +315,14 @@ def decode_cell(node, ns, strings, location):
     elif kind == "n" and DECIMAL.fullmatch(raw):
         # OOXML permits leading +, leading zeros, and fractional forms such as .5.
         cell = field(Number(str(Decimal(raw))), "number", location)
+        index = int(node.get("s", "0"))
+        if not 0 <= index < len(styles):
+            raise ValueError(f"{location} 的单元格样式索引无效")
+        fmt, code, temporal = styles[index]
+        if temporal:
+            cell.update(sourceType=temporal, numFmtId=fmt, rawValue=raw)
+            if code is not None:
+                cell["formatCode"] = code
     elif kind in ("d", "e"):
         cell = field(raw, "text", location)
         cell["sourceType"] = "date" if kind == "d" else "error"
@@ -238,16 +330,67 @@ def decode_cell(node, ns, strings, location):
         raise ValueError(f"{location} 的单元格类型或存储值无效")
     if formula is not None:
         cell["formula"] = formula.text or ""
+    cell.setdefault("sourceType", kind)
     return cell
 
 
-def sheet_table(archive, part, name, ns, strings):
+def split_address(text):
+    match = ADDRESS.fullmatch(text)
+    if not match:
+        raise ValueError(f"单元格地址无效 {text}")
+    col = 0
+    for letter in match[1]:
+        col = col * 26 + ord(letter) - 64
+    row = int(match[2])
+    if col > 16384 or row > 1048576:
+        raise ValueError(f"单元格地址越界 {text}")
+    return row, col
+
+
+def rectangle(ref):
+    start, _, end = ref.partition(":")
+    first, left = split_address(start)
+    last, right = split_address(end or start)
+    if first > last or left > right:
+        raise ValueError(f"区域地址无效 {ref}")
+    return first, left, last, right
+
+
+def contains(bounds, row, col):
+    first, left, last, right = bounds
+    return first <= row <= last and left <= col <= right
+
+
+def referenced_tables(archive, part, sheet, ns, rel_ns):
+    nodes = sheet.findall(ns + "tableParts/" + ns + "tablePart")
+    tables = []
+    if nodes:
+        links = relationships(archive, part)
+        for node in nodes:
+            kind, target, mode = links[node.attrib[f"{{{rel_ns}}}id"]]
+            if (kind, mode) != ("table", "Internal"):
+                raise ValueError("工作表须引用本地表定义")
+            definition = read_xml(archive, target)
+            if definition.tag != ns + "table":
+                raise ValueError("工作表引用的表定义无效")
+            ref = definition.attrib["ref"]
+            bounds = rectangle(ref)
+            headers = None
+            if definition.get("headerRowCount") == "0":
+                headers = [decode_xstring(c.attrib["name"]) for c in
+                           definition.findall(ns + "tableColumns/" + ns + "tableColumn")]
+                if len(headers) != bounds[3] - bounds[1] + 1:
+                    raise ValueError(f"{ref} 隐藏表头的列定义不完整")
+            tables.append((decode_xstring(definition.get("displayName", ref)), ref, bounds, headers))
+    return tables
+
+
+def sheet_table(archive, part, name, ns, rel_ns, strings, styles):
     sheet = read_xml(archive, part)
     data = sheet.find(ns + "sheetData")
     if data is None:
         raise ValueError(f"{name} 缺少 sheetData")
     source = {}
-    problems = []
     previous_row = 0
     for row in data.findall(ns + "row"):
         index = int(row.get("r", previous_row + 1))
@@ -259,56 +402,93 @@ def sheet_table(archive, part, name, ns, strings):
         for node in row.findall(ns + "c"):
             col = previous_col + 1
             if "r" in node.attrib:
-                address = ADDRESS.fullmatch(node.attrib["r"])
-                if not address or int(address[2]) != index:
+                row_index, col = split_address(node.attrib["r"])
+                if row_index != index:
                     raise ValueError(f"{name} 的单元格地址无效")
-                col = 0
-                for letter in address[1]:
-                    col = col * 26 + ord(letter) - 64
             if not previous_col < col <= 16384:
                 raise ValueError(f"{name} 的列号无效")
             previous_col = col
             location = f"{name}!{column_letters(col)}{index}"
-            cells[col] = decode_cell(node, ns, strings, location)
-            if "formula" in cells[col] and cells[col]["kind"] == "blank-cell":
-                problems.append(issue(location, [cells[col]["formula"]], "请提供公式已计算的值。"))
+            cells[col] = decode_cell(node, ns, strings, location, styles)
         source[index] = cells
 
-    populated = [i for i, cells in source.items() if any(
-        c["kind"] != "blank-cell" or "formula" in c for c in cells.values())]
-    if not populated:
-        return table([], [], problems)
-    first = populated[0]
-    header = source[first]
-    left = min(k for k, c in header.items() if c["kind"] != "blank-cell" or "formula" in c)
-    right = max(k for k, c in header.items() if c["kind"] != "blank-cell" or "formula" in c)
+    merges = [m.attrib["ref"] for m in sheet.findall(ns + "mergeCells/" + ns + "mergeCell")]
+    tables = referenced_tables(archive, part, sheet, ns, rel_ns)
+    if not tables:
+        return profile_region(source, name, merges)
+    profiles = []
+    for title, ref, bounds, headers in tables:
+        profile = profile_region(source, name, merges, bounds, headers)
+        profile.update(tableName=title, ref=ref)
+        profiles.append(profile)
+    if len(profiles) == 1:
+        result = profiles[0]
+    else:
+        result = table([], [], [issue(f"{name}!{tables[0][1]}", [ref for _, ref, _, _ in tables],
+                                      "请指定要使用的表区域，或说明各表的归属。")])
+        result["tables"] = profiles
+    for index, cells in source.items():
+        outside = [cell for col, cell in cells.items() if populated(cell) and
+                   not any(contains(bounds, index, col) for _, _, bounds, _ in tables)]
+        if outside:
+            result.setdefault("ambiguities", []).append(outside_problem(list(cells.values()), outside))
+            result["status"] = "needs_clarification"
+    return result
+
+
+def populated(cell):
+    return cell["kind"] != "blank-cell" or "formula" in cell
+
+
+def outside_problem(fields, extras):
+    problem = issue(extras[0]["location"], [c["value"] for c in fields],
+                    "请补充表头或表区域，标明超出范围的单元格归属。")
+    problem.update(fields=fields, extraColumns=[c["location"] for c in extras])
+    return problem
+
+
+def profile_region(source, name, merges, bounds=None, headers=None):
+    if bounds is None:
+        for first, cells in source.items():
+            header_cols = [col for col, c in cells.items() if populated(c)]
+            if header_cols:
+                break
+        else:
+            return table([], [], [])
+        left, right = min(header_cols), max(header_cols)
+        last = max(source)
+    else:
+        first, left, last, right = bounds
 
     def materialize(index, start, stop):
         cells = source.get(index, {})
-        return [cells.get(col) or field(None, "blank-cell", f"{name}!{column_letters(col)}{index}")
-                for col in range(start, stop + 1)]
+        return [cells.get(col) or dict(field(None, "blank-cell", f"{name}!{column_letters(col)}{index}"),
+                                       sourceType="blank-cell") for col in range(start, stop + 1)]
 
-    columns = [c["value"] for c in materialize(first, left, right)]
-    problems.extend(header_problem(columns, f"{name}!{column_letters(left)}{first}"))
+    columns = headers if headers is not None else [c["value"] for c in materialize(first, left, right)]
+    problems = header_problem(columns, f"{name}!{column_letters(left)}{first}")
     rows = []
-    for index in range(first + 1, max(source) + 1):
+    for index in range(first, last + 1):
         cells = source.get(index, {})
-        outside = [col for col, c in cells.items() if (col < left or col > right)
-                   and (c["kind"] != "blank-cell" or "formula" in c)]
-        if outside:
-            start, stop = min(left, min(outside)), max(right, max(outside))
-            observed = [c["value"] for c in materialize(index, start, stop)]
-            problems.append(issue(f"{name}!{column_letters(outside[0])}{index}", observed,
-                                  "请补充表头，标明超出表头范围的单元格归属。"))
+        extras = []
+        for col, cell in cells.items():
+            if "formula" in cell and cell["kind"] == "blank-cell" and (bounds is None or left <= col <= right):
+                problems.append(issue(cell["location"], [cell["formula"]], "请提供公式已计算的值。"))
+            if bounds is None and not left <= col <= right and populated(cell):
+                extras.append(col)
+        if index == first and headers is None:
+            continue
+        if extras:
+            fields = materialize(index, min(left, min(cells)), max(right, max(cells)))
+            problems.append(outside_problem(fields, [cells[col] for col in extras]))
         else:
             rows.append(materialize(index, left, right))
-    for merge in sheet.findall(ns + "mergeCells/" + ns + "mergeCell"):
-        ref = merge.attrib["ref"]
+    for ref in merges:
         anchor = ref.split(":")[0]
-        address = ADDRESS.fullmatch(anchor)
-        if not address:
-            raise ValueError(f"{name} 的合并区域地址无效")
-        observed = [c["value"] for c in materialize(int(address[2]), left, right)]
+        row, col, end_row, end_col = rectangle(ref)
+        if bounds and (row > last or end_row < first or col > right or end_col < left):
+            continue
+        observed = [c["value"] for c in materialize(row, left, right)]
         problems.append(issue(f"{name}!{anchor}", observed, f"请拆分合并区域 {ref} 并明确每个单元格的归属。"))
     return table(columns, rows, problems)
 
@@ -327,8 +507,13 @@ def inspect_xlsx(path):
             raise ValueError("工作簿主部件格式无效")
         rel_ns = STRICT_REL if namespace == f"{{{STRICT_MAIN}}}" else REL
         rels = relationships(archive, roots[0])
+        properties = workbook.find(namespace + "workbookPr")
+        date1904 = properties is not None and properties.get("date1904") in ("true", "1")
+        styles = [(0, None, None)]
         strings = []
         for kind, target, mode in rels.values():
+            if kind == "styles" and mode == "Internal":
+                styles = read_styles(read_xml(archive, target), namespace) or styles
             if kind == "sharedStrings" and mode == "Internal":
                 strings = [rich_text(node, namespace) for node in
                            read_xml(archive, target).findall(namespace + "si")]
@@ -341,17 +526,79 @@ def inspect_xlsx(path):
                 continue
             if kind != "worksheet":
                 raise ValueError("工作表部件类型无效")
-            name = sheet.attrib["name"]
-            sheets.append(dict(sheet_table(archive, target, name, namespace, strings), name=name))
-        if not sheets:
-            raise ValueError("工作簿没有工作表")
-        active = [s for s in sheets if s["columns"] or s["status"] == "needs_clarification"]
-        if len(active) <= 1:
-            return active[0] if active else sheets[0]
+            name = decode_xstring(sheet.attrib["name"])
+            sheets.append(dict(sheet_table(archive, target, name, namespace, rel_ns, strings, styles), name=name))
+        return workbook_profile(sheets, "1904" if date1904 else "1900")
+
+
+def workbook_profile(sheets, date_system):
+    if not sheets:
+        raise ValueError("工作簿没有工作表")
+    active = [s for s in sheets if s["columns"] or s["status"] == "needs_clarification"]
+    if len(active) <= 1:
+        result = active[0] if active else sheets[0]
+    else:
         names = [s["name"] for s in active]
         result = table([], [], [issue(names[0] + "!A1", names, "请指定要使用的工作表，或说明各表的归属。")])
         result["sheets"] = active
-        return result
+    result["dateSystem"] = date_system
+    return result
+
+
+def biff_sheet(book, sheet, xlrd):
+    source = {}
+    kinds = ("blank-cell", "text", "number", "number", "boolean", "text", "blank-cell")
+    types = ("empty", "text", "number", "date", "boolean", "error", "blank")
+    for r in range(sheet.nrows):
+        cells = {}
+        for c in range(sheet.row_len(r)):
+            cell = sheet.cell(r, c)
+            kind = kinds[cell.ctype]
+            if cell.ctype == xlrd.XL_CELL_EMPTY:
+                continue
+            value = cell.value
+            if kind == "blank-cell":
+                value = None
+            elif kind == "boolean":
+                value = bool(value)
+            elif cell.ctype == xlrd.XL_CELL_ERROR:
+                value = xlrd.error_text_from_code.get(value, value)
+            item = field(value, kind, f"{sheet.name}!{column_letters(c + 1)}{r + 1}")
+            item["sourceType"] = types[cell.ctype]
+            if cell.ctype == xlrd.XL_CELL_DATE:
+                fmt = book.xf_list[cell.xf_index].format_key
+                fmt_info = book.format_map.get(fmt)
+                code = fmt_info.format_str if fmt_info else None
+                item.update(rawValue=cell.value, numFmtId=fmt, sourceType=temporal_format(fmt, code) or "date")
+                if code is not None:
+                    item["formatCode"] = code
+            elif cell.ctype == xlrd.XL_CELL_ERROR:
+                item["rawValue"] = cell.value
+            cells[c + 1] = item
+        source[r + 1] = cells
+    merges = [f"{column_letters(c1 + 1)}{r1 + 1}:{column_letters(c2)}{r2}"
+              for r1, r2, c1, c2 in sheet.merged_cells]
+    return dict(profile_region(source, sheet.name, merges), name=sheet.name)
+
+
+def inspect_xls(path):
+    import struct
+
+    # The installed resource tree may be shared by many independent runs.
+    previous = sys.dont_write_bytecode
+    try:
+        sys.dont_write_bytecode = True
+        import xlrd
+    finally:
+        sys.dont_write_bytecode = previous
+
+    try:
+        with xlrd.open_workbook(str(path), formatting_info=True, ragged_rows=True,
+                                logfile=sys.stderr) as book:
+            sheets = [biff_sheet(book, sheet, xlrd) for sheet in book.sheets()]
+            return workbook_profile(sheets, "1904" if book.datemode else "1900")
+    except (xlrd.XLRDError, xlrd.compdoc.CompDocError, IndexError, struct.error, AssertionError) as exc:
+        raise ValueError(f"BIFF 工作簿读取失败 {exc}") from exc
 
 
 def run(input_path):
@@ -366,12 +613,15 @@ def run(input_path):
     suffix = source.suffix.lower()
     if suffix == ".json":
         result = inspect_json(source)
-    elif suffix == ".xlsx":
+    elif suffix in (".xlsx", ".xlsm"):
         result = inspect_xlsx(source)
+    elif suffix == ".xls":
+        result = inspect_xls(source)
     elif suffix in (".csv", ".tsv", ".txt"):
         result = inspect_delimited(source, "," if suffix == ".csv" else "\t")
     else:
-        raise ValueError("支持 .json、.xlsx、.csv、.tsv 和 .txt")
+        raise ValueError("支持 .json、.xlsx、.xlsm、.xls、.csv、.tsv 和 .txt")
+    result["sourcePath"] = source.relative_to(run_dir).as_posix()
     temp_path = None
     try:
         with tempfile.NamedTemporaryFile(dir=analysis, mode="w", encoding="utf-8",
