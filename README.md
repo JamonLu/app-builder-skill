@@ -1,12 +1,12 @@
 # 智造 Skill · app-builder
 
-智造 Skill 根据用户需求、静态数据或接口文档生成可独立运行的单文件 HTML。**V1.0 正式设计基线为 ZZ-V1.0-R01-REV03，当前阶段为研发准备。** 设计评审已结束，下一决策为项目负责人确认研发工程建设方案。[正式冻结登记及权威资产入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [35 项实施待验承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [HANDOFF.md](HANDOFF.md)
+智造 Skill 根据用户需求、静态数据或接口文档生成可独立运行的单文件 HTML。**V1.0 正式设计基线为 ZZ-V1.0-R01-REV03，当前阶段为研发准备。** 设计评审已结束，已授权本地研发工程与合成 Preflight。正式 M1 启动需另行授权。[研发协作规范](docs/development/workflow.md) · [研发台账](docs/development/state.json)。[正式冻结登记及权威资产入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [35 项实施待验承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [HANDOFF.md](HANDOFF.md)
 
 ## 工程入口
 
 | 资产 | 职责 |
 |---|---|
-| [.codex](.codex) | 总协调与干净父线程使用 Astra / xhigh，七个专项角色使用 Astra / high |
+| [.codex](.codex) | 总协调与干净父线程使用 Astra / xhigh；历史评审和本轮研发、测试、Eval、Review、验收等岗位使用 Astra / high |
 | [冻结方案和研发资产](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) | DOC-01 至 DOC-04、86 项需求追溯、39 张任务卡、90 条用例、三项 1.1 契约及八组 ADR |
 | [既有评审工具](tools)与[执行手册](docs/05-review/execution-guide.md) | 历史评审的预检、备料、收件与汇聚机制 |
 | `.workspace/review/round-01/` | 各角色各次尝试的临时输入、输出与运行空间，按需创建，排除于 Git 与发布包 |

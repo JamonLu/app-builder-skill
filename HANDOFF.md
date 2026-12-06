@@ -1,6 +1,6 @@
 # 智造 Skill V1.0 · 总协调接续
 
-**ZZ-V1.0-R01-REV03 已由项目负责人冻结为 V1.0 正式设计基线。设计评审已结束，项目进入研发准备阶段。** 当前等待负责人确认研发工程建设方案。[冻结登记与权威入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [实施验收承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [正式状态台账](docs/05-review/round-01/state.json)
+**当前为 DEVELOPMENT_PREPARATION。** 负责人已批准 DEV-01 至 DEV-07 和真实合成 Preflight。基线 ZZ-V1.0-R01-REV03。运行进度由[研发台账](docs/development/state.json)与协调侧 .workspace/development/activity.jsonl 接续；39 张正式卡仍为 PENDING。
 
 ## 目标与送审输入
 
@@ -73,10 +73,10 @@ I-02 的五组旧行为涉及生成字段绑定、复杂或缺元数据成品、
 
 复核完成时给出建议 A，随后由负责人单独决定冻结及授权范围。[最终准入](docs/05-review/i02-review/admission.md) · [本轮台账](docs/05-review/i02-review/state.json)
 
-## 当前交付与停止位置
+## 正式冻结时的交接
 
 负责人于 2026-12-07T00:13:16.991+08:00 接受结论 A，批准冻结 REV03 并进入研发准备。已核对原 ZIP 的 27 个成员，包 SHA-256 为 `a584ecbee54a3379a4ff9ede05437561b94b17fd2d08027a4bd9c755a80c0dea`。[负责人授权](docs/05-review/decisions/2026-12-07/freeze-authorization.md) · [正式基线登记](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md)
 
 接手人从[权威资产入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md)读取需求、任务、用例、契约和 ADR。后续按任务输入与退出条件实施，由实际测试、业务数据校核及 Eval 证据驱动迭代。原 35 项均以 IMPLEMENTATION_PENDING 承接，I-02 五组实证挂在原任务和节点。[研发验收承接记录](docs/05-review/decisions/2026-12-07/implementation-handover.md)
 
-**下一决定为确认研发工程建设方案。** 保留现有文档、审查档案和工具；本次工作止于冻结登记和研发准备交接。项目本地 Git 建仓、M1 功能研发、研发 Agent 调度须依后续负责人授权。
+**冻结时的下一决定为确认研发工程建设方案。** 保留现有文档、审查档案和工具；本次工作止于冻结登记和研发准备交接。项目本地 Git 建仓、M1 功能研发、研发 Agent 调度须依后续负责人授权。

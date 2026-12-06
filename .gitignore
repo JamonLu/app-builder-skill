@@ -6,6 +6,11 @@
 !/HANDOFF.md
 !/CHANGELOG.md
 !/.codex/
+.codex/*
+!.codex/config.toml
+!.codex/agents/
+.codex/agents/*
+!.codex/agents/*.toml
 !/docs/
 !/skills/
 !/tools/

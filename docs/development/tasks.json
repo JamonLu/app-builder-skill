@@ -28,6 +28,10 @@
       "implementationObligations": [
         "I-33",
         "I-29"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立测试与评估"
       ]
     },
     {
@@ -53,6 +57,10 @@
       ],
       "implementationObligations": [
         "I-38"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立测试与评估"
       ]
     },
     {
@@ -88,6 +96,10 @@
         "I-36",
         "I-34",
         "I-35"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立测试与评估"
       ]
     },
     {
@@ -113,6 +125,9 @@
       ],
       "implementationObligations": [
         "I-27"
+      ],
+      "staffingGuide": [
+        "DEV-A"
       ]
     },
     {
@@ -145,6 +160,9 @@
       ],
       "implementationObligations": [
         "I-01"
+      ],
+      "staffingGuide": [
+        "DEV-A"
       ]
     },
     {
@@ -168,6 +186,9 @@
       ],
       "implementationObligations": [
         "I-14"
+      ],
+      "staffingGuide": [
+        "DEV-B"
       ]
     },
     {
@@ -192,6 +213,9 @@
       "implementationObligations": [
         "I-18",
         "N-01"
+      ],
+      "staffingGuide": [
+        "DEV-B"
       ]
     },
     {
@@ -222,6 +246,9 @@
       "implementationObligations": [
         "I-17",
         "N-02"
+      ],
+      "staffingGuide": [
+        "DEV-B"
       ]
     },
     {
@@ -249,6 +276,9 @@
       "implementationObligations": [
         "I-08",
         "I-17"
+      ],
+      "staffingGuide": [
+        "DEV-B"
       ]
     },
     {
@@ -268,7 +298,10 @@
       "requirements": [
         "FR-04.04"
       ],
-      "implementationObligations": []
+      "implementationObligations": [],
+      "staffingGuide": [
+        "DEV-C"
+      ]
     },
     {
       "id": "T03.07",
@@ -294,6 +327,9 @@
       "implementationObligations": [
         "I-31",
         "I-32"
+      ],
+      "staffingGuide": [
+        "DEV-C"
       ]
     },
     {
@@ -325,6 +361,9 @@
         "I-20",
         "I-21",
         "I-24"
+      ],
+      "staffingGuide": [
+        "DEV-D"
       ]
     },
     {
@@ -350,6 +389,9 @@
       ],
       "implementationObligations": [
         "I-21"
+      ],
+      "staffingGuide": [
+        "DEV-D"
       ]
     },
     {
@@ -382,6 +424,9 @@
       "implementationObligations": [
         "I-01",
         "I-21"
+      ],
+      "staffingGuide": [
+        "DEV-D"
       ]
     },
     {
@@ -402,7 +447,11 @@
       "requirements": [
         "FR-06.04"
       ],
-      "implementationObligations": []
+      "implementationObligations": [],
+      "staffingGuide": [
+        "DEV-C",
+        "DEV-D"
+      ]
     },
     {
       "id": "T05.01",
@@ -425,7 +474,11 @@
         "FR-04.01",
         "AC-12"
       ],
-      "implementationObligations": []
+      "implementationObligations": [],
+      "staffingGuide": [
+        "DEV-C",
+        "DEV-D"
+      ]
     },
     {
       "id": "T06.02",
@@ -453,6 +506,10 @@
         "I-07",
         "I-11",
         "I-21"
+      ],
+      "staffingGuide": [
+        "DEV-A",
+        "DEV-D"
       ]
     },
     {
@@ -476,6 +533,10 @@
       "implementationObligations": [
         "I-18",
         "I-23"
+      ],
+      "staffingGuide": [
+        "DEV-A",
+        "DEV-D"
       ]
     },
     {
@@ -501,6 +562,10 @@
       "implementationObligations": [
         "I-18",
         "N-01"
+      ],
+      "staffingGuide": [
+        "DEV-A",
+        "DEV-D"
       ]
     },
     {
@@ -528,6 +593,10 @@
       "implementationObligations": [
         "I-10",
         "I-28"
+      ],
+      "staffingGuide": [
+        "DEV-A",
+        "DEV-D"
       ]
     },
     {
@@ -561,6 +630,10 @@
       "implementationObligations": [
         "I-01",
         "I-22"
+      ],
+      "staffingGuide": [
+        "DEV-A",
+        "DEV-D"
       ]
     },
     {
@@ -594,6 +667,10 @@
       "implementationObligations": [
         "I-08",
         "I-19"
+      ],
+      "staffingGuide": [
+        "DEV-A",
+        "DEV-D"
       ]
     },
     {
@@ -628,6 +705,9 @@
         "I-05",
         "I-25",
         "I-26"
+      ],
+      "staffingGuide": [
+        "DEV-E"
       ]
     },
     {
@@ -663,6 +743,9 @@
         "I-01",
         "I-19",
         "I-26"
+      ],
+      "staffingGuide": [
+        "DEV-E"
       ]
     },
     {
@@ -686,6 +769,9 @@
       "implementationObligations": [
         "I-39",
         "I-07"
+      ],
+      "staffingGuide": [
+        "DEV-E"
       ]
     },
     {
@@ -718,6 +804,9 @@
         "I-39",
         "I-07",
         "I-26"
+      ],
+      "staffingGuide": [
+        "DEV-E"
       ]
     },
     {
@@ -759,6 +848,10 @@
         "I-20",
         "I-23",
         "I-24"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立验收"
       ]
     },
     {
@@ -823,6 +916,10 @@
         "I-21",
         "I-22",
         "I-23"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立验收"
       ]
     },
     {
@@ -844,6 +941,10 @@
       ],
       "implementationObligations": [
         "I-31"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立验收"
       ]
     },
     {
@@ -872,6 +973,10 @@
         "I-13",
         "I-34",
         "I-35"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立验收"
       ]
     },
     {
@@ -904,6 +1009,10 @@
         "I-05",
         "I-24",
         "I-25"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立验收"
       ]
     },
     {
@@ -927,6 +1036,10 @@
       "implementationObligations": [
         "I-06",
         "I-11"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立验收"
       ]
     },
     {
@@ -957,6 +1070,10 @@
         "I-07",
         "I-11",
         "I-29"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立验收"
       ]
     },
     {
@@ -978,6 +1095,10 @@
       ],
       "implementationObligations": [
         "I-06"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立验收"
       ]
     },
     {
@@ -998,7 +1119,10 @@
       "requirements": [
         "FR-01.07"
       ],
-      "implementationObligations": []
+      "implementationObligations": [],
+      "staffingGuide": [
+        "DEV-A"
+      ]
     },
     {
       "id": "T04.11",
@@ -1017,7 +1141,10 @@
       "requirements": [
         "FR-06.08"
       ],
-      "implementationObligations": []
+      "implementationObligations": [],
+      "staffingGuide": [
+        "DEV-D"
+      ]
     },
     {
       "id": "T08.03",
@@ -1042,6 +1169,10 @@
       ],
       "implementationObligations": [
         "N-01"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立验收"
       ]
     },
     {
@@ -1065,6 +1196,9 @@
       "implementationObligations": [
         "I-10",
         "I-28"
+      ],
+      "staffingGuide": [
+        "DEV-A"
       ]
     },
     {
@@ -1088,6 +1222,10 @@
       ],
       "implementationObligations": [
         "N-01"
+      ],
+      "staffingGuide": [
+        "DEV-F",
+        "独立验收"
       ]
     }
   ]

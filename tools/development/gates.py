@@ -47,16 +47,21 @@ def check_next(previous, following):
 def check_candidate(candidate, developer, required, receipts):
     require(bool(re.fullmatch(r"[0-9a-f]{40,64}",candidate)),"无效候选提交")
     require({"review","test","acceptance"} <= set(required),"缺必要独立环节")
+    role_names={"review":"independent_review","test":"independent_test","eval":"independent_eval","acceptance":"independent_acceptance"}
     people = set()
     for role in required:
         item = receipts.get(role,{})
         require(item.get("commit")==candidate and item.get("result")=="PASS","候选或独立结论不匹配："+role)
         require(item.get("actor") and item["actor"]!=developer and item["actor"] not in people,"角色冲突："+role)
         require(re.fullmatch(r"[a-f0-9]{64}",item.get("digest","")),"缺少原始回执摘要："+role)
+        require(item.get("role")==role_names[role],"岗位与回执用途不符："+role)
         people.add(item["actor"])
 
 
-def check_done(repo, candidate, merged, regression):
+def check_done(repo, candidate, merged, regression, *, integration_ref="refs/heads/develop"):
+    require(integration_ref.startswith("refs/heads/"),"集成依据须为指定分支")
+    require(subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",merged,integration_ref],capture_output=True).returncode==0,
+            "验收的合入提交未进入指定集成分支")
     require(subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",candidate,merged],capture_output=True).returncode==0,
             "候选不在合并提交历史")
     require(regression.get("commit")==merged and regression.get("result")=="PASS" and

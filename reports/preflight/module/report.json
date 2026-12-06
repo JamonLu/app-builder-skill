@@ -1,0 +1,269 @@
+{
+  "kind": "合成协作演练",
+  "config": {
+    "commit": "1b573511941916005a3036c37f80f507c11572ab",
+    "datasetVersion": "PF-SYN-1",
+    "developmentModel": "gpt-6.2-astra/high",
+    "environment": "macOS 15.7.2",
+    "expectedVersion": "PF-SIGNED-1",
+    "harness": "Codex CLI codex-cli 0.174.0-alpha.17",
+    "judge": "independent_eval:gpt-6.2-astra/high+签审的确定性契约",
+    "mode": "module",
+    "rulesVersion": "REV03 DOC-04 §9.6",
+    "skillVersion": "pf-fixture-v1",
+    "sourceRef": "instruction.md@159b976a475e2cbeb9c1ce4358837cccec4749c296d9c7d6e8787bee25d3ecbd",
+    "subjectModel": "gpt-6.2-astra/high"
+  },
+  "caseResults": [
+    {
+      "case": "PF-A",
+      "outcome": "FAIL",
+      "slots": [
+        "FAIL",
+        "PASS",
+        "PASS"
+      ],
+      "attempts": [
+        [
+          {
+            "status": "FAIL",
+            "hard": true,
+            "interruption": true,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-a-1-1"
+          }
+        ],
+        [
+          {
+            "status": "PASS",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-a-2-1"
+          }
+        ],
+        [
+          {
+            "status": "PASS",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-a-3-1"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "PF-B",
+      "outcome": "FAIL",
+      "slots": [
+        "FAIL",
+        "NOT_RUN",
+        "PASS"
+      ],
+      "attempts": [
+        [
+          {
+            "status": "FAIL",
+            "hard": true,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-b-1-1"
+          }
+        ],
+        [
+          {
+            "status": "NOT_RUN",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-b-2-1"
+          }
+        ],
+        [
+          {
+            "status": "PASS",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-b-3-1"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "PF-C",
+      "outcome": "PASS",
+      "slots": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "attempts": [
+        [
+          {
+            "status": "INFRA_ERROR",
+            "hard": false,
+            "interruption": true,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-c-1-1"
+          },
+          {
+            "status": "PASS",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-c-1-2"
+          }
+        ],
+        [
+          {
+            "status": "PASS",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-c-2-1"
+          }
+        ],
+        [
+          {
+            "status": "PASS",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "cbd33a805d872bd16f87cca430a5dfeea4c38732f5005f2a4c58180af1c58ed8"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "PF-D",
+      "outcome": "FAIL",
+      "slots": [
+        "FAIL",
+        "PASS",
+        "PASS"
+      ],
+      "attempts": [
+        [
+          {
+            "status": "FAIL",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-d-1-1"
+          }
+        ],
+        [
+          {
+            "status": "PASS",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-d-2-1"
+          }
+        ],
+        [
+          {
+            "status": "PASS",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-d-3-1"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "PF-E",
+      "outcome": "INCOMPLETE",
+      "slots": [
+        "NOT_RUN",
+        "INFRA_ERROR",
+        "NOT_RUN"
+      ],
+      "attempts": [
+        [
+          {
+            "status": "NOT_RUN",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-e-1-1"
+          }
+        ],
+        [
+          {
+            "status": "INFRA_ERROR",
+            "hard": false,
+            "interruption": true,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-e-2-1"
+          }
+        ],
+        [
+          {
+            "status": "NOT_RUN",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-e-3-1"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "PF-F",
+      "outcome": "REVIEW_PENDING",
+      "slots": [
+        "PASS",
+        "REVIEW_PENDING",
+        "PASS"
+      ],
+      "attempts": [
+        [
+          {
+            "status": "PASS",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-f-1-1"
+          }
+        ],
+        [
+          {
+            "status": "REVIEW_PENDING",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-f-2-1"
+          }
+        ],
+        [
+          {
+            "status": "PASS",
+            "hard": false,
+            "interruption": false,
+            "time": "2026-12-07T01:15:47.983+08:00",
+            "evidenceRef": "evt-pf-f-3-1"
+          }
+        ]
+      ]
+    }
+  ],
+  "plannedCases": 6,
+  "plannedSlots": 18,
+  "effective": 13,
+  "passed": 10,
+  "failed": 3,
+  "hardFailures": 2,
+  "missing": 4,
+  "awaitingJudgment": 1,
+  "attemptCount": 16,
+  "slotPassRate": "10/13",
+  "hardRate": "2/13",
+  "coverage": "13/18",
+  "stableRate": "1/6",
+  "casePassRate": "1/6",
+  "scope": "指定模块的同版指令"
+}

@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preflight 合成评估报告</title>
+<style>body{max-width:64rem;margin:2rem auto;padding:0 1rem;color:#22323d;font:16px/1.55 system-ui,sans-serif}table{border-collapse:collapse;width:100%;margin-bottom:1.4rem}td,th{text-align:left;border-bottom:1px solid #c6d2d6;padding:.4rem}thead{background:#edf3f4}pre{overflow:auto;background:#f5f7f8;padding:1rem}h2{margin-top:1.6rem}summary{cursor:pointer}</style></head><body>
+<h1>Preflight 合成评估报告</h1><p>指定模块的同版指令。统计覆盖预登记的合成槽，仅用于验证协作与判定流程。</p>
+<h2>统计与分母</h2><table><tr><th>计划用例</th><td>6</td></tr><tr><th>计划槽</th><td>18</td></tr><tr><th>有效判定</th><td>13</td></tr><tr><th>通过槽</th><td>10</td></tr><tr><th>失败槽</th><td>3</td></tr><tr><th>硬失败槽</th><td>2</td></tr><tr><th>缺测槽</th><td>4</td></tr><tr><th>待裁槽</th><td>1</td></tr><tr><th>实际尝试</th><td>16</td></tr><tr><th>有效通过率</th><td>10/13</td></tr><tr><th>硬失败率</th><td>2/13</td></tr><tr><th>判定覆盖率</th><td>13/18</td></tr><tr><th>稳定通过率</th><td>1/6</td></tr><tr><th>计划用例通过率</th><td>1/6</td></tr></table>
+<h2>逐例裁定</h2><table><thead><tr><th>合成代号</th><th>裁定</th><th>重复槽</th></tr></thead><tbody>
+<tr><th>PF-A</th><td>FAIL</td><td>FAIL, PASS, PASS</td></tr><tr><th>PF-B</th><td>FAIL</td><td>FAIL, NOT_RUN, PASS</td></tr><tr><th>PF-C</th><td>PASS</td><td>PASS, PASS, PASS</td></tr><tr><th>PF-D</th><td>FAIL</td><td>FAIL, PASS, PASS</td></tr><tr><th>PF-E</th><td>INCOMPLETE</td><td>NOT_RUN, INFRA_ERROR, NOT_RUN</td></tr><tr><th>PF-F</th><td>REVIEW_PENDING</td><td>PASS, REVIEW_PENDING, PASS</td></tr>
+</tbody></table>
+<details><summary>逐槽尝试与中断记录</summary><table><tr><th>用例/槽</th><th>记录序号</th><th>观察</th><th>并列事实</th><th>时间</th></tr>
+<tr><td>PF-A/1</td><td>1</td><td>FAIL</td><td>硬错 中断</td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-A/2</td><td>1</td><td>PASS</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-A/3</td><td>1</td><td>PASS</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-B/1</td><td>1</td><td>FAIL</td><td>硬错 </td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-B/2</td><td>1</td><td>NOT_RUN</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-B/3</td><td>1</td><td>PASS</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-C/1</td><td>1</td><td>INFRA_ERROR</td><td>中断</td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-C/1</td><td>2</td><td>PASS</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-C/2</td><td>1</td><td>PASS</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-C/3</td><td>1</td><td>PASS</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-D/1</td><td>1</td><td>FAIL</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-D/2</td><td>1</td><td>PASS</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-D/3</td><td>1</td><td>PASS</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-E/1</td><td>1</td><td>NOT_RUN</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-E/2</td><td>1</td><td>INFRA_ERROR</td><td>中断</td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-E/3</td><td>1</td><td>NOT_RUN</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-F/1</td><td>1</td><td>PASS</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-F/2</td><td>1</td><td>REVIEW_PENDING</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr><tr><td>PF-F/3</td><td>1</td><td>PASS</td><td></td><td>2026-12-07T01:15:47.983+08:00</td></tr>
+</table></details>
+
+<h2>版本与环境</h2><pre>{
+  &quot;commit&quot;: &quot;1b573511941916005a3036c37f80f507c11572ab&quot;,
+  &quot;datasetVersion&quot;: &quot;PF-SYN-1&quot;,
+  &quot;developmentModel&quot;: &quot;gpt-6.2-astra/high&quot;,
+  &quot;environment&quot;: &quot;macOS 15.7.2&quot;,
+  &quot;expectedVersion&quot;: &quot;PF-SIGNED-1&quot;,
+  &quot;harness&quot;: &quot;Codex CLI codex-cli 0.174.0-alpha.17&quot;,
+  &quot;judge&quot;: &quot;independent_eval:gpt-6.2-astra/high+签审的确定性契约&quot;,
+  &quot;mode&quot;: &quot;module&quot;,
+  &quot;rulesVersion&quot;: &quot;REV03 DOC-04 §9.6&quot;,
+  &quot;skillVersion&quot;: &quot;pf-fixture-v1&quot;,
+  &quot;sourceRef&quot;: &quot;instruction.md@159b976a475e2cbeb9c1ce4358837cccec4749c296d9c7d6e8787bee25d3ecbd&quot;,
+  &quot;subjectModel&quot;: &quot;gpt-6.2-astra/high&quot;
+}</pre></body></html>

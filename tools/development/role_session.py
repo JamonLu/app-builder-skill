@@ -1,6 +1,5 @@
 """按协调者已核准的任务单运行独立的 macOS 角色会话。"""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -43,6 +42,10 @@ def prepare(ticket_file):
             path = Path(entry)
             if not path.is_absolute() or path.resolve() != path or not path.exists():
                 raise ValueError("路径须为已存在的规范绝对路径")
+            if name.startswith("dev_"):
+                checkout = Path(ticket["worktree"]).resolve()
+                if path == checkout or not path.is_relative_to(checkout) or ".git" in path.parts:
+                    raise ValueError("研发读写仅限受委派 checkout 内的明确子路径")
             if mode == "write":
                 wt = Path(ticket["worktree"]).resolve()
                 if not name.startswith("dev_") or not path.is_relative_to(wt) or path == wt or ".git" in path.parts:
@@ -57,6 +60,15 @@ def prepare(ticket_file):
                   'apps = false', 'plugins = false', 'hooks = false', 'memories = false',
                   'shell_snapshot = false', '[skills]', 'include_instructions = false'])
     (inputs/".codex/config.toml").write_text("\n".join(lines)+"\n")
+    if ticket.get("pythonRuntime"):
+        source = Path("/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9")
+        runtime = inputs/"runtime"
+        (runtime/"bin").mkdir(parents=True)
+        shutil.copy2(source/"bin/python3.9",runtime/"bin/python3")
+        shutil.copyfile(source/"Python3",runtime/"Python3")
+        shutil.copytree(source/"Resources",runtime/"Resources",symlinks=True)
+        shutil.copytree(source/"lib/python3.9",runtime/"lib/python3.9",ignore=shutil.ignore_patterns(
+            "site-packages","__pycache__","test","tests","idlelib","tkinter","ensurepip","*.pyc","config-*"))
     (inputs/"task.json").write_text(json.dumps(ticket,ensure_ascii=False,indent=2)+"\n")
 
 
@@ -89,12 +101,46 @@ def run(ticket_file):
     return result.returncode
 
 
+def collect(ticket_file):
+    import hashlib
+    import re
+
+    ticket = read(ticket_file)
+    attempt = ticket_file.parent
+    if (attempt/"exit-code").read_text().strip() != "0":
+        raise ValueError("角色进程未成功收件")
+    events = [json.loads(line) for line in (attempt/"parent.jsonl").read_text().splitlines()]
+    parent = next(e["thread_id"] for e in events if e["type"]=="thread.started")
+    result = read(attempt/"out/receipt.json")
+    if any(result[k] != ticket[k] for k in ("role","task","attempt","candidates")):
+        raise ValueError("岗位、尝试或候选与派单不符")
+    child = result["child"]
+    if (child==parent or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",child)
+            or not any(child in str(e["item"].get("text","")) for e in events if e.get("item",{}).get("type")=="agent_message")):
+        raise ValueError("独立父子标识与执行回执不符")
+    if result["result"] not in {"PASS","FAIL"} or not result.get("evidence"):
+        raise ValueError("缺少实际交付结论或证据")
+    hashes = {}
+    for filename in ticket["expectedOutputs"]:
+        if Path(filename).name!=filename:
+            raise ValueError("交付名须为单个文件名")
+        path = attempt/"out"/filename
+        if path.is_symlink() or not path.is_file() or path.stat().st_nlink!=1:
+            raise ValueError("缺交付或交付类型不符")
+        hashes[filename]=hashlib.sha256(path.read_bytes()).hexdigest()
+    return {"task":ticket["task"],"role":ticket["role"],"attempt":ticket["attempt"],
+            "parent":parent,"child":child,"candidates":ticket["candidates"],"result":result["result"],
+            "artifacts":hashes,"logSha256":hashlib.sha256((attempt/"parent.jsonl").read_bytes()).hexdigest()}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("action",choices=["prepare","run"])
+    parser.add_argument("action",choices=["prepare","run","collect"])
     parser.add_argument("ticket",type=Path)
     args = parser.parse_args()
     if args.action == "prepare":
         prepare(args.ticket)
+    elif args.action == "collect":
+        print(json.dumps(collect(args.ticket),ensure_ascii=False))
     else:
         sys.exit(run(args.ticket))
