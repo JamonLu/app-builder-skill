@@ -63,5 +63,24 @@
       "target": "sign.json",
       "exit": 1
     }
-  ]
+  ],
+  "verifiedChronology": {
+    "independentSign": "2026-12-06T17:42:32Z",
+    "locked": "2026-12-07T01:43:23.496+08:00",
+    "devTicketCreated": "2026-12-07T01:43:23.589418+08:00",
+    "devSelftestStarted": "2026-12-06T17:46:52.991408+00:00"
+  },
+  "TC072TimeEvidence": {
+    "candidate": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
+    "rejectedReceiptSha256": "03bdc0b21643749e8c7bea6aeec50e2bb988fe512348f7f675fa7a406031a6a2",
+    "chronologySha256": "a03cb970df4d8545385f7235eae44b27b19db75843fbff60b6a19932d79f1bcb",
+    "orderedObservations": {
+      "locked": "2026-12-07T01:43:23.496+08:00",
+      "redRejectedAbsentCandidate": "2026-12-07T01:43:23.527+08:00",
+      "onlyDeveloperTicketCreated": "2026-12-07T01:43:23.589418+08:00",
+      "developerSessionLogCreated": "2026-12-07T01:43:24.026817+08:00",
+      "candidateCliCreated": "2026-12-07T01:44:59.593702+08:00",
+      "recordedDeveloperSelftestStart": "2026-12-06T17:46:52.991408+00:00"
+    }
+  }
 }

@@ -5,17 +5,26 @@
   "formalM1Authorized": true,
   "tasks": {
     "T00.01": {
-      "status": "REVIEWING",
+      "status": "VALIDATING",
       "attempt": 1,
       "readyAt": "2026-12-07T01:31:46.651+08:00",
       "designEvidence": "docs/development/m1/T00.01-planning.json",
-      "activity": "独立预期已双岗签审，研发岗位仅访问公开协议，执行第 1 次实现",
-      "updatedAt": "2026-12-07T01:48:00.550+08:00",
+      "activity": "首次独立验收要求补充 TC-072 时序；已提取实际派单、运行日志及候选出生时间，候选未改，按同 SHA 复验",
+      "updatedAt": "2026-12-07T01:51:21.694+08:00",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t00-01/app-builder",
       "branch": "task/T00.01",
       "baseCommit": "9e5582443da0924e23c925eeb9073e2e44877260",
       "expectedVersion": "M1-T00.01-v1",
-      "candidate": "a05e75bc34fda8d97153905a3a15b57e2feb524f"
+      "candidate": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
+      "acceptanceAttempts": [
+        {
+          "attempt": 1,
+          "result": "FAIL",
+          "commit": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
+          "reason": "首次核收缺独立预期锁定早于研发启动的直接证据",
+          "sha256": "03bdc0b21643749e8c7bea6aeec50e2bb988fe512348f7f675fa7a406031a6a2"
+        }
+      ]
     },
     "T00.02": {
       "status": "PENDING",
@@ -232,6 +241,12 @@
       "task": "T00.01",
       "status": "REVIEWING",
       "event": "研发自测回执与实际变更已封存为候选"
+    },
+    {
+      "time": "2026-12-07T01:51:21.695+08:00",
+      "task": "T00.01",
+      "status": "VALIDATING",
+      "event": "独立 Review 放行候选；启动隔离黑盒与独立验证"
     }
   ],
   "preflight": {
