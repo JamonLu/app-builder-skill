@@ -24,3 +24,7 @@
 ## 2026-12-07 · 正式设计基线冻结
 
 负责人批准冻结 ZZ-V1.0-R01-REV03，并将项目阶段切换为研发准备。35 项实施待验保留原任务、责任和证据要求。[正式冻结登记](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [实施承接](docs/05-review/decisions/2026-12-07/implementation-handover.md)
+
+## 2026-12-07 · 研发准备与真实协作预检
+
+完成本地 Git、DEV-01 至 DEV-07 规范、正式 DAG 登记、岗位配置与合成 Eval 入口。两张独立模拟单在受限 macOS 环境完成，首版缺陷和集成回归失败均有留证。七组验收通过，演练标签指向 `f64f6540784b`。正式任务等候 M1 授权。[验收报告](docs/development/preflight/report.md) · [研发台账](docs/development/state.json)

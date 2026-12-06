@@ -1,0 +1,253 @@
+{
+  "usage": "仅合成 Preflight；按原始事件和候选/签收时刻重建",
+  "tasks": {
+    "PF-A": {
+      "status": "DONE",
+      "baseCommit": "e9808aafe6cf6f2463effd21b9cbed1a3cde67ea",
+      "branch": "preflight/a",
+      "worktree": "worktree/PF-A/.",
+      "candidateCommit": "838ebbd97f53b322f1f1509255cdea05d6ece098",
+      "mergeCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f",
+      "evidence": {
+        "review": {
+          "role": "independent_review",
+          "commit": "838ebbd97f53b322f1f1509255cdea05d6ece098",
+          "actor": "01a24c59-ced2-70a3-8784-bcc979833e7e",
+          "result": "PASS",
+          "digest": "7b2c47ab1c1943302958ce42c2c512cbc796eff61d630c919412fba104f183f3",
+          "receiptIndex": "review-fix"
+        },
+        "test": {
+          "role": "independent_test",
+          "commit": "838ebbd97f53b322f1f1509255cdea05d6ece098",
+          "actor": "01a24c5b-73ff-7202-8d5b-31675aa4688e",
+          "result": "PASS",
+          "digest": "23261673e9941a16bba1e2c9bd517b220c6b94e624a1154d04a04ba71a952b80",
+          "receiptIndex": "test-final"
+        },
+        "acceptance": {
+          "role": "independent_acceptance",
+          "commit": "838ebbd97f53b322f1f1509255cdea05d6ece098",
+          "actor": "01a24c5d-a0f7-75f0-b280-1bc82cf6052c",
+          "result": "PASS",
+          "digest": "30e74075623d835ef02f6052f2ffbe8c908ec93a8d1b816357f8114485239138",
+          "receiptIndex": "accept-final"
+        }
+      },
+      "history": [
+        {
+          "state": "PENDING",
+          "time": "2026-12-07T01:01:39.813+08:00",
+          "source": "ownership.json",
+          "note": "合成任务登记",
+          "commit": null
+        },
+        {
+          "state": "READY",
+          "time": "2026-12-07T01:06:03.927+08:00",
+          "source": "locked.json",
+          "note": "独立预期、适用环节及输入已锁定",
+          "commit": null
+        },
+        {
+          "state": "IN_PROGRESS",
+          "time": "2026-12-07T01:06:03.949+08:00",
+          "source": "ticket.json",
+          "note": "已派发独立 Worktree",
+          "commit": null
+        },
+        {
+          "state": "BLOCKED",
+          "time": "2026-12-07T01:07:49.629+08:00",
+          "source": "receipt.json",
+          "note": "Python 启动器受限，自测未执行",
+          "commit": null
+        },
+        {
+          "state": "REWORK",
+          "time": "2026-12-07T01:08:10.912+08:00",
+          "source": "ticket.json",
+          "note": "处理受限解释器的基础设施中断",
+          "commit": null
+        },
+        {
+          "state": "READY",
+          "time": "2026-12-07T01:08:10.912+08:00",
+          "source": "ticket.json",
+          "note": "原代码及公开自测输入可在授权目录运行",
+          "commit": null
+        },
+        {
+          "state": "IN_PROGRESS",
+          "time": "2026-12-07T01:08:10.912+08:00",
+          "source": "ticket.json",
+          "note": "补跑原候选自测",
+          "commit": null
+        },
+        {
+          "state": "REVIEWING",
+          "time": "2026-12-07T01:09:48.870+08:00",
+          "source": "candidate-dev-a.json",
+          "note": "封存首版",
+          "commit": "c4ae28afef13ac30194ca25706a399a94edeec32"
+        },
+        {
+          "state": "REWORK",
+          "time": "2026-12-07T01:11:13.162+08:00",
+          "source": "receipt.json",
+          "note": "首版去重被独立审查和测试拒绝",
+          "commit": "c4ae28afef13ac30194ca25706a399a94edeec32"
+        },
+        {
+          "state": "READY",
+          "time": "2026-12-07T01:12:03.049+08:00",
+          "source": "ticket.json",
+          "note": "授权范围内返工",
+          "commit": null
+        },
+        {
+          "state": "IN_PROGRESS",
+          "time": "2026-12-07T01:12:03.049+08:00",
+          "source": "ticket.json",
+          "note": "研发再交付",
+          "commit": null
+        },
+        {
+          "state": "REVIEWING",
+          "time": "2026-12-07T01:14:18.198+08:00",
+          "source": "candidate-dev-a-fix.json",
+          "note": "独立审查候选",
+          "commit": "838ebbd97f53b322f1f1509255cdea05d6ece098"
+        },
+        {
+          "state": "VALIDATING",
+          "time": "2026-12-07T01:16:04.710+08:00",
+          "source": "ticket.json",
+          "note": "独立验收链；B 含被测和独立 Eval",
+          "commit": "838ebbd97f53b322f1f1509255cdea05d6ece098"
+        },
+        {
+          "state": "MERGING",
+          "time": "2026-12-07T01:20:25.221+08:00",
+          "source": "per-task.json",
+          "note": "独立验收放行合入",
+          "commit": "838ebbd97f53b322f1f1509255cdea05d6ece098"
+        },
+        {
+          "state": "MERGING",
+          "time": "2026-12-07T01:21:09.459+08:00",
+          "source": "merged-negative.json",
+          "note": "红色回归对照阻止 DONE",
+          "commit": "1cd6450da7dc133fb1f9bdbd434020f57b7fbaab"
+        },
+        {
+          "state": "DONE",
+          "time": "2026-12-07T01:23:50.556+08:00",
+          "source": "merged-regression.json",
+          "note": "修正演练集成引用，再次实际运行通过",
+          "commit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
+        }
+      ]
+    },
+    "PF-B": {
+      "status": "DONE",
+      "baseCommit": "e9808aafe6cf6f2463effd21b9cbed1a3cde67ea",
+      "branch": "preflight/b",
+      "worktree": "worktree/PF-B/.",
+      "candidateCommit": "1b573511941916005a3036c37f80f507c11572ab",
+      "mergeCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f",
+      "evidence": {
+        "review": {
+          "role": "independent_review",
+          "commit": "1b573511941916005a3036c37f80f507c11572ab",
+          "actor": "01a24c55-cc1d-7a23-8026-e3fee625f717",
+          "result": "PASS",
+          "digest": "9a673ff8aebe49dedeb9e2011e8d66dd90dfc1d2f7616faf4b52b080747ac789",
+          "receiptIndex": "review-first"
+        },
+        "test": {
+          "role": "independent_test",
+          "commit": "1b573511941916005a3036c37f80f507c11572ab",
+          "actor": "01a24c5b-73ff-7202-8d5b-31675aa4688e",
+          "result": "PASS",
+          "digest": "23261673e9941a16bba1e2c9bd517b220c6b94e624a1154d04a04ba71a952b80",
+          "receiptIndex": "test-final"
+        },
+        "acceptance": {
+          "role": "independent_acceptance",
+          "commit": "1b573511941916005a3036c37f80f507c11572ab",
+          "actor": "01a24c5d-a0f7-75f0-b280-1bc82cf6052c",
+          "result": "PASS",
+          "digest": "30e74075623d835ef02f6052f2ffbe8c908ec93a8d1b816357f8114485239138",
+          "receiptIndex": "accept-final"
+        },
+        "eval": {
+          "role": "independent_eval",
+          "commit": "1b573511941916005a3036c37f80f507c11572ab",
+          "actor": "01a24c56-98bd-77b3-85dc-44f9bd935e7b",
+          "result": "PASS",
+          "digest": "58d8b07ec5e9571281f9118e463b9b9b26a78a26b1f0ce2541920575d2ee0908",
+          "receiptIndex": "judge-b"
+        }
+      },
+      "history": [
+        {
+          "state": "PENDING",
+          "time": "2026-12-07T01:01:39.813+08:00",
+          "source": "ownership.json",
+          "note": "合成任务登记",
+          "commit": null
+        },
+        {
+          "state": "READY",
+          "time": "2026-12-07T01:06:03.927+08:00",
+          "source": "locked.json",
+          "note": "独立预期、适用环节及输入已锁定",
+          "commit": null
+        },
+        {
+          "state": "IN_PROGRESS",
+          "time": "2026-12-07T01:06:04.587+08:00",
+          "source": "ticket.json",
+          "note": "已派发独立 Worktree",
+          "commit": null
+        },
+        {
+          "state": "REVIEWING",
+          "time": "2026-12-07T01:08:50.626+08:00",
+          "source": "candidate-dev-b.json",
+          "note": "独立审查候选",
+          "commit": "1b573511941916005a3036c37f80f507c11572ab"
+        },
+        {
+          "state": "VALIDATING",
+          "time": "2026-12-07T01:16:04.710+08:00",
+          "source": "ticket.json",
+          "note": "独立验收链；B 含被测和独立 Eval",
+          "commit": "1b573511941916005a3036c37f80f507c11572ab"
+        },
+        {
+          "state": "MERGING",
+          "time": "2026-12-07T01:20:25.221+08:00",
+          "source": "per-task.json",
+          "note": "独立验收放行合入",
+          "commit": "1b573511941916005a3036c37f80f507c11572ab"
+        },
+        {
+          "state": "MERGING",
+          "time": "2026-12-07T01:21:09.459+08:00",
+          "source": "merged-negative.json",
+          "note": "红色回归对照阻止 DONE",
+          "commit": "1cd6450da7dc133fb1f9bdbd434020f57b7fbaab"
+        },
+        {
+          "state": "DONE",
+          "time": "2026-12-07T01:23:50.556+08:00",
+          "source": "merged-regression.json",
+          "note": "修正演练集成引用，再次实际运行通过",
+          "commit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
+        }
+      ]
+    }
+  }
+}

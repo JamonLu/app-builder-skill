@@ -1,7 +1,7 @@
 {
   "kind": "合成协作演练",
   "config": {
-    "commit": "1b573511941916005a3036c37f80f507c11572ab",
+    "commit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f",
     "datasetVersion": "PF-SYN-1",
     "developmentModel": "gpt-6.2-astra/high",
     "environment": "macOS 15.7.2",
@@ -130,8 +130,8 @@
             "status": "PASS",
             "hard": false,
             "interruption": false,
-            "time": "2026-12-07T01:15:47.983+08:00",
-            "evidenceRef": "cbd33a805d872bd16f87cca430a5dfeea4c38732f5005f2a4c58180af1c58ed8"
+            "time": "2026-12-07T01:23:50.555+08:00",
+            "evidenceRef": "882f4fba67b3558605d9dd94ebac14876872f0a98a5055b40473bff8e53ae196"
           }
         ]
       ]

@@ -1,6 +1,6 @@
 # 智造 Skill · app-builder
 
-智造 Skill 根据用户需求、静态数据或接口文档生成可独立运行的单文件 HTML。**V1.0 正式设计基线为 ZZ-V1.0-R01-REV03，当前阶段为研发准备。** 设计评审已结束，已授权本地研发工程与合成 Preflight。正式 M1 启动需另行授权。[研发协作规范](docs/development/workflow.md) · [研发台账](docs/development/state.json)。[正式冻结登记及权威资产入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [35 项实施待验承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [HANDOFF.md](HANDOFF.md)
+智造 Skill 根据用户需求、静态数据或接口文档生成可独立运行的单文件 HTML。**V1.0 正式设计基线为 ZZ-V1.0-R01-REV03，当前阶段为研发准备。** 研发准备已完成，七组协作 Preflight 通过，等待项目负责人正式授权 M1。[初始化报告与实测证据](docs/development/preflight/report.md)。[研发协作规范](docs/development/workflow.md) · [研发台账](docs/development/state.json)。[正式冻结登记及权威资产入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [35 项实施待验承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [HANDOFF.md](HANDOFF.md)
 
 ## 工程入口
 
@@ -12,12 +12,12 @@
 | `.workspace/review/round-01/` | 各角色各次尝试的临时输入、输出与运行空间，按需创建，排除于 Git 与发布包 |
 | [AGENTS.md](AGENTS.md)、[HANDOFF.md](HANDOFF.md)、[CHANGELOG.md](CHANGELOG.md) | 分别记录协作规范、接续状态和变更历史 |
 
-送审原件与各轮审查记录见[历史版本索引](docs/05-review/VERSION_LOG.md)。当前有效设计、阶段与授权范围见[正式状态台账](docs/05-review/round-01/state.json)。
+送审原件与各轮审查记录见[历史版本索引](docs/05-review/VERSION_LOG.md)。冻结决议见[历史评审台账](docs/05-review/round-01/state.json)，当前阶段及授权见[独立研发台账](docs/development/state.json)。
 
 ## 后续研发与发布
 
 研发获准后，以任务卡领取工作，以实际测试和 Eval 记录验收。涉及冻结设计的变更按[冻结登记中的变更审批规则](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md)留存差异与负责人决定。
 
-长期目录约定为 `skills/app-builder/` 承载运行态 Skill，`tests/` 承载测试集和回归用例，`tools/{evaluation,benchmark,packaging}/` 承载辅助工具，`reports/` 保存正式测试与能力评估报告，`dist/` 保存发布产物。`.workspace/{development,evaluation}/` 留给后续临时任务。进入对应阶段再建设。
+长期目录约定为 `skills/app-builder/` 承载运行态 Skill，`tests/` 承载测试集和回归用例，`tools/{evaluation,benchmark,packaging}/` 承载辅助工具，`reports/` 保存正式测试与能力评估报告，`dist/` 保存发布产物。`.workspace/{development,evaluation}/` 留给后续临时任务。本次预检使用 .workspace/development/ 保存协调记录，reports/preflight/ 保存脱敏演练报告。
 
 最终打包从 `skills/app-builder/` 中选取运行必需的 SKILL.md、references、assets、scripts 等资源。方案、Codex 配置、评审记录、研发测试集和临时工作区留在研发工程。

@@ -1,0 +1,46 @@
+{
+  "mode": "skill",
+  "skillVersion": "pf-fixture-v1",
+  "commit": "1b573511941916005a3036c37f80f507c11572ab",
+  "developmentModel": "gpt-6.2-astra/high",
+  "subjectModel": "gpt-6.2-astra/high",
+  "judge": "independent_eval:gpt-6.2-astra/high+签审的确定性契约",
+  "harness": "Codex CLI codex-cli 0.174.0-alpha.17",
+  "environment": "macOS 15.7.2",
+  "datasetVersion": "PF-SYN-1",
+  "expectedVersion": "PF-SIGNED-1",
+  "rulesVersion": "REV03 DOC-04 §9.6",
+  "sourceRef": "instruction.md@159b976a475e2cbeb9c1ce4358837cccec4749c296d9c7d6e8787bee25d3ecbd",
+  "plan": [
+    {
+      "id": "PF-A",
+      "slots": 3,
+      "repeated": true
+    },
+    {
+      "id": "PF-B",
+      "slots": 3,
+      "repeated": true
+    },
+    {
+      "id": "PF-C",
+      "slots": 3,
+      "repeated": true
+    },
+    {
+      "id": "PF-D",
+      "slots": 3,
+      "repeated": true
+    },
+    {
+      "id": "PF-E",
+      "slots": 3,
+      "repeated": true
+    },
+    {
+      "id": "PF-F",
+      "slots": 3,
+      "repeated": true
+    }
+  ]
+}
