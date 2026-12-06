@@ -517,9 +517,14 @@ def sheet_table(archive, part, name, ns, rel_ns, strings, styles):
     for title, ref, bounds, headers in tables:
         region = bounds
         if title is None:
-            # Filters can extend far below the stored rows.
+            # A filter may include unused rows below its last populated cell.
             first, left, last, right = bounds
-            region = first, left, min(last, max(source, default=first)), right
+            data_rows = (
+                row for row, cells in source.items()
+                if first < row <= last
+                and any(left <= col <= right and populated(cell) for col, cell in cells.items())
+            )
+            region = first, left, max(data_rows, default=first), right
         profile = profile_region(source, name, merges, region, headers)
         profile["ref"] = ref
         if title is not None:
