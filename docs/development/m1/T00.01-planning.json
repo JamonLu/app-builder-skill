@@ -1,0 +1,21 @@
+{
+  "task": "T00.01",
+  "scope": [
+    "TC-001",
+    "TC-056",
+    "TC-072"
+  ],
+  "inputCommit": "9e5582443da0924e23c925eeb9073e2e44877260",
+  "status": "INDEPENDENT_RECALCULATION",
+  "caseDesign": {
+    "job": "T0001-plan-01",
+    "parent": "01a24c69-6d4c-7381-8b09-25d60b5ec9ab",
+    "role": "independent_test",
+    "child": "01a24c69-cced-7440-9278-da3a196c512b",
+    "receiptSha256": "68a9947abdd52c4779591f18898489bcc2a4afba2e2b29312fb6377a6a24708e",
+    "publicProtocolSha256": "74fcbe4ade0e43db1e0ce627b70373f52c2313878256118e9b5c83d00fc013f4",
+    "privateExpectedSha256": "71bb75c32f80f8722dc7204b7f367302b40de37dfa58fa528871be4070a0b96f"
+  },
+  "independentSignerJob": "T0001-sign-01",
+  "protectedOutputs": "协调侧受控库按 job、文件摘要定位；业务答案及原始数据未入库"
+}

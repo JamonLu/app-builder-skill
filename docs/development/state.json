@@ -7,7 +7,9 @@
     "T00.01": {
       "status": "READY",
       "attempt": 0,
-      "readyAt": "2026-12-07T01:31:46.651+08:00"
+      "readyAt": "2026-12-07T01:31:46.651+08:00",
+      "designEvidence": "docs/development/m1/T00.01-planning.json",
+      "activity": "独立测试制样完成，第二岗位根据原样复算及审签"
     },
     "T00.02": {
       "status": "PENDING",
