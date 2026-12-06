@@ -1,0 +1,34 @@
+{
+  "T00.02": {
+    "version": "T0002-plan-01.1",
+    "scope": "独立预期、样本绑定及证据要求",
+    "signed": true,
+    "preImplementationObservation": "FAIL / 缺候选实测（保留原回执）",
+    "parent": "01a24c87-bcca-7b42-9396-cc3c46351657",
+    "signer": "01a24c88-2e93-7011-94c2-375dad9f1de2",
+    "sha256": "ea195b2e90dedcb937548d53c0c4c99e72c166455777cbd4b6f3aed062c0ba49",
+    "receiptSha256": "fee06d4f3047acbcc7530982a9fecdd396db6c453955b9787b25550609d3d50a",
+    "baseCommit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
+    "openCases": [
+      "TC-002",
+      "TC-003",
+      "TC-080"
+    ]
+  },
+  "T01.02": {
+    "version": "T0102-plan-01.v1",
+    "scope": "独立预期、样本绑定及证据要求",
+    "signed": true,
+    "preImplementationObservation": "FAIL / 缺候选实测（保留原回执）",
+    "parent": "01a24c87-bcca-71f1-909c-151041b52f24",
+    "signer": "01a24c88-2fb2-70d0-886b-00a288b81cc0",
+    "sha256": "9d451f98e49c3dc43ad2841c221def19cdbacd9e01287d7f50528e6e6f161209",
+    "receiptSha256": "2db76674c9bb65366805126ba5773d4ea1f875acf9d898f10dfb4f6daabf2637",
+    "baseCommit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
+    "openCases": [
+      "TC-007",
+      "TC-062",
+      "TC-074"
+    ]
+  }
+}

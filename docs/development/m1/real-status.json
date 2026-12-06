@@ -22,5 +22,26 @@
     }
   ],
   "browser": "未执行本版 HTML 真实验收",
-  "evidenceRequired": "可达的授权浏览器、同摘要 HTML、真实查询及可见值独立核对"
+  "evidenceRequired": "可达的授权浏览器、同摘要 HTML、真实查询及可见值独立核对",
+  "catalogProof": {
+    "release": 5,
+    "upstreamSkillSha256": "ac3620f2c4dab99f376898405541329038c8389de7548431973e672db1262353",
+    "serviceDetailSha256": "c3b88a6185ade041cd29230f20b7a6f4f81e5c5bde1b80a4d073a4f233d87712",
+    "contractSha256": "d8fe527d169f22ce70007c3ed8d6da85c77eef74f0adb68ed5e4729883caac3f",
+    "documentedColumnNames": [
+      "ad_code",
+      "ad_name",
+      "year_month",
+      "month_rainfall_sum"
+    ],
+    "upstreamBrowserAccess": {
+      "status": "unverified"
+    },
+    "realSampleStatus": "未取得",
+    "sampleQuery": {
+      "pageNo": 1,
+      "pageSize": 1
+    }
+  },
+  "realContractRef": "受控库 hydro/hydro-api-spec.json"
 }
