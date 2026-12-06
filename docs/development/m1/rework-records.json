@@ -200,5 +200,13 @@
         "findingSha256": "4381159a3be42f42e2df5a8405389c3693cfe2d629054ece5e52a4c31358cc7f"
       }
     ]
+  },
+  "T08.03": {
+    "preImplementationHarness": {
+      "result": "FAIL",
+      "receiptSha256": "e35581591f5b3d8454bd19e2ee556ec345ede071405aaf81c11facf4599067a2",
+      "reason": "旧提议要求尚未实现且未被方案指定的独立 CLI。按预签的正常资料准备入口对八个原始请求使用原生 Skill，继续保留原断言和原驱动回执。",
+      "affectedCandidate": null
+    }
   }
 }

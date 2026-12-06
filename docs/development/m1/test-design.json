@@ -75,5 +75,35 @@
     ],
     "baselineEvidence": "98c0a9d5c8df1d1378f40873183faf8a4e5b6cea4920865f7c232f739f07e5b2",
     "fixture": "de6b931b5e1088a1cd80122895795ce3c3174967ce0128ec5e448a3041e1a0af"
+  },
+  "T02.02": {
+    "version": "1.0",
+    "signed": true,
+    "parent": "01a24d04-fd38-7c33-8eb2-9ec89e4aa3b1",
+    "signer": "01a24d05-77e7-7c42-9d93-c05c013aea54",
+    "sha256": "db977e156dfec872c6d5c7940354b004bfb115c534eaa7a2d7a8536763a67ac8",
+    "signedAt": "2026-12-06T20:25:25+00:00",
+    "receiptSha256": "a1d426477b4d4bdc10b999f57e715b5ab9e62867e4cae9f38c0c10923ae8c528",
+    "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
+    "openCases": [
+      "TC-010"
+    ],
+    "samples": 6,
+    "sampleAccess": "原件及独立预期存于受控目录，仅给被测方单次输入。"
+  },
+  "T08.03": {
+    "version": "1.0",
+    "signed": true,
+    "parent": "01a24d04-fd1b-7940-9238-13dd14457d2e",
+    "signer": "01a24d05-8007-7f53-a55d-b9833d57868d",
+    "sha256": "a3b65706956c72e7ec9a5d3ad07479b40374d023fc4bdba49ead48cd35a8d885",
+    "signedAt": "2026-12-06T20:23:48.157217+00:00",
+    "receiptSha256": "648305a0411f06c5fa6458c3b8492bc26d5dff31599f01b89a2b488ff483382c",
+    "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
+    "openCases": [
+      "TC-077"
+    ],
+    "samples": 8,
+    "sampleAccess": "原件及独立预期存于受控目录，仅给被测方单次输入。"
   }
 }

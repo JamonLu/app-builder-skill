@@ -236,8 +236,13 @@
       "evidence": "docs/development/m1/T01.03.json"
     },
     "T02.02": {
-      "status": "PENDING",
-      "attempt": 0
+      "status": "BLOCKED",
+      "attempt": 0,
+      "readyAt": "2026-12-07T04:21:41.813+08:00",
+      "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
+      "branch": "task/T02.02",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-02/app-builder",
+      "updatedAt": "2026-12-07T04:28:20.364+08:00"
     },
     "T02.03": {
       "status": "PENDING",
@@ -400,8 +405,13 @@
       "attempt": 0
     },
     "T08.03": {
-      "status": "PENDING",
-      "attempt": 0
+      "status": "READY",
+      "attempt": 0,
+      "readyAt": "2026-12-07T04:21:41.718+08:00",
+      "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
+      "branch": "task/T08.03",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03/app-builder",
+      "updatedAt": "2026-12-07T04:28:50.102+08:00"
     },
     "T01.04": {
       "status": "PENDING",
@@ -798,6 +808,42 @@
       "task": "T01.03",
       "status": "DONE",
       "event": "候选独立收件；指定 develop 合入提交已重新实测通过"
+    },
+    {
+      "time": "2026-12-07T04:21:41.732+08:00",
+      "task": "T08.03",
+      "status": "READY",
+      "event": "检查所有前置已独立验收、合入且回归通过"
+    },
+    {
+      "time": "2026-12-07T04:21:41.826+08:00",
+      "task": "T02.02",
+      "status": "READY",
+      "event": "检查所有前置已独立验收、合入且回归通过"
+    },
+    {
+      "time": "2026-12-07T04:26:46.812+08:00",
+      "task": "T08.03",
+      "status": "BLOCKED",
+      "event": "通用收件预期按正式资料准备入口签审。确定性驱动提议另建命令行且路径与实际写权限冲突，暂停旧派发以恢复正常入口。"
+    },
+    {
+      "time": "2026-12-07T04:28:20.365+08:00",
+      "task": "T02.02",
+      "status": "BLOCKED",
+      "event": "实现前核对发现测试调用名称与冻结 DOC-02 的 inspect-data.py 不同，独立测试对齐入口名后派发。其余断言与样本不变。"
+    },
+    {
+      "time": "2026-12-07T04:28:50.101+08:00",
+      "task": "T08.03",
+      "status": "PENDING",
+      "event": "独立预期已确认正式需求/资料准备入口，采用已签八个原始请求的原生执行。"
+    },
+    {
+      "time": "2026-12-07T04:28:50.102+08:00",
+      "task": "T08.03",
+      "status": "READY",
+      "event": "重新核对两项前置、签署及实际受测权限；复用既有任务 Worktree。"
     }
   ],
   "preflight": {
