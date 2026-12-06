@@ -1,6 +1,6 @@
 # 智造 Skill · app-builder
 
-智造 Skill 根据用户需求、静态数据或接口文档生成可独立运行的单文件 HTML。**V1.0 正式设计基线为 ZZ-V1.0-R01-REV03，当前阶段为研发准备。** 研发准备已完成，七组协作 Preflight 通过，等待项目负责人正式授权 M1。[初始化报告与实测证据](docs/development/preflight/report.md)。[研发协作规范](docs/development/workflow.md) · [研发台账](docs/development/state.json)。[正式冻结登记及权威资产入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [35 项实施待验承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [HANDOFF.md](HANDOFF.md)
+智造 Skill 根据用户需求、静态数据或接口文档生成可独立运行的单文件 HTML。**V1.0 正式设计基线为 ZZ-V1.0-R01-REV03，当前阶段为 M1 正式研发。** 项目负责人已授权 M1，任务状态与证据按卡登记。[M1 启动记录](docs/development/m1/authorization.md)。[初始化报告与实测证据](docs/development/preflight/report.md)。[研发协作规范](docs/development/workflow.md) · [研发台账](docs/development/state.json)。[正式冻结登记及权威资产入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [35 项实施待验承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [HANDOFF.md](HANDOFF.md)
 
 ## 工程入口
 

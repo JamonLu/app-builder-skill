@@ -1,12 +1,13 @@
 {
-  "phase": "DEVELOPMENT_PREPARATION",
-  "status": "DEVELOPMENT_PREPARATION_COMPLETE_AWAITING_M1_AUTHORIZATION",
+  "phase": "DEVELOPMENT",
+  "status": "M1_IN_PROGRESS",
   "baseline": "ZZ-V1.0-R01-REV03",
-  "formalM1Authorized": false,
+  "formalM1Authorized": true,
   "tasks": {
     "T00.01": {
-      "status": "PENDING",
-      "attempt": 0
+      "status": "READY",
+      "attempt": 0,
+      "readyAt": "2026-12-07T01:31:46.651+08:00"
     },
     "T00.02": {
       "status": "PENDING",
@@ -206,6 +207,11 @@
     {
       "time": "2026-12-07T01:24:11.750+08:00",
       "event": "七组协作预检实际通过；已收回临时工作树，提交负责人确认 M1 启动。"
+    },
+    {
+      "time": "2026-12-07T01:31:46.651+08:00",
+      "event": "负责人正式授权 M1，核验起点并将 T00.01 登记 READY",
+      "base": "8a315d6ebebaf21520c875844dc43f6e69a1beb1"
     }
   ],
   "preflight": {
@@ -224,5 +230,6 @@
     "tag": "preflight-20261207-evidence",
     "verifiedIntegrationCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
   },
-  "nextDecision": "项目负责人正式授权 M1"
+  "nextDecision": "负责人验收 M1 与单独授权 M2",
+  "milestone": "M1"
 }

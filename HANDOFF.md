@@ -1,10 +1,6 @@
 # 智造 Skill V1.0 · 总协调接续
 
-**研发准备已完成，当前阶段为 DEVELOPMENT_PREPARATION，等待项目负责人正式授权 M1。** 正式基线 ZZ-V1.0-R01-REV03。39 张正式卡均为 PENDING，35 项实施待验均为 IMPLEMENTATION_PENDING。两张已完成的 PF 模拟单在独立台账中登记。[研发台账](docs/development/state.json) · [预检报告](docs/development/preflight/report.md)
-
-## 本次接续位置
-
-本机 Git 的 main 和冻结 Tag 指向 `a71c931c835ded3fd4bfbfe59111d49032d7d12f`，工程配置位于 develop。演练证据 Tag `preflight-20261207-evidence` 指向 `f64f6540784b8c8b1496efa56ae3e23a22458b9f`。新协调者先核标签和 HEAD，再读[任务与依赖](docs/development/tasks.json)、[DEV 决策](docs/development/decisions.md)、[两张模拟单及回执](docs/development/preflight/task-state.json)和[复核命令](docs/development/preflight/replay.md)。临时工作树已回收，原始证据按报告内的本机受控库位置定位。正式任务启动以负责人新的 M1 授权为准。
+**M1 正式研发已启动。** 负责人已授权 20 张 M1 卡按依赖逐项开展，协调者以[研发台账](docs/development/state.json)接续。启动时首张 T00.01 已就绪，独立预期签审先于研发。冻结基线为 ZZ-V1.0-R01-REV03，启动提交 `8a315d6ebebaf21520c875844dc43f6e69a1beb1`。真实接口验收依赖业务方提供的授权输入；其余就绪任务照常推进。[启动登记](docs/development/m1/authorization.md)
 
 ## 目标与送审输入
 
