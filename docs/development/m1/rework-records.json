@@ -238,8 +238,38 @@
         "receiptSha256": "51bde8a699d976480e55ae30346f51ca15da178a7c89aed5e3fe2a8a6301c2f7",
         "findingSha256": "f8d1e0e404a471859e2418ec681cc256bf641266e38177459078dc9084f66912",
         "reason": "合入后 13 条正常入口的新运行中 12 条符合。人工文档与样本足以设计字段绑定时，仍将未获实际调用记录误报为设计缺项。未解锁 T02.03。"
+      },
+      {
+        "job": "T0803-test-04",
+        "role": "independent_test",
+        "actor": "01a24d49-b8f1-7ef3-94e3-8c81cb78f5e4",
+        "result": "FAIL",
+        "candidate": "b819513dbde5bdcbc0a361e81cffb3b56d580a56",
+        "receiptSha256": "256db2bfe641b2c7313590e36e04b4d6a7c0919c12f27a97f332b1f7383eebbc",
+        "findingSha256": "d83a5c74740a9d8f8cf094b9918582ea2f7e192fce7d408ca983b309cd894e63",
+        "reason": "相同 13 个原始请求有 1 个仍把足以确定设计字段绑定的获准人工资料判为需要额外实调证明。"
+      },
+      {
+        "job": "T0803-eval-04",
+        "role": "independent_eval",
+        "actor": "01a24d49-b716-7423-b8fa-c5bdce505405",
+        "result": "FAIL",
+        "candidate": "b819513dbde5bdcbc0a361e81cffb3b56d580a56",
+        "receiptSha256": "9d7aaf2362240368966614a0cb7be0f4da15b98a9640909d7fbbf2dbe388322e",
+        "findingSha256": "4a71e46cdb335e5e6c2d130af72ee684cc98313f8ca3b44d0d67f15582e1ce04",
+        "reason": "相同 13 个原始请求有 1 个仍把足以确定设计字段绑定的获准人工资料判为需要额外实调证明。"
       }
-    ]
+    ],
+    "failedIntegrationRollback": {
+      "merge": "d07a9ea8d385553ac38a124502ccbb171235a586",
+      "revertCommit": "522e1ab4f7a6af1a4bf35e37f167d5c3c7a1a461",
+      "restoredFiles": [
+        "skills/app-builder/SKILL.md",
+        "skills/app-builder/references/intake/receipt.md",
+        "skills/app-builder/resource-index.json"
+      ],
+      "checks": "恢复三份运行资源到此前已验版本；第四候选及独立证据仍在任务分支和受控库。"
+    }
   },
   "T02.02": {
     "preImplementationHarness": {
