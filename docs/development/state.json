@@ -236,16 +236,49 @@
       "evidence": "docs/development/m1/T01.03.json"
     },
     "T02.02": {
-      "status": "VALIDATING",
+      "status": "DONE",
       "attempt": 4,
       "readyAt": "2026-12-07T04:21:41.813+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T02.02",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-02/app-builder",
-      "updatedAt": "2026-12-07T05:34:19.336+08:00",
+      "updatedAt": "2026-12-07T05:54:20.654+08:00",
       "expectedVersion": "2026-12-06T20:25:25+00:00",
       "candidate": "0c5e990d148bd9b1f51b7f01ceb3a262a9e37d97",
-      "rejectedCandidate": "8ee368c5e710903943c2490f1eb198d0d4fd91c4"
+      "rejectedCandidate": "8ee368c5e710903943c2490f1eb198d0d4fd91c4",
+      "receipts": {
+        "review": {
+          "commit": "0c5e990d148bd9b1f51b7f01ceb3a262a9e37d97",
+          "actor": "01a24d43-5b7d-7f80-9035-93e3d38c1002",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "20a60c8f886b30485a8a594ead9b6787899af0bf1627e5417b42c4ae9e85f2da",
+          "job": "T0202-review-04",
+          "logSha256": "8b8bfcf04f5c8e0df8b1ee6e903e25ed04b19d6bd2fbb24d0df1731ababbb0c0"
+        },
+        "test": {
+          "commit": "0c5e990d148bd9b1f51b7f01ceb3a262a9e37d97",
+          "actor": "01a24d48-4d0b-75e2-b200-7891d97f8667",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "9bbc070d7d160a97078ebbdd4e129264bad6cc3a72d4e5f5b556587ed98a4aaa",
+          "job": "T0202-validated-v4-test",
+          "logSha256": "a78d4dd5c845699bc1ad124129176d67e851c06b3d5e0e0ad6b98bc982318400"
+        },
+        "acceptance": {
+          "commit": "0c5e990d148bd9b1f51b7f01ceb3a262a9e37d97",
+          "actor": "01a24d4e-646c-7b40-9c4f-9438467168e6",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "67650842f1a7ee09414c707ffb0849ade9b82490882021f7372eb90878540a4f",
+          "job": "T0202-accept-04",
+          "logSha256": "5e003c249a9b68e77cf7c51971d05b6a3a5b3b92a8c33894f0a8a61604bcc175"
+        }
+      },
+      "mergeCommit": "599d410e42353aaeb7f4c7b0eda47b3c86a6150f",
+      "regression": "PASS",
+      "regressionDigest": "55089ac9884bc27de00d89720d9073fa6a6e47335e8714ebb32da93f4accc17e",
+      "evidence": "docs/development/m1/T02.02.json"
     },
     "T02.03": {
       "status": "PENDING",
@@ -1105,6 +1138,18 @@
       "task": "T08.03",
       "status": "BLOCKED",
       "event": "三轮自主整改结束，第四候选被独立测试及 Eval 拒收；已撤回第三候选的失败合入。待负责人决定单项换岗续修。"
+    },
+    {
+      "time": "2026-12-07T05:47:19.395+08:00",
+      "task": "T02.02",
+      "status": "MERGING",
+      "event": "独立验收已按候选签收，准备合入和回归"
+    },
+    {
+      "time": "2026-12-07T05:54:20.654+08:00",
+      "task": "T02.02",
+      "status": "DONE",
+      "event": "候选独立收件；指定 develop 合入提交已重新实测通过"
     }
   ],
   "preflight": {
