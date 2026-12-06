@@ -6,7 +6,7 @@
       "type": "guide",
       "dependencies": [],
       "version": "1.0",
-      "sha256": "c4ad60d22aa7abd93c51c1de5286e744ae72fef131093a7cf0d07f1b33ad761f",
+      "sha256": "a08b8621f9840cb129c6867264008aeec80565bae29633520a518944edd9bc63",
       "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
       "usage": {
         "reference": true,
