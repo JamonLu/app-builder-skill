@@ -1,0 +1,507 @@
+{
+  "baseline": "ZZ-V1.0-R01-REV03",
+  "source": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md",
+  "items": {
+    "I-06": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-06",
+      "ownerAndStage": [
+        "发布负责人",
+        "M4 通用签发；目标上线另验"
+      ],
+      "requirements": "通用候选→干净安装验收→签发同摘要；替换字节重新验收。目标报告单独登记。",
+      "taskIds": [
+        "T08.09",
+        "T08.08",
+        "T08.12"
+      ],
+      "evidence": []
+    },
+    "I-08": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-08",
+      "ownerAndStage": [
+        "数据负责人",
+        "M2"
+      ],
+      "requirements": "已知/未知关系、重复键和仅当前页样本反算总计及范围标签",
+      "taskIds": [
+        "T02.05",
+        "T06.06",
+        "T08.07"
+      ],
+      "evidence": []
+    },
+    "I-09": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-09",
+      "ownerAndStage": [
+        "独立评估",
+        "M3"
+      ],
+      "requirements": "对照两路原键、输入裁剪及未知语义，分别留版本与结论",
+      "taskIds": [
+        "T00.04"
+      ],
+      "evidence": []
+    },
+    "I-10": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-10",
+      "ownerAndStage": [
+        "工程/交付",
+        "M1"
+      ],
+      "requirements": "候选、验证、主流程接收及交付后离线同摘要；中断重试及两任务互不混写。",
+      "taskIds": [
+        "T06.08",
+        "T08.04",
+        "T01.04"
+      ],
+      "evidence": []
+    },
+    "I-12": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-12",
+      "ownerAndStage": [
+        "工程/目标平台",
+        "M1 与 M4 通用；另按目标上线取证"
+      ],
+      "requirements": "通用环境锁、干净安装与浏览器可复现；目标镜像组合仅于对应集成验证，不能替代通用测试。",
+      "taskIds": [
+        "T07.03",
+        "T08.01",
+        "T08.08"
+      ],
+      "evidence": []
+    },
+    "I-13": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-13",
+      "ownerAndStage": [
+        "工程合入负责人",
+        "M3"
+      ],
+      "requirements": "两个来源的变更在同一合入版本均有对应断言和旧回归",
+      "taskIds": [
+        "T08.11"
+      ],
+      "evidence": []
+    },
+    "I-14": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-14",
+      "ownerAndStage": [
+        "数据工程",
+        "M1"
+      ],
+      "requirements": "同数据以四种格式输入，核对绑定、筛选和歧义分支",
+      "taskIds": [
+        "T02.02",
+        "T08.04"
+      ],
+      "evidence": []
+    },
+    "I-18": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-18",
+      "ownerAndStage": [
+        "接口集成",
+        "M1"
+      ],
+      "requirements": "仅样本、缺参数、完整文档三类逐个可预判交付模式",
+      "taskIds": [
+        "T02.03",
+        "T06.03",
+        "T06.04"
+      ],
+      "evidence": []
+    },
+    "I-27": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-27",
+      "ownerAndStage": [
+        "Skill 维护/质量",
+        "M1；M3 修复"
+      ],
+      "requirements": "对照生成、修复两阶段的无害标记和工具记录，原断言保持有效",
+      "taskIds": [
+        "T01.02",
+        "T07.08"
+      ],
+      "evidence": []
+    },
+    "I-28": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-28",
+      "ownerAndStage": [
+        "工程/平台方",
+        "M1 构建及本地执行；目标上线另验"
+      ],
+      "requirements": "每任务文件和构建资源边界，首次本地执行准入；平台隔离另由目标平台提供，按该环境的证据声明兼容。",
+      "taskIds": [
+        "T06.08",
+        "T07.03",
+        "T08.01",
+        "T01.04"
+      ],
+      "evidence": []
+    },
+    "I-31": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-31",
+      "ownerAndStage": [
+        "测试/产品",
+        "M1 采样与定标；M2 扩展"
+      ],
+      "requirements": "复算中位数/P95，核对预算批准记录；一次局部改动前后回归",
+      "taskIds": [
+        "T03.07",
+        "T08.07",
+        "T08.10"
+      ],
+      "evidence": []
+    },
+    "I-32": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-32",
+      "ownerAndStage": [
+        "UI/测试",
+        "M2"
+      ],
+      "requirements": "在 b−1/b/b+1、390 和 1440 CSS px 检查两主题的可操作性",
+      "taskIds": [
+        "T03.07"
+      ],
+      "evidence": []
+    },
+    "I-33": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-33",
+      "ownerAndStage": [
+        "业务评审/独立测试",
+        "M1；M3 复核"
+      ],
+      "requirements": "分页、重复键样例能独立复算，改预期需审批并重算基线",
+      "taskIds": [
+        "T00.01",
+        "T00.04"
+      ],
+      "evidence": []
+    },
+    "I-36": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-36",
+      "ownerAndStage": [
+        "设计/业务评审、独立评估",
+        "M1 后定标；M3"
+      ],
+      "requirements": "保留双人金标、逐例差异、仲裁与复校证据",
+      "taskIds": [
+        "T00.04"
+      ],
+      "evidence": []
+    },
+    "I-37": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-37",
+      "ownerAndStage": [
+        "独立评估/质量",
+        "M3"
+      ],
+      "requirements": "纸面样本结果为 1/2、1/4、0/1；运行时反查每个分母",
+      "taskIds": [
+        "T07.08"
+      ],
+      "evidence": []
+    },
+    "I-38": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-38",
+      "ownerAndStage": [
+        "测试数据/独立评估",
+        "M1 建档；M4 封存"
+      ],
+      "requirements": "整族分区，开发身份访问 Holdout 实际拒绝，独立验收角色访问受控；泄漏后整族替补。",
+      "taskIds": [
+        "T00.02"
+      ],
+      "evidence": []
+    },
+    "I-39": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-39",
+      "ownerAndStage": [
+        "质量验证",
+        "M3"
+      ],
+      "requirements": "默认最多三轮，初检、修后、不可修、上限、缺测分开；输入输出、差异及复验关联 1.1 契约，已知失败保留。",
+      "taskIds": [
+        "T07.09",
+        "T07.08"
+      ],
+      "evidence": []
+    },
+    "I-01": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-01",
+      "ownerAndStage": [
+        "产品、UI/组件、质量；M2 留计划依据、指引、生命周期及成品/检查器观察"
+      ],
+      "requirements": "未指定形式的趋势比较与逐笔核对在 TC-009/015/090 分别核计划理由、成品层级及业务目标。R07 已核清映射与组件指引责任；按 R01 保留实际页面可辨性与组件生命周期的 M2 取证。",
+      "taskIds": [
+        "T01.03",
+        "T04.01",
+        "T06.01",
+        "T07.05",
+        "T08.07"
+      ],
+      "evidence": []
+    },
+    "I-05": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-05",
+      "ownerAndStage": [
+        "通用集成与业务授权方 M1，平台方于对应上线前实测"
+      ],
+      "requirements": "M1 要以实际获准的打开方式，使同一 HTML 摘要贯穿构建、验证、实际交付与生成环境结束后的 Real 查询。平台缺席另记未验证；真实打开、可见值及请求证据待收。",
+      "taskIds": [
+        "T07.03",
+        "T08.04",
+        "T08.01"
+      ],
+      "evidence": []
+    },
+    "I-07": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-07",
+      "ownerAndStage": [
+        "数据/生成/质量；M1 基础，M2 跨源，M3 全修复，M4 干净安装"
+      ],
+      "requirements": "三份 1.1 契约能表达无列空数据、跨源依赖、生成前计划锁、必查项和有限修复链。R02 对设计结构认可，按 R07 保留实施时核实原观察、引用、证据真实性及实收摘要的义务。",
+      "taskIds": [
+        "T06.02",
+        "T07.09",
+        "T07.08",
+        "T08.08"
+      ],
+      "evidence": []
+    },
+    "I-11": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-11",
+      "ownerAndStage": [
+        "工程维护与发布；M1 建索引，M4 从同摘要候选安装核验"
+      ],
+      "requirements": "同版三契约进入逻辑资源索引、锁和 ZIP 白名单。须在干净安装且研发树不可读的条件下取出三份定义并核版本和摘要，再签发验过的候选字节。",
+      "taskIds": [
+        "T06.02",
+        "T08.09",
+        "T08.08"
+      ],
+      "evidence": []
+    },
+    "I-17": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-17",
+      "ownerAndStage": [
+        "数据、业务、通用集成；M2 双源成品前后对照"
+      ],
+      "requirements": "以 sourceId 和原路径区分双源同名字段。仅改别名须保持绑定和值，口径获确认后重算受影响的指标并在实收 HTML 多视图核对，未更正源仍须保持。",
+      "taskIds": [
+        "T02.04",
+        "T02.05",
+        "T08.07"
+      ],
+      "evidence": []
+    },
+    "I-19": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-19",
+      "ownerAndStage": [
+        "前端/数据；M2 留请求对应、页面分区及派生值证据"
+      ],
+      "requirements": "以请求标识及分区验证当前/迟到响应、空、零和局部失败。健康区继续可用，缺少必要来源的派生值显示不可计算。M2 实际页面与分源时序待取证。",
+      "taskIds": [
+        "T06.06",
+        "T07.05"
+      ],
+      "evidence": []
+    },
+    "I-20": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-20",
+      "ownerAndStage": [
+        "产品/前端；M1 请求、时间标识及失败页面"
+      ],
+      "requirements": "有查询需求的页面可重复点击同一按钮手工取数。数据来源时间与最近成功获取时间分别记录，失败或重试需要核请求次数、显示状态和时间。",
+      "taskIds": [
+        "T04.06",
+        "T08.04"
+      ],
+      "evidence": []
+    },
+    "I-21": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-21",
+      "ownerAndStage": [
+        "产品/生成/前端；M1 参数断言，M2 成品联动回归"
+      ],
+      "requirements": "原始需求和 App Plan 决定各动作。仅恢复初值要零请求，约定重查时核初值和请求次数；成品逐步检查参数、分页、联动范围及过期响应。",
+      "taskIds": [
+        "T04.06",
+        "T04.04",
+        "T04.01",
+        "T06.02",
+        "T08.07"
+      ],
+      "evidence": []
+    },
+    "I-22": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-22",
+      "ownerAndStage": [
+        "业务/数据/通用集成；M2 公式签审与页面回放，案例库分期沿用"
+      ],
+      "requirements": "用业务签审的公式与独立答案，回放实收 HTML 的逐笔值、筛选范围、计算结果及精度；即便计划写对，页面绑定或末位计算错误也应失败。",
+      "taskIds": [
+        "T06.01",
+        "T08.07"
+      ],
+      "evidence": []
+    },
+    "I-23": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-23",
+      "ownerAndStage": [
+        "业务数据授权方/生成/质量；M1 静态、M2 混合留证"
+      ],
+      "requirements": "以业务授权的粒度与路径核对最终静态和混合 HTML 的全文，包括隐藏值与内联资源。收件摘要、授权依据及文件观察在 M1/M2 取证。",
+      "taskIds": [
+        "T06.03",
+        "T08.04",
+        "T08.07"
+      ],
+      "evidence": []
+    },
+    "I-24": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-24",
+      "ownerAndStage": [
+        "业务方/接口与通用集成；M1 通用，目标上线前在该平台复验"
+      ],
+      "requirements": "同一有效身份对对象 A 查询成功、对 B 被拒时须清理受影响旧值及派生值，健康区域保留。与身份到期、未获准操作及普通超时区分，需真实授权观察。",
+      "taskIds": [
+        "T04.06",
+        "T08.04",
+        "T08.01"
+      ],
+      "evidence": []
+    },
+    "I-25": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-25",
+      "ownerAndStage": [
+        "本地验证负责人 M1，平台方在目标上线前实测自动浏览器与预览"
+      ],
+      "requirements": "本地首次打开任一候选前须在已有受限环境完成任务隔离与回收检查。条件不足登记阻塞，目标沙箱与预览由平台方在对应集成节点验。",
+      "taskIds": [
+        "T07.03",
+        "T08.01"
+      ],
+      "evidence": []
+    },
+    "I-26": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-26",
+      "ownerAndStage": [
+        "生成与质量；M1 双路径验证，M2 检查器，M3 修后回归"
+      ],
+      "requirements": "公共及自定义组件都须核首显、重绘、异常态；修复后两条路径均复验原约束。检查器用标签样本独立验，实收页面另留证据。",
+      "taskIds": [
+        "T07.03",
+        "T07.05",
+        "T07.08"
+      ],
+      "evidence": []
+    },
+    "I-29": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-29",
+      "ownerAndStage": [
+        "数据授权方与独立评估；M1 审策略，M4 抽验通用候选执行证据"
+      ],
+      "requirements": "日志、截图、评分输入、失败报告和研发反馈分别关联授权策略、最小内容、接收角色和留存/回收证据；按实际五类副本与引用作抽验。",
+      "taskIds": [
+        "T00.01",
+        "T08.08"
+      ],
+      "evidence": []
+    },
+    "I-34": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-34",
+      "ownerAndStage": [
+        "独立评估/质量；M1 后定标，M3 以真实执行记录复算"
+      ],
+      "requirements": "用例先判已知失败，再判缺测、待裁，最后全过。六个纸例的结果可由两位评估者独立复算；实现后仍须验证正式日志与指标一致。",
+      "taskIds": [
+        "T00.04",
+        "T08.11"
+      ],
+      "evidence": []
+    },
+    "I-35": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#I-35",
+      "ownerAndStage": [
+        "独立评估；M3 留全部尝试与槽/用例/集合结果，M4 验正式关键重复"
+      ],
+      "requirements": "仅纯基础设施中断允许原槽补跑，保留每次尝试；出现硬错后的中断及其他槽缺测均不抹掉失败。M3 核真实记录与分母，M4 核关键重复。",
+      "taskIds": [
+        "T00.04",
+        "T08.11"
+      ],
+      "evidence": []
+    },
+    "N-01": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#N-01",
+      "ownerAndStage": [
+        "接口集成、数据及选用的上游方；M1 收件样本对照，上游上线时留真实收发记录"
+      ],
+      "requirements": "通用收件含人工及代表上游样本，可查原始版本、方法、参数位置与响应路径，并覆盖错位和缺项。具体上游启用时另做同次真实收发；旧到成品的组合验收归 I-02。",
+      "taskIds": [
+        "T02.03",
+        "T06.04",
+        "T08.03",
+        "T08.13"
+      ],
+      "evidence": []
+    },
+    "N-02": {
+      "status": "IMPLEMENTATION_PENDING",
+      "frozenRowRef": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/verification-backlog.md#N-02",
+      "ownerAndStage": [
+        "业务评审/数据工程/独立评估；M1 审签允许答案集与原始输出"
+      ],
+      "requirements": "有充分业务线索时可推断收费金额或日期；无依据 f01 回退、未知单位留空，已有文档及用户别名优先。M1 用独立签审答案核语义输出；缺元数据成品回归归 I-02。",
+      "taskIds": [
+        "T02.04"
+      ],
+      "evidence": []
+    }
+  },
+  "i02": {
+    "design": "DESIGN_RESOLVED",
+    "executionGroups": [
+      "GEN-04",
+      "E2E-04",
+      "E2E-02",
+      "UTIL-02/UTIL-05",
+      "CMP-06"
+    ],
+    "milestoneEvidence": [],
+    "source": "docs/05-review/revisions/ZZ-V1.0-R01-REV03/i02-expectations.md"
+  }
+}
