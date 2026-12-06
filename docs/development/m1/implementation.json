@@ -128,7 +128,19 @@
         "T02.02",
         "T08.04"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "stage": "M1",
+          "task": "T02.02",
+          "candidate": "0c5e990d148bd9b1f51b7f01ceb3a262a9e37d97",
+          "mergeCommit": "599d410e42353aaeb7f4c7b0eda47b3c86a6150f",
+          "result": "本卡实际独立验收及合入回归通过",
+          "scope": "解析 JSON、Excel、CSV、中文文本表格；保留原始行列、类型与路径",
+          "remaining": "T08.04 仍须对实际交付页面验证绑定、筛选及歧义处理。",
+          "regression": "55089ac9884bc27de00d89720d9073fa6a6e47335e8714ebb32da93f4accc17e",
+          "reference": "docs/development/m1/T02.02.json"
+        }
+      ]
     },
     "I-18": {
       "status": "IMPLEMENTATION_PENDING",

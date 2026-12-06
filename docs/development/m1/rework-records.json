@@ -311,6 +311,12 @@
         "findingSha256": "577a07995132a16b20aafa490bfc8cbdc9e8cb002eb77f724b690c0266dc6cd6",
         "reason": "前四项已修复。较长筛选区域内，范围外只有样式或备注的位置能改变真实业务行数。"
       }
-    ]
+    ],
+    "accepted": {
+      "candidate": "0c5e990d148bd9b1f51b7f01ceb3a262a9e37d97",
+      "mergeCommit": "599d410e42353aaeb7f4c7b0eda47b3c86a6150f",
+      "receipt": "67650842f1a7ee09414c707ffb0849ade9b82490882021f7372eb90878540a4f",
+      "regression": "55089ac9884bc27de00d89720d9073fa6a6e47335e8714ebb32da93f4accc17e"
+    }
   }
 }
