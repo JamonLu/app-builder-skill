@@ -298,7 +298,19 @@
       "taskIds": [
         "T00.02"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "task": "T00.02",
+          "stage": "M1",
+          "status": "已取得本卡实施证据",
+          "candidate": "8ea3b3b007cee7d8d9e16c97ea8e35cb290f1e52",
+          "mergeCommit": "987cb080292257e5e9eb4ff3ab18e40c837657fb",
+          "regression": "ed3f248217e13767dda21cb4f7394c87a493b0b57c4fd6049d986e79f38f5fbc",
+          "reference": "docs/development/m1/T00.02.json",
+          "covered": "家族分区、暴露后原分区替补、研发拒读及独立角色同文件核验",
+          "remaining": "M4 封存及对应版本复核"
+        }
+      ]
     },
     "I-39": {
       "status": "IMPLEMENTATION_PENDING",

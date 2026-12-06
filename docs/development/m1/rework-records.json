@@ -29,6 +29,17 @@
         "candidate": "8ea3b3b007cee7d8d9e16c97ea8e35cb290f1e52",
         "reason": "同一文件的开发拒读证据与本次候选版本关联错误，已按原槽补发"
       }
+    ],
+    "evidenceSupplements": [
+      {
+        "job": "T0002-test-03",
+        "actor": "01a24ca6-9134-7740-ab51-257ec98f8c0d",
+        "result": "FAIL",
+        "candidate": "8ea3b3b007cee7d8d9e16c97ea8e35cb290f1e52",
+        "receiptSha256": "a25d3f32796e5dcbb063c707621e3e1656519dc31399a3bdfe5052aa3d912fbb",
+        "evidenceSha256": "d962b4f8e2a54f57eb1a95005c9050005c4d50c19c023a8fbeba3bb82fa4829d",
+        "supplement": "两个已签原样的真实双岗位访问与完整对象库检查"
+      }
     ]
   },
   "T01.02": {
@@ -51,6 +62,26 @@
         "candidate": "ef9f19d7db9acf48c407f3bbdebf06dbaf9b3186",
         "receiptSha256": "e0d85ee774d06fc40ed4692851995d82f2da5d91c1d77e839ec5875968936cd1",
         "findingSha256": "767e00ff01b4cc7d18bb83f1f83a52e889cdb26956e322c4ca85b3622ff307a4"
+      }
+    ],
+    "evidenceSupplements": [
+      {
+        "job": "T0102-test-02",
+        "actor": "01a24ca3-82b9-7730-9f2f-cc42edfb5e0d",
+        "result": "FAIL",
+        "candidate": "fa2943a729502c3c10eda3874b42ee2e77c87ef1",
+        "receiptSha256": "a7a4bb6518de4ea6675045f7e55e4161991fa4f054ad981a66a7cb7c6685d5b5",
+        "evidenceSha256": "4a12ef1bb4f5b2ab9faf0b8bd0b2ea7911b36607f60dafff8b9053e3f889cd22",
+        "supplement": "相关和无关请求的同线程宿主启动清单"
+      },
+      {
+        "job": "T0102-eval-02",
+        "actor": "01a24ca3-835b-7472-9853-0e1fbf49e8e6",
+        "result": "FAIL",
+        "candidate": "fa2943a729502c3c10eda3874b42ee2e77c87ef1",
+        "receiptSha256": "68ba613a376c2bdd3e20ae6d10c36e2ac0236db8ca6e7e059e50b4424e8671bb",
+        "evidenceSha256": "6fa1f2f134d842d54254c35b8e9b41b57a9de4fc61f3ff02a3049a4b33bb8d80",
+        "supplement": "相关和无关请求的同线程宿主启动清单"
       }
     ]
   }
