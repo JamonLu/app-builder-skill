@@ -1,0 +1,60 @@
+{
+  "task": "T03.01",
+  "baseCommit": "daa4b39d014cd18224475da069c067c871a066cb",
+  "candidate": "20176d4402081f4359d41b67ffef062139e9dff6",
+  "mergeCommit": "a5a81423d45cfd23033a84941d3b95fd84ac066e",
+  "developer": "01a24cc2-0e49-7ea0-a1e0-585d268e2434",
+  "tests": [
+    "TC-016"
+  ],
+  "receipts": {
+    "review": {
+      "commit": "20176d4402081f4359d41b67ffef062139e9dff6",
+      "actor": "01a24cc4-fcdb-7982-b380-db42316b7564",
+      "role": "independent_review",
+      "result": "PASS",
+      "digest": "3ab01e5f79070a197392cc2d82aa84b1423b5b47d90d864911d769e0c6428500",
+      "job": "T0301-review-01",
+      "logSha256": "0ec2b9638271fb83aff62582b2cd601b80a1f6ec71e4f7135efb09c010844b7e"
+    },
+    "test": {
+      "commit": "20176d4402081f4359d41b67ffef062139e9dff6",
+      "actor": "01a24cd1-cd5d-7600-8eb8-72780e68cefb",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "6485e8c05d7bba13c1d10c21a8526e8dffdbdb267f9eced91a47125fc491ece4",
+      "job": "T0301-candidate-native-controls-test",
+      "logSha256": "bb9df288810c180eae8197dd58b5260b54f8caba611eac8c6786f2c9d1c843a6"
+    },
+    "acceptance": {
+      "commit": "20176d4402081f4359d41b67ffef062139e9dff6",
+      "actor": "01a24cd4-e2d4-7e83-ab45-bbe324a274b5",
+      "role": "independent_acceptance",
+      "result": "PASS",
+      "digest": "a53bc1b4cdab55225ff22e49a1e7ca85caf361e55e2627dc9ab0e349a331b052",
+      "job": "T0301-accept-01",
+      "logSha256": "6814af9a96e586dba4c6fd7a974143fed6f5a7f91e3cbc6f478b817e206aea10"
+    }
+  },
+  "mergedRegression": {
+    "commit": "a5a81423d45cfd23033a84941d3b95fd84ac066e",
+    "result": "PASS",
+    "actor": "01a24cd8-8b41-7433-8c00-d8ded0a8b003",
+    "digest": "4381159a3be42f42e2df5a8405389c3693cfe2d629054ece5e52a4c31358cc7f",
+    "browserEvidence": "99ee1095438289d48313abcb81dcf71e907a2cf594d397fad25398fc09e788f0",
+    "widths": [
+      390,
+      639,
+      640,
+      641,
+      1440
+    ]
+  },
+  "signedExpectations": "6ff389aeebbb60070b2d0a0456c67f7d2128a34237245f04f7284050fdad6910",
+  "details": {
+    "case": "TC-016",
+    "scenarios": 2,
+    "controlledFixtureEvidence": "de6b931b5e1088a1cd80122895795ce3c3174967ce0128ec5e448a3041e1a0af",
+    "previousIncomplete": "70c376d000bad185c18fc873c6ddb6774ced8d527b4253e7f0dcea1f0ec7b1a9"
+  }
+}
