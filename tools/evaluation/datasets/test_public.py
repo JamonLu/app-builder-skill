@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
 from pathlib import Path
 
 
@@ -95,7 +96,7 @@ class PublicChecks(unittest.TestCase):
         if contract:
             args.extend(["--contract", contract])
         result = self.invoke(dict(op="mock", runId="public-run", scenario=scenario, requests=requests), *args)
-        actual = json.loads(trace.read_text())
+        actual = json.loads(trace.read_text(), parse_float=Decimal)
         self.assertEqual(actual["mode"], "Mock")
         self.assertEqual(actual["runId"], "public-run")
         self.assertEqual(actual["version"], result["version"])
@@ -161,6 +162,60 @@ class PublicChecks(unittest.TestCase):
                                           requests=[post]), "--trace", trace, code=2),
                          {"error": "INVALID_INPUT"})
         self.assertEqual(trace.read_bytes(), before)
+
+    def test_exact_json_numbers_from_contract_through_trace(self):
+        contract = json.loads((ROOT / "mock-contract.json").read_text())
+        want = contract["scenarios"]["by-json"][0]
+        path = self.work / "numbers.json"
+        for expected, actual, matches in [
+            ("1.00000000000000001", "1.00000000000000002", False),
+            ("9007199254740993", "9007199254740993.0", True),
+            ("1.00", "1", True),
+            ("-0.000", "0e99", True),
+            ("123.40000000000000000000000000001", "12340000000000000000000000000001e-29", True),
+            ("1e400", "10e399", True),
+            ("0", "1e-400", False),
+            ("1.0", "true", False),
+            ("true", "1.0", False),
+            ('"1"', "1", False),
+        ]:
+            with self.subTest(expected=expected, actual=actual):
+                want["body"]["value"] = {"points": ["NUMBER_TOKEN"]}
+                contract["fixtures"][URL] = {"value": "NUMBER_TOKEN"}
+                # Inject literal tokens so constructing the fixture cannot round the test inputs.
+                path.write_text(json.dumps(contract).replace('"NUMBER_TOKEN"', expected))
+                post = {"method": "POST", "url": URL, "headers": {"Content-Type": "application/json"},
+                        "body": '{"points":[' + actual + ']}'}
+                result, calls = self.mock([post], "by-json", path)
+                self.assertEqual(result["mismatches"], [] if matches else ["calls[0].body"])
+                self.assertEqual(result["status"], "OK" if matches else "REJECTED")
+                self.assertEqual(calls[0]["wireBody"], post["body"])
+                for observed, token in [(calls[0]["body"]["value"]["points"][0], actual),
+                                        (calls[0]["response"]["data"]["value"], expected)]:
+                    parsed = json.loads(token, parse_float=Decimal)
+                    self.assertEqual(observed, parsed)
+                    self.assertEqual(isinstance(observed, bool), isinstance(parsed, bool))
+
+    def test_failed_query_preserves_calls_up_to_decode_error(self):
+        first = {"method": "POST", "url": URL, "headers": {"Content-Type": "application/json"},
+                 "body": '{"tile":"blue"}'}
+        bad = {"method": "GET", "url": URL + "?tile=%ff"}
+        trace = self.work / "decode-error.json"
+        result = self.invoke(dict(op="mock", runId="public-decode", scenario="by-json",
+                                  requests=[first, bad, first]), "--trace", trace, code=2)
+        self.assertEqual(result, {"error": "INVALID_INPUT"})
+        record = json.loads(trace.read_text())
+        self.assertEqual(record["runId"], "public-decode")
+        self.assertEqual(record["mode"], "Mock")
+        completed, failed = record["calls"]
+        self.assertEqual(completed["method"], first["method"])
+        self.assertEqual(completed["wireBody"], first["body"])
+        self.assertEqual(completed["response"], {"status": 200, "data": {"items": ["public-tile"]}})
+        self.assertEqual(failed["method"], bad["method"])
+        self.assertEqual(failed["address"], URL)
+        self.assertEqual(failed["url"], bad["url"])
+        self.assertEqual(failed["error"], {"field": "query", "code": "invalid_utf8"})
+        self.assertIsNone(failed["response"])
 
 
 if __name__ == "__main__":

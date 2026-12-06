@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from families import dataset, require
-from readonly_mock import mock_run, unique_object
+from readonly_mock import load_mock_json, mock_run, unique_object
 
 
 def main():
@@ -22,7 +22,7 @@ def main():
         request = json.load(sys.stdin, object_pairs_hook=unique_object)
         if request["op"] == "mock":
             require(args.trace is not None)
-            contract = json.loads(args.contract.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+            contract = load_mock_json(args.contract.read_text(encoding="utf-8"))
             result = mock_run(request, contract, args.trace)
         else:
             require(request["op"] in ("stats", "partition", "expose", "supplement") and args.state is not None)
