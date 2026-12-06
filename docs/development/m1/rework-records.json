@@ -20,6 +20,15 @@
         "receiptSha256": "8ee95f9f13d50c2096e6149b3a0eed10624f04d7649d34734498627e9e08f79d",
         "findingSha256": "c49cdc844c766c44d02a7a69bc9494e2514c5b82a213ce027636124c6361c5c7"
       }
+    ],
+    "infraAttempts": [
+      {
+        "job": "T0002-access-v3",
+        "result": "INFRA_ERROR",
+        "digest": "26a71846e9d95d9a24713c3621dcd09fdffb5c2f18086b4448eeba9df4b7fb3c",
+        "candidate": "8ea3b3b007cee7d8d9e16c97ea8e35cb290f1e52",
+        "reason": "同一文件的开发拒读证据与本次候选版本关联错误，已按原槽补发"
+      }
     ]
   },
   "T01.02": {

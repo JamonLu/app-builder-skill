@@ -66,16 +66,16 @@
       "evidence": "docs/development/m1/T00.01.json"
     },
     "T00.02": {
-      "status": "IN_PROGRESS",
+      "status": "VALIDATING",
       "attempt": 3,
-      "updatedAt": "2026-12-07T02:30:12.841+08:00",
+      "updatedAt": "2026-12-07T02:36:08.699+08:00",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t00-02/app-builder",
       "branch": "task/T00.02",
       "baseCommit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
       "expectedVersion": "2026-12-07T02:10:51.957+08:00",
       "designEvidence": "docs/development/m1/test-design.json",
       "signedVersion": "T0002-plan-01.1",
-      "candidate": "2b5259bae76658868f49e897725e44a94a48b910",
+      "candidate": "8ea3b3b007cee7d8d9e16c97ea8e35cb290f1e52",
       "rejectedCandidate": "2b5259bae76658868f49e897725e44a94a48b910",
       "firstReviewSha256": "c9f3d23feb135bf262a4bebe7e172402da11c2b538d95497376e195af44f6d7e"
     },
@@ -84,9 +84,9 @@
       "attempt": 0
     },
     "T01.02": {
-      "status": "REVIEWING",
+      "status": "VALIDATING",
       "attempt": 2,
-      "updatedAt": "2026-12-07T02:30:07.661+08:00",
+      "updatedAt": "2026-12-07T02:32:53.847+08:00",
       "designEvidence": "docs/development/m1/test-design.json",
       "signedVersion": "T0102-plan-01.v1",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t01-02/app-builder",
@@ -426,6 +426,24 @@
       "task": "T00.02",
       "status": "IN_PROGRESS",
       "event": "第 3 次研发派单（第二轮自主整改）"
+    },
+    {
+      "time": "2026-12-07T02:32:53.847+08:00",
+      "task": "T01.02",
+      "status": "VALIDATING",
+      "event": "修订候选独立 Review 通过，按原题重跑全部受影响样本与独立测试"
+    },
+    {
+      "time": "2026-12-07T02:33:04.054+08:00",
+      "task": "T00.02",
+      "status": "REVIEWING",
+      "event": "第三版候选由独立角色再审"
+    },
+    {
+      "time": "2026-12-07T02:36:08.699+08:00",
+      "task": "T00.02",
+      "status": "VALIDATING",
+      "event": "第三版候选审查通过，执行对应独立验证。"
     }
   ],
   "preflight": {

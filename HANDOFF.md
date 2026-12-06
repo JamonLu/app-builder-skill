@@ -1,10 +1,10 @@
 # 智造 Skill V1.0 · 总协调接续
 
-**M1 正式研发已启动。** 负责人已授权 20 张 M1 卡按依赖逐项开展，协调者以[研发台账](docs/development/state.json)接续。[T00.01](docs/development/m1/T00.01.json) 已通过独立验收并合入，合入后 30 个隔离检查全部通过。T00.02 和 T01.02 已解锁，正在各自的受限任务空间签审测试输入。冻结基线为 ZZ-V1.0-R01-REV03，启动提交 `8a315d6ebebaf21520c875844dc43f6e69a1beb1`。负责人指定从 hydro-databank 取样，抽中行政区划面雨量监测月统计；首次有界查询出现网络错误。[真实项记录](docs/development/m1/real-status.json) · [里程碑](docs/development/m1/milestone.json)。[启动登记](docs/development/m1/authorization.md) · [35 项实施取证登记](docs/development/m1/implementation.json)
+**M1 正式研发已启动。** 负责人已授权 20 张 M1 卡按依赖逐项开展，协调者以[研发台账](docs/development/state.json)接续。[T00.01](docs/development/m1/T00.01.json) 已通过独立验收并合入，合入后 30 个隔离检查全部通过。T00.02 第三版候选已通过独立代码审查，正在核验家族隔离、Mock 和两种岗位对同一对象的实际访问。T01.02 第二版候选已在六个隔离的 Codex 会话重新执行，结果交独立测试和 Eval 判定。后继卡以台账的合入及回归记录解锁。冻结基线为 ZZ-V1.0-R01-REV03，启动提交 `8a315d6ebebaf21520c875844dc43f6e69a1beb1`。负责人指定从 hydro-databank 取样，抽中行政区划面雨量监测月统计；首次有界查询出现网络错误。[真实项记录](docs/development/m1/real-status.json) · [里程碑](docs/development/m1/milestone.json)。[启动登记](docs/development/m1/authorization.md) · [35 项实施取证登记](docs/development/m1/implementation.json)
 
 ## 目标与送审输入
 
-V1.0 接收人工、查数 Skill 或其他查询 Agent 提供的静态数据、接口文档或样本，按已确认的网络、认证和接口授权前提交付单份 HTML。研发态维护方案、评审、测试、评估和发布资产。运行态资源归 `skills/app-builder/`；本阶段尚无运行态代码。[工程说明](README.md)
+V1.0 接收人工、查数 Skill 或其他查询 Agent 提供的静态数据、接口文档或样本，按已确认的网络、认证和接口授权前提交付单份 HTML。研发态维护方案、评审、测试、评估和发布资产。运行态资源从任务分支验收后合入 `skills/app-builder/`。[工程说明](README.md)
 
 基线 `ZZ-V1.0-R01` 包含 DOC-01 需求、DOC-02 技术、DOC-03 实施、DOC-04 测试与评估，均为负责人确认的 V1.0 首轮送审快照。原始基线清单 SHA-256 为 `3373762550479553a2a490bfb092b0d5af37c22bf9680fb9b3557cd96eb05e12`，四份方案的完整 SHA-256、路径和字节数见[基线清单](docs/05-review/baseline-manifest.json)。七份 ZIP 是同轮派生输入，原件与[固定摘要](docs/05-review/packages/round-01/checksums.json)一起保存。
 
@@ -13,7 +13,7 @@ V1.0 接收人工、查数 Skill 或其他查询 Agent 提供的静态数据、�
 - 模型统一为 `gpt-6.2-astra`。总协调、干净父线程、综合评审用 xhigh，R01–R07 专项用 high。角色按需求、技术架构、工程架构、实施、测试与 Eval、安全与可靠性、一致性与追溯分工。[项目配置](.codex/config.toml) · [角色配置](.codex/agents)
 - 首轮采用 macOS 受限 CLI。每角色有干净父线程，按角色名以空父历史派生一个专项子 Agent。共同准入后各自独立；总协调回收七份验收回执后 JOIN。负责人无需创建专项聊天。[执行手册](docs/05-review/execution-guide.md)
 - 每次尝试使用独占的 `.workspace/review/round-01/Rxx/attempt-NN/{in,out}`。沙箱实际限制读写。收件及人工验收证据归档在 `docs/05-review/round-01/`。Linux namespace 兼容问题独立跟踪，本轮使用 macOS。
-- 使用长期工程根名 app-builder，旧目录保留历史快照。本地 Git 独立建仓的决定待负责人确认。当前没有初始化 Git。
+- 使用长期工程根名 app-builder，旧目录保留历史快照。此项记录首轮时的状态。负责人随后以 DEV-01 批准独立本地 Git，当前 `develop` 承接 M1 集成。
 
 ## 已完成与证据
 
