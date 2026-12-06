@@ -69,6 +69,8 @@ def partition_change(request, partitions, members):
             continue
         if old == "retired" or (old == "development" and group in INDEPENDENT):
             return "prior_exposure"
+        if old in INDEPENDENT and group == "development":
+            return "use_expose"
         if old == "benchmark" and group == "holdout":
             return "benchmark_reuse"
         partitions[fid] = group

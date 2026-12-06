@@ -61,6 +61,46 @@ class PublicChecks(unittest.TestCase):
         self.assertEqual(self.update("expose", 2, sampleId="coral-original")["mismatches"], ["already_retired"])
         self.assertEqual(self.stats(), after)
 
+    def test_independent_to_development_requires_expose(self):
+        for fid, group in [("birch", "benchmark"), ("coral", "holdout")]:
+            with self.subTest(group=group):
+                self.state = self.work / (group + ".sqlite")
+                before = self.stats()
+                assignments = {s: "development" for s, f in before["members"].items() if f == fid}
+                denied = self.update("partition", 1, assignments=assignments)
+                self.assertEqual(denied["status"], "REJECTED")
+                self.assertEqual(denied["mismatches"], ["use_expose"])
+                self.assertEqual(denied["revision"], 1)
+                self.assertEqual(self.stats(), before)
+
+                after = self.update("expose", 1, sampleId=fid + "-renamed")
+                self.assertEqual(after["families"][fid], "retired")
+                self.assertEqual(after["event"]["from"], group)
+                self.assertEqual(after["families"][after["event"]["replacement"]], group)
+                self.assertEqual(after["pendingReplacements"], {})
+                self.assertEqual(after["independent"], before["independent"])
+                self.assertEqual(self.stats(revision=1), before)
+
+    def test_mixed_partition_rejected_then_expose_without_reserve(self):
+        before = self.stats()
+        # Both reserves acquire a partition. A later exposure cannot reuse either one.
+        new_groups = {"dune": "development", "elm": "benchmark"}
+        assignments = {s: new_groups[f] for s, f in before["members"].items() if f in new_groups}
+        assigned = self.update("partition", 1, assignments=assignments)
+        self.assertEqual(assigned["status"], "OK")
+        mixed = {"coral": "benchmark", "elm": "development"}
+        denied = self.update("partition", 2, assignments={
+            s: mixed[f] for s, f in assigned["members"].items() if f in mixed})
+        self.assertEqual(denied["status"], "REJECTED")
+        self.assertEqual(denied["mismatches"], ["use_expose"])
+        self.assertEqual(self.stats(), assigned)
+        after = self.update("expose", 2, sampleId="elm-nested")
+        self.assertEqual(after["families"]["elm"], "retired")
+        self.assertIsNone(after["event"]["replacement"])
+        self.assertEqual(after["pendingReplacements"], {"elm": "benchmark"})
+        self.assertEqual(after["independent"], before["independent"])
+        self.assertEqual(self.stats(revision=2), assigned)
+
     def test_retire_even_when_pool_empty_then_supplement_once(self):
         self.update("expose", 1, sampleId="dune-renamed")
         self.update("expose", 2, sampleId="elm-original")

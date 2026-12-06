@@ -24,7 +24,7 @@ JSON
 {"op":"stats"}
 ```
 
-`assignments` 是按 sampleId 提交的变更。其余成员继承原位置。所有成员在合并后须同区。开发区成员已向开发暴露，进入开发区的家族不能再计入独立统计。基准区家族不能转为保留区家族。变更核对目录版本与 baseRevision，在一个 SQLite 事务内生效。拒绝时保留此前有效修订。所有调用方共用同一份受控状态。
+`assignments` 是按 sampleId 提交的变更。其余成员继承原位置。所有成员在合并后须同区。开发区成员已向开发暴露，进入开发区的家族不能再计入独立统计。整族从基准区或保留区直接转入开发区时，`partition` 拒绝整批变更并返回 `use_expose`。此时可用同一修订和该族任一 sampleId 提交 `expose`，由原独立区接收替补或登记待补。基准区家族不能转为保留区家族。变更核对目录版本与 baseRevision，在一个 SQLite 事务内生效。拒绝时保留此前有效修订。所有调用方共用同一份受控状态。
 
 `expose` 将成员所在家族标作 retired，再从从未分配的 reserve 中按 familyId 排序取首个家族补入原区。在上述修订 3 中，coral 整族退出，elm 从 reserve 补入 holdout。暴露预备族时直接从池中退出。没有预备族时仍立即退出，`pendingReplacements` 显示待补家族及分区。负责人确认一组样本来自新的业务家族后，可用以下结构补入，baseRevision 取当前值。
 
