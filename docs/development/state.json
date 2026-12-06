@@ -182,16 +182,58 @@
       "evidence": "docs/development/m1/T01.02.json"
     },
     "T01.03": {
-      "status": "VALIDATING",
+      "status": "DONE",
       "attempt": 4,
       "readyAt": "2026-12-07T03:00:24.211+08:00",
       "baseCommit": "daa4b39d014cd18224475da069c067c871a066cb",
       "branch": "task/T01.03",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t01-03/app-builder",
-      "updatedAt": "2026-12-07T04:01:46.065+08:00",
+      "updatedAt": "2026-12-07T04:21:38.517+08:00",
       "expectedVersion": "2026-12-06T19:03:00+00:00",
       "candidate": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
-      "rejectedCandidate": "fca9c885240247ef32cd89988347bd30c63c33fd"
+      "rejectedCandidate": "fca9c885240247ef32cd89988347bd30c63c33fd",
+      "receipts": {
+        "review": {
+          "commit": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
+          "actor": "01a24cf0-efba-79c2-9410-e3ebc564bff9",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "ee0db0d85325a9e21d73c15bcf96c767aeaf14ed2e3c0402975109f5863b1120",
+          "job": "T0103-review-04",
+          "logSha256": "f4c5cc5967d12a6257cbcc962638956a7c0485577a39de419c5ec737390e6e5d"
+        },
+        "test": {
+          "commit": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
+          "actor": "01a24cf6-b1ee-7473-ad8b-b6d6d9fe9d6e",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "acba609533366bcdb23c9ce9e97ad7d96ee0a28c71da8b71a3d5b33c8761b9ef",
+          "job": "T0103-test-04",
+          "logSha256": "a7a6a00e3d6d9193f12444ea8e61c9989d9a9df1c15a48bf852f82a411496e64"
+        },
+        "eval": {
+          "commit": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
+          "actor": "01a24cf6-b302-76a1-bc5d-71ff5d8b3714",
+          "role": "independent_eval",
+          "result": "PASS",
+          "digest": "6ee2c2063d560620effed6ed97e44185eedd2f491b45239b8c72daf1a72d8ee1",
+          "job": "T0103-eval-04",
+          "logSha256": "f0216fda142e0f13d94d9591479ded73a2278db1fb4c9bce3d46a57dd3ce31ca"
+        },
+        "acceptance": {
+          "commit": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
+          "actor": "01a24cfa-1f2d-7330-ae93-8f87d4fbcb7f",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "dbb3d081fd81fe8acf0ce60e9dbd7d851bb17a1536a4ea52b7f9cb948fefe2df",
+          "job": "T0103-accept-04",
+          "logSha256": "00da67fda45b6fd187edcde764c7e5b95b1e08180567b07b5f11b42c52df19c4"
+        }
+      },
+      "mergeCommit": "6761c722ef1c04158e019858684bf62e4569fe90",
+      "regression": "PASS",
+      "regressionDigest": "38e6a8b4b3b291f616680588d729942eab7bc3acd3f8738375081f15f2906ae1",
+      "evidence": "docs/development/m1/T01.03.json"
     },
     "T02.02": {
       "status": "PENDING",
@@ -744,6 +786,18 @@
       "task": "T01.03",
       "status": "VALIDATING",
       "event": "第四候选审查通过，按两份预签版本核十组样本。"
+    },
+    {
+      "time": "2026-12-07T04:14:46.225+08:00",
+      "task": "T01.03",
+      "status": "MERGING",
+      "event": "独立验收已按候选签收，准备合入和回归"
+    },
+    {
+      "time": "2026-12-07T04:21:38.517+08:00",
+      "task": "T01.03",
+      "status": "DONE",
+      "event": "候选独立收件；指定 develop 合入提交已重新实测通过"
     }
   ],
   "preflight": {

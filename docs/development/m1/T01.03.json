@@ -1,0 +1,74 @@
+{
+  "task": "T01.03",
+  "baseCommit": "daa4b39d014cd18224475da069c067c871a066cb",
+  "candidate": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
+  "mergeCommit": "6761c722ef1c04158e019858684bf62e4569fe90",
+  "developer": "01a24ced-4bbd-74e0-b7d0-a1bb8bf93bb0",
+  "tests": [
+    "TC-008",
+    "TC-009",
+    "TC-088"
+  ],
+  "receipts": {
+    "review": {
+      "commit": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
+      "actor": "01a24cf0-efba-79c2-9410-e3ebc564bff9",
+      "role": "independent_review",
+      "result": "PASS",
+      "digest": "ee0db0d85325a9e21d73c15bcf96c767aeaf14ed2e3c0402975109f5863b1120",
+      "job": "T0103-review-04",
+      "logSha256": "f4c5cc5967d12a6257cbcc962638956a7c0485577a39de419c5ec737390e6e5d"
+    },
+    "test": {
+      "commit": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
+      "actor": "01a24cf6-b1ee-7473-ad8b-b6d6d9fe9d6e",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "acba609533366bcdb23c9ce9e97ad7d96ee0a28c71da8b71a3d5b33c8761b9ef",
+      "job": "T0103-test-04",
+      "logSha256": "a7a6a00e3d6d9193f12444ea8e61c9989d9a9df1c15a48bf852f82a411496e64"
+    },
+    "eval": {
+      "commit": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
+      "actor": "01a24cf6-b302-76a1-bc5d-71ff5d8b3714",
+      "role": "independent_eval",
+      "result": "PASS",
+      "digest": "6ee2c2063d560620effed6ed97e44185eedd2f491b45239b8c72daf1a72d8ee1",
+      "job": "T0103-eval-04",
+      "logSha256": "f0216fda142e0f13d94d9591479ded73a2278db1fb4c9bce3d46a57dd3ce31ca"
+    },
+    "acceptance": {
+      "commit": "1944d2fb6b7b882b2be35673af12b5f4bd3a4f3c",
+      "actor": "01a24cfa-1f2d-7330-ae93-8f87d4fbcb7f",
+      "role": "independent_acceptance",
+      "result": "PASS",
+      "digest": "dbb3d081fd81fe8acf0ce60e9dbd7d851bb17a1536a4ea52b7f9cb948fefe2df",
+      "job": "T0103-accept-04",
+      "logSha256": "00da67fda45b6fd187edcde764c7e5b95b1e08180567b07b5f11b42c52df19c4"
+    }
+  },
+  "mergedRegression": {
+    "commit": "6761c722ef1c04158e019858684bf62e4569fe90",
+    "result": "PASS",
+    "actor": "01a24d02-526b-7251-b466-33304346a749",
+    "digest": "38e6a8b4b3b291f616680588d729942eab7bc3acd3f8738375081f15f2906ae1",
+    "cases": 10,
+    "upstream": {
+      "task": "T01.02",
+      "samples": 6,
+      "actor": "01a24d02-5102-7370-bbdd-1abf08aa16c4",
+      "evidence": "6d1ad967e2c7a903771dda8346af8f88010ce225e88db71198761377cbbe43f0"
+    }
+  },
+  "signedExpectations": "46a6442dac64414270702da5aad0af4fcaf858ef69ca838a852e0abd26996ac6",
+  "details": {
+    "originalSamples": 9,
+    "supplementHash": "45bdbb68e5a67f196e7590b75e7ebec673d8e051844753fca682ce399d7e47cc",
+    "observedCase": "TC-009 完全省略字号的交接记录",
+    "priorCandidates": [
+      "dc81dfa641983627f90b7e689a2340dbca8800a0",
+      "758be5bac1c8cd14a7e22089c56a3c968d9b03db",
+      "fca9c885240247ef32cd89988347bd30c63c33fd"
+    ]
+  }
+}
