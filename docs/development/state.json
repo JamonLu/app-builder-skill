@@ -236,15 +236,15 @@
       "evidence": "docs/development/m1/T01.03.json"
     },
     "T02.02": {
-      "status": "IN_PROGRESS",
+      "status": "REVIEWING",
       "attempt": 4,
       "readyAt": "2026-12-07T04:21:41.813+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T02.02",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-02/app-builder",
-      "updatedAt": "2026-12-07T05:25:38.538+08:00",
+      "updatedAt": "2026-12-07T05:29:21.711+08:00",
       "expectedVersion": "2026-12-06T20:25:25+00:00",
-      "candidate": "8ee368c5e710903943c2490f1eb198d0d4fd91c4",
+      "candidate": "0c5e990d148bd9b1f51b7f01ceb3a262a9e37d97",
       "rejectedCandidate": "8ee368c5e710903943c2490f1eb198d0d4fd91c4"
     },
     "T02.03": {
@@ -408,15 +408,15 @@
       "attempt": 0
     },
     "T08.03": {
-      "status": "IN_PROGRESS",
+      "status": "REVIEWING",
       "attempt": 4,
       "readyAt": "2026-12-07T04:21:41.718+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T08.03",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03/app-builder",
-      "updatedAt": "2026-12-07T05:25:09.155+08:00",
+      "updatedAt": "2026-12-07T05:28:31.421+08:00",
       "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
-      "candidate": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
+      "candidate": "b819513dbde5bdcbc0a361e81cffb3b56d580a56",
       "rejectedCandidate": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
       "receipts": {
         "review": {
@@ -1071,6 +1071,18 @@
       "task": "T02.02",
       "status": "IN_PROGRESS",
       "event": "第 3 轮自主整改；保留候选及失败证据"
+    },
+    {
+      "time": "2026-12-07T05:28:31.421+08:00",
+      "task": "T08.03",
+      "status": "REVIEWING",
+      "event": "新候选已封存；上次审查及验收结果保留"
+    },
+    {
+      "time": "2026-12-07T05:29:21.711+08:00",
+      "task": "T02.02",
+      "status": "REVIEWING",
+      "event": "新候选已封存；上次审查及验收结果保留"
     }
   ],
   "preflight": {

@@ -110,6 +110,19 @@
         "samples": 7,
         "sourceReview": "cc1d8a8951236d131f2905b5062a145c016cbfd0ec8cf44f5dfc8bd7c807a5a6",
         "previousObservation": "647008bc36dc8af0b0427abca431bf80070b73ef4f2f155ddad445bc9843e92f"
+      },
+      {
+        "job": "T0202-filter-inputs",
+        "actor": "01a24d41-f2b1-7721-bacb-846f3a9fd7f0",
+        "samples": 5,
+        "signature": "2d6be488a0776507a4f5b2ddb1bec89096f30c4e0fc32b3d7104cec3294914b5",
+        "signedAt": "2026-12-06T21:30:00.273080+00:00",
+        "presignedExpectations": "49da3b341057b4525bb7bca9bed4316388c7a893a69c7c349e2506543d84e6a1",
+        "expectationsUnchanged": true,
+        "observation": "d93440b0f3fbb7a81d886e6213a9ffc4aeb00e0d3ee59f14f504b1994a0a9464",
+        "sourceReview": "577a07995132a16b20aafa490bfc8cbdc9e8cb002eb77f724b690c0266dc6cd6",
+        "source": "五份按前置审查的原条件重建的独立工作簿，已用相同新字节重跑旧候选。",
+        "priorFixtureReceipt": "40a29dbde66feef9ef7d7374158bc0f7946c583f83d1bd385926c18e8d3ad896"
       }
     ],
     "firstCandidateRegressionObservation": "8a5335bc00be337b46698e32b4321732fb6774ac34d74b81ced66568bb757cf4"
