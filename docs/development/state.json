@@ -5,12 +5,12 @@
   "formalM1Authorized": true,
   "tasks": {
     "T00.01": {
-      "status": "VALIDATING",
+      "status": "DONE",
       "attempt": 1,
       "readyAt": "2026-12-07T01:31:46.651+08:00",
       "designEvidence": "docs/development/m1/T00.01-planning.json",
-      "activity": "首次独立验收要求补充 TC-072 时序；已提取实际派单、运行日志及候选出生时间，候选未改，按同 SHA 复验",
-      "updatedAt": "2026-12-07T01:51:21.694+08:00",
+      "activity": "已签收并完成合并回归",
+      "updatedAt": "2026-12-07T02:04:52.374+08:00",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t00-01/app-builder",
       "branch": "task/T00.01",
       "baseCommit": "9e5582443da0924e23c925eeb9073e2e44877260",
@@ -23,20 +23,61 @@
           "commit": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
           "reason": "首次核收缺独立预期锁定早于研发启动的直接证据",
           "sha256": "03bdc0b21643749e8c7bea6aeec50e2bb988fe512348f7f675fa7a406031a6a2"
+        },
+        {
+          "attempt": 2,
+          "result": "PASS",
+          "commit": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
+          "sha256": "345f3a61e1733436ba0c3a494639b3141f0aa36ed77367c4a60bb3254469394e"
         }
-      ]
+      ],
+      "receipts": {
+        "review": {
+          "commit": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
+          "actor": "01a24c78-ab2d-7d00-9a46-b83b95498a3d",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "9009f979c99c46488d23263c662028b15b466d1d00c927ea478dbe18f2073ddb",
+          "job": "T0001-review-01",
+          "logSha256": "f997504abb6de9821baa5f21bf3cc9f51c9b1a6bdd05b9b822a14a3b14125b3a"
+        },
+        "test": {
+          "commit": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
+          "actor": "01a24c7b-d3d9-7571-a940-31bd181c4337",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "d6b009173ad1236faf82da244a6b17a6dfb439c51477df23154349273a2b86a7",
+          "job": "T0001-test-01",
+          "logSha256": "2354da020b52dab7180c498b25feabc465517d2815fa7e6dde3648324f649a05"
+        },
+        "acceptance": {
+          "commit": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
+          "actor": "01a24c84-7866-7d40-a496-d85e073ad519",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "345f3a61e1733436ba0c3a494639b3141f0aa36ed77367c4a60bb3254469394e",
+          "job": "T0001-accept-02",
+          "logSha256": "3d4b9fb7689abf95157e63b5818e0d0082d1658f4d263f473e05b99317a65f80"
+        }
+      },
+      "mergeCommit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
+      "regression": "PASS",
+      "regressionDigest": "7010a64c4babb8db933b1a8057802e19963781945032b70569024a0cdb421f6e",
+      "evidence": "docs/development/m1/T00.01.json"
     },
     "T00.02": {
-      "status": "PENDING",
-      "attempt": 0
+      "status": "READY",
+      "attempt": 0,
+      "updatedAt": "2026-12-07T02:04:53.126+08:00"
     },
     "T00.04": {
       "status": "PENDING",
       "attempt": 0
     },
     "T01.02": {
-      "status": "PENDING",
-      "attempt": 0
+      "status": "READY",
+      "attempt": 0,
+      "updatedAt": "2026-12-07T02:04:53.129+08:00"
     },
     "T01.03": {
       "status": "PENDING",
@@ -247,6 +288,30 @@
       "task": "T00.01",
       "status": "VALIDATING",
       "event": "独立 Review 放行候选；启动隔离黑盒与独立验证"
+    },
+    {
+      "time": "2026-12-07T02:04:49.069+08:00",
+      "task": "T00.01",
+      "status": "MERGING",
+      "event": "独立验收按候选签收，准备合入"
+    },
+    {
+      "time": "2026-12-07T02:04:52.374+08:00",
+      "task": "T00.01",
+      "status": "DONE",
+      "event": "独立验收及合并后重新执行全部签定黑盒断言通过"
+    },
+    {
+      "time": "2026-12-07T02:04:53.127+08:00",
+      "task": "T00.02",
+      "status": "READY",
+      "event": "唯一上游 T00.01 已验收、合入及回归，已核授权和文件归属"
+    },
+    {
+      "time": "2026-12-07T02:04:53.129+08:00",
+      "task": "T01.02",
+      "status": "READY",
+      "event": "唯一上游 T00.01 已验收、合入及回归，已核授权和文件归属"
     }
   ],
   "preflight": {

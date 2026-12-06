@@ -1,0 +1,89 @@
+{
+  "task": "T00.01",
+  "baseCommit": "9e5582443da0924e23c925eeb9073e2e44877260",
+  "candidate": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
+  "mergeCommit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
+  "tests": [
+    "TC-001",
+    "TC-056",
+    "TC-072"
+  ],
+  "developer": "01a24c74-811a-7482-9cd9-b99c0a03c4f4",
+  "receipts": {
+    "review": {
+      "commit": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
+      "actor": "01a24c78-ab2d-7d00-9a46-b83b95498a3d",
+      "role": "independent_review",
+      "result": "PASS",
+      "digest": "9009f979c99c46488d23263c662028b15b466d1d00c927ea478dbe18f2073ddb",
+      "job": "T0001-review-01",
+      "logSha256": "f997504abb6de9821baa5f21bf3cc9f51c9b1a6bdd05b9b822a14a3b14125b3a"
+    },
+    "test": {
+      "commit": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
+      "actor": "01a24c7b-d3d9-7571-a940-31bd181c4337",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "d6b009173ad1236faf82da244a6b17a6dfb439c51477df23154349273a2b86a7",
+      "job": "T0001-test-01",
+      "logSha256": "2354da020b52dab7180c498b25feabc465517d2815fa7e6dde3648324f649a05"
+    },
+    "acceptance": {
+      "commit": "a05e75bc34fda8d97153905a3a15b57e2feb524f",
+      "actor": "01a24c84-7866-7d40-a496-d85e073ad519",
+      "role": "independent_acceptance",
+      "result": "PASS",
+      "digest": "345f3a61e1733436ba0c3a494639b3141f0aa36ed77367c4a60bb3254469394e",
+      "job": "T0001-accept-02",
+      "logSha256": "3d4b9fb7689abf95157e63b5818e0d0082d1658f4d263f473e05b99317a65f80"
+    }
+  },
+  "preImplementation": {
+    "version": "M1-T00.01-v1",
+    "time": "2026-12-07T01:43:23.496+08:00",
+    "authors": [
+      "01a24c69-cced-7440-9278-da3a196c512b",
+      "01a24c6f-96fa-7182-b090-21617a9b3e1e"
+    ],
+    "privateSha256": "71bb75c32f80f8722dc7204b7f367302b40de37dfa58fa528871be4070a0b96f",
+    "suiteSha256": "0a54dee9428922872efa77ce7d612ba0daed38588d9130b518fccc058fa3fb75",
+    "signSha256": "7f16666ef311297c484f8e54a90d28a506e55b784ed60d09727e3893c262e3bd",
+    "recalcSha256": "a4e90630aa0de1d79b900e916c16e8b3318142cb266b204a3bf879955643e41e",
+    "contractSha256": "74fcbe4ade0e43db1e0ce627b70373f52c2313878256118e9b5c83d00fc013f4"
+  },
+  "mergedRegression": {
+    "commit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
+    "result": "PASS",
+    "digest": "7010a64c4babb8db933b1a8057802e19963781945032b70569024a0cdb421f6e",
+    "slots": 30,
+    "signed": "0a54dee9428922872efa77ce7d612ba0daed38588d9130b518fccc058fa3fb75"
+  },
+  "sourceBase": "8a315d6ebebaf21520c875844dc43f6e69a1beb1",
+  "independentTest": {
+    "blackBox": {
+      "passed": 30,
+      "failed": 0
+    },
+    "businessRecalculation": {
+      "passed": 5,
+      "failed": 0
+    }
+  },
+  "priorAcceptance": {
+    "job": "T0001-accept-01",
+    "result": "FAIL",
+    "sha256": "bdd98e0e8ca413908900ac83f8592fbf0ca313fdce032b502bccecf35ba39896"
+  },
+  "timeCorrection": {
+    "sameCandidate": true,
+    "evidenceSha256": "a03cb970df4d8545385f7235eae44b27b19db75843fbff60b6a19932d79f1bcb",
+    "chronology": {
+      "locked": "2026-12-07T01:43:23.496+08:00",
+      "redRejectedAbsentCandidate": "2026-12-07T01:43:23.527+08:00",
+      "onlyDeveloperTicketCreated": "2026-12-07T01:43:23.589418+08:00",
+      "developerSessionLogCreated": "2026-12-07T01:43:24.026817+08:00",
+      "candidateCliCreated": "2026-12-07T01:44:59.593702+08:00",
+      "recordedDeveloperSelftestStart": "2026-12-06T17:46:52.991408+00:00"
+    }
+  }
+}

@@ -239,7 +239,15 @@
         "T00.01",
         "T00.04"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "task": "T00.01",
+          "scope": "M1 签审前置和独立复算；后续评分/仲裁等关联任务仍待执行",
+          "case": "TC-001/072",
+          "commit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
+          "record": "T00.01.json"
+        }
+      ]
     },
     "I-36": {
       "status": "IMPLEMENTATION_PENDING",
@@ -560,7 +568,16 @@
         "T00.01",
         "T08.08"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "task": "T00.01",
+          "scope": "M1 合成五类副本策略及受控处置回执",
+          "case": "TC-056",
+          "commit": "46b0f3682cc4c1a0b91e7b4d8e451235bfe38357",
+          "record": "T00.01.json",
+          "remaining": "M4 通用候选实际派生物抽验"
+        }
+      ]
     },
     "I-34": {
       "status": "IMPLEMENTATION_PENDING",
