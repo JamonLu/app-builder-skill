@@ -30,5 +30,36 @@
       "TC-062",
       "TC-074"
     ]
+  },
+  "T01.03": {
+    "version": "1.0",
+    "signed": true,
+    "preImplementationObservation": "9 条原样，已由独立 Eval 取得优化前基线；按授权反馈待改行为。",
+    "parent": "01a24cba-906e-7710-b648-796af006e831",
+    "signer": "01a24cbb-15ff-74e0-b0a8-b4de6819f2cb",
+    "sha256": "46a6442dac64414270702da5aad0af4fcaf858ef69ca838a852e0abd26996ac6",
+    "receiptSha256": "8ff3b47ce95c519da18a6ae90df576fb67f12e4585cb200c783dfd8c806184fd",
+    "baseCommit": "daa4b39d014cd18224475da069c067c871a066cb",
+    "openCases": [
+      "TC-008",
+      "TC-009",
+      "TC-088"
+    ],
+    "baselineEvidence": "58cbb8b096e79dddbc5ef686a2b2a8d5f3b8bc4c6b2dd6e32ad0308158bbb724"
+  },
+  "T03.01": {
+    "version": "1.0",
+    "signed": true,
+    "preImplementationObservation": "无候选主题时，签定夹具的真实 Chromium 样式和令牌均缺失。",
+    "parent": "01a24cba-906e-75a3-a0af-4f04e54863fd",
+    "signer": "01a24cbb-1230-7cf2-8199-bfa832401bac",
+    "sha256": "6ff389aeebbb60070b2d0a0456c67f7d2128a34237245f04f7284050fdad6910",
+    "receiptSha256": "3b6341b66e3c08b2d08733b7625f779a9a7d0c551208e6d0538145339f33bdda",
+    "baseCommit": "daa4b39d014cd18224475da069c067c871a066cb",
+    "openCases": [
+      "TC-016"
+    ],
+    "baselineEvidence": "98c0a9d5c8df1d1378f40873183faf8a4e5b6cea4920865f7c232f739f07e5b2",
+    "fixture": "de6b931b5e1088a1cd80122895795ce3c3174967ce0128ec5e448a3041e1a0af"
   }
 }
