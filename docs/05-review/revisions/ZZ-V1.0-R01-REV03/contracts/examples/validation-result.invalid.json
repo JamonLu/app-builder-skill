@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.1",
+  "runId": "example-01",
+  "htmlSha256": "41bae1fe60e73a8559253620fc0c323f2f805400e28ec26fa29059420ce1a668",
+  "outcome": "passed",
+  "repairCount": 0,
+  "checks": [
+    {
+      "id": "binding-original",
+      "required": true,
+      "mode": "local",
+      "status": "pass",
+      "hardFailure": false,
+      "evidenceRef": "paper/check/binding-original"
+    },
+    {
+      "id": "offline",
+      "required": true,
+      "mode": "unverified",
+      "status": "not-run",
+      "hardFailure": false,
+      "evidenceRef": null
+    },
+    {
+      "id": "static-quality",
+      "required": true,
+      "mode": "local",
+      "status": "pass",
+      "hardFailure": false,
+      "evidenceRef": "paper/check/static-quality"
+    },
+    {
+      "id": "browser",
+      "required": true,
+      "mode": "local",
+      "status": "pass",
+      "hardFailure": false,
+      "evidenceRef": "paper/check/browser"
+    },
+    {
+      "id": "data-accuracy",
+      "required": true,
+      "mode": "local",
+      "status": "pass",
+      "hardFailure": false,
+      "evidenceRef": "paper/check/data-accuracy"
+    },
+    {
+      "id": "safe-embedding",
+      "required": true,
+      "mode": "local",
+      "status": "pass",
+      "hardFailure": false,
+      "evidenceRef": "paper/check/safe-embedding"
+    }
+  ],
+  "attempts": [
+    {
+      "round": 0,
+      "status": "unverified",
+      "inputSha256": "41bae1fe60e73a8559253620fc0c323f2f805400e28ec26fa29059420ce1a668",
+      "outputSha256": "41bae1fe60e73a8559253620fc0c323f2f805400e28ec26fa29059420ce1a668",
+      "changeRef": null,
+      "evidenceRef": null,
+      "recheckRefs": []
+    }
+  ],
+  "planSha256": "ca827bb192c981f6bd94394d8f993bf6f5e922bb55051c5cfd655c30112f78c6"
+}

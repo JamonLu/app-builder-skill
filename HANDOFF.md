@@ -1,0 +1,82 @@
+# 智造 Skill V1.0 · 总协调接续
+
+**ZZ-V1.0-R01-REV03 已由项目负责人冻结为 V1.0 正式设计基线。设计评审已结束，项目进入研发准备阶段。** 当前等待负责人确认研发工程建设方案。[冻结登记与权威入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [实施验收承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [正式状态台账](docs/05-review/round-01/state.json)
+
+## 目标与送审输入
+
+V1.0 接收人工、查数 Skill 或其他查询 Agent 提供的静态数据、接口文档或样本，按已确认的网络、认证和接口授权前提交付单份 HTML。研发态维护方案、评审、测试、评估和发布资产。运行态资源归 `skills/app-builder/`；本阶段尚无运行态代码。[工程说明](README.md)
+
+基线 `ZZ-V1.0-R01` 包含 DOC-01 需求、DOC-02 技术、DOC-03 实施、DOC-04 测试与评估，均为负责人确认的 V1.0 首轮送审快照。原始基线清单 SHA-256 为 `3373762550479553a2a490bfb092b0d5af37c22bf9680fb9b3557cd96eb05e12`，四份方案的完整 SHA-256、路径和字节数见[基线清单](docs/05-review/baseline-manifest.json)。七份 ZIP 是同轮派生输入，原件与[固定摘要](docs/05-review/packages/round-01/checksums.json)一起保存。
+
+## 已确认的决定
+
+- 模型统一为 `gpt-6.2-astra`。总协调、干净父线程、综合评审用 xhigh，R01–R07 专项用 high。角色按需求、技术架构、工程架构、实施、测试与 Eval、安全与可靠性、一致性与追溯分工。[项目配置](.codex/config.toml) · [角色配置](.codex/agents)
+- 首轮采用 macOS 受限 CLI。每角色有干净父线程，按角色名以空父历史派生一个专项子 Agent。共同准入后各自独立；总协调回收七份验收回执后 JOIN。负责人无需创建专项聊天。[执行手册](docs/05-review/execution-guide.md)
+- 每次尝试使用独占的 `.workspace/review/round-01/Rxx/attempt-NN/{in,out}`。沙箱实际限制读写。收件及人工验收证据归档在 `docs/05-review/round-01/`。Linux namespace 兼容问题独立跟踪，本轮使用 macOS。
+- 使用长期工程根名 app-builder，旧目录保留历史快照。本地 Git 独立建仓的决定待负责人确认。当前没有初始化 Git。
+
+## 已完成与证据
+
+[初始化报告](docs/05-review/initialization-report.md)与[首轮真实 Preflight 报告](docs/05-review/coordinator-only/preflight-20261206/report.md)保留当时的结论和配置。当前机制以[正式工程调整与评审准入报告](docs/05-review/coordinator-only/migration-20261206/admission.md)为准，含迁移清单、哈希、真实调用、离线回归及待审工程差异。协调专用材料仅留在协调侧。
+
+## 第一轮结果
+
+R01–R07 均在 attempt-01 提交并通过专项验收。JOIN 复算七项 acceptedDigest 及 15 件归档。综合结论为**有条件通过**。58 条专项发现归并为 39 项（P1 35 项、P2 4 项），其首轮原始状态与证据已归档。综合矩阵覆盖 63 FR、11 NFR、12 AC。
+
+- [综合评审报告](docs/05-review/round-01/summary.md)与[统一问题台账](docs/05-review/round-01/issue-register.md)保留根因、等级差异及全部原始编号。
+- [综合追溯矩阵](docs/05-review/round-01/traceability.md)和[JOIN 来源索引](docs/05-review/round-01/join-index.json)可反查原始交付与校验摘要。
+- [待决策事项](docs/05-review/round-01/decision-requests.md)和[建议整改清单](docs/05-review/round-01/remediation-tasks.md)各有八组。这两份文件保留首轮提出建议时的原文。当前决定及执行状态见下方修订版。
+
+## 第一轮修订与第二轮送审快照
+
+在本协调聊天中，负责人已就 D-01 至 D-08 作出五项 MODIFY 和三项 ACCEPT，授权方案文档整改。修订标识为 **ZZ-V1.0-R01-REV01**。四份方案、八组 ADR、39 项处置、86 项追溯、36 张任务卡、76 条设计用例、契约与正反例已随快照归档。[修订总入口](docs/05-review/revisions/ZZ-V1.0-R01-REV01/README.md) · [待实施验证与分期](docs/05-review/revisions/ZZ-V1.0-R01-REV01/verification-backlog.md)
+
+[第二轮候审输入包](docs/05-review/packages/round-02/ZZ-V1.0-R01-REV01-input.zip)包含修订资料与来源四 DOC。其 SHA-256 为 `be08ae643ebeff5ce13c75c1fb2761691ae57bd89d1e502c2efcba590cb35c45`。[复审建议范围](docs/05-review/revisions/ZZ-V1.0-R01-REV01/review-input.md) · [修订清单](docs/05-review/revisions/ZZ-V1.0-R01-REV01/manifest.json)
+
+负责人确认送审的快照及第一轮原始基线、报告、登记、执行证据均保留。上方修订件记载送审时状态；当前逐项结果见下表所引文件。
+
+## 第二轮独立复审的历史结果
+
+七个独立受限专项均在 attempt-01 完成，七项验收和 15 件原始交付通过 JOIN，217 份受保护材料复核一致。原 39 项中，20 项 REOPEN、17 项 IMPLEMENTATION_PENDING、1 项 DESIGN_RESOLVED（I-16）、1 项 DEFERRED_APPROVED（I-30）。新增 2 项 P1。已有 31 项实施待验记录中的 14 项须先补齐设计条件。
+
+| 负责人接续入口 | 内容 |
+|---|---|
+| [完整归档](docs/05-review/round-02/README.md) · [JOIN](docs/05-review/round-02/join-index.json) | 七份专项报告和问题清单、输入摘要、执行回执与专项验收 |
+| [综合报告](docs/05-review/round-02/summary.md) · [准入建议](docs/05-review/round-02/admission.md) | 八组决策对照、分歧裁定、冻结前须补正的设计条件 |
+| [39 项结果](docs/05-review/round-02/original-issue-results.md) · [新增问题](docs/05-review/round-02/new-issues.md) | 两项新增的问题及四条专项提报的去重归属 |
+| [追溯矩阵](docs/05-review/round-02/traceability.md) · [待实施验证](docs/05-review/round-02/implementation-pending.md) | 86/36/76 逐行复核与实施取证责任 |
+
+第二轮独立复审完成时的决定与证据以 reviewRound02 和上述归档为准。本次后续授权与新快照见下节。
+
+## REV02 定向整改与送审
+
+负责人在[定向整改授权原文](docs/05-review/revisions/ZZ-V1.0-R01-REV02/owner-authorization.md)中确认通用 Skill 独立发布、Codex 首验、上游与平台各自集成，以及按用户需求和 App Plan 核验交互。通用 M4 的签发条件已从目标平台上线条件中分出。
+
+- [REV02 总入口](docs/05-review/revisions/ZZ-V1.0-R01-REV02/README.md) · [22 项处置](docs/05-review/revisions/ZZ-V1.0-R01-REV02/dispositions.md) · [需求、任务与用例变更](docs/05-review/revisions/ZZ-V1.0-R01-REV02/changes.md)。86 项需求与验收条件、39 张任务卡、90 条权威设计用例。
+- [实施取证清单](docs/05-review/revisions/ZZ-V1.0-R01-REV02/verification-backlog.md) · [定向复审建议范围](docs/05-review/revisions/ZZ-V1.0-R01-REV02/review-input.md)。原有 17 项实施待验继续保留；I-16 与 I-30 按既有决定接续。
+- [定向复审输入 ZIP](docs/05-review/packages/targeted-review/ZZ-V1.0-R01-REV02-targeted-input.zip)含 67 个成员。SHA-256 为 `438be5872cece7f60484bb3fc5f15fabe1fd93481326601e032c24072fca86eb`。[快照清单](docs/05-review/revisions/ZZ-V1.0-R01-REV02/manifest.json)的 SHA-256 为 `a305e48728fac510d177280da7a13ae62c80f227b09addf5ad494c85a2e546c8`。
+
+## REV02 最终定向复审结果
+
+最终定向复审的七个专项均在 macOS 受限环境的独立父子线程完成。67 个包成员、七项收件、15 件正式交付及两份盲算均已核验，331 份受保护材料与授权启动时摘要一致。[复审归档](docs/05-review/final-review/README.md) · [JOIN 索引](docs/05-review/final-review/join-index.json)
+
+22 项中 3 项 DESIGN_RESOLVED、18 项 IMPLEMENTATION_PENDING、1 项 REOPEN（I-02）。原 17 项继续实施取证，I-16 与 I-30 沿用原决定。没有新增问题，非阻断建议 1 项。[逐项结果](docs/05-review/final-review/issue-results.md) · [实施清单](docs/05-review/final-review/implementation-pending.md) · [一致性复核](docs/05-review/final-review/consistency.md)
+
+I-02 的五组旧行为涉及生成字段绑定、复杂或缺元数据成品、选用上游到成品的同次关联、公共转换及大档表格完整性。冻结与 M1 正式准入建议暂缓至受影响验收对象和独立预期定向确认。当时停在负责人最终确认节点。[本轮台账](docs/05-review/final-review/state.json) · [正式台账](docs/05-review/round-01/state.json)
+
+
+## REV03 局部补正及单项复核
+
+负责人接受 I-02 的五组意见，同时授权局部补正后直接开展 R05、R07 单项复核。REV03 收录八个旧行为来源行的补正、五个既有 TC 的验收变体、四张任务卡和十四个直接关联追溯行。[送审快照](docs/05-review/revisions/ZZ-V1.0-R01-REV03/README.md) · [独立预期](docs/05-review/revisions/ZZ-V1.0-R01-REV03/i02-expectations.md)
+
+两份专项报告、两份结构化裁定及一份追溯附表已完成 JOIN。I-02 状态更新为 DESIGN_RESOLVED，原 35 项实施待验继续留账。通用发布与所选上游独立集成按既有边界执行。[专项归档](docs/05-review/i02-review/README.md) · [逐组结论](docs/05-review/i02-review/issue-result.md) · [实施待验](docs/05-review/i02-review/implementation-pending.md)
+
+复核完成时给出建议 A，随后由负责人单独决定冻结及授权范围。[最终准入](docs/05-review/i02-review/admission.md) · [本轮台账](docs/05-review/i02-review/state.json)
+
+## 当前交付与停止位置
+
+负责人于 2026-12-07T00:13:16.991+08:00 接受结论 A，批准冻结 REV03 并进入研发准备。已核对原 ZIP 的 27 个成员，包 SHA-256 为 `a584ecbee54a3379a4ff9ede05437561b94b17fd2d08027a4bd9c755a80c0dea`。[负责人授权](docs/05-review/decisions/2026-12-07/freeze-authorization.md) · [正式基线登记](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md)
+
+接手人从[权威资产入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md)读取需求、任务、用例、契约和 ADR。后续按任务输入与退出条件实施，由实际测试、业务数据校核及 Eval 证据驱动迭代。原 35 项均以 IMPLEMENTATION_PENDING 承接，I-02 五组实证挂在原任务和节点。[研发验收承接记录](docs/05-review/decisions/2026-12-07/implementation-handover.md)
+
+**下一决定为确认研发工程建设方案。** 保留现有文档、审查档案和工具；本次工作止于冻结登记和研发准备交接。项目本地 Git 建仓、M1 功能研发、研发 Agent 调度须依后续负责人授权。

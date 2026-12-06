@@ -1,0 +1,32 @@
+{
+  "baselineId": "ZZ-V1.0-R01",
+  "created": "2026-12-06",
+  "status": "review-input-snapshot-not-approved",
+  "provenance": "根据本会话四份完整方案正文整理的 Markdown 版本；非逐字导出，保留主要章节、编号、核心设计和参数。需用户核对后用于正式独立评审。",
+  "documents": [
+    {
+      "id": "DOC-01",
+      "path": "docs/01-requirements/DOC-01-requirements-v1.0.md",
+      "sha256": "d85a224a4857e66638088dd6dc54006a7f957da6afb794a3e9abbf4614b0feed",
+      "bytes": 10502
+    },
+    {
+      "id": "DOC-02",
+      "path": "docs/02-technical-design/DOC-02-technical-design-v1.0.md",
+      "sha256": "1c7585d314e136547f7a425d460fca0680e0acde6c9f1df77e7d430d701524f4",
+      "bytes": 15791
+    },
+    {
+      "id": "DOC-03",
+      "path": "docs/03-implementation/DOC-03-implementation-v1.0.md",
+      "sha256": "549a3e3345177441af67a0b2cd9c3cc621a06a46682a8fa87a8510fffc882a72",
+      "bytes": 17201
+    },
+    {
+      "id": "DOC-04",
+      "path": "docs/04-testing-evaluation/DOC-04-testing-evaluation-v1.0.md",
+      "sha256": "79013d60dffee2bab52d6c7515dbf6fbbb557b5c20cc2f31217bbc9374a89d98",
+      "bytes": 16318
+    }
+  ]
+}

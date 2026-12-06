@@ -1,0 +1,165 @@
+{
+  "snapshotId": "ZZ-V1.0-R01-REV03",
+  "parentSnapshot": "ZZ-V1.0-R01-REV02",
+  "parentManifestSha256": "a305e48728fac510d177280da7a13ae62c80f227b09addf5ad494c85a2e546c8",
+  "authorityRef": "docs/05-review/i02-review/authorization.md",
+  "statusAtCreation": "submitted-for-authorized-R05-R07-review",
+  "files": [
+    {
+      "path": "ADR.md",
+      "bytes": 6709,
+      "sha256": "f9e522290262d78ccdf8a760c86888469c20a465b3ba20cb6057a35677f56764",
+      "identicalToParent": true
+    },
+    {
+      "path": "DOC-01.md",
+      "bytes": 13608,
+      "sha256": "29115ac09012b1508931f3f8a00d2ed8c5a1bde23c2054b156cbab4638cc0a19",
+      "identicalToParent": true
+    },
+    {
+      "path": "DOC-02.md",
+      "bytes": 20421,
+      "sha256": "5fb238b1937b9bb9a19ec0f5a2aa6d0e39b582835a6cbe23862046faf51ae117",
+      "identicalToParent": true
+    },
+    {
+      "path": "DOC-03.md",
+      "bytes": 7577,
+      "sha256": "bfcbb62aa0fa5e2f2fe0a1fb5e9a8c03201bd5d9a919b2697abd27339ac20c4a",
+      "identicalToParent": true
+    },
+    {
+      "path": "DOC-04.md",
+      "bytes": 19873,
+      "sha256": "c522ff5a0273a853a1c1bb1755d9e725f31af0a7cc12caa9de395ccfbc0a9f9b",
+      "identicalToParent": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 1215,
+      "sha256": "1dafaea18a9a2eb4a70e4c924202bd46a852886beba29ef81d425f3785fb577d",
+      "identicalToParent": false
+    },
+    {
+      "path": "case-register.md",
+      "bytes": 27946,
+      "sha256": "ad16fe822b06c9f115a865e67d161cf0d4388cde252035e470b4096b4841df99",
+      "identicalToParent": false
+    },
+    {
+      "path": "changes.md",
+      "bytes": 1317,
+      "sha256": "44a22ed4cba20723a396747df3375c4cdfd60312973a3e249fef41ba117b999b",
+      "identicalToParent": false
+    },
+    {
+      "path": "contracts/README.md",
+      "bytes": 4782,
+      "sha256": "9d6cffd1eb79d0114d8fee404dfbc9569785d38e3a43b888c645f954f0ca6059",
+      "identicalToParent": true
+    },
+    {
+      "path": "contracts/app-plan.schema.json",
+      "bytes": 3643,
+      "sha256": "577fce9bef7d073358aa4a110dacaeb1c5f76fe3812832bc3dfd35f41f4a178d",
+      "identicalToParent": true
+    },
+    {
+      "path": "contracts/examples/app-plan.invalid.json",
+      "bytes": 1197,
+      "sha256": "d623f2eaf7c149b735f5d9d253ce8dca1f6cde49299b80d66e1f39a5b04d579b",
+      "identicalToParent": true
+    },
+    {
+      "path": "contracts/examples/app-plan.json",
+      "bytes": 1193,
+      "sha256": "ca827bb192c981f6bd94394d8f993bf6f5e922bb55051c5cfd655c30112f78c6",
+      "identicalToParent": true
+    },
+    {
+      "path": "contracts/examples/scenarios.json",
+      "bytes": 98646,
+      "sha256": "f800c062c8eba45ec03015e34755d6cd05cdae742c555ce5cc6c0a27233798bb",
+      "identicalToParent": true
+    },
+    {
+      "path": "contracts/examples/semantic-model.invalid.json",
+      "bytes": 674,
+      "sha256": "8b3e05bf35961e501bb846a6bbc82af6dd94d544c954fed7f4017fc7dc088079",
+      "identicalToParent": true
+    },
+    {
+      "path": "contracts/examples/semantic-model.json",
+      "bytes": 703,
+      "sha256": "d9f1a48b886924be54e9ac929f6e4d818f62cd0b62064af25797f6769756eb1a",
+      "identicalToParent": true
+    },
+    {
+      "path": "contracts/examples/validation-result.invalid.json",
+      "bytes": 1736,
+      "sha256": "88556bcad3bf593e038afd0dca7b119eaff82c47717ea4de6802673df7e1ba46",
+      "identicalToParent": true
+    },
+    {
+      "path": "contracts/examples/validation-result.json",
+      "bytes": 1740,
+      "sha256": "4a3fa226038ae9cc0b43b529bede1d183b11f6056cb7143602ab45c6af0d1d82",
+      "identicalToParent": true
+    },
+    {
+      "path": "contracts/semantic-model.schema.json",
+      "bytes": 5758,
+      "sha256": "6f0aae35b2a5c539667bc50f5303f243b8963ff6f817ec1d073dade3ee64d41b",
+      "identicalToParent": true
+    },
+    {
+      "path": "contracts/validation-result.schema.json",
+      "bytes": 9143,
+      "sha256": "3310a34a62a746c5737d51990b03968ead16bff7a3257ac154c2933354d71f06",
+      "identicalToParent": true
+    },
+    {
+      "path": "eval-examples.md",
+      "bytes": 2662,
+      "sha256": "c66b48832f78f0653132fcbe3ca9d1c1f80a6648b80bd38501c156451c2e2253",
+      "identicalToParent": true
+    },
+    {
+      "path": "i02-expectations.md",
+      "bytes": 6024,
+      "sha256": "a0fcc0723fab8e107c31bf984fbbbc9964b8731908fd64136088218f0453046e",
+      "identicalToParent": false
+    },
+    {
+      "path": "legacy-cases.md",
+      "bytes": 30770,
+      "sha256": "1150c1de307e00a2e1a783c19c268ac2ed6d25c35fbf1289de95b90b68d8fed9",
+      "identicalToParent": false
+    },
+    {
+      "path": "owner-authorization.md",
+      "bytes": 17772,
+      "sha256": "5471690dc7ba5f9cb488e97ed651623a80335e3745fffa4d795737101588f536",
+      "identicalToParent": true
+    },
+    {
+      "path": "tasks.md",
+      "bytes": 10797,
+      "sha256": "a4d71360cdac1485044e4df270708ff7c00abb4865d9b0cab779547764e3054b",
+      "identicalToParent": false
+    },
+    {
+      "path": "traceability.md",
+      "bytes": 29377,
+      "sha256": "53b26da69f6267ca409f052f78b97996d3380abca5684fcf23d47d8f73d80392",
+      "identicalToParent": false
+    },
+    {
+      "path": "verification-backlog.md",
+      "bytes": 10059,
+      "sha256": "e7b0b1385e469fc749dc84203b1a3bd31e38cb4dcf76bb436854a1a01d5e0f65",
+      "identicalToParent": false
+    }
+  ]
+}

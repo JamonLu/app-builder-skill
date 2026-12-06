@@ -1,0 +1,47 @@
+{
+  "time": "2026-12-07T00:00:55+08:00",
+  "status": "JOIN_PASS",
+  "snapshot": "ZZ-V1.0-R01-REV03",
+  "input": {
+    "snapshot": "ZZ-V1.0-R01-REV03",
+    "package": "docs/05-review/packages/i02-review/ZZ-V1.0-R01-REV03-input.zip",
+    "sha256": "a584ecbee54a3379a4ff9ede05437561b94b17fd2d08027a4bd9c755a80c0dea",
+    "members": 27,
+    "manifestSha256": "3f6898912a1e90d1be1266b2af64d2c92778aadb14e4409bb45c97b30685500c"
+  },
+  "roles": {
+    "R05": {
+      "parent": "01a24c10-cbd5-7bc0-b475-55a8aa5482c8",
+      "child": "01a24c11-a2bd-79e0-96c9-777613389f08",
+      "attempt": 1,
+      "specialist": "r05_evaluation",
+      "sourceManifest": "docs/05-review/i02-review/receipts/R05/attempt-01/scope-manifest.json",
+      "receipt": "docs/05-review/i02-review/receipts/R05/attempt-01/receipt.json",
+      "access": "docs/05-review/i02-review/receipts/R05/attempt-01/access.json",
+      "accepted": "docs/05-review/i02-review/receipts/R05/attempt-01/acceptance.md",
+      "files": {
+        "docs/05-review/i02-review/submissions/R05/attempt-01/R05-issues.json": "bb63961b3c49e3342d3d8c54b70e0df32eeefd9d5137fe5e779fb442260e7bbf",
+        "docs/05-review/i02-review/submissions/R05/attempt-01/R05-report.md": "24b029d206db0241ba7dc77ebb161de202754a02bec00de5df8c8ac044ece7a3"
+      },
+      "digest": "b4d6d5d71d25b69522d8e9739812c0a54c252d2efb7e5e1573b11b5bb2315c52"
+    },
+    "R07": {
+      "parent": "01a24c10-cbd5-79f0-a609-c4ee3c47cdb7",
+      "child": "01a24c11-595b-7750-9691-da54dca16242",
+      "attempt": 1,
+      "specialist": "r07_consistency",
+      "sourceManifest": "docs/05-review/i02-review/receipts/R07/attempt-01/scope-manifest.json",
+      "receipt": "docs/05-review/i02-review/receipts/R07/attempt-01/receipt.json",
+      "access": "docs/05-review/i02-review/receipts/R07/attempt-01/access.json",
+      "accepted": "docs/05-review/i02-review/receipts/R07/attempt-01/acceptance.md",
+      "files": {
+        "docs/05-review/i02-review/submissions/R07/attempt-01/R07-issues.json": "65fa82ed30d160b49da9e646693f12055f45905d38ff1d9adf9f561cae45d107",
+        "docs/05-review/i02-review/submissions/R07/attempt-01/R07-report.md": "06029a44c01203cdd7e5b257ae91e313a3ab4c9a1e0de0149bae1b306ed872e7",
+        "docs/05-review/i02-review/submissions/R07/attempt-01/R07-traceability.md": "c3f58dd1b0cefe65d25cadceec376a336d4cf506383c2a3952b2d392a81cf33a"
+      },
+      "digest": "d2a2d3090c2148ddb261981d51db00fcb927c0ca4d3431ce61da73e25f7a545e"
+    }
+  },
+  "specialistDocuments": 5,
+  "protectedFiles": 405
+}
