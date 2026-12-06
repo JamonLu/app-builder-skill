@@ -236,13 +236,13 @@
       "evidence": "docs/development/m1/T01.03.json"
     },
     "T02.02": {
-      "status": "REWORK",
-      "attempt": 1,
+      "status": "IN_PROGRESS",
+      "attempt": 2,
       "readyAt": "2026-12-07T04:21:41.813+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T02.02",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-02/app-builder",
-      "updatedAt": "2026-12-07T04:50:19.334+08:00",
+      "updatedAt": "2026-12-07T04:56:37.860+08:00",
       "expectedVersion": "2026-12-06T20:25:25+00:00",
       "candidate": "80961b2227ba812157b8ed2242ba9b4dacb027c7",
       "rejectedCandidate": "80961b2227ba812157b8ed2242ba9b4dacb027c7"
@@ -408,13 +408,13 @@
       "attempt": 0
     },
     "T08.03": {
-      "status": "REWORK",
-      "attempt": 2,
+      "status": "IN_PROGRESS",
+      "attempt": 3,
       "readyAt": "2026-12-07T04:21:41.718+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T08.03",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03/app-builder",
-      "updatedAt": "2026-12-07T04:49:35.114+08:00",
+      "updatedAt": "2026-12-07T04:51:53.996+08:00",
       "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
       "candidate": "a84d86b89be23c61f27971e4adb23ad7b4128314",
       "rejectedCandidate": "a84d86b89be23c61f27971e4adb23ad7b4128314"
@@ -922,6 +922,30 @@
       "task": "T02.02",
       "status": "REWORK",
       "event": "独立 Review 复现 4 项 P1 与 6 项 P2。首版 Excel 的显式表末空行、中文文本解码和歧义原值等需修订。"
+    },
+    {
+      "time": "2026-12-07T04:51:53.995+08:00",
+      "task": "T08.03",
+      "status": "READY",
+      "event": "前置、签署、授权可写范围复核完成"
+    },
+    {
+      "time": "2026-12-07T04:51:53.996+08:00",
+      "task": "T08.03",
+      "status": "IN_PROGRESS",
+      "event": "第 2 轮自主整改；保留候选及失败证据"
+    },
+    {
+      "time": "2026-12-07T04:56:37.859+08:00",
+      "task": "T02.02",
+      "status": "READY",
+      "event": "前置、签署、授权可写范围复核完成"
+    },
+    {
+      "time": "2026-12-07T04:56:37.860+08:00",
+      "task": "T02.02",
+      "status": "IN_PROGRESS",
+      "event": "第 1 轮自主整改；保留候选及失败证据"
     }
   ],
   "preflight": {
