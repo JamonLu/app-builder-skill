@@ -43,6 +43,20 @@
       }
     },
     {
+      "id": "guide.intake",
+      "path": "references/intake/receipt.md",
+      "type": "guide",
+      "dependencies": [],
+      "version": "1.0",
+      "sha256": "0a86b97633003167ba83a7abd9bb8dce19fc090d9af9ac89a0275de272bc28cb",
+      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
+      "usage": {
+        "reference": true,
+        "inline": false,
+        "redistributable": true
+      }
+    },
+    {
       "id": "contract.semantic-model",
       "path": "references/contracts/semantic-model.schema.json",
       "type": "json-schema",
