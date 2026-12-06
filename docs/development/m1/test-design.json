@@ -89,7 +89,11 @@
       "TC-010"
     ],
     "samples": 6,
-    "sampleAccess": "原件及独立预期存于受控目录，仅给被测方单次输入。"
+    "sampleAccess": "原件及独立预期存于受控目录，仅给被测方单次输入。",
+    "registeredEntry": "scripts/inspect-data.py",
+    "driverEvidence": "c5c351b7ac3e8fb5b4924b9856cc578c9d8e155b06a8949ac0592608db55158c",
+    "baselineEvidence": "53444c42a4eadf8113b8031a8537f31724a3f6332e9b745c05de31885fa41627",
+    "preImplementationObservation": "已在缺少本卡实现的前置版本运行六份独立输入，六次均记录失败。"
   },
   "T08.03": {
     "version": "1.0",
@@ -104,6 +108,8 @@
       "TC-077"
     ],
     "samples": 8,
-    "sampleAccess": "原件及独立预期存于受控目录，仅给被测方单次输入。"
+    "sampleAccess": "原件及独立预期存于受控目录，仅给被测方单次输入。",
+    "baselineEvidence": "6390adcf60307f42e258d4cd25abd0ba40a351e4362a5f567c277c0e605af56e",
+    "preImplementationObservation": "正式 Skill 正常入口实测八份原样，七份通过，一份失败，零缺测；收到的独立整改反馈指向静态携出许可与用户同意的留证。"
   }
 }

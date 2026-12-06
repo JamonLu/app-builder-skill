@@ -236,13 +236,14 @@
       "evidence": "docs/development/m1/T01.03.json"
     },
     "T02.02": {
-      "status": "BLOCKED",
-      "attempt": 0,
+      "status": "IN_PROGRESS",
+      "attempt": 1,
       "readyAt": "2026-12-07T04:21:41.813+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T02.02",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-02/app-builder",
-      "updatedAt": "2026-12-07T04:28:20.364+08:00"
+      "updatedAt": "2026-12-07T04:34:56.394+08:00",
+      "expectedVersion": "2026-12-06T20:25:25+00:00"
     },
     "T02.03": {
       "status": "PENDING",
@@ -405,13 +406,14 @@
       "attempt": 0
     },
     "T08.03": {
-      "status": "READY",
-      "attempt": 0,
+      "status": "IN_PROGRESS",
+      "attempt": 1,
       "readyAt": "2026-12-07T04:21:41.718+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T08.03",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03/app-builder",
-      "updatedAt": "2026-12-07T04:28:50.102+08:00"
+      "updatedAt": "2026-12-07T04:32:42.875+08:00",
+      "expectedVersion": "2026-12-06T20:23:48.157217+00:00"
     },
     "T01.04": {
       "status": "PENDING",
@@ -844,6 +846,30 @@
       "task": "T08.03",
       "status": "READY",
       "event": "重新核对两项前置、签署及实际受测权限；复用既有任务 Worktree。"
+    },
+    {
+      "time": "2026-12-07T04:32:42.875+08:00",
+      "task": "T08.03",
+      "status": "IN_PROGRESS",
+      "event": "依原测试签署与正式 Skill 的实际优化前基线派发研发"
+    },
+    {
+      "time": "2026-12-07T04:34:54.836+08:00",
+      "task": "T02.02",
+      "status": "PENDING",
+      "event": "独立测试已将驱动的唯一调用文件名对齐冻结脚本；六份原样、独立预期与入口以外的驱动均相同。"
+    },
+    {
+      "time": "2026-12-07T04:34:54.838+08:00",
+      "task": "T02.02",
+      "status": "READY",
+      "event": "核对已验收的 T01.03、T00.02 与更正后测具"
+    },
+    {
+      "time": "2026-12-07T04:34:56.394+08:00",
+      "task": "T02.02",
+      "status": "IN_PROGRESS",
+      "event": "独立测试预期已签；按卡派发研发工作区"
     }
   ],
   "preflight": {

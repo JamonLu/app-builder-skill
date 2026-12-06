@@ -208,5 +208,15 @@
       "reason": "旧提议要求尚未实现且未被方案指定的独立 CLI。按预签的正常资料准备入口对八个原始请求使用原生 Skill，继续保留原断言和原驱动回执。",
       "affectedCandidate": null
     }
+  },
+  "T02.02": {
+    "preImplementationHarness": {
+      "issue": "先期提出的 CLI 名称与冻结的 inspect-data.py 不同。独立测试在正式开发前只修正了调用名称。",
+      "previousDriver": "1370e457dddd10367c4e257ffb739718b31fb40afac0e2fac30a23c2a5914d41",
+      "effectiveDriver": "c5c351b7ac3e8fb5b4924b9856cc578c9d8e155b06a8949ac0592608db55158c",
+      "signedInputsUnchanged": true,
+      "receipt": "6c5659c3f4897b31c174ac179820cd4e03d07288a3145798073e13524084550b",
+      "red": "53444c42a4eadf8113b8031a8537f31724a3f6332e9b745c05de31885fa41627"
+    }
   }
 }
