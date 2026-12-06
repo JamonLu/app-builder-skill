@@ -1,0 +1,42 @@
+{
+  "version": "M1-T00.02-v1",
+  "mode": "Mock",
+  "fixtures": {
+    "https://fixture.invalid/v1/tiles": {
+      "items": [
+        "public-tile"
+      ]
+    }
+  },
+  "scenarios": {
+    "by-query": [
+      {
+        "method": "GET",
+        "address": "https://fixture.invalid/v1/tiles",
+        "query": {
+          "tile": [
+            "blue"
+          ]
+        },
+        "headers": {},
+        "body": null
+      }
+    ],
+    "by-json": [
+      {
+        "method": "POST",
+        "address": "https://fixture.invalid/v1/tiles",
+        "query": {},
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "tile": "blue"
+          }
+        }
+      }
+    ]
+  }
+}
