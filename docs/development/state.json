@@ -182,8 +182,12 @@
       "evidence": "docs/development/m1/T01.02.json"
     },
     "T01.03": {
-      "status": "PENDING",
-      "attempt": 0
+      "status": "READY",
+      "attempt": 0,
+      "readyAt": "2026-12-07T03:00:24.211+08:00",
+      "baseCommit": "daa4b39d014cd18224475da069c067c871a066cb",
+      "branch": "task/T01.03",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t01-03/app-builder"
     },
     "T02.02": {
       "status": "PENDING",
@@ -202,8 +206,12 @@
       "attempt": 0
     },
     "T03.01": {
-      "status": "PENDING",
-      "attempt": 0
+      "status": "READY",
+      "attempt": 0,
+      "readyAt": "2026-12-07T03:00:24.289+08:00",
+      "baseCommit": "daa4b39d014cd18224475da069c067c871a066cb",
+      "branch": "task/T03.01",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t03-01/app-builder"
     },
     "T03.07": {
       "status": "PENDING",
@@ -552,6 +560,18 @@
       "task": "T01.02",
       "status": "DONE",
       "event": "候选独立收件；指定 develop 合入提交已重新实测通过"
+    },
+    {
+      "time": "2026-12-07T03:00:24.223+08:00",
+      "task": "T01.03",
+      "status": "READY",
+      "event": "检查所有前置已独立验收、合入且回归通过"
+    },
+    {
+      "time": "2026-12-07T03:00:24.302+08:00",
+      "task": "T03.01",
+      "status": "READY",
+      "event": "检查所有前置已独立验收、合入且回归通过"
     }
   ],
   "preflight": {

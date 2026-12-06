@@ -165,7 +165,19 @@
         "T01.02",
         "T07.08"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "stage": "M1",
+          "task": "T01.02",
+          "scope": "兼容 Agent 正式入口对上游文本的读取与权限边界；受测 Meta/资源/行为",
+          "candidate": "fa2943a729502c3c10eda3874b42ee2e77c87ef1",
+          "mergeCommit": "66333161f19c24dfdd94860883410caf5164ba07",
+          "result": "本卡适用断言通过",
+          "regression": "a0b2fe5e0f9524f5d8365849f99f5a480e920b4ddc61ddd072b7140f68911047",
+          "remaining": "编写实际页面与 M3 自主修复时的相应取证",
+          "reference": "docs/development/m1/T01.02.json"
+        }
+      ]
     },
     "I-28": {
       "status": "IMPLEMENTATION_PENDING",

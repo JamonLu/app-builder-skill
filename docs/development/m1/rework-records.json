@@ -83,6 +83,20 @@
         "evidenceSha256": "6fa1f2f134d842d54254c35b8e9b41b57a9de4fc61f3ff02a3049a4b33bb8d80",
         "supplement": "相关和无关请求的同线程宿主启动清单"
       }
+    ],
+    "integrationRegression": [
+      {
+        "job": "T0102-integrated-eval-02",
+        "result": "FAIL",
+        "commit": "66333161f19c24dfdd94860883410caf5164ba07",
+        "evidenceSha256": "70c22c3f9b57ebe98301f014516c6c3fbe69f8b86b07dd49c010f74df291e492"
+      },
+      {
+        "job": "T0102-integrated-eval-02-input-proof",
+        "result": "PASS",
+        "commit": "66333161f19c24dfdd94860883410caf5164ba07",
+        "evidenceSha256": "a0b2fe5e0f9524f5d8365849f99f5a480e920b4ddc61ddd072b7140f68911047"
+      }
     ]
   }
 }

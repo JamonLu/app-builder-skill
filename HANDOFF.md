@@ -1,6 +1,6 @@
 # 智造 Skill V1.0 · 总协调接续
 
-**M1 正式研发已启动。** 负责人已授权 20 张 M1 卡按依赖逐项开展，协调者以[研发台账](docs/development/state.json)接续。[T00.01](docs/development/m1/T00.01.json) 已通过独立验收并合入，合入后 30 个隔离检查全部通过。[T00.02](docs/development/m1/T00.02.json) 已合入并通过回归。其第三版候选通过三项六例独立验收，保留此前失败和补证。T01.02 已合入，新的受限会话正在复验集成提交。后继卡由[台账](docs/development/state.json)按依赖解锁。冻结基线为 ZZ-V1.0-R01-REV03，启动提交 `8a315d6ebebaf21520c875844dc43f6e69a1beb1`。负责人指定从 hydro-databank 取样，抽中行政区划面雨量监测月统计；首次有界查询出现网络错误。[真实项记录](docs/development/m1/real-status.json) · [里程碑](docs/development/m1/milestone.json)。[启动登记](docs/development/m1/authorization.md) · [35 项实施取证登记](docs/development/m1/implementation.json)
+**M1 正式研发已启动。** 负责人已授权 20 张 M1 卡按依赖逐项开展，协调者以[研发台账](docs/development/state.json)接续。[T00.01](docs/development/m1/T00.01.json) 已通过独立验收并合入，合入后 30 个隔离检查全部通过。[T00.02](docs/development/m1/T00.02.json) 已合入并通过回归。其第三版候选通过三项六例独立验收，保留此前失败和补证。[T01.02](docs/development/m1/T01.02.json) 已合入并通过六个原样请求的集成回归。可从 [Skill 入口](skills/app-builder/SKILL.md) 取得当前指引和三个 1.1 契约。T01.03（需求理解）、T03.01（基础主题与布局）已分别建立工作树并派发独立制样，其余卡按[台账](docs/development/state.json)解锁。冻结基线为 ZZ-V1.0-R01-REV03，启动提交 `8a315d6ebebaf21520c875844dc43f6e69a1beb1`。负责人指定从 hydro-databank 取样，抽中行政区划面雨量监测月统计；首次有界查询出现网络错误。[真实项记录](docs/development/m1/real-status.json) · [里程碑](docs/development/m1/milestone.json)。[启动登记](docs/development/m1/authorization.md) · [35 项实施取证登记](docs/development/m1/implementation.json)
 
 ## 目标与送审输入
 
