@@ -250,6 +250,16 @@
         "receiptSha256": "716af8faf4cd61fbe182921797401a3751500f4aa00f7eda4791056479840ce5",
         "findingSha256": "55c39574c18ae22a5ef44f11a7138ff8145bb7acd62b5028309a5e8f75d6c184",
         "reason": "4 项 P1、6 项 P2。包括显式表区域、工作簿类型、中文文本、单元格值与输入位置以及歧义处理。独立 Review 留存 18 个原样观察。"
+      },
+      {
+        "job": "T0202-review-02",
+        "role": "independent_review",
+        "actor": "01a24d2d-da48-7182-96c4-d33f55881d85",
+        "result": "FAIL",
+        "candidate": "bb1c8bbc1e2668f9a585cdc7b90f795800ef35cc",
+        "receiptSha256": "e6e6347cf2e252e82565309f1ba2cad1c1a0f1193915995162d8ada8bd92cffa",
+        "findingSha256": "cc1d8a8951236d131f2905b5062a145c016cbfd0ec8cf44f5dfc8bd7c807a5a6",
+        "reason": "JSON 矩阵表头缺项、Excel autoFilter 上方标题、空表头地址和实际生效的数字格式段。前版修正和独立源码核验均保留。"
       }
     ]
   }

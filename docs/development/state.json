@@ -237,15 +237,15 @@
     },
     "T02.02": {
       "status": "IN_PROGRESS",
-      "attempt": 2,
+      "attempt": 3,
       "readyAt": "2026-12-07T04:21:41.813+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T02.02",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-02/app-builder",
-      "updatedAt": "2026-12-07T04:56:37.860+08:00",
+      "updatedAt": "2026-12-07T05:13:01.638+08:00",
       "expectedVersion": "2026-12-06T20:25:25+00:00",
-      "candidate": "80961b2227ba812157b8ed2242ba9b4dacb027c7",
-      "rejectedCandidate": "80961b2227ba812157b8ed2242ba9b4dacb027c7"
+      "candidate": "bb1c8bbc1e2668f9a585cdc7b90f795800ef35cc",
+      "rejectedCandidate": "bb1c8bbc1e2668f9a585cdc7b90f795800ef35cc"
     },
     "T02.03": {
       "status": "PENDING",
@@ -408,16 +408,54 @@
       "attempt": 0
     },
     "T08.03": {
-      "status": "IN_PROGRESS",
+      "status": "MERGING",
       "attempt": 3,
       "readyAt": "2026-12-07T04:21:41.718+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T08.03",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03/app-builder",
-      "updatedAt": "2026-12-07T04:51:53.996+08:00",
+      "updatedAt": "2026-12-07T05:14:34.803+08:00",
       "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
-      "candidate": "a84d86b89be23c61f27971e4adb23ad7b4128314",
-      "rejectedCandidate": "a84d86b89be23c61f27971e4adb23ad7b4128314"
+      "candidate": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
+      "rejectedCandidate": "a84d86b89be23c61f27971e4adb23ad7b4128314",
+      "receipts": {
+        "review": {
+          "commit": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
+          "actor": "01a24d26-d415-7c32-b14f-026bfe06e1f0",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "76ae6bf165d23dff289443c57149f08f91b85536f326c3925ec94f441d0bc16a",
+          "job": "T0803-review-03",
+          "logSha256": "aecce72912dc5daf037269376a3617f93c7920ec68d7327f0c1aa6a70d1e3752"
+        },
+        "test": {
+          "commit": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
+          "actor": "01a24d2d-df6e-77b2-873e-27516b7ddea4",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "c7317d75f0d3ac041d5b5f06f9f121a610fd1b27d006a6ee9bf31310f13a7d54",
+          "job": "T0803-test-03",
+          "logSha256": "a9c4166f82400c25f2aee357a318abd83823409b68fa0a6310dc442288078252"
+        },
+        "eval": {
+          "commit": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
+          "actor": "01a24d2d-db6c-7141-8f52-9be26213e8bf",
+          "role": "independent_eval",
+          "result": "PASS",
+          "digest": "765ef867417569b09aa603586a9b3c14ba8e9454a35a05d993e7f8e04aea9fb1",
+          "job": "T0803-eval-03",
+          "logSha256": "becaf405a6d25a29e1eea45ac0fc00596c7357601a40d85cdbf32384b4c33b72"
+        },
+        "acceptance": {
+          "commit": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
+          "actor": "01a24d32-39a7-7653-b286-c3b918b12b6b",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "7682c60a126e2383b0f886bb585768682ce724aa1ec175348fb2c322d0a341e2",
+          "job": "T0803-accept-03",
+          "logSha256": "5c4ab83b43b19013c2a506ae6a1cbf432a99a674eec875b5ecc50e077a26cc70"
+        }
+      }
     },
     "T01.04": {
       "status": "PENDING",
@@ -946,6 +984,48 @@
       "task": "T02.02",
       "status": "IN_PROGRESS",
       "event": "第 1 轮自主整改；保留候选及失败证据"
+    },
+    {
+      "time": "2026-12-07T04:58:14.237+08:00",
+      "task": "T08.03",
+      "status": "REVIEWING",
+      "event": "新候选已封存；上次审查及验收结果保留"
+    },
+    {
+      "time": "2026-12-07T05:00:52.436+08:00",
+      "task": "T08.03",
+      "status": "VALIDATING",
+      "event": "独立审查已通过，核同一候选的实际测试与 Eval"
+    },
+    {
+      "time": "2026-12-07T05:05:51.937+08:00",
+      "task": "T02.02",
+      "status": "REVIEWING",
+      "event": "新候选已封存；上次审查及验收结果保留"
+    },
+    {
+      "time": "2026-12-07T05:13:01.637+08:00",
+      "task": "T02.02",
+      "status": "REWORK",
+      "event": "修正空列名与原始位置、Excel 已声明筛选区域以及实际生效的数字格式段。对模糊来源保留狭义事实与原值，提示澄清；保持原先四格式与读取库、发布和写入行为。"
+    },
+    {
+      "time": "2026-12-07T05:13:01.637+08:00",
+      "task": "T02.02",
+      "status": "READY",
+      "event": "前置、签署、授权可写范围复核完成"
+    },
+    {
+      "time": "2026-12-07T05:13:01.638+08:00",
+      "task": "T02.02",
+      "status": "IN_PROGRESS",
+      "event": "第 2 轮自主整改；保留候选及失败证据"
+    },
+    {
+      "time": "2026-12-07T05:14:34.803+08:00",
+      "task": "T08.03",
+      "status": "MERGING",
+      "event": "独立验收已按候选签收，准备合入和回归"
     }
   ],
   "preflight": {
