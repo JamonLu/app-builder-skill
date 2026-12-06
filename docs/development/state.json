@@ -182,16 +182,16 @@
       "evidence": "docs/development/m1/T01.02.json"
     },
     "T01.03": {
-      "status": "VALIDATING",
-      "attempt": 3,
+      "status": "IN_PROGRESS",
+      "attempt": 4,
       "readyAt": "2026-12-07T03:00:24.211+08:00",
       "baseCommit": "daa4b39d014cd18224475da069c067c871a066cb",
       "branch": "task/T01.03",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t01-03/app-builder",
-      "updatedAt": "2026-12-07T03:33:24.343+08:00",
+      "updatedAt": "2026-12-07T03:55:22.074+08:00",
       "expectedVersion": "2026-12-06T19:03:00+00:00",
       "candidate": "fca9c885240247ef32cd89988347bd30c63c33fd",
-      "rejectedCandidate": "758be5bac1c8cd14a7e22089c56a3c968d9b03db"
+      "rejectedCandidate": "fca9c885240247ef32cd89988347bd30c63c33fd"
     },
     "T02.02": {
       "status": "PENDING",
@@ -714,6 +714,24 @@
       "task": "T03.01",
       "status": "DONE",
       "event": "候选独立收件；指定 develop 合入提交已重新实测通过"
+    },
+    {
+      "time": "2026-12-07T03:55:22.073+08:00",
+      "task": "T01.03",
+      "status": "REWORK",
+      "event": "验收按已签观察对象拒收：非关键默认的来源只在 HTML 样式可见，需求记录和计划未留依据"
+    },
+    {
+      "time": "2026-12-07T03:55:22.073+08:00",
+      "task": "T01.03",
+      "status": "READY",
+      "event": "核实同次原始计划和用户答复后，以原已签条件整改"
+    },
+    {
+      "time": "2026-12-07T03:55:22.074+08:00",
+      "task": "T01.03",
+      "status": "IN_PROGRESS",
+      "event": "第三轮自主整改，保留需求记录中用户要求与设计默认的归属"
     }
   ],
   "preflight": {

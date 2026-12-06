@@ -131,6 +131,16 @@
         "receiptSha256": "61e27ab7d0b9105d5c98bc56525614c09556c03fad72f09807125ded6731e20a",
         "findingSha256": "e9b0c4e446a1959d99ea603508dc1c509b67c3284d19020a5a34fe7770888ead",
         "reason": "数据准备和自主呈现同时存在时，候选未在用户可见结果解释展示选择"
+      },
+      {
+        "job": "T0103-accept-03",
+        "candidate": "fca9c885240247ef32cd89988347bd30c63c33fd",
+        "role": "independent_acceptance",
+        "actor": "01a24ce8-cc86-76e0-a6f1-8c81b516e619",
+        "result": "FAIL",
+        "receiptSha256": "d37e7e6fcfec2061cf0bacd88a86a6ae91fb15e3edd66b1481c8ed73de0f7c10",
+        "findingSha256": "4431ac307f489829da6af00639262cfcac764627346210f5b184ad00cd5d2ffc",
+        "reason": "原生样式使用了默认字号，需求答复和已归档计划未留设计默认的依据。检测和 Eval 的不同岗位意见保留。"
       }
     ],
     "evidenceSupplements": [

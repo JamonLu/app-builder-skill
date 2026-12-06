@@ -57,7 +57,7 @@
       "candidate": "fca9c885240247ef32cd89988347bd30c63c33fd",
       "test": "d5eaa662d4faa881c230c090e611ea390146b8ad832927b32f55143dc2a0bdd3",
       "eval": "bc924c1ccea70ed70633c279bb9eac580f6cdb7d18735bb20fc8bafedf315824",
-      "status": "同一候选实测通过，待整卡验收及合入回归"
+      "status": "同候选独立测试与 Eval 通过。独立验收复核过程资产时发现 1 项证据不足；拒收第三版并进入第三轮整改。"
     }
   },
   "T03.01": {
