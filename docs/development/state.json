@@ -5,11 +5,16 @@
   "formalM1Authorized": true,
   "tasks": {
     "T00.01": {
-      "status": "READY",
-      "attempt": 0,
+      "status": "IN_PROGRESS",
+      "attempt": 1,
       "readyAt": "2026-12-07T01:31:46.651+08:00",
       "designEvidence": "docs/development/m1/T00.01-planning.json",
-      "activity": "独立测试制样完成，第二岗位根据原样复算及审签"
+      "activity": "独立预期已双岗签审，研发岗位仅访问公开协议，执行第 1 次实现",
+      "updatedAt": "2026-12-07T01:43:23.562+08:00",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t00-01/app-builder",
+      "branch": "task/T00.01",
+      "baseCommit": "9e5582443da0924e23c925eeb9073e2e44877260",
+      "expectedVersion": "M1-T00.01-v1"
     },
     "T00.02": {
       "status": "PENDING",
@@ -214,6 +219,12 @@
       "time": "2026-12-07T01:31:46.651+08:00",
       "event": "负责人正式授权 M1，核验起点并将 T00.01 登记 READY",
       "base": "8a315d6ebebaf21520c875844dc43f6e69a1beb1"
+    },
+    {
+      "time": "2026-12-07T01:43:23.562+08:00",
+      "task": "T00.01",
+      "status": "IN_PROGRESS",
+      "event": "两位独立岗位在实现前完成预审和复算，首测记录缺少入口"
     }
   ],
   "preflight": {
