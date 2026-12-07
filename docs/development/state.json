@@ -1245,6 +1245,11 @@
       "time": "2026-12-07T15:51:51.540+08:00",
       "task": "T06.02",
       "event": "负责人批准一次指定边界修正；保留第四候选实际失败证据，正式父卡及门槛不变。"
+    },
+    {
+      "time": "2026-12-07T16:22:53.428+08:00",
+      "task": "T06.02",
+      "event": "第五候选原签专项对照 10/11；负责人批准 DEV-A 仅修有列零行、无数据绑定且仅展示空态。原断言、授权和质量门禁不变。"
     }
   ],
   "preflight": {
@@ -1263,7 +1268,7 @@
     "tag": "preflight-20261207-evidence",
     "verifiedIntegrationCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
   },
-  "nextDecision": "M1 在已授权范围内接续；T06.02 一次定向补正已获准，按原独立门禁验证。",
+  "nextDecision": "M1 第六候选限零行空态，等待独立收件；其余可行分段按授权继续。",
   "milestone": "M1",
   "segmentRegister": "docs/development/m1/segments.json"
 }
