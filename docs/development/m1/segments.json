@@ -571,6 +571,36 @@
         }
       },
       "browser": "8ea4549713095e9777732e465e86a58989af2329ed73a799ed70f98a82f03c46"
+    },
+    "T06.02-static-instance": {
+      "parent": "T06.02",
+      "scope": "只签本次三行公开巡检工时样本的实际计划、原始值和摘要。零行输入继续单列，父卡仍未验。",
+      "status": "SEGMENT_ACCEPTED",
+      "candidate": "ac2587e3ed13f45b951f0d5e7b29a6190eab9911",
+      "planCandidate": "f4cb1fe3d11b66fe4359d57ee60b9399eac4b0f4",
+      "semanticCandidate": "3f50a099f3a0976dea22be400d863c18f2adc72d",
+      "gates": {
+        "test": {
+          "commit": "ac2587e3ed13f45b951f0d5e7b29a6190eab9911",
+          "actor": "01a24f9d-2778-7770-a3a3-b196ae45cb01",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "f574146d4d36a6753e39af549505bc0404186079734bd8125c2f4b137efdae4d",
+          "job": "M1S-T0602-test-combined-source-input-1",
+          "logSha256": "cc0db9198ee12b9251ae0bcb923be63857daceb2cfba7ce8a1039e5c78129a05"
+        },
+        "acceptance": {
+          "commit": "ac2587e3ed13f45b951f0d5e7b29a6190eab9911",
+          "actor": "01a24fa1-9a71-7220-b9e4-23cc5eb00311",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "676174cefb8bd48b3392da663ba8e824e092ba8e67a58534e3e0000c49352681",
+          "job": "M1S-T0602-accept-combined-source-input-1",
+          "logSha256": "f2330d1482c4cd1751c3cb9f26a34a0be2999854b1bacb641baf7f5c72100403"
+        }
+      },
+      "evidence": "164c815eddb032083ac4fb45afe1cdfe64b0c7a7a2d6ceff8363339475a575f0",
+      "updatedAt": "2026-12-07T16:35:02.242+08:00"
     }
   }
 }
