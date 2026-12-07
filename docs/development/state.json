@@ -341,14 +341,14 @@
       "baseCommit": "45ec7b12f23919a7fddc604ca2918e91381c7f8c",
       "branch": "task/T02.04",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-04/app-builder",
-      "updatedAt": "2026-12-07T20:11:18.477+08:00",
+      "updatedAt": "2026-12-07T21:32:02.843+08:00",
       "expectedVersion": "2026-12-07T19:53:07+0800",
       "codeMerged": true,
       "candidate": "4059b0ca1afa3de5bb579550cd87cd7aeca60cc5",
       "mergeCommit": "5d73b16a548f14d730b0633e99017057bb7009ab",
-      "regression": "NOT_RUN",
-      "regressionDecision": "OWNER_WAIVED_ADDITIONAL_REGRESSION",
-      "evidence": "docs/development/m1/T02.04-direct-merge.json"
+      "regression": "FAIL",
+      "regressionDecision": "OWNER_AUTHORIZED_NECESSARY_INTEGRATION_REGRESSION",
+      "evidence": "docs/development/m1/T02.04-integration-regression-sol.json"
     },
     "T02.05": {
       "status": "PENDING",
@@ -419,8 +419,12 @@
       "regressionDigest": "b74235a8fc9bf87cf55f8e5a16b34b7cfa8184caf9d8c1acd004f29b3243db07"
     },
     "T04.04": {
-      "status": "PENDING",
-      "attempt": 0
+      "status": "REVIEWING",
+      "attempt": 1,
+      "updatedAt": "2026-12-07T21:18:35.688+08:00",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t04-04/app-builder",
+      "baseCommit": "112a5aee6601e7e0cec52c11569e7a33d2a353e2",
+      "candidate": "9e286fba4964fce99455287121e40870986feb4b"
     },
     "T04.01": {
       "status": "PENDING",
@@ -1524,6 +1528,31 @@
       "status": "DONE",
       "time": "2026-12-07T21:06:44.691+08:00",
       "integrationCommit": "f03e9f967c80b631fd9ef1ffafb96eb4d0f69607"
+    },
+    {
+      "time": "2026-12-07T21:07:56.859+08:00",
+      "task": "T04.04",
+      "status": "READY",
+      "event": "原请求工具合入回归已验收，既有表格及查询面板分段可供组合"
+    },
+    {
+      "time": "2026-12-07T21:07:56.860+08:00",
+      "task": "T04.04",
+      "status": "IN_PROGRESS",
+      "event": "沿用事前签审测试，无新增功能；通过候选后复验实际合入提交"
+    },
+    {
+      "time": "2026-12-07T21:18:35.688+08:00",
+      "task": "T04.04",
+      "status": "REVIEWING",
+      "event": "组合候选仅含两个已验组件原字节"
+    },
+    {
+      "task": "T02.04",
+      "event": "原合入提交必要回归 FAIL",
+      "integrationCommit": "5d73b16a548f14d730b0633e99017057bb7009ab",
+      "time": "2026-12-07T21:32:02.843+08:00",
+      "status": "MERGING"
     }
   ],
   "preflight": {

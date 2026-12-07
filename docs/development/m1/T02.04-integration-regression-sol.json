@@ -1,0 +1,74 @@
+{
+  "task": "T02.04",
+  "authorization": "负责人在原协调聊天批准「仅补原有必要回归」，只在原 T02.04 和 T04.06 合入提交取证。",
+  "candidate": "4059b0ca1afa3de5bb579550cd87cd7aeca60cc5",
+  "mergeCommit": "5d73b16a548f14d730b0633e99017057bb7009ab",
+  "files": {
+    "skills/app-builder/references/data-understanding.md": "f94135db9f0fbb006b1d1be16e2b212f60128c24236061f1eb3a8a79c90bfdc3",
+    "skills/app-builder/resource-index.json": "9e24a67ef1ab2cf86a81a7df7ba49aa933d0555502897c6edc414dd94e7a556b",
+    "skills/app-builder/SKILL.md": "cd43936fd950aeccd1cc3d8b3f28639bd4b5ee0f2b24ef7726b6342f68d2e807"
+  },
+  "result": "FAIL",
+  "review": {
+    "T0204-sol-approved-integration-01-test": {
+      "commit": "5d73b16a548f14d730b0633e99017057bb7009ab",
+      "actor": "01a25096-613b-7a12-95bc-ae44f95b4d5b",
+      "role": "independent_test",
+      "result": "FAIL",
+      "digest": "a6faf41ae603b1bd65837b15827952919a0ef243a298318a44708999e79bde56",
+      "job": "T0204-sol-approved-integration-01-test",
+      "logSha256": "53590a8a8f10cdf545d863484ec13433f35763fd4e321e35e7bdf2fa006f6dd6",
+      "resultSha256": "aa031d86bc655afefcf9c8d824339484bdeee70fc4075882c0bfab79f2a43bcf",
+      "model": {
+        "parent": [
+          "gpt-6.2-sol",
+          "high"
+        ],
+        "child": [
+          "gpt-6.2-sol",
+          "high"
+        ]
+      }
+    },
+    "T0204-sol-approved-integration-01-eval": {
+      "commit": "5d73b16a548f14d730b0633e99017057bb7009ab",
+      "actor": "01a2509e-340f-7e81-bb93-79dc84316be1",
+      "role": "independent_eval",
+      "result": "FAIL",
+      "digest": "ae85b00028c36fd64ed3fe4e86530440e98c15edebb5cb37e108121169c7d3cb",
+      "job": "T0204-sol-approved-integration-01-eval",
+      "logSha256": "d03ed61faeb086e8e076baf6652a4464e75d6e210921fcfb07752ebc1b0b3230",
+      "resultSha256": "4a05bdab74738fca49d01482087470a74aa97054d9cd703a4843acdfcfd0807f",
+      "model": {
+        "parent": [
+          "gpt-6.2-sol",
+          "high"
+        ],
+        "child": [
+          "gpt-6.2-sol",
+          "high"
+        ]
+      }
+    },
+    "T0204-sol-approved-integration-01-affected-entry": {
+      "commit": "5d73b16a548f14d730b0633e99017057bb7009ab",
+      "actor": "01a250a9-4002-7953-aa55-5118770c3194",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "a6dccdef3d4958fb35d78e6f3cd999a620d4d18ddd5655e0df56a18ec3a3d634",
+      "job": "T0204-sol-approved-integration-01-affected-entry",
+      "logSha256": "c79a19999441e984aa3cb20fa5d47692895f2fed7d88a78ae9a0cde2d4fbec3b",
+      "resultSha256": "c900c32115d61bbcc468f9c8815988ad099a58bacd6383e47323721bb559c306",
+      "model": {
+        "parent": [
+          "gpt-6.2-sol",
+          "high"
+        ],
+        "child": [
+          "gpt-6.2-sol",
+          "high"
+        ]
+      }
+    }
+  }
+}
