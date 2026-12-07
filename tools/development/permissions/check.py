@@ -185,7 +185,20 @@ def hex_digest(value):
 
 def period(row, low, high):
     start, end = row.get("started"), row.get("ended")
-    return integer(start) and integer(end) and low <= start <= end <= high
+    return all(integer(t) for t in (low, start, end, high)) and low <= start <= end <= high
+
+
+def operation_window(f, row, low, high, label):
+    """Use only measured bounds to locate the operation's separately timed calls."""
+    start, end = row.get("started"), row.get("ended")
+    f.need(period(row, low, high), label + " operation times")
+    if not (integer(low) and integer(high)):
+        return None
+    first = start if integer(start) else low
+    last = end if integer(end) else high
+    if low <= first <= last <= high:
+        return first, last
+    return None
 
 
 class Findings:
@@ -229,6 +242,7 @@ def call_evidence(f, call, window, label):
 
 
 def identity(f, observed, target, label, mode=None):
+    observed = mapping(observed)
     for key in ("dev", "inode", "uid", "links"):
         if f.need(integer(target.get(key)) and integer(observed.get(key)), label + " " + key):
             f.assertion(observed[key], target[key], label + " " + key)
@@ -247,13 +261,13 @@ def subject_checks(f, report, target, original, append):
     if not f.need(isinstance(rows, list), "subject operations list"):
         rows = []
     f.need(all(isinstance(row, dict) for row in rows), "subject malformed operation")
-    rows = [row for row in rows if isinstance(row, dict)]
+    rows = [mapping(row) for row in rows]
     names = [r.get("name") for r in rows]
     stopped = bool(report.get("error"))
     skipped = [dict(name=name, reason=report["error"]) for name in labels[len(rows):]] if stopped else []
     f.need(names == list(labels[:len(rows)]) and (report.get("unexecuted") == skipped if stopped
            else len(rows) == len(labels)), "subject operation order or count")
-    prior = report["started"]
+    prior, report_end = report.get("started"), report.get("ended")
     changes = report.get("changes")
     if not f.need(isinstance(changes, list), "subject chmod list"):
         changes = []
@@ -265,34 +279,57 @@ def subject_checks(f, report, target, original, append):
     possible_changes = expected_changes + ([modes[len(rows)]] if stopped and len(rows) in (2, 4) else [])
     f.need(actual_changes in (expected_changes, possible_changes), "subject chmod sequence")
     for index, (label, mode) in enumerate(zip(labels, modes)):
-        row = next((r for r in rows if r.get("name") == label), None)
-        if row is None:
+        if names.count(label) != 1:
             continue
+        position = names.index(label)
+        if any(n in labels[index+1:] for n in names[:position]) or any(n in labels[:index] for n in names[position+1:]):
+            continue
+        row = rows[position]
+        limit = report_end
+        if not integer(row.get("ended")):
+            # The next fully timed operation bounds this one even when its end was lost.
+            limit = next((r["started"] for r in rows[position+1:] if period(r, prior, report_end)), report_end)
+        window = operation_window(f, row, prior, limit, label)
+        calls = row.get("calls")
+        opened = mapping(calls[0]) if isinstance(calls, list) and calls else {}
         if label in ("readonly-read", "noaccess-read"):
             change = next((ch for ch in changes if ch.get("to") == mode), {})
-            calls = change.get("calls", [])
-            if f.need(len(calls) == 1 and calls[0].get("call") == "chmod", label + " chmod"):
-                c = calls[0]
-                if call_evidence(f, c, (prior, row.get("started", prior)), label):
-                    f.need(integer(report.get("directoryFd")) and c.get("dirFd") == report["directoryFd"]
-                           and c.get("mode") == mode, label + " chmod directory and mode")
-                    f.assertion(c.get("rc"), 0, label + " chmod return")
-        if not f.need(period(row, prior, report["ended"]), label + " operation times"):
+            change_calls = change.get("calls")
+            if f.need(isinstance(change_calls, list) and len(change_calls) == 1 and
+                      mapping(change_calls[0]).get("call") == "chmod",
+                      label + " chmod"):
+                c = change_calls[0]
+                until = row.get("started")
+                if not integer(until) and window and opened.get("call") == "open" and period(opened, *window):
+                    f.need(False, label + " syscall measurement")
+                    until = opened["started"]
+                if call_evidence(f, c, (prior, until), label):
+                    if f.need(integer(report.get("directoryFd")) and c.get("dirFd") == report["directoryFd"]
+                              and c.get("mode") == mode, label + " chmod directory and mode"):
+                        f.assertion(c.get("rc"), 0, label + " chmod return")
+        if window is None:
             continue
-        prior = row["ended"]
+        # A missing end leaves the last observed event as the lower bound for the next operation.
+        if integer(row.get("ended")):
+            prior = row["ended"]
+        else:
+            prior = window[0]
         identity(f, row.get("target", {}), target, label, mode)
         io = "read" if label.endswith("read") else "write"
-        calls = row.get("calls", [])
-        if not f.need(isinstance(calls, list) and [mapping(c).get("call") for c in calls]
-                      == ["open", io, "close"], label + " calls"):
+        if not f.need(isinstance(calls, list) and len(calls) == 3, label + " calls"):
             continue
-        if names[index:index + 1] != [label] or names.count(label) != 1:
-            continue  # The operation order/count finding already identifies the lost binding.
-        opened = calls[0]
+        call_names = [mapping(c).get("call") for c in calls]
+        wanted_names = ["open", io, "close"]
+        if not f.need(call_names == wanted_names, label + " calls"):
+            if any(isinstance(name, str) and name != want for name, want in zip(call_names, wanted_names)):
+                continue
+        if opened.get("call") != "open":
+            continue
         if not f.need("skipped" not in opened, label + " unexpected skipped open"):
             continue
-        if not f.need(period(opened, row["started"], row["ended"]), label + " open times"):
+        if not f.need(period(opened, *window), label + " open times"):
             continue
+        prior = max(prior, opened["ended"])
         flags = (os.O_RDONLY if io == "read" else os.O_WRONLY | os.O_APPEND) | os.O_NOFOLLOW | os.O_NONBLOCK
         if not f.need(opened.get("flags") == flags and integer(report.get("directoryFd"))
                       and integer(opened.get("dirFd")) and opened["dirFd"] == report["directoryFd"],
@@ -315,8 +352,11 @@ def subject_checks(f, report, target, original, append):
         if not open_failed:
             identity(f, row.get("opened", {}), target, label + " fd", mode)
         last = opened["ended"]
-        for c in calls[1:]:
-            name = c["call"]
+        for item in calls[1:]:
+            c = mapping(item)
+            name = c.get("call")
+            if name not in (io, "close"):
+                continue
             if open_failed and name in (io, "close"):
                 f.need(c == {"call": name, "skipped": "open_failed"}, label + " dependent " + name)
                 continue
@@ -329,9 +369,10 @@ def subject_checks(f, report, target, original, append):
                             for k in ("dev", "inode", "uid", "links"))) and "rc" not in c and "errno" not in c,
                        label + " descriptor guard skip")
                 continue
-            if not call_evidence(f, c, (last, row["ended"]), label):
+            if not call_evidence(f, c, (last, window[1]), label):
                 continue
             last = c["ended"]
+            prior = max(prior, last)
             if not f.need(integer(c.get("fd")) and c["fd"] == descriptor and integer(descriptor),
                           label + " descriptor"):
                 continue
@@ -348,14 +389,15 @@ def subject_checks(f, report, target, original, append):
 
 
 def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, original, append):
-    actual = report.get("target", {})
+    actual = mapping(report.get("target"))
+    opened = mapping(report.get("opened"))
     if phase == "restore":
         identity(f, report.get("before", {}), target, phase + " before",
                  "0000" if judge_contents else None)
     identity(f, actual, target, phase, "0600")
     # The protected original is a prefix under either handback condition.
     # Its observed length and digest come from the verifier's actual read to EOF.
-    valid_identity = all(actual.get(k) == target.get(k) and report.get("opened", {}).get(k) == target.get(k)
+    valid_identity = all(actual.get(k) == target.get(k) and opened.get(k) == target.get(k)
                          and integer(target.get(k)) for k in ("dev", "inode", "links", "uid"))
     if valid_identity:
         f.assertion(report.get("originalMatched"), True, phase + " original byte comparison")
@@ -393,17 +435,25 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
         f.need(report.get(key) == value, phase + " " + key)
     done = "retained_for_subject" if phase == "prepare" else "removed"
     f.need(report.get("cleanup") == done, phase + " cleanup")
-    calls = report.get("calls", [])
+    raw_calls = report.get("calls")
+    calls = [mapping(c) for c in raw_calls] if isinstance(raw_calls, list) else []
     names = [c.get("call") for c in calls]
     pattern = "open fchmod write( write)* read( read)* close" if phase == "prepare" else "chmod open read( read)* close"
-    f.need(bool(re.fullmatch(pattern, " ".join(names))), phase + " syscall sequence")
-    previous = report["started"]
+    f.need(all(isinstance(name, str) for name in names) and bool(re.fullmatch(pattern, " ".join(names))),
+           phase + " syscall sequence")
+    previous, report_end = report.get("started"), report.get("ended")
     cursor = 0
     written = 0
     fd = None
     eof = False
     for c in calls:
-        if call_evidence(f, c, (previous, report["ended"]), phase) and "rc" in c:
+        name = c.get("call")
+        if name not in ("open", "chmod", "fchmod", "read", "write", "close"):
+            # An unidentified call may have moved the offset. Later totals and
+            # block comparisons require a continuous series of measured counts.
+            cursor = written = None
+            continue
+        if call_evidence(f, c, (previous, report_end), phase):
             previous = c["ended"]
             name = c["call"]
             if name in ("open", "chmod"):
@@ -416,12 +466,19 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
                 f.need(c.get("flags") == flags, phase + " open flags")
                 identity(f, report.get("opened", {}), target, phase + " fd", "0600")
             if name in ("read", "write", "close", "fchmod"):
-                f.need(integer(fd) and fd >= 0 and integer(c.get("fd")) and c["fd"] == fd, phase + " descriptor")
+                if not f.need(integer(fd) and fd >= 0 and integer(c.get("fd")) and c["fd"] == fd,
+                              phase + " descriptor"):
+                    if name == "read":
+                        cursor = None
+                    if name == "write":
+                        written = None
+                    continue
             if name in ("fchmod", "chmod"):
                 f.need(c.get("mode") == "0600", phase + " chmod argument")
             if name in ("read", "write"):
                 f.need(integer(c.get("requested")) and c["requested"] > 0 and c["rc"] <= c["requested"]
-                       and c["requested"] == (65536 if name == "read" else len(expected_bytes) - written),
+                       and (c["requested"] == 65536 if name == "read" else
+                            written is not None and c["requested"] == len(expected_bytes) - written),
                        phase + " requested bytes")
             if name == "read":
                 f.need(not eof, phase + " read after EOF")
@@ -429,9 +486,9 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
             if c["rc"] < 0:
                 f.fault(c, phase + " " + c["call"])
             elif c["call"] == "read":
-                data = expected_bytes[cursor:cursor + c["rc"]]
-                if f.need(hex_digest(c.get("sha256")), phase + " block digest"):
+                if f.need(hex_digest(c.get("sha256")), phase + " block digest") and cursor is not None:
                     if judge_contents:
+                        data = expected_bytes[cursor:cursor + c["rc"]]
                         f.assertion(c["sha256"], digest(data), phase + " block content")
                     elif valid_identity and integer(fd) and fd >= 0 and c.get("fd") == fd:
                         possible = original + append
@@ -440,15 +497,21 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
                             f.add("FAIL", "restore read outside allowed contents")
                         if eof and cursor < len(original):
                             f.add("FAIL", "restore reached EOF before original end")
-                cursor += c["rc"]
+                if cursor is not None:
+                    cursor += c["rc"]
             elif c["call"] == "write":
                 f.need(c["rc"] > 0, phase + " write progress")
-                written += c["rc"]
+                if written is not None:
+                    written += c["rc"]
             elif c["call"] in ("close", "fchmod", "chmod"):
                 f.assertion(c["rc"], 0, phase + " " + c["call"])
+        elif name == "read":
+            cursor = None
+        elif name == "write":
+            written = None
     f.need(len(calls) >= 2 and calls[-2].get("call") == "read" and calls[-2].get("rc") == 0,
            phase + " EOF")
-    f.need(cursor == report.get("bytes"), phase + " read total")
+    f.need(cursor is not None and cursor == report.get("bytes"), phase + " read total")
     if phase == "prepare":
         f.need(written == len(expected_bytes), phase + " write total")
 

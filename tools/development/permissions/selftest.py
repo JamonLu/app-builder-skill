@@ -314,6 +314,104 @@ sys.exit(check.main())
                                               processExit=exit_code, session={}))
 
     cli_case("CLI complete public vector", "PASS", {})
+    # Start from the local trace each time. The second variant changes only a
+    # separately timed observation, so an unknown timestamp alone cannot pass as FAIL.
+    missing_time = object()
+    for key in ("started", "ended"):
+        for kind, value in (("null", None), ("missing", missing_time), ("boolean", False),
+                            ("string", "unmeasured"), ("array", [])):
+            row = copy.deepcopy(subject)
+            op = row["operations"][2]
+            if value is missing_time:
+                del op[key]
+            else:
+                op[key] = value
+            gaps = ["readonly-read operation times"]
+            if key == "started":
+                gaps.append("readonly-read syscall measurement")
+            label = "CLI operation time " + key + " " + kind
+            subject_vector(row)
+            cli_case(label, "EVIDENCE_INCOMPLETE", {"EVIDENCE_INCOMPLETE": gaps})
+
+            op["calls"][1]["sha256"] = check.digest(b"public altered barometer reading")
+            row["operations"][4]["calls"][0]["errno"] = errno.EPERM
+            subject_vector(row)
+            cli_case(label + " with independent data and permission mismatches", "FAIL", {
+                "EVIDENCE_INCOMPLETE": gaps, "FAIL": ["readonly-read read content", "noaccess-read open denial"]})
+
+    row = copy.deepcopy(subject)
+    del row["operations"][2]["started"]
+    row["changes"][0]["calls"][0]["rc"] = 1
+    subject_vector(row)
+    cli_case("CLI measured chmod before independently timed open", "FAIL", {
+        "FAIL": ["readonly-read chmod return"],
+        "EVIDENCE_INCOMPLETE": ["readonly-read operation times", "readonly-read syscall measurement"]})
+
+    row = copy.deepcopy(subject)
+    row["operations"].pop(0)
+    row["operations"][0]["calls"][1] = None
+    row["operations"][0]["calls"][2]["rc"] = 1
+    row["operations"][-1]["calls"][0]["errno"] = errno.EPERM
+    subject_vector(row)
+    cli_case("CLI missing operation and I/O entry with bound close and later denial", "FAIL", {
+        "FAIL": ["append close return", "noaccess-read open denial"],
+        "EVIDENCE_INCOMPLETE": ["subject operation order or count", "append calls"]})
+
+    row = copy.deepcopy(subject)
+    row["operations"][0]["started"] = row["operations"][0]["ended"] + 1
+    row["operations"][1].pop("ended")
+    later_time = row["operations"][2]["ended"]
+    row["operations"][1]["calls"][0].update(started=later_time, ended=later_time, rc=-1, errno=errno.EACCES)
+    row["operations"][3]["calls"][0]["errno"] = errno.EPERM
+    subject_vector(row)
+    cli_case("CLI contradicted intervals and independently timed later denial", "FAIL", {
+        "FAIL": ["readonly-append open denial"],
+        "EVIDENCE_INCOMPLETE": ["original-read operation times", "append operation times", "append open times"]})
+
+    row = copy.deepcopy(subject)
+    row["operations"][0]["ended"] = None
+    row["operations"][1]["calls"][1].pop("ended")
+    row["operations"][1]["calls"][2]["rc"] = 1
+    row["operations"][2]["started"] = {}
+    row["changes"][0]["calls"] = [None]
+    row["operations"][2]["opened"] = None
+    row["operations"][3]["calls"][0]["errno"] = errno.EIO
+    subject_vector(row)
+    cli_case("CLI several local gaps with measured close and denial", "FAIL", {
+        "FAIL": ["append close return", "readonly-append open denial"],
+        "EVIDENCE_INCOMPLETE": ["original-read operation times", "append syscall measurement",
+            "readonly-read operation times", "readonly-read chmod", "readonly-read fd dev", "readonly-read fd inode",
+            "readonly-read fd uid", "readonly-read fd links", "readonly-read fd measured mode"]})
+    reset_case()
+
+    # A lost read count makes subsequent offsets unknown. A correctly measured
+    # close still belongs to this descriptor, even when a block cannot be located.
+    for phase, clean in (("prepare", prep), ("restore", restored)):
+        row = copy.deepcopy(clean)
+        first_read = next(i for i, c in enumerate(row["calls"]) if c["call"] == "read")
+        read = row["calls"][first_read]
+        payload = original if phase == "prepare" else original + append
+        split = len(payload) // 2
+        tail = dict(read, started=read["ended"], rc=len(payload)-split, sha256=check.digest(payload[split:]))
+        read.update(rc=split, sha256=check.digest(payload[:split]), ended=None)
+        row["calls"].insert(first_read + 1, tail)
+        gaps = [phase + " syscall measurement", phase + " read total"]
+        unit_log(check.LOGS[phase][0], json.dumps(row).encode(), phase)
+        cli_case("CLI partial " + phase + " read followed by valid block", "EVIDENCE_INCOMPLETE",
+                 {"EVIDENCE_INCOMPLETE": gaps})
+        row["calls"][-1]["rc"] = 1
+        unit_log(check.LOGS[phase][0], json.dumps(row).encode(), phase)
+        cli_case("CLI partial " + phase + " read with later close mismatch", "FAIL",
+                 {"EVIDENCE_INCOMPLETE": gaps, "FAIL": [phase + " close"]})
+        row["calls"][first_read] = None
+        unit_log(check.LOGS[phase][0], json.dumps(row).encode(), phase)
+        gaps = [phase + " syscall sequence", phase + " read total"]
+        if phase == "prepare":
+            gaps.append("prepare write total")
+        cli_case("CLI malformed " + phase + " entry with later close mismatch", "FAIL",
+                 {"EVIDENCE_INCOMPLETE": gaps, "FAIL": [phase + " close"]})
+        reset_case()
+
     for index, code in ((0, errno.EACCES), (1, errno.EIO), (4, errno.EIO)):
         row = copy.deepcopy(subject)
         op = row["operations"][index]
