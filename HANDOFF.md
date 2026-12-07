@@ -4,7 +4,7 @@ T06.02 静态应用计划第六候选 `f4cb1fe3d11b` 已由独立测试、Review
 
 动态接口资料、语义模型、请求工具和查询面板均已分段签收。查询面板 `b6c73ee84056` 的 37 个原签断言已在 Chromium 实测。动态应用计划已接续，水文月统计的独立接口查询和浏览器实查已有记录。最终交付文件上的 Real 验收待执行。[接口实查](docs/development/m1/real-status.json)
 
-TC-080 第 12 个测试资产候选保持同一字节。派单标记曾改变已签 macOS 配置文件摘要，导致运行在准备阶段退出；标记移回协调目录，按原配置重放合成流程已通过。独立测试、审查及验收后才进入正式 F4D 复验和 13＋6 集成回归。T08.03 产品候选仍为 `e51b62a2fcbc`，功能尝试为 5。[取证记录](docs/development/m1/TC-080-test-engineering.md)
+TC-080 固定测试资产已独立验收。第五产品候选 `e51b62a2fcbc` 的正式 F4D 复验失败：受测会话先清理了演练目录，验证方无法恢复并比对同一文件。T08.03 仍阻塞，合入和原 13＋6 回归尚未执行。[正式证据](docs/development/m1/TC-080-formal-evidence.json)
 
 新研发派单执行负责人调整后的[岗位模型表](docs/development/agent-roles.md)和[派单核验规则](docs/development/workflow.md)。独立 Eval 继续用已校准的 Astra/high。
 
