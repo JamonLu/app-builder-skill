@@ -44,13 +44,5 @@
   "blockingTask": "T08.03",
   "readyTasks": [],
   "decision": "execution-strategy-proposal.md",
-  "segmentRegister": "segments.json",
-  "regressionInProgress": {
-    "task": "T08.03",
-    "commit": "749bc3b671bb53a2a7e4d45db43fdea5c000e71a",
-    "cases": {
-      "T08.03": 13,
-      "T01.02": 6
-    }
-  }
+  "segmentRegister": "segments.json"
 }
