@@ -763,7 +763,7 @@
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
       "status": "CANDIDATE",
-      "updatedAt": "2026-12-07T18:29:54.881+08:00",
+      "updatedAt": "2026-12-07T18:36:56.324+08:00",
       "attempt": 5,
       "candidate": "b5659e748dee1ded07b37d964e2ed4b3b62681f5",
       "productFiles": [
@@ -1108,6 +1108,48 @@
           "selftest.json": "422504c924d6804411f301ac7352b97bce24d23c2ee555c8a85078cd5bdd1669"
         },
         "logSha256": "c3f55e6926b22d435ed2c6c98ae8e70be9f5a8aaa6fa3d616904e947b9412ddb"
+      },
+      "directedSameBytesSelftest": {
+        "modelRouting": {
+          "role": "dev_a",
+          "default": [
+            "gpt-6.1-terra",
+            "low"
+          ],
+          "selected": [
+            "gpt-6.1-terra",
+            "low"
+          ],
+          "parent": [
+            "gpt-6.2-astra",
+            "xhigh"
+          ],
+          "reason": null,
+          "observed": {
+            "parent": [
+              "gpt-6.2-astra",
+              "xhigh"
+            ],
+            "child": [
+              "gpt-6.1-terra",
+              "low"
+            ]
+          }
+        },
+        "task": "T06.02",
+        "role": "dev_a",
+        "attempt": 5,
+        "parent": "01a2500f-ac80-7431-a48f-13e639c8a232",
+        "child": "01a25010-17c7-7a00-a000-7275f849c264",
+        "candidates": {
+          "T06.02": "b5659e748dee1ded07b37d964e2ed4b3b62681f5"
+        },
+        "result": "PASS",
+        "artifacts": {
+          "receipt.json": "d7fedd66fa3d0a80f9710b3d454ea00518f0c9b74fabf06fdfb3b8cb7c5873e7",
+          "selftest.json": "b3266a308fd5a41ac7cd8cecd2edde3d3b88c9737c50b456d5943cba88128410"
+        },
+        "logSha256": "b72d62a75dea83157ecc5a29610cfeb986a1ba35cf3adb041e650e38b8256d2e"
       }
     },
     "T06.08": {
