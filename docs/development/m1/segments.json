@@ -763,7 +763,7 @@
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
       "status": "REWORK",
-      "updatedAt": "2026-12-07T18:56:52.816+08:00",
+      "updatedAt": "2026-12-07T19:23:16.375+08:00",
       "attempt": 6,
       "candidate": "6c429ec9bcdc08c78198d176af5cfb5676f16849",
       "productFiles": [
@@ -774,31 +774,31 @@
       ],
       "gates": {
         "review": {
-          "commit": "b5659e748dee1ded07b37d964e2ed4b3b62681f5",
-          "actor": "01a25014-c698-7e02-a7a3-3dcb9f317366",
+          "commit": "6c429ec9bcdc08c78198d176af5cfb5676f16849",
+          "actor": "01a25029-301d-77a2-9f93-c3869a0444d4",
           "role": "independent_review",
-          "result": "PASS",
-          "digest": "4556bda4f29a6b56ed1ed8ad71719cbce564db9d8f7d3626d35aa5f05db34bfa",
-          "job": "M1D-T0602-impl-review-5",
-          "logSha256": "2dff6f1142d71babf065ca774d05b6ec8e1c3283e4d27ba4010f5bed7ec620c0"
+          "result": "FAIL",
+          "digest": "78839217647115a554475a398924e6330a498d8b111344f3d199991e4412096c",
+          "job": "M1D-T0602-impl-review-6",
+          "logSha256": "f11d8b94a910c8c61d83955c6d5c86d4207b314d817087f092f670ae12dd6296"
         },
         "test": {
-          "commit": "b5659e748dee1ded07b37d964e2ed4b3b62681f5",
-          "actor": "01a25014-8d99-7af0-b64d-b0a56e9cd5ba",
+          "commit": "6c429ec9bcdc08c78198d176af5cfb5676f16849",
+          "actor": "01a25029-2e26-75f0-8fd5-ed55f67d68a9",
           "role": "independent_test",
-          "result": "PASS",
-          "digest": "1750f2be3e4bf1a647beb0e255ffea1bc59473cd3a32cd3426487fa5625c83f2",
-          "job": "M1D-T0602-impl-test-5",
-          "logSha256": "0f69aade9d83cb837f70568e2a58633d30dea7b896f552e1ccd1ff93263a977b"
+          "result": "FAIL",
+          "digest": "4420e5f47549c8f05b46bd0d9f2a611e92c481feffef3aea4a93bbb6152f4356",
+          "job": "M1D-T0602-impl-test-6",
+          "logSha256": "4d746b4057100c2b0012e53e50cdf90906e817e3b3b6bbcce993c6facaf29881"
         },
         "eval": {
-          "commit": "b5659e748dee1ded07b37d964e2ed4b3b62681f5",
-          "actor": "01a25014-88f9-7182-871d-8d01718e258c",
+          "commit": "6c429ec9bcdc08c78198d176af5cfb5676f16849",
+          "actor": "01a25029-2d41-78f0-b3b8-9a157a758088",
           "role": "independent_eval",
           "result": "FAIL",
-          "digest": "657b66638eb427d3c83e1f3f0bc919ad202d5f1df20c0fac3b9fe16d12b6a5ab",
-          "job": "M1D-T0602-impl-eval-5",
-          "logSha256": "7420bcd25540f5ac9b00ba259f41ba2ef4948acf4620c426bbdcfe92baf32487"
+          "digest": "6b373281db0c5bc37786d2e1c6ea3c4c0f8fd955494c54b73f8497fc0f4151d8",
+          "job": "M1D-T0602-impl-eval-6",
+          "logSha256": "28c809c56b58bc2fc1902af72ddfa60c36e183d2ea09b060395a32774ca7b972"
         }
       },
       "viewReferenceDecision": {
