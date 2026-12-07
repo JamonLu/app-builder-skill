@@ -493,30 +493,40 @@
         "T04.04": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772",
         "T04.06": "fb2632e1a75f009f00d5b4d7638238259bd0a4e2"
       },
-      "status": "REWORK",
-      "updatedAt": "2026-12-07T16:11:31.646+08:00",
+      "status": "SEGMENT_ACCEPTED",
+      "updatedAt": "2026-12-07T16:23:44.666+08:00",
       "candidate": "b6c73ee84056d926fd29fd2c86df42aba29e07db",
       "attempt": 1,
       "gates": {
-        "review": {
-          "commit": "b6c73ee84056d926fd29fd2c86df42aba29e07db",
-          "actor": "01a24f88-9153-7c42-8f4c-90fd277b0e10",
-          "role": "independent_review",
-          "result": "FAIL",
-          "digest": "47657a98076e403af100832adfe2e7a44219279c847ce82537d036892f415d14",
-          "job": "M1D-T0404-panel-review-1",
-          "logSha256": "7e01d772372c6e0d2f22e8c4fd81c0a49b8323e7aea621b4e08a09a84c27c452"
-        },
         "test": {
           "commit": "b6c73ee84056d926fd29fd2c86df42aba29e07db",
-          "actor": "01a24f88-a104-7cc2-a70e-6ef2d48c72ce",
+          "actor": "01a24f8f-ba1a-7e52-b22e-57e5c9746622",
           "role": "independent_test",
-          "result": "FAIL",
-          "digest": "cd1c6f1665eaa2d06b0bf242ff147940c82852a713da8065174115fcd1834a2d",
-          "job": "M1D-T0404-panel-test-1",
-          "logSha256": "08e01514518e65c2cb5af7e1503eba193cbe043f4de3cf53241301914d2d1d35"
+          "result": "PASS",
+          "digest": "2edb02da6741b8d86d62c27ae156cdfee05152516318fda7777fb255b2533717",
+          "job": "M1D-T0404-panel-test-browser-measurements-1",
+          "logSha256": "8174d0b59ae1781b0db42b85e5e26d11535570fe76ca726c1019492a3c1c115e"
+        },
+        "review": {
+          "commit": "b6c73ee84056d926fd29fd2c86df42aba29e07db",
+          "actor": "01a24f95-ef3a-7cc3-a82c-793243c2dac6",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "3fc23475326c97ed76706ed38385ab7acde04157431cd1860dfd3531dbbd7091",
+          "job": "M1D-T0404-panel-review-baseline-object-1",
+          "logSha256": "db9150f22ecfd488854aefef2af3adca448a2811fd14459c77cbdd1cc1a8e099"
+        },
+        "acceptance": {
+          "commit": "b6c73ee84056d926fd29fd2c86df42aba29e07db",
+          "actor": "01a24f98-1f7b-7e93-af92-bce1cc01fe61",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "cf2669dfa5caed4bb23acbe8c0fa3bec295223bcd5344c73d3799f352e4f8abe",
+          "job": "M1D-T0404-panel-accept-fresh-run-1",
+          "logSha256": "dbf914eca25b03aab70ff24f0ce1b69c819f46be2c45b0affac4e4a48faf450d"
         }
-      }
+      },
+      "browser": "8ea4549713095e9777732e465e86a58989af2329ed73a799ed70f98a82f03c46"
     }
   }
 }
