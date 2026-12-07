@@ -643,7 +643,7 @@
     "T06.03": {
       "parent": "T06.03",
       "scope": "M1 静态分段",
-      "status": "READY",
+      "status": "CANDIDATE",
       "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
       "segmentDependencies": {
         "T06.02-static-instance": "ac2587e3ed13f45b951f0d5e7b29a6190eab9911",
@@ -658,7 +658,15 @@
       "verification": "仅冻结用例中静态适用项，完整卡依原 DAG",
       "conditionalEval": true,
       "formalParentStatus": "PENDING",
-      "updatedAt": "2026-12-07T16:39:07.160+08:00"
+      "updatedAt": "2026-12-07T16:50:29.853+08:00",
+      "candidate": "827306b756fbf12eb26f0e0e25932cc3aa2b506f",
+      "attempt": 1,
+      "productFiles": [
+        "skills/app-builder/SKILL.md",
+        "skills/app-builder/references/html-standard.md",
+        "skills/app-builder/resource-index.json",
+        "skills/app-builder/resource-lock.json"
+      ]
     },
     "T06.02-dynamic-plan": {
       "parent": "T06.02",
