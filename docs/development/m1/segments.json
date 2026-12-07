@@ -1557,10 +1557,10 @@
       "base": "6ae1e52889f4e1abf935cbd98cb22c76375583b0",
       "candidate": "7447cdc7d0b00d3eab076876b5c8d7e9a6903ef8",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-hydro-fixed-source/app-builder",
-      "status": "REWORK",
+      "status": "SEGMENT_ACCEPTED",
       "authorization": "负责人在原协调聊天批准「仅适配现端点的固定四列请求」，保留无凭证、禁止重定向、单行及只读。",
       "requestCandidate": "4f89c64ec564b8b3ca8a7868e855786ad627c643",
-      "updatedAt": "2026-12-07T21:53:44.753+08:00",
+      "updatedAt": "2026-12-07T22:20:30.013+08:00",
       "review": {
         "commit": "7447cdc7d0b00d3eab076876b5c8d7e9a6903ef8",
         "actor": "01a250b5-7c6e-76c3-a746-5c9c53e390de",
@@ -1584,14 +1584,27 @@
         },
         "test": {
           "commit": "7447cdc7d0b00d3eab076876b5c8d7e9a6903ef8",
-          "actor": "01a250c1-398b-7941-bd9f-7d8de73c8641",
+          "actor": "01a250d5-c528-7f12-947d-64955ea09f2c",
           "role": "independent_test",
-          "result": "FAIL",
-          "digest": "84cb44e66b074dea1a05514a152be4df9ea7b9bd5b42611ddfb75a1e5fe53b37",
-          "job": "M1D-T0604-hydro-fixed-source-test-witness",
-          "logSha256": "d771558d03768dc5bb0ab29be271dbea17c1cf051c574a783e2442a83c26d239"
+          "result": "PASS",
+          "digest": "aadb8257b82f575f4766ac332d9aa16687ca6341d7e8c11b336ec8da2bb7c562",
+          "job": "M1D-T0604-hydro-fixed-source-browser-mock-readback",
+          "logSha256": "f328b101dfa71fe264f83ffc9c70298bc47e6d30419b5a19c4e1afb7763aac3e"
+        },
+        "acceptance": {
+          "commit": "7447cdc7d0b00d3eab076876b5c8d7e9a6903ef8",
+          "actor": "01a250da-8e56-7922-9953-5f1f14ceb356",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "182afc989b72520d6b3a2dd6b90883d37232b5e0a0e5d8015b9bfa0eed8eb5a5",
+          "job": "M1D-T0604-hydro-fixed-source-browser-mock-readback-accept",
+          "logSha256": "7251db55e3f49234e57a586ed7277036956cd4691d0ab69fa0c6f7582e7910c5"
         }
-      }
+      },
+      "mockBrowserSha256": "e001d283dd5643b6ce8cb06bfb70da536f5a7347be16d8434d186ef4c7a1807d",
+      "mockBundleSha256": "97f2837dbd0553c46f9512d607d7fb5179f7c11f6832152b4023e41e14d461ec",
+      "actualSourceSha256": "dc6663256d29e9873f3de9b10ab5f75bbc355cf934c6d8530aac0a88f247949e",
+      "real": "UNVERIFIED"
     }
   }
 }
