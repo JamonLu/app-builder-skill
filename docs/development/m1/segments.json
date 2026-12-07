@@ -763,7 +763,7 @@
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
       "status": "CANDIDATE_SELFTEST_PENDING",
-      "updatedAt": "2026-12-07T18:10:07.346+08:00",
+      "updatedAt": "2026-12-07T18:10:29.018+08:00",
       "attempt": 4,
       "candidate": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
       "productFiles": [
