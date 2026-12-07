@@ -1381,7 +1381,7 @@
     },
     "T06.04-dynamic-source-input": {
       "parent": "T06.04",
-      "status": "CANDIDATE",
+      "status": "SEGMENT_ACCEPTED",
       "candidate": "6ae1e52889f4e1abf935cbd98cb22c76375583b0",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-dynamic-source-concrete/app-builder",
       "predecessor": "T06.02-dynamic-concrete-plan",
@@ -1392,8 +1392,41 @@
         "skills/app-builder/resource-lock.json"
       ],
       "developer": "01a25042-9cba-7f60-83e0-2c76b26c62c0",
-      "updatedAt": "2026-12-07T19:39:08.706+08:00",
-      "scope": "具体计划的隔离开发，正式任务及 Real 留原门禁"
+      "updatedAt": "2026-12-07T19:54:30.819+08:00",
+      "scope": "具体计划的隔离开发，正式任务及 Real 留原门禁",
+      "evidenceStatus": "Mock",
+      "publicSource": ".workspace/development/m1/outputs/dynamic-repair-orders/6ae1e52889f4/index.html",
+      "publicBrowser": ".workspace/development/m1/outputs/dynamic-repair-orders/6ae1e52889f4/mock-browser-result.json",
+      "approvalScope": "公开具体动态源码分段",
+      "gates": {
+        "public-source-review": {
+          "commit": "6ae1e52889f4e1abf935cbd98cb22c76375583b0",
+          "actor": "01a25055-8657-70d3-8238-4b0da5a02adf",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "f3b1f782b5faa14780141c3465ce23da5f3c77bf388abf6029220c6210149957",
+          "job": "M1S-T0604-public-source-review-1",
+          "logSha256": "564e3c804f36b58e3d9c76eca56164c0b77459c1320da655e5a196b697f098d6"
+        },
+        "public-source-test": {
+          "commit": "6ae1e52889f4e1abf935cbd98cb22c76375583b0",
+          "actor": "01a25055-88ec-70c2-b2ec-7b5f4c326e99",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "e9ac4366f1e1f69481bbb3c85e40c53b8908ad737b96dce5cba5f0b0ec805cfc",
+          "job": "M1S-T0604-public-source-test-1",
+          "logSha256": "608bd61a8ac5847e09065b0c818a45eb8509862817be049b1e376a30283916ec"
+        },
+        "acceptance": {
+          "commit": "6ae1e52889f4e1abf935cbd98cb22c76375583b0",
+          "actor": "01a25059-8fde-7d02-8e9b-d6a422cf1a91",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "2b86ed5f77958653fb86f96cbe64ae503fff558565c827049cf0e9236de29689",
+          "job": "M1S-T0604-public-source-accept-1",
+          "logSha256": "d05cdca2be957a64fa4cb2ee49fd975a1246883dc77a1b6d9662f5756dc7afdd"
+        }
+      }
     }
   }
 }
