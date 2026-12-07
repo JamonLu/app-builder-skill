@@ -1,6 +1,6 @@
 {
   "status": "UNVERIFIED",
-  "owner": "项目负责人指定 hydro-databank 接口，业务/环境方提供可达打开方式",
+  "owner": "负责人指定 hydro-databank；协调侧已取得真实只读查询回执，浏览器可达与同摘要实测由后继环节核对。",
   "service": "行政区划面雨量监测月统计",
   "serviceId": "1895020820199448577",
   "upstreamVersion": "5 / 0.1.0-alpha.2",
@@ -19,9 +19,19 @@
       "time": "2026-12-07T01:34:19.780+08:00",
       "source": "同一文档端点的 TCP 可达性",
       "result": "TIMEOUT"
+    },
+    {
+      "time": "2026-12-07T14:09:40.090576+08:00",
+      "source": "hydro-databank v5 自带 query_service.py；默认服务地址，POST，第 1 页 1 行",
+      "httpStatus": 200,
+      "category": "ok_with_rows",
+      "responseRows": 1,
+      "recordPath": "resultList",
+      "responseEvidenceSha256": "93eb151069d236538b4a4e19b596fa6c9af078bf9f7208b88515706531503057",
+      "controlledEvidence": "hydro/owner-recheck-01/response.json"
     }
   ],
-  "browser": "未执行本版 HTML 真实验收",
+  "browser": "待同摘要 HTML 的授权浏览器直连。上游 export_api_spec.py 默认将浏览器访问与认证标为 unverified。",
   "evidenceRequired": "可达的授权浏览器、同摘要 HTML、真实查询及可见值独立核对",
   "catalogProof": {
     "release": 5,
@@ -37,7 +47,7 @@
     "upstreamBrowserAccess": {
       "status": "unverified"
     },
-    "realSampleStatus": "未取得",
+    "realSampleStatus": "已通过正式查询脚本取得一条实值，四字段完整；原始响应受控保存供独立比对。",
     "sampleQuery": {
       "pageNo": 1,
       "pageSize": 1
