@@ -335,16 +335,16 @@
       "evidence": "docs/development/m1/T02.03.json"
     },
     "T02.04": {
-      "status": "MERGING",
-      "attempt": 1,
+      "status": "REVIEWING",
+      "attempt": 2,
       "readyAt": "2026-12-07T19:48:16.676+08:00",
       "baseCommit": "45ec7b12f23919a7fddc604ca2918e91381c7f8c",
       "branch": "task/T02.04",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-04/app-builder",
-      "updatedAt": "2026-12-07T21:32:02.843+08:00",
+      "updatedAt": "2026-12-07T21:38:41.219+08:00",
       "expectedVersion": "2026-12-07T19:53:07+0800",
       "codeMerged": true,
-      "candidate": "4059b0ca1afa3de5bb579550cd87cd7aeca60cc5",
+      "candidate": "af331ad1c54c679624c0a333dbd00b04e754ed16",
       "mergeCommit": "5d73b16a548f14d730b0633e99017057bb7009ab",
       "regression": "FAIL",
       "regressionDecision": "OWNER_AUTHORIZED_NECESSARY_INTEGRATION_REGRESSION",
@@ -1553,6 +1553,30 @@
       "integrationCommit": "5d73b16a548f14d730b0633e99017057bb7009ab",
       "time": "2026-12-07T21:32:02.843+08:00",
       "status": "MERGING"
+    },
+    {
+      "time": "2026-12-07T21:32:03.811+08:00",
+      "task": "T02.04",
+      "status": "REWORK",
+      "event": "原合入回归复现语义别名更新未交付正式文件；保留原提交和完整失败证据"
+    },
+    {
+      "time": "2026-12-07T21:32:03.812+08:00",
+      "task": "T02.04",
+      "status": "READY",
+      "event": "保持原签审用例，独立候选仅修已复现的入口分流及实际文件交付"
+    },
+    {
+      "time": "2026-12-07T21:32:03.813+08:00",
+      "task": "T02.04",
+      "status": "IN_PROGRESS",
+      "event": "沿用 M1 默认整改额度，接续 T02.04 第二候选"
+    },
+    {
+      "time": "2026-12-07T21:38:41.219+08:00",
+      "task": "T02.04",
+      "status": "REVIEWING",
+      "event": "初次合入正反测试依据保留，第二候选开始独立审查"
     }
   ],
   "preflight": {
