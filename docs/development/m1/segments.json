@@ -259,7 +259,7 @@
     "T06.02": {
       "parent": "T06.02",
       "scope": "M1 静态分段",
-      "status": "CANDIDATE",
+      "status": "REWORK",
       "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
       "segmentDependencies": {
         "T02.04": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
@@ -283,34 +283,34 @@
         "skills/app-builder/resource-index.json",
         "skills/app-builder/resource-lock.json"
       ],
-      "updatedAt": "2026-12-07T15:06:42.911+08:00",
+      "updatedAt": "2026-12-07T15:14:56.983+08:00",
       "gates": {
         "review": {
-          "commit": "778a9e046c3db97bc19f72b124aebb2a6cb8f5b1",
-          "actor": "01a24f46-f2bc-7092-ab80-909088b6038f",
+          "commit": "6540693a39c78bd9bc6f3a572406210d89208a77",
+          "actor": "01a24f53-f6f4-7d71-bff3-dbcb875afcf7",
           "role": "independent_review",
           "result": "FAIL",
-          "digest": "321c719f3032b0c48834b8f9817d8571ae251e8eff166f430e13ab0adf1b9c46",
-          "job": "M1S-T0602-review-2",
-          "logSha256": "40b42925638cd6439079103cd0b21a8e43155a202d174f2911c81664ff397623"
+          "digest": "406a3ec09b032397b0869c6829bce742cdef9653c405ec1befc1797536b64739",
+          "job": "M1S-T0602-review-3",
+          "logSha256": "d12e936bfff1c152e9cc54e66d0960da8c1e5620e282a60290b79dcf52f12483"
         },
         "test": {
-          "commit": "778a9e046c3db97bc19f72b124aebb2a6cb8f5b1",
-          "actor": "01a24f48-9b71-7cd2-b323-2ce9c7074ec6",
+          "commit": "6540693a39c78bd9bc6f3a572406210d89208a77",
+          "actor": "01a24f56-c73b-7f41-a0ad-ffea314851f3",
           "role": "independent_test",
           "result": "PASS",
-          "digest": "c64def08e8978a32b1e08bef2e4b4ccc45a989afae534a8110220305b63ea029",
-          "job": "M1S-T0602-test-2",
-          "logSha256": "25a8fa24b61dc8a7687652b8c0087e72cd57d7d27a03fa786d33d0b6e34bfabf"
+          "digest": "2b2e5483ede71d97fdbf60d853f28716105355f5d8acf3bcaa819ed723f799dc",
+          "job": "M1S-T0602-test-3",
+          "logSha256": "e4597467651e66ce7b4f9ff2f31a33a679b11ff1b10a7970d9cdcb7b072f7b5d"
         },
         "eval": {
-          "commit": "778a9e046c3db97bc19f72b124aebb2a6cb8f5b1",
-          "actor": "01a24f48-a7a0-7261-a2d7-f3b22c22828c",
+          "commit": "6540693a39c78bd9bc6f3a572406210d89208a77",
+          "actor": "01a24f56-ba1a-76f3-a8b3-784459f20bbd",
           "role": "independent_eval",
           "result": "PASS",
-          "digest": "02f0b23b8edb9ea20039ec45a97e5936e71594451639b6e0c4bc00c35d39940e",
-          "job": "M1S-T0602-eval-2",
-          "logSha256": "37fc6ae3b21c500933339524e1eb188e82b7792fe1243379d2dd216f87100061"
+          "digest": "daa8d2a9c463779cb87041e4fa464580d25d5fa3ba6dbe5b06d541b9acc44c00",
+          "job": "M1S-T0602-eval-3",
+          "logSha256": "4177e29438f6acfb7c1a4fc286b25821767b15dc520759f29c88940de90b16d5"
         }
       }
     },
