@@ -365,6 +365,19 @@
           "logSha256": "4b1b01704adb0c8fad2bb68cc0fcf757676d99f67d204f934aee95c771fff7d1"
         }
       }
+    },
+    "T02.04-pointers": {
+      "parent": "T02.04",
+      "scope": "原始字段按冻结 JSON Pointer 实际寻址",
+      "base": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-static-t02-04-paths/app-builder",
+      "role": "DEV-B",
+      "checks": [
+        "TC-012 原始类型和值、同源定位及携出路径",
+        "正式入口测量和独立验收"
+      ],
+      "status": "READY",
+      "updatedAt": "2026-12-07T15:10:55.819+08:00"
     }
   }
 }
