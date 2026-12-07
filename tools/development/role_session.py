@@ -78,6 +78,7 @@ def prepare(ticket_file):
     (inputs / ".review-root").touch()
     (roles / role.name).write_text(source)
     (attempt / "model-selection.json").write_text(json.dumps(selection, ensure_ascii=False) + "\n")
+    (attempt / ".model-routing-v1").touch(exist_ok=False)
     permissions = {str(inputs): "read", str(outputs): "write"}
     # 只有开发角色允许写任务单指定的非 Git 元数据子目录。
     for mode in ("read","write"):
@@ -94,7 +95,7 @@ def prepare(ticket_file):
                 if not name.startswith("dev_") or not path.is_relative_to(wt) or path == wt or ".git" in path.parts:
                     raise ValueError("写入须限定在本开发 Worktree 的任务子路径")
             permissions[str(path)] = mode
-    lines = ["# model-routing-v1", f'model = "{PARENT[0]}"', f'model_reasoning_effort = "{PARENT[1]}"',
+    lines = [f'model = "{PARENT[0]}"', f'model_reasoning_effort = "{PARENT[1]}"',
              'approval_policy = "never"', 'default_permissions = "task-role"',
              'web_search = "disabled"', 'project_doc_max_bytes = 0',
              '[permissions.task-role.filesystem]', '":minimal" = "read"']
@@ -131,7 +132,7 @@ def uses_routing(attempt, role):
     if (attempt / "model-selection.json").is_file():
         return True
     cfg = attempt / "in/.codex"
-    if ("# model-routing-v1" in (cfg / "config.toml").read_text() or
+    if ((attempt / ".model-routing-v1").is_file() or "# model-routing-v1" in (cfg / "config.toml").read_text() or
             model_pair(tomllib.loads((cfg / "agents" / (role + ".toml")).read_text())) != EVAL):
         raise ValueError("缺少本次派单的模型快照")
     return False

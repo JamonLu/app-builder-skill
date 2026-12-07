@@ -1240,6 +1240,11 @@
     {
       "time": "2026-12-07T13:34:30.317+08:00",
       "event": "负责人批准 M1 双线分段和风险分层验收，静态两段先行；正式任务状态保持原判"
+    },
+    {
+      "time": "2026-12-07T15:51:51.540+08:00",
+      "task": "T06.02",
+      "event": "负责人批准一次指定边界修正；保留第四候选实际失败证据，正式父卡及门槛不变。"
     }
   ],
   "preflight": {
@@ -1258,7 +1263,7 @@
     "tag": "preflight-20261207-evidence",
     "verifiedIntegrationCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
   },
-  "nextDecision": "按已批准的分段路径交付正式入口静态 HTML；整卡合入按 REV03",
+  "nextDecision": "M1 在已授权范围内接续；T06.02 一次定向补正已获准，按原独立门禁验证。",
   "milestone": "M1",
   "segmentRegister": "docs/development/m1/segments.json"
 }
