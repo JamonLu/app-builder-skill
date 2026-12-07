@@ -391,10 +391,10 @@
         "TC-012 原始类型和值、同源定位及携出路径",
         "正式入口测量和独立验收"
       ],
-      "status": "REWORK",
-      "updatedAt": "2026-12-07T15:32:25.065+08:00",
-      "candidate": "b7e6dba7b9bbe09c4662fdaf5c23664c1c53326d",
-      "attempt": 1,
+      "status": "CANDIDATE",
+      "updatedAt": "2026-12-07T15:42:17.126+08:00",
+      "candidate": "3f50a099f3a0976dea22be400d863c18f2adc72d",
+      "attempt": 2,
       "gates": {
         "review": {
           "commit": "b7e6dba7b9bbe09c4662fdaf5c23664c1c53326d",
@@ -423,7 +423,9 @@
           "job": "M1S-Pointer-T0204-eval-1",
           "logSha256": "464635c14c962dc85d73ab5712c605a2e3fce2463d6c6f331ffbe97182cbc834"
         }
-      }
+      },
+      "priorSelftest": "FAIL",
+      "readOnlySelftest": "M1S-Pointer-T0204-readonly-selftest-2"
     }
   }
 }
