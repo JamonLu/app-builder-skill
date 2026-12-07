@@ -1390,7 +1390,7 @@
     },
     "T07.03-initial-validator": {
       "parent": "T07.03",
-      "status": "CANDIDATE",
+      "status": "REWORK",
       "candidate": "f6b1c63026fe59e16378ff56ef9296ef4a10e58b",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-validator-observation/app-builder",
       "base": "60dfdd9fb6827b089fec3ffb3b0480c940070446",
@@ -1400,25 +1400,25 @@
       ],
       "developer": "M1S-T0703-develop-on-verified-input",
       "scope": "真实静态页面初检器，待同新版打包器组合后的独立验收。",
-      "updatedAt": "2026-12-07T21:50:44.777+08:00",
+      "updatedAt": "2026-12-07T21:57:51.233+08:00",
       "isolatedGates": {
         "public-input-review": {
-          "commit": "09dceed2d36e85e5dedf4eaa4ab6a3d11947554f",
-          "actor": "01a250af-b994-7d91-8827-8f8674133c93",
+          "commit": "f6b1c63026fe59e16378ff56ef9296ef4a10e58b",
+          "actor": "01a250c5-f289-7c62-b230-a2b44dc458e7",
           "role": "independent_review",
           "result": "FAIL",
-          "digest": "2c60d8d6d1495d15a4879f251b01d3ab6bd618f96231c12f35dbc619eb393f40",
-          "job": "M1S-T0703-public-input-review-4",
-          "logSha256": "432f04fcee57a44e5fdea38e3cbd34af39d16de99aa14d4f8fca339f3de23cd7"
+          "digest": "585513b6bc6a037a97682c8cf6abb511de4fee4c99353dcaebc54ee563d474e0",
+          "job": "M1S-T0703-public-input-review-5",
+          "logSha256": "e94d75221b47fb85d62f48e62af3c510de72dac1d69b9e4cfd090da3076cc8b5"
         },
         "public-input-test": {
-          "commit": "09dceed2d36e85e5dedf4eaa4ab6a3d11947554f",
-          "actor": "01a250af-b1ac-7ea1-bcb6-827c13aa8293",
+          "commit": "f6b1c63026fe59e16378ff56ef9296ef4a10e58b",
+          "actor": "01a250c5-f0a4-7e31-aebb-bfa1125d9dc4",
           "role": "independent_test",
-          "result": "PASS",
-          "digest": "9ea0ed6973078049e1d8c047ed3735baace450508eb688794366c76d55d85f0c",
-          "job": "M1S-T0703-public-input-test-4",
-          "logSha256": "5ef3e61da680c59ab2e2b27113b2c27a49fb887e587a6e41978937a0b2286022"
+          "result": "FAIL",
+          "digest": "616747d4eee0750efdfbe9dca8be3a08c71cdf3460e18a459f51d95594f9ca85",
+          "job": "M1S-T0703-public-input-test-5",
+          "logSha256": "d62a6119a92c816f7be5f5a55a43437c466f7df9b23081c5a607c8e3a387c1e9"
         }
       },
       "attempt": 5,
