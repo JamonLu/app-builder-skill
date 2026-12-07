@@ -1,5 +1,7 @@
 # 智造 Skill V1.0 · 总协调接续
 
+动态维修工单的具体源码及 Mock 交互通过独立样例验收，验证首开零请求、主动查询一次、重置零请求与上次条件复查。正式打包仍暂停合入，真实业务接口与最终交付由原门禁验收。[生成的源码](.workspace/development/m1/outputs/dynamic-repair-orders/6ae1e52889f4/index.html) · [浏览器实测](.workspace/development/m1/outputs/dynamic-repair-orders/6ae1e52889f4/mock-browser-result.json)
+
 T02.03 已合入 `d415df48d298` 并完成原 7 例与关联入口的回归，包含 F4D 既有合入证据的独立运行时复算。T02.04 与 T04.06 现可按冻结 DAG 推进。[正式接口验收](docs/development/m1/T02.03.json)
 
 T06.02 静态应用计划第六候选 `f4cb1fe3d11b` 已由独立测试、Review、Eval 和验收签收。原签 11 项全部通过，包括缺字段、日期、零行空态、错误绑定和授权约束。已从正式入口生成巡检工时实例，三行共 15 个原始值及其绑定通过独立核对。静态语义路径分段 `3f50a099f3a0` 已签收。T06.03 静态源码首候选 `827306b756fb` 已通过独立测试、Review、正式入口三次 Eval 和验收。巡检工时实际源码位于 [.workspace 业务源码](.workspace/development/m1/outputs/inspection-hours/source-827306b756fb/src/index.html)。负责人决定暂缓合入 T06.08 第四候选，原失败和预览保留。验证器候选 `a48fb15` 已完成开发自测，可用已独立签收的巡检页样本继续隔离验证。静态正式交付待打包安全门禁。[研发台账](docs/development/state.json) · [分段台账](docs/development/m1/segments.json)
