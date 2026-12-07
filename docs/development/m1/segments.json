@@ -1164,7 +1164,7 @@
     "T06.08": {
       "parent": "T06.08",
       "scope": "M1 静态分段",
-      "status": "CANDIDATE",
+      "status": "REWORK",
       "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
       "segmentDependencies": {
         "T06.03": "827306b756fbf12eb26f0e0e25932cc3aa2b506f"
@@ -1187,25 +1187,25 @@
         "skills/app-builder/resource-lock.json",
         "skills/app-builder/scripts/build.py"
       ],
-      "updatedAt": "2026-12-07T19:09:18.740+08:00",
+      "updatedAt": "2026-12-07T19:17:02.559+08:00",
       "gates": {
         "review": {
-          "commit": "949612ea2ac92e67030cd8acdc90f8aa45eba25b",
-          "actor": "01a2501a-038c-75d0-ae5c-4ad48f236103",
+          "commit": "f32f543e1d6c98d2b1a1610bcde4f7b1c73d897b",
+          "actor": "01a25032-24e7-7113-b384-b7203d7b2ae5",
           "role": "independent_review",
           "result": "FAIL",
-          "digest": "f00bb905823497d5da8a2be5312691c6a0404f953e9721f23748b8b0179f5dd2",
-          "job": "M1S-T0608-review-3",
-          "logSha256": "6c175c7468862080fad92fcbae6f4acf5c0e3137b78fd61a2c031522dd480153"
+          "digest": "3608e11eece5c4fecc559c4b523b7dfd0e567fac25e9099efdcd883eadf29ede",
+          "job": "M1S-T0608-review-4",
+          "logSha256": "061cbd1b44a348f7d3b96369caed891e789e84ba26cf32a57a4cbf9a9f2a434c"
         },
         "test": {
-          "commit": "949612ea2ac92e67030cd8acdc90f8aa45eba25b",
-          "actor": "01a25019-f1fa-72b2-84c2-13d89ddce371",
+          "commit": "f32f543e1d6c98d2b1a1610bcde4f7b1c73d897b",
+          "actor": "01a25032-26e6-7c20-8aa7-491ab0f3e0e3",
           "role": "independent_test",
-          "result": "FAIL",
-          "digest": "a04a48dbfdd3c21e149bcf5150ae51e274f06cb3edab3765f9751faa44cfbce2",
-          "job": "M1S-T0608-test-3",
-          "logSha256": "5341315bc25fa6f97251354844ef3ebff95176910e6541d5941ab30dbda92b27"
+          "result": "PASS",
+          "digest": "fe08a23023a3074015369e6d86cc580d8667b10b1bbc3c929af42474e162d465",
+          "job": "M1S-T0608-test-4",
+          "logSha256": "fb82bf3afdb68d58949cf5712fc41ff57bb906ba08417b0111e094d5f5c899ed"
         }
       },
       "originalSelftest": {
