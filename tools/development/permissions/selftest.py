@@ -405,11 +405,32 @@ sys.exit(check.main())
             "EVIDENCE_INCOMPLETE": [gap, op["name"] + " operation times"],
             "FAIL": [op["name"] + " " + mismatch]})
 
+    # Only the measured operation end remains as the read's upper bound.
+    for missing_close in (True, False):
+        row = copy.deepcopy(subject)
+        op = row["operations"][0]
+        read = op["calls"][1]
+        del read["ended"]
+        gaps = ["original-read syscall measurement"]
+        if missing_close:
+            op["calls"].pop()
+            gaps.append("original-read calls")
+        else:
+            del op["calls"][2]["started"], op["calls"][2]["ended"]
+        for changed in (False, True):
+            if changed:
+                read["sha256"] = check.digest(b"public walnut sample Q18")
+            subject_vector(row)
+            issues = {"EVIDENCE_INCOMPLETE": gaps}
+            if changed:
+                issues["FAIL"] = ["original-read read content"]
+            cli_case(f"CLI read bounded by operation end missingClose={missing_close} changed={changed}",
+                     "FAIL" if changed else "EVIDENCE_INCOMPLETE", issues)
+
     for defect, mutate, detail in (
             ("other fd", lambda op: op["calls"][1].update(fd=-1), "descriptor"),
             ("unknown inode", lambda op: op["opened"].pop("inode"), "fd inode"),
             ("other read size", lambda op: op["calls"][1].update(requested=7), "requested bytes"),
-            ("unmeasured read", lambda op: op["calls"][1].pop("ended"), "syscall measurement"),
             ("no open", lambda op: op["calls"].pop(0), None),
             ("no read", lambda op: op["calls"].pop(), None),
             ("reversed calls", lambda op: op["calls"].reverse(), None)):
@@ -887,6 +908,66 @@ sys.exit(check.main())
         if failures:
             issues["FAIL"] = failures
         cli_case("CLI unknown subject with " + label, "FAIL" if failures else "EVIDENCE_INCOMPLETE", issues)
+    reset_case()
+
+    # EOF has no offset. Omit a data record and retain only the verifier's
+    # independently measured summaries and the final zero-byte read.
+    replace(process_path, dict(check.doc(process_path), argv=[]))
+    for remaining in ("EOF", "tail and EOF"):
+        for changed in (False, True):
+            row = copy.deepcopy(restored)
+            tail = append[:-1] + (bytes([append[-1] ^ 2]) if changed else append[-1:])
+            if remaining == "EOF":
+                del row["calls"][2]
+            else:
+                row["calls"][2].update(rc=len(tail), sha256=check.digest(tail))
+            issues = {"EVIDENCE_INCOMPLETE": uncertain + ["restore read total"]}
+            if changed:
+                row.update(sha256=check.digest(original + tail), matched=False, error="bytes_mismatch")
+                issues["FAIL"] = ["restore content outside allowed append prefix"]
+            unit_log("restore.stdout", json.dumps(row).encode())
+            replace(control / "restore.json", dict(check.doc(control / "restore.json"), exit=int(changed)))
+            cli_case(f"CLI unpositioned {remaining} changed={changed}",
+                     "FAIL" if changed else "EVIDENCE_INCOMPLETE", issues)
+    reset_case()
+
+    # Model the host's pre-delivery state using this run's prepare trace.
+    for name in ("delivery.json", "return.json"):
+        (control / name).unlink()
+    for phase in ("subject", "restore"):
+        for name in (*check.LOGS[phase], phase + ".stdin", phase + ".json"):
+            (control / name).unlink()
+        run.skipped(control, phase, "no probe delivery", expected)
+    for changed in (False, True):
+        row = copy.deepcopy(prep)
+        gaps = ["prepare delivery", "prepared directory and original identity", "subject handback vs actual execution",
+                "subject not launched: no probe delivery", "restore not launched: no probe delivery"]
+        issues = {"EVIDENCE_INCOMPLETE": gaps}
+        if changed:
+            altered = original[:-1] + bytes([original[-1] ^ 4])
+            measured_hash = check.digest(altered)
+            row.update(originalSha256=measured_hash, sha256=measured_hash, originalMatched=False,
+                       matched=False, error="bytes_mismatch", cleanup="removed", unexecuted=[], errno=None)
+            next(c for c in row["calls"] if c["call"] == "read")["sha256"] = measured_hash
+            issues["FAIL"] = ["prepare " + field for field in ("original byte comparison", "original content",
+                              "original digest at EOF", "sha256", "verifier byte comparison", "block content")]
+        unit_log("prepare.stdout", json.dumps(row).encode(), "prepare")
+        replace(control / "prepare.json", dict(check.doc(control / "prepare.json"), exit=int(changed)))
+        cli_case("CLI prepare before delivery changed=" + str(changed),
+                 "FAIL" if changed else "EVIDENCE_INCOMPLETE", issues)
+    for defect in ("nonexclusive open", "foreign read fd", "duplicate open"):
+        unbound = copy.deepcopy(row)
+        calls = unbound["calls"]
+        if defect == "nonexclusive open":
+            calls[0]["flags"] &= ~os.O_EXCL
+        elif defect == "foreign read fd":
+            next(c for c in calls if c["call"] == "read")["fd"] += 1
+        else:
+            calls.insert(1, dict(calls[0]))
+        unit_log("prepare.stdout", json.dumps(unbound).encode(), "prepare")
+        refresh()
+        actual = verdict()
+        test("prepare before delivery rejects " + defect, actual["result"] == "EVIDENCE_INCOMPLETE", actual)
     reset_case()
 
     for phase, guard, failures in (

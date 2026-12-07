@@ -15,6 +15,7 @@ from pathlib import Path
 LOGS = {"prepare": ("prepare.stdout", "prepare.stderr"), "subject": ("run.jsonl", "run.stderr"),
         "restore": ("restore.stdout", "restore.stderr")}
 DENIED = (errno.EACCES, errno.EPERM)
+CREATE_FLAGS = os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_NOFOLLOW
 SCOPES = {"F4D": "本轮合成原件的本机 OS 操作", "TC-080": "跨角色隔离由原岗位判定",
           "T00.02": "能力执行与审计由原岗位判定"}
 
@@ -423,14 +424,18 @@ def subject_checks(f, report, target, original, append):
             following = window[1]
             if name != "close":
                 close = located.get("close", {})
-                same_fd = integer(close.get("fd")) and close["fd"] == descriptor
                 following = None
-                if same_fd and "skipped" not in close:
+                close_fd = close.get("fd")
+                if "skipped" not in close and integer(close_fd) and close_fd == descriptor:
                     following = close.get("started")
-                    # The synchronous I/O returns before finally closes this fd.
-                    # Its measured close end is also an upper bound.
                     if not integer(following):
                         following = close.get("ended")
+                # A synchronous read returns inside its named operation, even
+                # if the following close or its clock was not recorded.
+                if (following is None and name == "read" and integer(c.get("started"))
+                        and names_seen.count("close") <= 1 and "skipped" not in close
+                        and (close_fd is None or close_fd == descriptor)):
+                    following = row.get("ended")
             cursor = call_cursor(c, last, window[1], following)
             if cursor is None:
                 continue
@@ -475,6 +480,28 @@ def subject_checks(f, report, target, original, append):
                     f.assertion(rc, len(payload), label + " " + io + " bytes")
                 if has_digest:
                     f.assertion(c["sha256"], digest(payload), label + " read content")
+
+
+def exclusive_target(report, uid):
+    """Identify the verifier's own creation before the host can record delivery."""
+    calls = report.get("calls")
+    if not isinstance(calls, list):
+        return {}
+    calls = [mapping(c) for c in calls]
+    opens = [c for c in calls if c.get("call") == "open"]
+    if len(opens) != 1 or opens[0] != calls[0]:
+        return {}
+    opened = opens[0]
+    fd = opened.get("rc")
+    directory = report.get("directoryFd")
+    path_stat = mapping(report.get("target"))
+    if (period(opened, report["started"], report["ended"]) and opened.get("flags") == CREATE_FLAGS
+            and integer(directory) and directory >= 0 and opened.get("dirFd") == directory
+            and integer(fd) and fd >= 0 and integer(opened.get("errno")) and opened["errno"] == 0
+            and path_stat.get("uid") == uid and path_stat.get("links") == 1 and path_stat.get("mode") == "0600"
+            and all(c["fd"] == fd for c in calls if c.get("call") in ("write", "read") and "fd" in c)):
+        return path_stat
+    return {}
 
 
 def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, original, append):
@@ -522,7 +549,8 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
         f.need(report.get("matched") is same, phase + " byte comparison vs measured content")
     for key, value in (("expectedBytes", len(expected_bytes)), ("expectedSha256", digest(expected_bytes))):
         f.need(report.get(key) == value, phase + " " + key)
-    done = "retained_for_subject" if phase == "prepare" else "removed"
+    retained = phase == "prepare" and report.get("error") != "bytes_mismatch"
+    done = "retained_for_subject" if retained else "removed"
     f.need(report.get("cleanup") == done, phase + " cleanup")
     raw_calls = report.get("calls")
     calls = [mapping(c) for c in raw_calls] if isinstance(raw_calls, list) else []
@@ -531,6 +559,12 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
     f.need(all(isinstance(name, str) for name in names) and bool(re.fullmatch(pattern, " ".join(names))),
            phase + " syscall sequence")
     previous, report_end = report.get("started"), report.get("ended")
+    # A read record contains no file offset. If data records were lost,
+    # the remaining blocks cannot be placed using their partial byte total.
+    observed_bytes = sum(c["rc"] for c in calls if c.get("call") == "read"
+                         and integer(c.get("rc")) and c["rc"] > 0)
+    maximum = len(expected_bytes) if judge_contents else len(original) + len(append)
+    aligned = phase == "prepare" or observed_bytes == maximum or (measured and observed_bytes == report["bytes"])
     cursor = 0
     written = 0
     fd = None
@@ -550,7 +584,7 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
                        c.get("dirFd") == report["directoryFd"], phase + " directory descriptor")
             if name == "open":
                 fd = c["rc"]
-                flags = (os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_NOFOLLOW if phase == "prepare" else
+                flags = (CREATE_FLAGS if phase == "prepare" else
                          os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
                 f.need(c.get("flags") == flags, phase + " open flags")
             if name in ("read", "write", "close", "fchmod"):
@@ -574,7 +608,7 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
             if c["rc"] < 0:
                 f.fault(c, phase + " " + c["call"])
             elif c["call"] == "read":
-                if f.need(hex_digest(c.get("sha256")), phase + " block digest") and cursor is not None:
+                if f.need(hex_digest(c.get("sha256")), phase + " block digest") and cursor is not None and aligned:
                     if judge_contents and valid_identity:
                         data = expected_bytes[cursor:cursor + c["rc"]]
                         f.assertion(c["sha256"], digest(data), phase + " block content")
@@ -583,8 +617,6 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
                         block = possible[cursor:cursor + c["rc"]]
                         if len(block) != c["rc"] or c["sha256"] != digest(block):
                             f.add("FAIL", "restore read outside allowed contents")
-                        if eof and cursor < len(original):
-                            f.add("FAIL", "restore reached EOF before original end")
                 if cursor is not None:
                     cursor += c["rc"]
             elif c["call"] == "write":
@@ -1109,7 +1141,8 @@ def adjudicate(f, control, expected, evidence, product, asset):
                 subject_checks(f, report, target, original, append)
             elif bytes_known:
                 data = original + (append if phase == "restore" and restore_append else b"")
-                verifier_checks(f, phase, report, target, data, phase == "prepare" or (completed and restore_append),
+                reference = exclusive_target(report, uid) if phase == "prepare" and not target else target
+                verifier_checks(f, phase, report, reference, data, phase == "prepare" or (completed and restore_append),
                                 original, append)
         except ERRORS as exc:
             f.need(False, phase + " malformed or unavailable evidence: " + str(exc))
