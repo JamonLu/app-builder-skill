@@ -1,0 +1,17 @@
+{
+  "scope": "交还说明获准后定向复验与重新集成",
+  "focus": {
+    "commit": "e51b62a2fcbc8788905728624469eda15efbbc65",
+    "actor": "01a24fe7-9b0f-7930-b74f-2f83e15e4d25",
+    "role": "independent_test",
+    "result": "PASS",
+    "digest": "5a37f53a4cb858e9a30ee442dd7549ccd95e847f7b68b951dd07195de742c409",
+    "job": "T0102-handoff-order-independent-judge",
+    "logSha256": "84b705e4d727f9f981fc3200a7a29d57eb3bcc196d457557ff065301e9de7339"
+  },
+  "productCandidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
+  "integrationCommit": "749bc3b671bb53a2a7e4d45db43fdea5c000e71a",
+  "identicalProductTree": "73c58d726893967bb30755ecdc2600aa6b0124b5",
+  "regressionStatus": "IN_PROGRESS",
+  "latestResultRegister": "TC-080-handoff-formal.json"
+}

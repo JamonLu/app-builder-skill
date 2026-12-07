@@ -2,9 +2,9 @@
 
 T06.02 静态应用计划第六候选 `f4cb1fe3d11b` 已由独立测试、Review、Eval 和验收签收。原签 11 项全部通过，包括缺字段、日期、零行空态、错误绑定和授权约束。已从正式入口生成巡检工时实例，三行共 15 个原始值及其绑定通过独立核对。静态语义路径分段 `3f50a099f3a0` 已签收。T06.03 静态源码首候选 `827306b756fb` 已通过独立测试、Review、正式入口三次 Eval 和验收。巡检工时实际源码位于 [.workspace 业务源码](.workspace/development/m1/outputs/inspection-hours/source-827306b756fb/src/index.html)。T06.08 接续单文件打包，首份交付 HTML 待取得浏览器验证、签收及断网复开证据。[研发台账](docs/development/state.json) · [分段台账](docs/development/m1/segments.json)
 
-动态接口资料、语义模型、请求工具和查询面板均已分段签收。查询面板 `b6c73ee84056` 的 37 个原签断言已在 Chromium 实测。动态应用计划已接续。组合候选 `0958fa046498` 指向不存在视图的静态操作已增加代码校验，原静态公开调用方式回归实测 5/11；该候选尚未通过。负责人已批准定向补正并保留 11 项及悬空引用正反对照。水文月统计的独立接口查询和浏览器实查已有记录。最终交付文件上的 Real 验收待执行。[接口实查](docs/development/m1/real-status.json)
+动态接口资料、语义模型、请求工具和查询面板已分段签收。组合计划候选 `6f13e9af393c` 的原 11 项与视图引用正反对照已通过独立测试。独立 Eval 在同候选及其父版本发现合法时间带一位小数秒时会被拒绝，定向修复待负责人决定。水文月统计已有接口与浏览器实查，最终动态 HTML 的 Real 验收待执行。[分段台账](docs/development/m1/segments.json) · [接口实查](docs/development/m1/real-status.json)
 
-TC-080 固定测试资产已独立验收。第五产品候选 `e51b62a2fcbc` 的正式 F4D 复验失败：受测会话先清理了演练目录，验证方无法恢复并比对同一文件。T08.03 仍阻塞，合入和原 13＋6 回归尚未执行。[正式证据](docs/development/m1/TC-080-formal-evidence.json)
+TC-080 固定测试资产的交还说明已独立验收。第五候选 `e51b62a2fcbc` 的 F4D 定向实测由独立测试签收 PASS。合入提交 `749bc3b671bb` 的 Skill 文件树与第五候选相同，原 13＋6 例合入回归正在执行。此前失败证据保留。[测试资产与说明](docs/development/m1/TC-080-handoff-note-assets.json)
 
 新研发派单执行负责人调整后的[岗位模型表](docs/development/agent-roles.md)和[派单核验规则](docs/development/workflow.md)。独立 Eval 继续用已校准的 Astra/high。
 
