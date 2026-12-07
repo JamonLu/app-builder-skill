@@ -1344,6 +1344,23 @@
         "result": "FAIL",
         "candidate": "c69da19e45f08a3e483319232aed50d7ddf23708",
         "digest": "6ced2d7908c7dd2cbc4efaab3a1e45de2c69a9d8acd14afb020ee6bb52cadd19"
+      },
+      "attempt8Authorization": {
+        "approval": "负责人在原协调聊天批准「补齐原签本地表格操作并复验」，仅原签源码的 createTHead、createTBody、insertRow、insertCell 四个本地 DOM 操作。",
+        "base": "c69da19e45f08a3e483319232aed50d7ddf23708",
+        "scope": "四个原签本地表格 DOM 操作，保持安全及失败确证边界",
+        "priorHold": {
+          "status": "OWNER_AUTHORIZED_FOR_REVIEW",
+          "authorization": "负责人在原协调聊天选择「暂缓打包合入，继续其他任务」。",
+          "reason": "TC-066 的第四候选独立 Review 未通过，首轮及三次修复已用完。",
+          "candidate": "f32f543e1d6c98d2b1a1610bcde4f7b1c73d897b",
+          "reviewSha256": "b5dc473146f8a4136e30bab60f5a5567aad2cf681c1e1f8788895490ccfb7aba",
+          "time": "2026-12-07T19:14:57.490+08:00",
+          "followupAuthorization": "负责人在原协调聊天批准「这两处补正及原用例复验」，仅标准本地 Option 构造和实际资源锁摘要。",
+          "result": "FAIL",
+          "followupCandidate": "230ce01abfa732416214ed623c1af5c28cc2872b"
+        },
+        "started": "2026-12-07T21:56:52.630+08:00"
       }
     },
     "T06.08-inspection-instance": {
