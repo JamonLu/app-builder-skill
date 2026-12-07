@@ -762,10 +762,10 @@
         "d9c6189d3c58924fc3514387fed50ae79001d3da",
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
-      "status": "REWORK",
-      "updatedAt": "2026-12-07T17:50:56.255+08:00",
-      "attempt": 3,
-      "candidate": "6f13e9af393c5d26935b4b358c5addb73595337a",
+      "status": "CANDIDATE_SELFTEST_PENDING",
+      "updatedAt": "2026-12-07T18:00:15.593+08:00",
+      "attempt": 4,
+      "candidate": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
       "productFiles": [
         "skills/app-builder/references/app-design.md",
         "skills/app-builder/resource-index.json",
@@ -828,6 +828,46 @@
         "independentResultSha256": "4fe05310b9bff92e9fc4e82f778ae6698951afaed573f000280c30d456d5f927",
         "authorization": "批准定向修复并复验",
         "approvedAt": "2026-12-07T17:56:42.064+08:00"
+      },
+      "originDevelopment": {
+        "modelRouting": {
+          "role": "dev_a",
+          "default": [
+            "gpt-6.1-terra",
+            "low"
+          ],
+          "selected": [
+            "gpt-6.1-terra",
+            "high"
+          ],
+          "parent": [
+            "gpt-6.2-astra",
+            "xhigh"
+          ],
+          "reason": "按原动态分段门禁和负责人视图引用补正处理已独立复现的实际缺陷。",
+          "observed": {
+            "parent": [
+              "gpt-6.2-astra",
+              "xhigh"
+            ],
+            "child": [
+              "gpt-6.1-terra",
+              "high"
+            ]
+          }
+        },
+        "task": "T06.02",
+        "role": "dev_a",
+        "attempt": 4,
+        "parent": "01a24fe9-e061-78a1-b26e-92f55d487f33",
+        "child": "01a24fea-58fe-73d0-ac9e-34bf7fbecdc0",
+        "candidates": {},
+        "result": "FAIL",
+        "artifacts": {
+          "receipt.json": "4f84eea3cf1788e873f26b23934f14538a026e60bfa49e04705123d4be886397",
+          "selftest.json": "d35bf6607a167ac5e0a634aa46c4efbb84bcb667f61be665a4c693f3d2035c83"
+        },
+        "logSha256": "5891c23e7943e4b6c5ca310bbf5181b3a72b6cef4a3845cefcc539fe782b67c5"
       }
     },
     "T06.08": {
