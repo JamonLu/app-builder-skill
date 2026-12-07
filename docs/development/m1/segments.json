@@ -1297,6 +1297,12 @@
         "candidate": "f32f543e1d6c98d2b1a1610bcde4f7b1c73d897b",
         "reviewSha256": "b5dc473146f8a4136e30bab60f5a5567aad2cf681c1e1f8788895490ccfb7aba",
         "time": "2026-12-07T19:14:57.490+08:00"
+      },
+      "attempt5Authorization": {
+        "approval": "负责人在原协调聊天批准「一次定向修正及复验」，仅 TC-066 资源边界，保留原断言。",
+        "base": "f32f543e1d6c98d2b1a1610bcde4f7b1c73d897b",
+        "scope": "TC-066",
+        "started": "2026-12-07T20:51:56.447+08:00"
       }
     },
     "T06.08-inspection-instance": {
