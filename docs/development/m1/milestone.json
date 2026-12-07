@@ -35,14 +35,22 @@
     "chromiumMeasurement": "NOT_RUN"
   },
   "nextMilestoneAuthorized": false,
-  "updatedAt": "2026-12-07T13:34:30.319+08:00",
+  "updatedAt": "2026-12-07T18:02:57.431+08:00",
   "taskSummary": {
     "DONE": 6,
     "PENDING": 13,
-    "BLOCKED": 1
+    "MERGING": 1
   },
   "blockingTask": "T08.03",
   "readyTasks": [],
   "decision": "execution-strategy-proposal.md",
-  "segmentRegister": "segments.json"
+  "segmentRegister": "segments.json",
+  "regressionInProgress": {
+    "task": "T08.03",
+    "commit": "749bc3b671bb53a2a7e4d45db43fdea5c000e71a",
+    "cases": {
+      "T08.03": 13,
+      "T01.02": 6
+    }
+  }
 }
