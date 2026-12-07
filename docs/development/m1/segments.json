@@ -20,14 +20,20 @@
     "T04.04": {
       "parent": "T04.04",
       "scope": "M1 原序离线表格",
-      "status": "EXPECTATIONS_IN_PROGRESS",
+      "status": "CANDIDATE",
       "base": "3abaa4675d805908e037159299749ea9914eafa0",
       "role": "DEV-D",
       "checks": [
         "TC-063 含十万行终端断言",
         "实际 Chromium / 确定性 DOM 检查",
         "独立 Review、测试及验收"
-      ]
+      ],
+      "candidate": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-static-t04-04/app-builder",
+      "branch": "task/T04.04-static",
+      "signed": "d1a8a036c24958346907f463a251547a8648f7b890734854e0257f4c02eb0646",
+      "attempt": 1,
+      "updatedAt": "2026-12-07T13:48:40.808+08:00"
     },
     "T02.03": {
       "parent": "T02.03",
