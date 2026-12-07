@@ -824,7 +824,7 @@
     "T06.08": {
       "parent": "T06.08",
       "scope": "M1 静态分段",
-      "status": "CANDIDATE",
+      "status": "REWORK",
       "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
       "segmentDependencies": {
         "T06.03": "827306b756fbf12eb26f0e0e25932cc3aa2b506f"
@@ -848,7 +848,27 @@
         "skills/app-builder/resource-index.json",
         "skills/app-builder/resource-lock.json"
       ],
-      "updatedAt": "2026-12-07T17:34:14.265+08:00"
+      "updatedAt": "2026-12-07T17:42:54.958+08:00",
+      "gates": {
+        "review": {
+          "commit": "60dfdd9fb6827b089fec3ffb3b0480c940070446",
+          "actor": "01a24fdb-134c-7541-b938-342fd84668e6",
+          "role": "independent_review",
+          "result": "FAIL",
+          "digest": "c13fb579685aad136d9a94186f9157e4e26b4305cd3f06b75e64e9fa897aa590",
+          "job": "M1S-T0608-review-1",
+          "logSha256": "1f0f89d105b3ab903fa0f78c1712d387d3ef54211f718773d9d88f7f868819aa"
+        },
+        "test": {
+          "commit": "60dfdd9fb6827b089fec3ffb3b0480c940070446",
+          "actor": "01a24fdb-1cee-79a1-893b-c5f2480e2404",
+          "role": "independent_test",
+          "result": "FAIL",
+          "digest": "08bb06ebddf93f1c821caa3c455f64d5c367a25946dd50a74b50fa35114a214f",
+          "job": "M1S-T0608-test-1",
+          "logSha256": "4032b8eb14d23c2fbd8f1fb9fd7cef20559a74ff374381926a8e22bf088f618f"
+        }
+      }
     }
   }
 }
