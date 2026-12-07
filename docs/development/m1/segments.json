@@ -1164,7 +1164,7 @@
     "T06.08": {
       "parent": "T06.08",
       "scope": "M1 静态分段",
-      "status": "CANDIDATE",
+      "status": "REWORK",
       "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
       "segmentDependencies": {
         "T06.03": "827306b756fbf12eb26f0e0e25932cc3aa2b506f"
@@ -1186,7 +1186,7 @@
         "skills/app-builder/resource-lock.json",
         "skills/app-builder/scripts/build.py"
       ],
-      "updatedAt": "2026-12-07T22:13:19.896+08:00",
+      "updatedAt": "2026-12-07T22:13:34.455+08:00",
       "gates": {
         "review": {
           "commit": "230ce01abfa732416214ed623c1af5c28cc2872b",
@@ -1342,8 +1342,8 @@
       },
       "originalSourceProgramCheck": {
         "result": "FAIL",
-        "candidate": "44c5b5442e3508fba64a2cb7f65f5ce10800f8b2",
-        "digest": "4ac4b71e1aaaaf3866f650bd248ed6ea0ec2cc4ea33d022234a655f2a3e39011"
+        "candidate": "eb438dc4e7a24870d2dcdb9f01880ce15f0c56fd",
+        "digest": "6454cc129a643895bbe319229686171c8fd5ab2373fe64cd7564596306c2b17a"
       },
       "attempt8Authorization": {
         "approval": "负责人在原协调聊天批准「补齐原签本地表格操作并复验」，仅原签源码的 createTHead、createTBody、insertRow、insertCell 四个本地 DOM 操作。",
