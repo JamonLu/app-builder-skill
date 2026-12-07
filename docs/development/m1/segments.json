@@ -192,7 +192,7 @@
     "T04.06": {
       "parent": "T04.06",
       "scope": "已验接口资料的只读网络请求工具，受控 Mock；Real 浏览器联查在交付环节",
-      "status": "BLOCKED",
+      "status": "REWORK",
       "role": "DEV-D",
       "checks": [
         "TC-019",
@@ -233,13 +233,27 @@
           "logSha256": "4466717bf421ea5939b97d760cc830c0446578d7a158daf3933606a9e82ae8cb"
         }
       },
-      "decisionRequired": "初版与三轮自主修正已完成。请求是否授权一次只修 v1 注入时钟/定时器与经过时间不一致的额外修正。",
+      "decisionRequired": null,
       "observed": {
         "originalDeterministic": "19/19",
         "confirmedAnonymousHttp": "23/23",
         "remaining": "旧 v1 只替换公开时钟/定时器时，宿主时钟和替身在回调/提交处不同步，可误判过期。独立测试和 Review 均已复现。",
         "formalAcceptance": "未签收",
         "staticTrack": "独立继续"
+      },
+      "extraCorrection": {
+        "authorization": "原协调聊天负责人答复「批准一次定向修正，保留原断言并复验」",
+        "fromCandidate": "122dd61848af680fbb5181db0a9e16ab5fce0a44",
+        "scope": "仅统一请求计时来源，保留浏览器原生与 v1 注入语义",
+        "candidateNumber": 5,
+        "checks": [
+          "原 19 项",
+          "已授权匿名 HTTP 的 23 项",
+          "提前超时与迟到回调过期响应回归",
+          "独立 Review、测试与验收"
+        ],
+        "limit": 1,
+        "formalMerge": "父卡依赖及合入回归仍按 REV03"
       }
     },
     "T06.02": {
