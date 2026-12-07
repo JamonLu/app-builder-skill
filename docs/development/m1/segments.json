@@ -77,7 +77,7 @@
       "parent": "T02.03",
       "scope": "人工资料和代表样本的接口理解，整卡 T08.03 集成待验",
       "role": "DEV-B",
-      "status": "CANDIDATE",
+      "status": "SEGMENT_ACCEPTED",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-dynamic-t02-03/app-builder",
       "base": "3abaa4675d805908e037159299749ea9914eafa0",
       "checks": [
@@ -89,7 +89,49 @@
       "branch": "task/T02.03-dynamic",
       "signed": "1b2a6742e7d6ea8a44ed7295262aef8e938da31c11711c86575f52efedc1851e",
       "attempt": 1,
-      "updatedAt": "2026-12-07T13:59:17.907+08:00"
+      "updatedAt": "2026-12-07T14:08:50.410+08:00",
+      "gates": {
+        "review": {
+          "commit": "7dffb7526c9b120a551d6cc7e95d192f44a1763b",
+          "actor": "01a24f16-68c6-7b23-96d5-077b74d2d372",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "d020582df41e7303ecde56fe304ca7ba04389494dccf5e4f524f29515f856fa0",
+          "job": "M1S-T0203-review-1",
+          "logSha256": "7184a42a534be9a94935570236877a0c91595699b7eab9228257f286b70b8034"
+        },
+        "test": {
+          "commit": "7dffb7526c9b120a551d6cc7e95d192f44a1763b",
+          "actor": "01a24f17-b8a0-7f62-b698-c9d00f171b03",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "b2ef3e2aa42eeac01c43830688b32e309cd64915e3d2d9922afd9f3e7653619b",
+          "job": "M1S-T0203-test-1",
+          "logSha256": "1eb678c079c886114fab5e74fa61130739dae2be70ed2b846180756b3b58659b"
+        },
+        "eval": {
+          "commit": "7dffb7526c9b120a551d6cc7e95d192f44a1763b",
+          "actor": "01a24f17-b2b2-7183-83a9-661d691134e5",
+          "role": "independent_eval",
+          "result": "PASS",
+          "digest": "e143ab00c039363ab582288318e2133cca80493e653720c2730710912bdee9e8",
+          "job": "M1S-T0203-eval-1",
+          "logSha256": "3c74c2ed1d55bfd8a0f6bc55b565a85114a0f53991b3d4da638a206309d667cc"
+        },
+        "acceptance": {
+          "commit": "7dffb7526c9b120a551d6cc7e95d192f44a1763b",
+          "actor": "01a24f1b-8889-7491-a2b8-aafb542d2a7a",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "2af283e2f13ee1701fb67187d5de08a67f9c5719306d3a7e149598af625ae06f",
+          "job": "M1S-T0203-accept-1",
+          "logSha256": "bbe99055752686abb73db8c3cc13cc5b080e19b5ceb64170f31a74a72bc321b5"
+        }
+      },
+      "productFiles": [
+        "skills/app-builder/references/api-integration.md",
+        "skills/app-builder/resource-index.json"
+      ]
     }
   }
 }
