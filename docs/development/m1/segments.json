@@ -1280,6 +1280,14 @@
           "selftest.json": "ac8b87c7d5f5d88a9c8025b92e6df7b2e11b61a89ad3bdb658db47312b00bab4"
         },
         "logSha256": "8dd5cbaabbe8c60625a24ef64f45dbf0863f4485705b5e8e1c2e609526291834"
+      },
+      "integrationHold": {
+        "status": "OWNER_HOLD",
+        "authorization": "负责人在原协调聊天选择「暂缓打包合入，继续其他任务」。",
+        "reason": "TC-066 的第四候选独立 Review 未通过，首轮及三次修复已用完。",
+        "candidate": "f32f543e1d6c98d2b1a1610bcde4f7b1c73d897b",
+        "reviewSha256": "b5dc473146f8a4136e30bab60f5a5567aad2cf681c1e1f8788895490ccfb7aba",
+        "time": "2026-12-07T19:14:57.490+08:00"
       }
     },
     "T06.08-inspection-instance": {

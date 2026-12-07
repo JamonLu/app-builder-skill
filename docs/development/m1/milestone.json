@@ -35,7 +35,7 @@
     "chromiumMeasurement": "NOT_RUN"
   },
   "nextMilestoneAuthorized": false,
-  "updatedAt": "2026-12-07T18:24:27.925+08:00",
+  "updatedAt": "2026-12-07T19:14:57.491+08:00",
   "taskSummary": {
     "DONE": 7,
     "READY": 1,
@@ -46,5 +46,12 @@
     "T02.03"
   ],
   "decision": "execution-strategy-proposal.md",
-  "segmentRegister": "segments.json"
+  "segmentRegister": "segments.json",
+  "suspendedSegment": {
+    "task": "T06.08",
+    "scope": "静态打包合入",
+    "decision": "负责人暂缓，其他已就绪任务继续",
+    "evidence": "segments.json",
+    "candidate": "f32f543e1d6c98d2b1a1610bcde4f7b1c73d897b"
+  }
 }
