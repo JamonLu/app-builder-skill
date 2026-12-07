@@ -77,14 +77,19 @@
       "parent": "T02.03",
       "scope": "人工资料和代表样本的接口理解，整卡 T08.03 集成待验",
       "role": "DEV-B",
-      "status": "EXPECTATIONS_IN_PROGRESS",
+      "status": "CANDIDATE",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-dynamic-t02-03/app-builder",
       "base": "3abaa4675d805908e037159299749ea9914eafa0",
       "checks": [
         "TC-011 人工文档与代表样本",
         "正式入口能力基线、独立测试、Eval、Review 及验收",
         "整卡合入前再核已验收件契约及回归"
-      ]
+      ],
+      "candidate": "7dffb7526c9b120a551d6cc7e95d192f44a1763b",
+      "branch": "task/T02.03-dynamic",
+      "signed": "1b2a6742e7d6ea8a44ed7295262aef8e938da31c11711c86575f52efedc1851e",
+      "attempt": 1,
+      "updatedAt": "2026-12-07T13:59:17.907+08:00"
     }
   }
 }
