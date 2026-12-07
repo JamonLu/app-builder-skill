@@ -762,8 +762,8 @@
         "d9c6189d3c58924fc3514387fed50ae79001d3da",
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
-      "status": "CANDIDATE_SELFTEST_PENDING",
-      "updatedAt": "2026-12-07T18:00:15.593+08:00",
+      "status": "REWORK",
+      "updatedAt": "2026-12-07T18:09:05.145+08:00",
       "attempt": 4,
       "candidate": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
       "productFiles": [
@@ -921,6 +921,91 @@
           "selftest.json": "d35bf6607a167ac5e0a634aa46c4efbb84bcb667f61be665a4c693f3d2035c83"
         },
         "logSha256": "5891c23e7943e4b6c5ca310bbf5181b3a72b6cef4a3845cefcc539fe782b67c5"
+      },
+      "sameBytesSelftest": {
+        "modelRouting": {
+          "role": "dev_a",
+          "default": [
+            "gpt-6.1-terra",
+            "low"
+          ],
+          "selected": [
+            "gpt-6.1-terra",
+            "low"
+          ],
+          "parent": [
+            "gpt-6.2-astra",
+            "xhigh"
+          ],
+          "reason": null,
+          "observed": {
+            "parent": [
+              "gpt-6.2-astra",
+              "xhigh"
+            ],
+            "child": [
+              "gpt-6.1-terra",
+              "low"
+            ]
+          }
+        },
+        "task": "T06.02",
+        "role": "dev_a",
+        "attempt": 4,
+        "parent": "01a24ff5-aeed-7372-b5ea-a27da5a8ed02",
+        "child": "01a24ff6-1f8c-7f70-b480-de6717596f8f",
+        "candidates": {
+          "T06.02": "5bad4f86ca5456020a1258331ed5579e7e4bf71f"
+        },
+        "result": "PASS",
+        "artifacts": {
+          "receipt.json": "9ba0f3b7ca1813e991922f4c0bc6a60c4d43ccda45066f5073ef236c866c872e",
+          "selftest.json": "14898b2a78076a952a87c6924a84a9a6179381c4d26a77c7598673f6316b61aa"
+        },
+        "logSha256": "e25592850b2aadb800780178ecebd22431537877e2b2434e316e7e51830280c0"
+      },
+      "directed": {
+        "modelRouting": {
+          "role": "independent_test",
+          "default": [
+            "gpt-6-luna",
+            "low"
+          ],
+          "selected": [
+            "gpt-6-luna",
+            "low"
+          ],
+          "parent": [
+            "gpt-6.2-astra",
+            "xhigh"
+          ],
+          "reason": null,
+          "observed": {
+            "parent": [
+              "gpt-6.2-astra",
+              "xhigh"
+            ],
+            "child": [
+              "gpt-6-luna",
+              "low"
+            ]
+          }
+        },
+        "task": "T06.02",
+        "role": "independent_test",
+        "attempt": 4,
+        "parent": "01a24ff6-8d72-7c92-928b-efb63d3769c0",
+        "child": "01a24ff6-f9b7-7d21-8bce-76c24bac2e94",
+        "candidates": {
+          "T06.02": "5bad4f86ca5456020a1258331ed5579e7e4bf71f"
+        },
+        "result": "FAIL",
+        "artifacts": {
+          "receipt.json": "3475878f141f37bf916cf67dab351e0f42c6012fd9cce8570d3166213bd37ba3",
+          "result.json": "1857b3e915979a93e5589f2df0d9063afa9c34175b1402c3bfe7c395fcaad14a",
+          "feedback.md": "cd13897bfeec412b9f4a69a6ffab5585296bd9ad53c1d982c8f15e955845dc36"
+        },
+        "logSha256": "b2ae2bccde9e54178e0a7435fbd16fc05b7572491900b6d011be55a72d018b10"
       }
     },
     "T06.08": {
