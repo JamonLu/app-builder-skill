@@ -1,8 +1,10 @@
 # 智造 Skill V1.0 · 总协调接续
 
-**当前状态为 REV03 完整架构暂停研发。** 负责人授权归档并另开 API 驱动精简版，近期研发、合入及验证记录作为历史交接保留。M1 停在 9 项 DONE、2 项 VALIDATING 和 9 项 PENDING。恢复原线须另获负责人授权。[归档登记](docs/development/m1/rev03-archive.md) · [研发状态](docs/development/state.json)
+**当前分支为 API 驱动精简版 `codex/api-lite`，阶段范围及验收标准待负责人确认。** 负责人已授权归档 REV03 并完成精简版方案调整，新版研发待确认后启动。[精简版方案](docs/development/api-lite/README.md) · [新版状态](docs/development/api-lite/state.json) · [REV03 归档](docs/development/m1/rev03-archive.md)
 
-## 暂停前研发记录
+REV03 沿独立归档分支及快照保留。M1 暂停前为 9 项 DONE、2 项 VALIDATING、9 项 PENDING，静态和混合数据能力的阶段验收安排待负责人确认。
+
+## REV03 暂停前研发记录
 
 负责人已批准所有研发岗位、总协调、独立派单父线程、被测执行及独立 Eval 统一使用 `gpt-6.2-sol/high`。本机模型目录已核验，后续新派单执行统一策略，原派单按封存配置收尾。历史 Eval 保留原模型标记，Sol 校准及评估单独登记。[岗位配置](docs/development/agent-roles.md) · [派单核验](docs/development/workflow.md) · [Eval 规则](docs/development/evaluation.md)
 

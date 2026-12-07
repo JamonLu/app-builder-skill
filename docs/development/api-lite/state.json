@@ -1,0 +1,14 @@
+{
+  "workstream": "API_LITE",
+  "branch": "codex/api-lite",
+  "status": "AWAITING_OWNER_CONFIRMATION",
+  "archive": {
+    "branch": "archive/rev03-m1-20261207-223422",
+    "tag": "archive-rev03-m1-20261207-223422",
+    "commit": "6a0eaeb26335a0f7d79bef0a773aa81576ffa49c",
+    "frozenDesign": "ZZ-V1.0-R01-REV03"
+  },
+  "proposal": "docs/development/api-lite/README.md",
+  "developmentAuthorized": false,
+  "nextDecision": "确认新版首阶段范围、代表性业务样例及交付验收标准"
+}

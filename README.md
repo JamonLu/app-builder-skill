@@ -1,5 +1,9 @@
 # 智造 Skill · app-builder
 
+当前分支 `codex/api-lite` 提议优先以用户需求和 API 文档生成可交互、可独立打开的动态 HTML。阶段范围和验收标准待负责人确认。[精简版方案](docs/development/api-lite/README.md) · [新版状态](docs/development/api-lite/state.json)
+
+## REV03 完整架构归档
+
 智造 Skill 根据用户需求、静态数据或接口文档生成可独立运行的单文件 HTML。**V1.0 正式设计基线为 ZZ-V1.0-R01-REV03，完整架构的 M1 研发已暂停。** 现有成果和未合入候选见[归档登记](docs/development/m1/rev03-archive.md)，任务和取证义务见[研发台账](docs/development/state.json)。[正式冻结登记](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [35 项实施待验承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [HANDOFF.md](HANDOFF.md)
 
 T08.03 的 TC-080 独立正式复验、第五候选重新合入及原 13＋6 例集成回归均已通过。历次运行及失败记录仍可追溯。[正式复验与回归](docs/development/m1/TC-080-handoff-formal.json) · [历史重新集成记录](docs/development/m1/TC-080-reintegration.md)
