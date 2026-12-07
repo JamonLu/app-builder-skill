@@ -763,9 +763,9 @@
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
       "status": "CANDIDATE",
-      "updatedAt": "2026-12-07T18:52:53.786+08:00",
-      "attempt": 5,
-      "candidate": "b5659e748dee1ded07b37d964e2ed4b3b62681f5",
+      "updatedAt": "2026-12-07T18:56:09.055+08:00",
+      "attempt": 6,
+      "candidate": "6c429ec9bcdc08c78198d176af5cfb5676f16849",
       "productFiles": [
         "skills/app-builder/SKILL.md",
         "skills/app-builder/references/app-design.md",
@@ -1084,7 +1084,7 @@
             "gpt-6.2-astra",
             "xhigh"
           ],
-          "reason": "多轮专项失败后的 Scope-only 补正，保持原静态行为与共用资源。",
+          "reason": "按本次已批接口说明定向补正，保持现有正式入口与原有质量约束。",
           "observed": {
             "parent": [
               "gpt-6.2-astra",
@@ -1098,16 +1098,16 @@
         },
         "task": "T06.02",
         "role": "dev_a",
-        "attempt": 5,
-        "parent": "01a25003-6976-73f2-bc34-8ac121de163b",
-        "child": "01a25003-e7e1-7453-a347-92f00db24a46",
+        "attempt": 6,
+        "parent": "01a25022-9a10-7173-a288-5e1085c96371",
+        "child": "01a25023-16e9-73a3-95a2-723015ae8415",
         "candidates": {},
-        "result": "FAIL",
+        "result": "PASS",
         "artifacts": {
-          "receipt.json": "11e8370daf4ea0f4cff47bd455fb0454c41aee23ce9a444e83bdef1eb5ccb905",
-          "selftest.json": "422504c924d6804411f301ac7352b97bce24d23c2ee555c8a85078cd5bdd1669"
+          "receipt.json": "61febd25b8af150145511973fd3cd03dad5d4bc1a2f731cfdf10b8669aad45c5",
+          "selftest.json": "cd50bbcb1291f24879c1a76238a8d9f7b92592d769e997b489ee5c4a2a0f09a9"
         },
-        "logSha256": "c3f55e6926b22d435ed2c6c98ae8e70be9f5a8aaa6fa3d616904e947b9412ddb"
+        "logSha256": "bc5665f57300b6577c9f975ce715b69c55d2131ed56c41781f51eea279507e28"
       },
       "directedSameBytesSelftest": {
         "modelRouting": {
