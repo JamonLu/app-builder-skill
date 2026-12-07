@@ -192,7 +192,7 @@
     "T04.06": {
       "parent": "T04.06",
       "scope": "已验接口资料的只读网络请求工具，受控 Mock；Real 浏览器联查在交付环节",
-      "status": "REWORK",
+      "status": "BLOCKED",
       "role": "DEV-D",
       "checks": [
         "TC-019",
@@ -232,6 +232,14 @@
           "job": "M1S-T0406-test-4",
           "logSha256": "4466717bf421ea5939b97d760cc830c0446578d7a158daf3933606a9e82ae8cb"
         }
+      },
+      "decisionRequired": "初版与三轮自主修正已完成。请求是否授权一次只修 v1 注入时钟/定时器与经过时间不一致的额外修正。",
+      "observed": {
+        "originalDeterministic": "19/19",
+        "confirmedAnonymousHttp": "23/23",
+        "remaining": "旧 v1 只替换公开时钟/定时器时，宿主时钟和替身在回调/提交处不同步，可误判过期。独立测试和 Review 均已复现。",
+        "formalAcceptance": "未签收",
+        "staticTrack": "独立继续"
       }
     },
     "T06.02": {
