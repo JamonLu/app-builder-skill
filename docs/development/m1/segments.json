@@ -192,7 +192,7 @@
     "T04.06": {
       "parent": "T04.06",
       "scope": "已验接口资料的只读网络请求工具，受控 Mock；Real 浏览器联查在交付环节",
-      "status": "READY",
+      "status": "CANDIDATE",
       "role": "DEV-D",
       "checks": [
         "TC-019",
@@ -206,6 +206,32 @@
       "base": "7dffb7526c9b120a551d6cc7e95d192f44a1763b",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-dynamic-t04-06/app-builder",
       "branch": "task/T04.06-dynamic",
+      "formalParentStatus": "PENDING",
+      "candidate": "5883edc7f4ac0e542497f89165bd67af5c9378eb",
+      "attempt": 1,
+      "productFiles": [
+        "skills/app-builder/assets/common/request.js"
+      ],
+      "updatedAt": "2026-12-07T14:23:38.631+08:00"
+    },
+    "T06.02": {
+      "parent": "T06.02",
+      "scope": "M1 静态分段",
+      "status": "READY",
+      "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
+      "segmentDependencies": {
+        "T02.04": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
+        "T04.04": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772"
+      },
+      "base": "4e3fbd5c74c3cf8c31e370643f667a3d165dab3f",
+      "branch": "task/T06.02-static",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-static-t06-02/app-builder",
+      "checks": [
+        "TC-030",
+        "TC-075"
+      ],
+      "verification": "仅冻结用例中静态适用项，完整卡依原 DAG",
+      "conditionalEval": true,
       "formalParentStatus": "PENDING"
     }
   }
