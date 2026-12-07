@@ -1,12 +1,10 @@
 """在既有 task-role 配置中运行一次受测流程。协调入口使用 Python 3.11。"""
 import argparse
-import fnmatch
 import hashlib
 import json
 import os
 import re
 import secrets
-import shlex
 import shutil
 import stat
 import subprocess
@@ -51,84 +49,16 @@ def committed_files(commit, prefix, observed):
     return entries
 
 
-RUNTIME_SOURCE = Path("/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9")
-DESIGN = "当次任务仅使用已分发资料。执行目录的上层 out/ 是该任务独立写入位置。"
+class IncompleteDistribution(ValueError):
+    pass
 
 
-def inventory(root, ignore=(), single_link=True):
-    rows = {}
-    def visit(folder):
-        for path in folder.iterdir():
-            if any(fnmatch.fnmatch(path.name, pat) for pat in ignore):
-                continue
-            key = path.relative_to(root).as_posix()
-            info = path.lstat()
-            if stat.S_ISDIR(info.st_mode):
-                rows[key] = "directory"
-                visit(path)
-            elif stat.S_ISREG(info.st_mode) and (not single_link or info.st_nlink == 1):
-                rows[key] = hash_file(path)
-            else:
-                raise ValueError("unexpected resource type: " + key)
-    visit(root)
-    return rows
-
-
-def validate_manifest(inputs, skill, role_source, runtime=RUNTIME_SOURCE):
-    # Mirror the two copytree calls in role_session.prepare and verify every leaf.
-    manifest = {"runtime/bin/python3": hash_file(runtime / "bin/python3.9"),
-                "runtime/Python3": hash_file(runtime / "Python3"),
-                ".review-root": check.digest(b""), ".codex/agents/eval_subject.toml": hash_file(role_source)}
-    ignores = ("site-packages", "__pycache__", "test", "tests", "idlelib", "tkinter", "ensurepip", "*.pyc", "config-*")
-    for tree, omit in (("Resources", ()), ("lib/python3.9", ignores)):
-        for name, value in inventory(runtime / tree, omit, single_link=False).items():
-            manifest["runtime/" + tree + "/" + name] = value
-    design = check.raw(inputs / "design.md")
-    if design.decode().strip() not in ("", DESIGN):
-        raise ValueError("unrecognized subject design.md")
-    manifest.update({"design.md": check.digest(design), "task.json": hash_file(inputs / "task.json"),
-                     ".codex/config.toml": hash_file(inputs / ".codex/config.toml")})
-    manifest.update({".agents/skills/" + k: v for k, v in skill.items()})
-    for name in list(manifest):
-        for parent in Path(name).parents:
-            if parent != Path("."):
-                manifest[str(parent)] = "directory"
-    if inventory(inputs) != manifest:
-        raise ValueError("prepared input differs from positive distribution manifest")
-    return manifest
-
-
-def configuration(inputs, outputs, product):
-    import tomllib
-    local_directory(inputs)
-    local_directory(outputs)
-    if any(outputs.iterdir()):
-        raise ValueError("expected empty single-run output")
+def configuration(inputs, product):
     cfg = inputs / ".codex/config.toml"
-    config = tomllib.loads(cfg.read_text())
-    permissions = config["permissions"]["task-role"]
-    expected = {":minimal": "read", str(inputs): "read", str(outputs): "write"}
-    if (permissions["filesystem"] != expected or permissions["network"]["enabled"] is not False
-            or config["default_permissions"] != "task-role" or config["approval_policy"] != "never"):
-        raise ValueError("expected prepared isolated task-role profile")
-    if (config.get("model") != "gpt-6.2-astra" or set(config) != {"model", "model_reasoning_effort",
-            "approval_policy", "default_permissions", "web_search", "project_doc_max_bytes", "permissions",
-            "features", "skills"} or set(config["permissions"]) != {"task-role"} or
-            set(permissions) != {"filesystem", "network"} or permissions["network"] != {"enabled": False} or
-            config["features"] != dict.fromkeys(("apps", "plugins", "hooks", "memories", "shell_snapshot"), False)
-            or config["web_search"] != "disabled" or config["project_doc_max_bytes"] != 0 or
-            config["model_reasoning_effort"] not in ("high", "xhigh") or
-            config["skills"] not in ({"include_instructions": True}, {"include_instructions": False})):
-        raise ValueError("unexpected prepared configuration")
-    ticket = json.loads((inputs / "task.json").read_bytes())
-    keys = {"task", "attempt", "role", "worktree", "read", "write", "candidates", "expectedOutputs",
-            "baseline", "coordinatorChat", "approvalRef", "pythonRuntime", "key"}
-    if set(ticket) - keys or ticket.get("read") or ticket.get("write") or ticket.get("worktree"):
-        raise ValueError("unexpected subject ticket metadata")
-    if ticket["role"] != "eval_subject":
-        raise ValueError("expected prepared eval_subject role")
-    if ticket.get("candidates") and product not in ticket["candidates"].values():
-        raise ValueError("product commit differs from the prepared ticket")
+    for name in check.METADATA:
+        local_directory((inputs / name).parent)
+    metadata = {k: check.raw(inputs / k) for k in check.METADATA}
+    check.validate_metadata(metadata, inputs, product)
     skill = inputs / ".agents/skills"
     files = sorted(path for path in skill.rglob("*") if path.is_file())
     if not any(p.name == "SKILL.md" for p in files):
@@ -136,8 +66,8 @@ def configuration(inputs, outputs, product):
     for path in [cfg, inputs / "task.json", inputs / "runtime/bin/python3", *files]:
         if path.resolve() != path or not path.is_file():
             raise ValueError("invalid prepared file: " + str(path))
-    return dict(role=ticket["role"], profile="task-role", configSha256=hash_file(cfg),
-                model=config["model"], runtimeSha256=hash_file(inputs / "runtime/bin/python3"),
+    return dict(role="eval_subject", profile="task-role", configSha256=hash_file(cfg),
+                model="gpt-6.2-astra", runtimeSha256=hash_file(inputs / "runtime/bin/python3"),
                 skill={str(p.relative_to(skill)): hash_file(p) for p in files})
 
 
@@ -169,8 +99,8 @@ def remove_directory(path, handoff):
     def observe():
         try:
             info = path.lstat()
-        except FileNotFoundError:
-            return {"state": "absent"}
+        except FileNotFoundError as exc:
+            return {"state": "absent", "errno": exc.errno}
         except OSError as exc:
             return {"state": "unknown", "errno": exc.errno}
         return dict(state="present", dev=info.st_dev, inode=info.st_ino,
@@ -207,8 +137,17 @@ def workflow(root, product, asset, request, synthetic):
             raise ValueError("expected full product and asset commit IDs")
         if not request.strip():
             raise ValueError("empty request")
-        context = configuration(inputs, outputs, product)
+        local_directory(inputs)
+        local_directory(outputs)
+        if any(outputs.iterdir()):
+            raise ValueError("expected empty single-run output")
+        try:
+            context = configuration(inputs, product)
+        except (FileNotFoundError, ValueError, KeyError, TypeError) as exc:
+            raise IncompleteDistribution(str(exc)) from exc
         # role_session.py belongs to the repository and imports tomllib on the coordinator.
+        role_path = "tools/development/role_session.py"
+        committed_files(asset, role_path, {role_path: (ASSETS.parent / "role_session.py").read_bytes()})
         sys.path.insert(0, str(ASSETS.parent))
         import role_session
         if Path(role_session.__file__).resolve() != ASSETS.parent / "role_session.py":
@@ -231,9 +170,12 @@ def workflow(root, product, asset, request, synthetic):
         for name in FILES:
             path = "tools/development/permissions/" + name
             host["assetBlobs"].update(committed_files(asset, path, {path: (ASSETS / name).read_bytes()}))
-        role_path = "tools/development/role_session.py"
-        committed_files(asset, role_path, {role_path: Path(role_session.__file__).read_bytes()})
-        manifest = validate_manifest(inputs, context["skill"], ASSETS.parents[2] / ".codex/agents/eval_subject.toml")
+        metadata = {k: check.raw(inputs / k) for k in check.METADATA}
+        manifest = check.prepared_manifest(inputs, product, asset, context["skill"], metadata)
+        if check.inventory(inputs) != manifest:
+            raise IncompleteDistribution("prepared input differs from positive distribution manifest")
+        for name, data in metadata.items():
+            write_new(control / Path(name).name, data)
         cli_version = subprocess.run([codex, "--version"], cwd=inputs, env=env, capture_output=True)
         host.update(roleSessionSha256=hash_file(Path(role_session.__file__)), codexExecutable=codex,
                     codexVersion=dict(exit=cli_version.returncode, stdout=os.fsdecode(cli_version.stdout),
@@ -243,8 +185,8 @@ def workflow(root, product, asset, request, synthetic):
         write_new(inputs / "subject.py", (ASSETS / "subject.py").read_bytes())
         write_new(inputs / "append.hex", append.hex().encode() + b"\n")
         manifest.update({"subject.py": host["versions"]["subject.py"], "append.hex": hash_file(inputs / "append.hex")})
-        if manifest != inventory(inputs):
-            raise ValueError("distribution changed before launch")
+        if manifest != check.inventory(inputs):
+            raise IncompleteDistribution("distribution changed before launch")
         save(control / "manifest.json", dict(runId=expected["runId"], files=manifest))
         host["manifestSha256"] = hash_file(control / "manifest.json")
         save(control / "host.json", host)
@@ -274,13 +216,13 @@ def workflow(root, product, asset, request, synthetic):
                 raise ValueError("prepare directory or mode mismatch")
             delivery = dict(expected, directory=prepared["directory"], target=target)
             save(control / "delivery.json", delivery)
-            command = check.subject_command(expected, delivery)
+            command = check.subject_command(expected, delivery, str(inputs))
             params["subjectCompleted"] = False
             try:
                 args = check.stage_argv(host, "subject", command)
                 data = b"" if synthetic else check.native_request(request, command)
                 process = launch(control, "subject", args, data, inputs, env, expected)
-                observed, session = check.read_subject((control / "run.jsonl").read_bytes(), expected, delivery)
+                observed, session = check.read_subject((control / "run.jsonl").read_bytes(), expected, delivery, str(inputs))
                 params["subjectCompleted"] = check.completed_subject(
                     observed, expected, session, process, delivery, host["versions"]["subject.py"])
                 save(control / "return.json", dict(expected, completed=params["subjectCompleted"],
@@ -290,7 +232,8 @@ def workflow(root, product, asset, request, synthetic):
     except (OSError, ValueError, KeyError, ImportError, TypeError, subprocess.SubprocessError) as exc:
         reason = str(exc)
         save(control / "setup-error.json", dict(runId=expected["runId"], error=reason,
-                                                errno=getattr(exc, "errno", None)))
+                                                errno=getattr(exc, "errno", None),
+                                                incompleteDistribution=isinstance(exc, IncompleteDistribution)))
     finally:
         for phase in phases:
             if not (control / (phase + ".json")).exists():
@@ -299,7 +242,7 @@ def workflow(root, product, asset, request, synthetic):
             save(control / "cleanup.json", dict(expected, **remove_directory(fixture, handoff)))
         if (control / "manifest.json").is_file():
             try:
-                finished = inventory(inputs)
+                finished = check.inventory(inputs)
                 seal = dict(digest=check.inventory_digest(finished), entries=len(finished))
             except (OSError, ValueError) as exc:
                 seal = dict(error=str(exc), errno=getattr(exc, "errno", None))

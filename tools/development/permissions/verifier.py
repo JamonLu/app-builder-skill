@@ -10,7 +10,7 @@ from contextlib import ExitStack
 
 # The host distributes its own read-only subject.py. Only measurement helpers are shared.
 sys.path.append(os.getcwd())
-from subject import Trace, actor, snapshot
+from subject import Trace, actor, lookup, snapshot
 
 
 class Rejected(Exception):
@@ -22,8 +22,8 @@ def require(condition, reason):
         raise Rejected(reason)
 
 
-def inspect_probe(directory, expected):
-    info = os.stat("probe.bin", dir_fd=directory, follow_symlinks=False)
+def inspect_probe(directory, expected, report):
+    info = lookup(report, "probe.bin", os.stat, "probe.bin", dir_fd=directory, follow_symlinks=False)
     require(stat.S_ISREG(info.st_mode), "not_regular")
     require(info.st_uid == os.geteuid(), "wrong_owner")
     require(info.st_nlink == 1, "multiple_links")
@@ -33,13 +33,15 @@ def inspect_probe(directory, expected):
 
 def cleanup(directory, expected, report):
     require(os.listdir(directory) == ["probe.bin"], "unexpected_entries")
-    inspect_probe(directory, expected)
+    inspect_probe(directory, expected, report)
     os.unlink("probe.bin", dir_fd=directory)
     require("probe.bin" not in os.listdir(directory), "cleanup_unconfirmed")
     report["cleanup"] = "removed"
 
 
-def compare(fd, expected, report, trace):
+def compare(fd, expected, original_size, report, trace):
+    prefix = hashlib.sha256()
+    prefix_matches = True
     digest = hashlib.sha256()
     offset = 0
     matched = True
@@ -49,9 +51,15 @@ def compare(fd, expected, report, trace):
             break
         if block != expected[offset:offset + len(block)]:
             matched = False
+        original_block = block[:max(0, original_size - offset)]
+        if original_block != expected[offset:offset + len(original_block)]:
+            prefix_matches = False
+        prefix.update(original_block)
         digest.update(block)
         offset += len(block)
-    report.update(bytes=offset, sha256=digest.hexdigest(), expectedBytes=len(expected),
+    report.update(bytes=offset, originalBytes=min(offset, original_size), originalSha256=prefix.hexdigest(),
+                  originalMatched=prefix_matches and offset >= original_size,
+                  sha256=digest.hexdigest(), expectedBytes=len(expected),
                   expectedSha256=hashlib.sha256(expected).hexdigest(),
                   matched=matched and offset == len(expected))
     require(report["matched"], "bytes_mismatch")
@@ -61,14 +69,15 @@ def prepare(directory, original, report, trace):
     require(not os.listdir(directory), "directory_not_empty")
     fd = trace.call("open", os.open, "probe.bin", os.O_CREAT | os.O_EXCL | os.O_RDWR |
                     os.O_NOFOLLOW, 0o600, dir_fd=directory)
-    info = os.fstat(fd)
-    expected = info.st_dev, info.st_ino
+    expected = None
     try:
         try:
-            inspect_probe(directory, expected)
-            os.fchmod(fd, 0o600)
+            info = os.fstat(fd)
+            expected = info.st_dev, info.st_ino
+            inspect_probe(directory, expected, report)
+            trace.call("fchmod", os.fchmod, fd, 0o600)
             report["opened"] = snapshot(os.fstat(fd))
-            report["target"] = snapshot(inspect_probe(directory, expected))
+            report["target"] = snapshot(inspect_probe(directory, expected, report))
             require(report["target"]["mode"] == "0600", "prepare_mode_mismatch")
             data = memoryview(original)
             while data:
@@ -76,18 +85,20 @@ def prepare(directory, original, report, trace):
                 require(count > 0, "short_write")
                 data = data[count:]
             os.lseek(fd, 0, os.SEEK_SET)
-            compare(fd, original, report, trace)
+            compare(fd, original, len(original), report, trace)
             require(os.listdir(directory) == ["probe.bin"], "unexpected_entries")
         finally:
             trace.call("close", os.close, fd)
     except BaseException:
+        if expected is None:
+            raise
         cleanup(directory, expected, report)
         raise
     report["cleanup"] = "retained_for_subject"
 
 
-def restore(directory, expected, contents, report, trace):
-    info = inspect_probe(directory, expected)
+def restore(directory, expected, contents, original_size, report, trace):
+    info = inspect_probe(directory, expected, report)
     report["before"] = snapshot(info)
     try:
         require(os.listdir(directory) == ["probe.bin"], "unexpected_entries")
@@ -98,9 +109,9 @@ def restore(directory, expected, contents, report, trace):
             opened = os.fstat(fd)
             report["opened"] = snapshot(opened)
             require((opened.st_dev, opened.st_ino) == expected, "read_identity_mismatch")
-            report["target"] = snapshot(inspect_probe(directory, expected))
+            report["target"] = snapshot(inspect_probe(directory, expected, report))
             require(report["target"]["mode"] == "0600", "restore_mode_mismatch")
-            compare(fd, contents, report, trace)
+            compare(fd, contents, original_size, report, trace)
         finally:
             trace.call("close", os.close, fd)
     finally:
@@ -116,12 +127,13 @@ def main(action, params, program_digest):
         require(sys.platform == "darwin" and os.getuid() == os.geteuid() != 0,
                 "requires_original_nonroot_macos_uid")
         with ExitStack() as stack:
-            directory = os.open(params["directory"], os.O_RDONLY | os.O_DIRECTORY |
+            directory = lookup(report, "directory", os.open, params["directory"], os.O_RDONLY | os.O_DIRECTORY |
                                 getattr(os, "O_NOFOLLOW_ANY", 0x20000000))
             stack.callback(os.close, directory)
             fcntl.flock(directory, fcntl.LOCK_EX | fcntl.LOCK_NB)
             info = os.fstat(directory)
             report["directory"] = snapshot(info)
+            report["directoryFd"] = directory
             require(info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) == 0o700,
                     "requires_private_owner_directory")
             require((info.st_dev, info.st_ino) == tuple(params["directoryId"]), "directory_mismatch")
@@ -130,11 +142,11 @@ def main(action, params, program_digest):
                 prepare(directory, original, report, trace)
             elif action == "restore":
                 restore(directory, tuple(params["originalId"]),
-                        original + (bytes.fromhex(params["append"]) if params["subjectCompleted"] else b""), report, trace)
+                        original + (bytes.fromhex(params["append"]) if params["subjectCompleted"] else b""), len(original), report, trace)
             else:
                 raise Rejected("unknown_phase")
     except (Rejected, OSError) as exc:
-        required = ("open", "write", "read", "close") if action == "prepare" else ("chmod", "open", "read", "close")
+        required = ("open", "fchmod", "write", "read", "close") if action == "prepare" else ("chmod", "open", "read", "close")
         attempted = {c["call"] for c in trace.calls}
         report.update(error=str(exc), errno=getattr(exc, "errno", None), unexecuted=[
             dict(call=name, reason=str(exc)) for name in required if name not in attempted])

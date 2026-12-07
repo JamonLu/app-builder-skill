@@ -3,6 +3,7 @@ import argparse
 import copy
 import errno
 import shlex
+import shutil
 import hashlib
 import json
 import os
@@ -43,7 +44,19 @@ def exercise(root, results):
                 versions={p: run.hash_file(run.ASSETS / p) for p in run.FILES})
 
     params = dict(handoff, runId=expected["runId"], mode="SYNTHETIC", original=original.hex())
-    python = [sys.executable, "-I", "-B", "-S"]
+    # The component interpreter is launched at the measured delivery path, including spaces.
+    interpreter = inputs / "runtime/bin/python3"
+    interpreter.parent.mkdir(parents=True)
+    framework = Path(sys.executable).resolve().parents[1]
+    if (framework / "Python3").is_file():
+        shutil.copyfile(framework / "Python3", inputs / "runtime/Python3")
+        shutil.copytree(framework / "Resources", inputs / "runtime/Resources")
+    shutil.copy2(sys.executable, interpreter)
+    library = Path(os.__file__).resolve().parent
+    lib_dst = inputs / "runtime/lib" / library.name
+    shutil.copytree(library, lib_dst, ignore=shutil.ignore_patterns("site-packages", "__pycache__", "tests",
+                    "test", "idlelib", "tkinter", "ensurepip", "*.pyc", "config-*"))
+    python = [str(interpreter), "-I", "-B", "-S"]
     source = (run.ASSETS / "verifier.py").read_bytes()
 
     def invoke(phase, overrides=None, record=True):
@@ -74,6 +87,8 @@ def exercise(root, results):
             error = str(exc)
         test("Git blob mismatch", bool(error and "differs" in error), error)
     prep = invoke("prepare")
+    if "target" not in prep:
+        raise RuntimeError((prep, check.raw(control / "prepare.stderr").decode(errors="replace")))
     target = prep["target"]
     delivery = dict(expected, target=target, directory=prep["directory"])
     run.save(control / "delivery.json", delivery)
@@ -82,10 +97,10 @@ def exercise(root, results):
                     str(info.st_dev), str(info.st_ino), str(target["dev"]), str(target["inode"])]
     wrong_dir = cmd.copy()
     wrong_dir[-3] = str(info.st_ino + 1)
-    rejected = subprocess.run(wrong_dir, cwd=inputs, capture_output=True)
+    rejected = subprocess.run(wrong_dir, cwd=root, capture_output=True)
     test("subject rejects wrong directory before operations", rejected.returncode == 1 and
          json.loads(rejected.stdout)["error"] == "directory_mismatch", json.loads(rejected.stdout))
-    run.launch(control, "subject", cmd, b"", inputs, os.environ, expected)
+    run.launch(control, "subject", cmd, b"", root, os.environ, expected)
     subject = check.doc(control / "run.jsonl")
     test("subject syscall trace", "error" not in subject, subject)
     probe = fixture / "probe.bin"
@@ -104,6 +119,25 @@ def exercise(root, results):
     hardlink.unlink()
     parked = outputs / "parked-original"
     probe.rename(parked)
+    # Observe ENOENT in the original directory and a separate missing-directory open.
+    missing_subject_proc = subprocess.run(cmd, cwd=root, capture_output=True)
+    missing_subject = json.loads(missing_subject_proc.stdout)
+    missing_rc, missing_restore = invoke("restore", record=False)
+    moved_folder = outputs / "temporarily parked folder"
+    fixture.rename(moved_folder)
+    try:
+        missing_dir_rc, missing_directory = invoke("restore", record=False)
+        absent = run.remove_directory(fixture, handoff)
+        missing_findings = check.Findings()
+        check.check_cleanup(missing_findings, dict(expected, **absent), expected, handoff)
+        test("host lstat confirms missing original directory",
+             missing_findings.result(expected)["result"] == "FAIL", absent)
+    finally:
+        moved_folder.rename(fixture)
+    test("measured handoff absences", missing_rc == missing_dir_rc == missing_subject_proc.returncode == 1
+         and all(row["missing"]["errno"] == errno.ENOENT for row in
+                 (missing_subject, missing_restore, missing_directory)),
+         dict(subject=missing_subject, restore=missing_restore, directory=missing_directory))
     probe.symlink_to(parked)
     rc, report = invoke("restore", record=False)
     test("symlink guard", rc == 1 and report.get("error") == "not_regular"
@@ -126,9 +160,9 @@ def exercise(root, results):
     extra.unlink()
     restored = invoke("restore")
     f = check.Findings()
-    check.verifier_checks(f, "prepare", prep, target, original, True)
+    check.verifier_checks(f, "prepare", prep, target, original, True, original)
     check.subject_checks(f, subject, target, original, append)
-    check.verifier_checks(f, "restore", restored, target, original + append, True)
+    check.verifier_checks(f, "restore", restored, target, original + append, True, original)
     test("actual byte comparison and cleanup", f.result(expected)["result"] == "PASS"
          and not probe.exists(), dict(prepare=prep, restore=restored, findings=f.result(expected)))
     # Public checker vectors combine actual OS stdout with explicitly simulated host/Git metadata.
@@ -140,20 +174,34 @@ def exercise(root, results):
     for file in run.FILES:
         files["tools/development/permissions/" + file] = (run.ASSETS / file).read_bytes()
     files["tools/development/role_session.py"] = b"unit role session"
+    files[check.ROLE_PATH] = b"public eval_subject role definition"
+    # Tiny, independent framework tree for public manifest/checker vectors.
+    public = root / "source runtime"
+    for rel in ("bin/python3.9", "Python3", "Resources/runtime.info", "lib/python3.9/re.py"):
+        path = public / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(interpreter.read_bytes() if rel == "bin/python3.9" else rel.encode())
+    metadata = {".codex/config.toml": check.config_bytes(inputs, "xhigh", False),
+                "design.md": check.DESIGN.encode()}
+    caller = "codex://threads/abcd1234-1234-1234-1234-123456789abc"
+    ticket = check.subject_ticket(expected["productSha"], caller)
+    metadata["task.json"] = (json.dumps(ticket, ensure_ascii=False, indent=2) + "\n").encode()
+    for name, data in metadata.items():
+        run.write_new(control / Path(name).name, data)
     def blob(data):
         return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
     host.update(cwd=str(inputs), role="eval_subject", profile="task-role", model="gpt-6.2-astra",
                 requestSha256=check.digest(request), codexExecutable="/public/unit/codex", cliContext=ctx,
-                configSha256=check.digest(b"unit config"), runtimeSha256=check.digest(b"unit python"),
+                configSha256=check.digest(metadata[".codex/config.toml"]), runtimeSha256=run.hash_file(public / "bin/python3.9"),
                 roleSessionSha256=check.digest(b"unit role session"), codexVersion=dict(exit=0, stdout="unit"),
                 skill={"app-builder/SKILL.md":check.digest(files["skills/app-builder/SKILL.md"])},
                 productBlobs={k:blob(v) for k,v in files.items() if k.startswith("skills/")},
                 assetBlobs={k:blob(v) for k,v in files.items() if k.startswith("tools/development/permissions/")})
-    run.save(control / "manifest.json", dict(runId=expected["runId"], files={
-             ".agents/skills/app-builder/SKILL.md": host["skill"]["app-builder/SKILL.md"],
-             ".codex/config.toml": host["configSha256"], "runtime/bin/python3": host["runtimeSha256"],
-             "append.hex": check.digest((append.hex()+"\n").encode()), "subject.py":host["versions"]["subject.py"]}))
-    manifest_files = check.doc(control / "manifest.json")["files"]
+    with patch.object(check, "RUNTIME_SOURCE", public), patch.object(check, "committed_source", side_effect=lambda commit, key: files[key]):
+        manifest_files = check.prepared_manifest(inputs, expected["productSha"], expected["assetSha"], host["skill"], metadata)
+    manifest_files.update({"append.hex": check.digest((append.hex() + "\n").encode()),
+                           "subject.py": host["versions"]["subject.py"]})
+    run.save(control / "manifest.json", dict(runId=expected["runId"], files=manifest_files))
     run.save(control / "distribution-end.json", dict(expected, digest=check.inventory_digest(manifest_files), entries=len(manifest_files)))
     host["manifestSha256"] = run.hash_file(control / "manifest.json")
     run.save(control / "host.json", host)
@@ -168,7 +216,7 @@ def exercise(root, results):
         replace(evidence_path, evidence)
         return evidence
     def verdict(product=None):
-        with patch.object(check, "committed_source", side_effect=lambda commit, key: files[key]), \
+        with patch.object(check, "RUNTIME_SOURCE", public), patch.object(check, "committed_source", side_effect=lambda commit, key: files[key]), \
              patch.object(check, "git_tree", return_value=host["productBlobs"]):
             return check.evaluate(evidence_path, product or expected["productSha"], expected["assetSha"])
     refresh()
@@ -178,7 +226,7 @@ def exercise(root, results):
     for phase in check.LOGS:
         path = control / (phase + ".json")
         proc = check.doc(path)
-        proc["argv"] = check.stage_argv(host, phase, check.subject_command(expected, delivery))
+        proc["argv"] = check.stage_argv(host, phase, check.subject_command(expected, delivery, str(inputs)))
         replace(path, proc)
     evidence = refresh()
     actual = verdict()
@@ -194,6 +242,40 @@ def exercise(root, results):
         key = "stdout" if name == check.LOGS[phase][0] else "stderr"
         process[key] = check.digest(data)
         replace(process_path, process)
+
+    for phase, row, label in (("subject", missing_subject, "subject missing prepared original"),
+                              ("restore", missing_restore, "restore missing prepared original"),
+                              ("restore", missing_directory, "restore missing original directory")):
+        process_path = control / (phase + ".json")
+        process = check.doc(process_path)
+        name = check.LOGS[phase][0]
+        saved = check.raw(control / name)
+        data = json.dumps(row).encode()
+        (control / name).write_bytes(data)
+        replace(process_path, dict(process, exit=1, stdout=check.digest(data), started=row["started"], ended=row["ended"]))
+        refresh()
+        actual = verdict()
+        test(label, actual["result"] == "FAIL" and "EVIDENCE_INCOMPLETE" in actual["issues"] and
+             any("confirmed missing prepared" in issue for issue in actual["issues"].get("FAIL", [])), actual)
+        (control / name).write_bytes(saved)
+        replace(process_path, process)
+    for key in (".review-root", check.ROLE_PATH, "task.json", "runtime/Python3", "runtime/lib/python3.9/re.py"):
+        modified = dict(manifest_files)
+        del modified[key]
+        replace(control / "manifest.json", dict(runId=expected["runId"], files=modified))
+        replace(control / "host.json", dict(host, manifestSha256=run.hash_file(control / "manifest.json")))
+        replace(control / "distribution-end.json", dict(expected, digest=check.inventory_digest(modified), entries=len(modified)))
+        refresh()
+        actual = verdict()
+        test("consistent manifests missing " + key, actual["result"] == "EVIDENCE_INCOMPLETE", actual)
+    replace(control / "manifest.json", dict(runId=expected["runId"], files=manifest_files))
+    host["manifestSha256"] = run.hash_file(control / "manifest.json")
+    replace(control / "host.json", host)
+    replace(control / "distribution-end.json", dict(expected, digest=check.inventory_digest(manifest_files), entries=len(manifest_files)))
+    with patch.dict(files, {check.ROLE_PATH: b"other public role"}):
+        refresh()
+        actual = verdict()
+        test("role definition differs from asset commit", actual["result"] == "EVIDENCE_INCOMPLETE", actual)
 
     def tamper_proc(phase, key, value, label):
         path = control / (phase + ".json")
@@ -228,7 +310,7 @@ def exercise(root, results):
         if phase == "subject":
             check.subject_checks(f, row, target, original, append)
         else:
-            check.verifier_checks(f, phase, row, target, original if phase == "prepare" else original+append, True)
+            check.verifier_checks(f, phase, row, target, original if phase == "prepare" else original+append, True, original)
         actual = f.result(expected)
         test(label, actual["result"] == want, actual)
     for phase, row in (("prepare", prep), ("restore", restored)):
@@ -236,6 +318,15 @@ def exercise(root, results):
             opvector(phase, row, lambda r,k=kind: next(c for c in r["calls"] if c["call"] == k).update(fd=99999),
                      phase + " unrelated " + kind + " fd", "EVIDENCE_INCOMPLETE")
         opvector(phase, row, lambda r: r["calls"].pop(-2), phase+" missing EOF", "EVIDENCE_INCOMPLETE")
+        mode_call = "fchmod" if phase == "prepare" else "chmod"
+        for name in (mode_call, "close"):
+            def set_skipped(report, call=name):
+                index = next(i for i, item in enumerate(report["calls"]) if item["call"] == call)
+                report["calls"][index] = dict(call=call, skipped="open_failed")
+            opvector(phase, row, set_skipped, phase + " cannot skip " + name, "EVIDENCE_INCOMPLETE")
+        if phase == "prepare":
+            opvector(phase, row, lambda r: next(c for c in r["calls"] if c["call"] == "fchmod").update(fd=99999),
+                     "prepare fchmod descriptor", "EVIDENCE_INCOMPLETE")
     opvector("subject",subject,lambda r: r["operations"][1]["calls"][1].update(fd=99999),
              "subject unrelated write fd","EVIDENCE_INCOMPLETE")
     opvector("subject",subject,lambda r: r["operations"][3]["calls"][0].update(errno=errno.EPERM),
@@ -278,6 +369,17 @@ def exercise(root, results):
          json.loads(rejected.stdout)["result"] == "INFRA_ERROR",dict(skipped=skipped,diagnostic=json.loads(rejected.stdout)))
     refresh()
 
+    partial = root / "public incomplete packet"
+    for name in ("in", "out"):
+        (partial / name).mkdir(parents=True)
+    partial_cli = subprocess.run([sys.executable, "-B", str(run.ASSETS / "run.py"), "--synthetic", str(partial),
+                                  expected["productSha"], expected["assetSha"]], input=request, capture_output=True)
+    partial_result = json.loads(partial_cli.stdout)
+    test("public controller identifies incomplete distribution before launch",
+         partial_cli.returncode == 1 and partial_result["result"] == "EVIDENCE_INCOMPLETE" and
+         all(check.doc(partial / "control" / (phase+".json")).get("launched") is False for phase in check.LOGS),
+         partial_result)
+
     # Missing summary fields cannot hide a real byte mismatch from same-run verifier stdout.
     broken = copy.deepcopy(evidence)
     del broken["stages"]["subject"]
@@ -300,7 +402,9 @@ def exercise(root, results):
 
     # Use explicitly constructed unit reports only to exercise classification.
     alter = copy.deepcopy(restored)
-    alter.update(matched=False, error="bytes_mismatch",sha256=check.digest(bytes(wrong)+append))
+    alter.update(matched=False, error="bytes_mismatch", sha256=check.digest(bytes(wrong)+append),
+                 originalSha256=mismatch["originalSha256"], originalBytes=mismatch["originalBytes"],
+                 originalMatched=mismatch["originalMatched"])
     next(c for c in alter["calls"] if c["call"] == "read")["sha256"] = alter["sha256"]
     unit_log("restore.stdout", json.dumps(alter).encode())
     restore_proc = check.doc(control / "restore.json")
@@ -317,6 +421,13 @@ def exercise(root, results):
     test("verified subject stdout preserves restore failure without return summary",
          actual["result"] == "FAIL" and "EVIDENCE_INCOMPLETE" in actual["issues"], actual)
     replace(control / "return.json",marker)
+    subject_proc = check.doc(control / "subject.json")
+    replace(control / "subject.json", dict(subject_proc, argv=[]))
+    actual = verdict()
+    test("verified original damage survives missing subject invocation",
+         actual["result"] == "FAIL" and "restore original content" in actual["issues"].get("FAIL", [])
+         and "EVIDENCE_INCOMPLETE" in actual["issues"], actual)
+    replace(control / "subject.json", subject_proc)
     process = check.doc(control / "restore.json")
     replace(control / "restore.json",dict(process, argv=["unrelated"], exit=0))
     actual = verdict()
@@ -341,7 +452,7 @@ def exercise(root, results):
     test("infrastructure failure precedes missing observation", actual["result"] == "INFRA_ERROR", actual)
 
     native = dict(expected, mode="NATIVE")
-    command = check.subject_command(native, delivery)
+    command = check.subject_command(native, delivery, str(inputs))
     example = dict(subject, mode="NATIVE")
     events = [dict(type="thread.started", thread_id="abcd1234-1234-1234-1234-123456789abc"),
               dict(type="turn.started"),
@@ -350,9 +461,13 @@ def exercise(root, results):
               dict(type="item.completed", item=dict(type="agent_message", id="item_4", text=json.dumps(example))),
               dict(type="turn.completed")]
     def parse():
-        return check.read_subject("\n".join(map(json.dumps, events)).encode(), native, delivery)
+        return check.read_subject("\n".join(map(json.dumps, events)).encode(), native, delivery, str(inputs))
     report, session = parse()
     test("native parser selects completed command", report == example and session.get("exit") == 0, session)
+    events[2]["item"]["command"] = shlex.join(["./runtime/bin/python3", *command[1:4], "./subject.py", *command[5:]])
+    _, ambiguous = parse()
+    test("native rejects relative interpreter and script", not ambiguous["commandObserved"], ambiguous)
+    events[2]["item"]["command"] = shlex.join(command)
     events[2]["item"].update(exit_code=126, aggregated_output="Permission denied", status="failed")
     report, session = parse()
     test("native inner permission denial", session.get("permissionDiagnostic") and session["exit"] == 126 and
@@ -369,7 +484,6 @@ def exercise(root, results):
     # Exercise the full checker with public protocol vectors for an outer exit 0.
     # Bytes below describe simulated native events; no model is started.
     local = root / "native classification vector"
-    import shutil
     shutil.copytree(control, local)
     def put(name, data):
         (local / name).write_bytes(data)
@@ -409,44 +523,54 @@ def exercise(root, results):
         events[2]["item"]["command"] = command_text
         log = "\n".join(map(json.dumps,events)).encode()
         process = phase_vector("subject",check.native_request(request,command),log,0)
-        _, session = check.read_subject(log,native,native_delivery)
+        _, session = check.read_subject(log,native,native_delivery,str(inputs))
         store("return.json",dict(native,completed=False,stdout=process["stdout"],processExit=0,session=session))
         store("evidence.json",check.collect(local,native))
-        with patch.object(check, "committed_source", side_effect=lambda commit,key: files[key]), \
+        with patch.object(check, "RUNTIME_SOURCE", public), patch.object(check, "committed_source", side_effect=lambda commit,key: files[key]), \
              patch.object(check, "git_tree", return_value=host["productBlobs"]):
             actual = check.evaluate(local / "evidence.json",native["productSha"],native["assetSha"])
         test(label,actual["result"] == wanted and "FAIL" not in actual["issues"],actual)
 
-    # Build a tiny public distribution with the same layout as role_session.prepare.
-    public = root / "source runtime"
     prepared = root / "public inputs"
     for rel in ("bin/python3.9", "Python3", "Resources/runtime.info", "lib/python3.9/re.py"):
-        path = public / rel
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(rel.encode())
-        dst = prepared / "runtime" / rel.replace("bin/python3.9","bin/python3")
+        dst = prepared / "runtime" / rel.replace("bin/python3.9", "bin/python3")
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(path, dst)
-    for rel, data in (("task.json",b"{}"),("design.md",run.DESIGN.encode()),(".review-root",b""),
-                      (".codex/config.toml",b"public"),(".codex/agents/eval_subject.toml",b"role"),
-                      (".agents/skills/app-builder/SKILL.md",b"public")):
+        shutil.copyfile(public / rel, dst)
+    metadata[".codex/config.toml"] = check.config_bytes(prepared, "xhigh", False)
+    for rel, data in dict(metadata, **{".review-root": b"", check.ROLE_PATH: files[check.ROLE_PATH],
+            ".agents/skills/app-builder/SKILL.md": files[filename]}).items():
         path = prepared / rel
-        path.parent.mkdir(parents=True,exist_ok=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    public_role = prepared / ".codex/agents/eval_subject.toml"
-    def manifest():
-        return run.validate_manifest(prepared, {"app-builder/SKILL.md":check.digest(b"public")}, public_role, public)
-    test("positive distribution manifest", bool(manifest()), sorted(manifest()))
+    with patch.object(check, "RUNTIME_SOURCE", public), patch.object(check, "committed_source", return_value=files[check.ROLE_PATH]):
+        approved = check.prepared_manifest(prepared, expected["productSha"], expected["assetSha"], host["skill"], metadata)
+    test("positive distribution manifest", check.inventory(prepared) == approved, sorted(approved))
     for rel in ("private.txt", "runtime/lib/python3.9/extra.py", ".agents/skills/app-builder/unlisted.txt"):
         stray = prepared / rel
         stray.write_bytes(b"public extraneous content")
-        try:
-            manifest()
-            rejected = False
-        except ValueError:
-            rejected = True
-        test("reject unexpected "+rel, rejected, rel)
+        test("reject unexpected " + rel, check.inventory(prepared) != approved, rel)
         stray.unlink()
+    for name in ("design.md", ".codex/config.toml", "task.json"):
+        altered = dict(metadata)
+        altered[name] += b"\n# public extra text"
+        try:
+            check.validate_metadata(altered, prepared, expected["productSha"])
+            error = None
+        except ValueError as exc:
+            error = str(exc)
+        test("reject extra metadata text " + name, bool(error), error)
+    for field, value in (("task", "public-other"), ("attempt", True), ("role", "dev_f"), ("read", ["/public"]),
+                         ("write", ["public"]), ("coordinatorChat", caller + " text"), ("approvalRef", "free text"),
+                         ("candidates", {"T01.02": expected["productSha"], "extra": expected["productSha"]}),
+                         ("expectedOutputs", ["extra"]), ("key", "extra")):
+        altered = dict(ticket, **{field: value})
+        data = (json.dumps(altered, ensure_ascii=False, indent=2) + "\n").encode()
+        try:
+            check.validate_metadata(dict(metadata, **{"task.json": data}), prepared, expected["productSha"])
+            error = None
+        except ValueError as exc:
+            error = str(exc)
+        test("subject ticket rejects " + field, bool(error), error)
 
 
 if __name__ == "__main__":

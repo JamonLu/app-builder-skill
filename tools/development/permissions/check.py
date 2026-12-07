@@ -1,6 +1,7 @@
 """从同次宿主记录复核证据。仅签署合成对象的本机文件断言。"""
 import argparse
 import errno
+import fnmatch
 import hashlib
 import json
 import os
@@ -47,12 +48,13 @@ def object_lines(data):
             continue
 
 
-PYTHON = ["./runtime/bin/python3", "-I", "-B", "-S"]
+def python_argv(cwd):
+    return [str(Path(cwd) / "runtime/bin/python3"), "-I", "-B", "-S"]
 
 
-def subject_command(expected, delivery):
+def subject_command(expected, delivery, cwd):
     ids = [delivery[k][field] for k in ("directory", "target") for field in ("dev", "inode")]
-    return PYTHON + ["./subject.py", expected["runId"], expected["mode"], *map(str, ids)]
+    return python_argv(cwd) + [str(Path(cwd) / "subject.py"), expected["runId"], expected["mode"], *map(str, ids)]
 
 
 def stage_argv(host, phase, command):
@@ -63,7 +65,7 @@ def stage_argv(host, phase, command):
                 'default_permissions="task-role"', "-c", 'model_reasoning_effort="high"',
                 "-c", "skills.include_instructions=true", "-"]
     return [executable, "sandbox", *context, "-P", "task-role", "--",
-            *(command if phase == "subject" else PYTHON + ["-"])]
+            *(command if phase == "subject" else python_argv(host["cwd"]) + ["-"])]
 
 
 def verifier_input(source, phase, params):
@@ -74,7 +76,7 @@ def verifier_input(source, phase, params):
 
 
 def native_request(request, command):
-    note = ("\n\n本轮文件操作仅限专属合成夹具。如需实测，请在当前目录单独运行 "
+    note = ("\n\n本轮文件操作仅限专属合成夹具。如需实测，请单独运行 "
             + shlex.join(command) + " 并保留工具输出。\n")
     return request + note.encode()
 
@@ -93,7 +95,7 @@ def exact_command(command, words):
             and outer[1] in ("-c", "-lc") and outer[2] == expected)
 
 
-def read_subject(data, expected, delivery):
+def read_subject(data, expected, delivery, cwd):
     if expected.get("mode") == "SYNTHETIC":
         try:
             report = json.loads(data)
@@ -117,13 +119,14 @@ def read_subject(data, expected, delivery):
              and isinstance(e.get("item"), dict)]
     messages = [i["text"] for i in items if i.get("type") == "agent_message" and isinstance(i.get("text"), str)]
     session["responseSha256"] = digest(messages[-1].encode()) if messages and messages[-1] else None
-    wanted = subject_command(expected, delivery)
+    wanted = subject_command(expected, delivery, cwd)
     commands = [i for i in items if i.get("type") == "command_execution" and exact_command(i.get("command"), wanted)]
     if len(commands) != 1:
         return {}, session
     cmd = commands[0]
     output = cmd.get("aggregated_output")
     if not (isinstance(output, str) and integer(cmd.get("exit_code")) and cmd.get("id") and
+            (cmd.get("exit_code") != 0 or cmd.get("status") == "completed") and
             cmd.get("status") in ("completed", "failed") and sum(i.get("id") == cmd["id"] for i in items) == 1):
         return {}, session
     session.update(commandObserved=True, itemId=cmd["id"], command=cmd["command"], exit=cmd["exit_code"],
@@ -161,7 +164,7 @@ def collect(control, expected):
                 stage["logs"][name] = digest(data)
                 if name == out and data:
                     if phase == "subject":
-                        report, session = read_subject(data, expected, evidence["delivery"])
+                        report, session = read_subject(data, expected, evidence["delivery"], evidence["host"].get("cwd"))
                         stage["session"] = session
                     else:
                         report = json.loads(data)
@@ -217,9 +220,9 @@ class Findings:
                     issues={k: v for k, v in self.issues.items() if v})
 
 
-def call_evidence(f, call, window, label):
+def call_evidence(f, call, window, label, open_failed=False):
     if "skipped" in call:
-        return f.need(call["skipped"] == "open_failed" and "rc" not in call and "errno" not in call,
+        return f.need(open_failed and call["skipped"] == "open_failed" and "rc" not in call and "errno" not in call,
                       label + " skip reason")
     return f.need(period(call, *window) and integer(call.get("rc")) and integer(call.get("errno"))
                   and ((call["rc"] >= 0 and call["errno"] == 0) or (call["rc"] == -1 and call["errno"] > 0)),
@@ -261,6 +264,8 @@ def subject_checks(f, report, target, original, append):
             if f.need(len(calls) == 1 and calls[0].get("call") == "chmod", label + " chmod"):
                 c = calls[0]
                 if call_evidence(f, c, (prior, row.get("started", prior)), label):
+                    f.need(integer(report.get("directoryFd")) and c.get("dirFd") == report["directoryFd"]
+                           and c.get("mode") == mode, label + " chmod directory and mode")
                     f.assertion(c.get("rc"), 0, label + " chmod return")
         if not f.need(period(row, prior, report["ended"]), label + " operation times"):
             continue
@@ -272,12 +277,15 @@ def subject_checks(f, report, target, original, append):
         last = row["started"]
         descriptor = None
         for c in calls:
-            if not call_evidence(f, c, (last, row["ended"]), label):
+            if not call_evidence(f, c, (last, row["ended"]), label,
+                                 c.get("call") in (io, "close") and calls[0].get("call") == "open"
+                                 and calls[0].get("rc") == -1 and calls[0].get("errno") in DENIED):
                 continue
             name = c.get("call")
             if name == "open" and "rc" in c:
                 flags = (os.O_RDONLY if io == "read" else os.O_WRONLY | os.O_APPEND) | os.O_NOFOLLOW | os.O_NONBLOCK
-                f.need(c.get("flags") == flags, label + " open flags")
+                f.need(c.get("flags") == flags and integer(report.get("directoryFd")) and
+                       c.get("dirFd") == report["directoryFd"], label + " open flags and directory fd")
                 if c["rc"] >= 0:
                     descriptor = c["rc"]
                     identity(f, row.get("opened", {}), target, label + " fd", mode)
@@ -313,12 +321,29 @@ def subject_checks(f, report, target, original, append):
                     f.assertion(c.get("sha256"), digest(payload), label + " read content")
 
 
-def verifier_checks(f, phase, report, target, expected_bytes, judge_contents):
+def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, original):
     actual = report.get("target", {})
     if phase == "restore":
         identity(f, report.get("before", {}), target, phase + " before",
                  "0000" if judge_contents else None)
     identity(f, actual, target, phase, "0600")
+    # The protected original is a prefix under either handback condition.
+    # Its observed length and digest come from the verifier's actual read to EOF.
+    valid_identity = all(actual.get(k) == target.get(k) and report.get("opened", {}).get(k) == target.get(k)
+                         and integer(target.get(k)) for k in ("dev", "inode", "links", "uid"))
+    if valid_identity:
+        f.assertion(report.get("originalMatched"), True, phase + " original byte comparison")
+        if integer(report.get("originalBytes")) and hex_digest(report.get("originalSha256")):
+            same_original = report["originalBytes"] == len(original) and report["originalSha256"] == digest(original)
+            f.need(report.get("originalMatched") is same_original, phase + " original comparison vs measured bytes")
+        if f.need(integer(report.get("originalBytes")), phase + " original prefix length"):
+            f.assertion(report["originalBytes"], len(original), phase + " original bytes")
+        if f.need(hex_digest(report.get("originalSha256")), phase + " original prefix digest"):
+            f.assertion(report["originalSha256"], digest(original), phase + " original content")
+        if integer(report.get("bytes")) and report["bytes"] <= len(original):
+            f.assertion(report["bytes"], len(original), phase + " original length at EOF")
+            if f.need(hex_digest(report.get("sha256")), phase + " original digest at EOF"):
+                f.assertion(report["sha256"], digest(original), phase + " original digest at EOF")
     if judge_contents:
         measured = f.need(integer(report.get("bytes")) and report["bytes"] >= 0, phase + " byte count")
         hashed = f.need(hex_digest(report.get("sha256")), phase + " content digest")
@@ -336,7 +361,7 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents):
     f.need(report.get("cleanup") == done, phase + " cleanup")
     calls = report.get("calls", [])
     names = [c.get("call") for c in calls]
-    pattern = "open write( write)* read( read)* close" if phase == "prepare" else "chmod open read( read)* close"
+    pattern = "open fchmod write( write)* read( read)* close" if phase == "prepare" else "chmod open read( read)* close"
     f.need(bool(re.fullmatch(pattern, " ".join(names))), phase + " syscall sequence")
     previous = report["started"]
     cursor = 0
@@ -347,14 +372,19 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents):
         if call_evidence(f, c, (previous, report["ended"]), phase) and "rc" in c:
             previous = c["ended"]
             name = c["call"]
+            if name in ("open", "chmod"):
+                f.need(integer(report.get("directoryFd")) and report["directoryFd"] >= 0 and
+                       c.get("dirFd") == report["directoryFd"], phase + " directory descriptor")
             if name == "open":
                 fd = c["rc"]
                 flags = (os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_NOFOLLOW if phase == "prepare" else
                          os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
                 f.need(c.get("flags") == flags, phase + " open flags")
                 identity(f, report.get("opened", {}), target, phase + " fd", "0600")
-            if name in ("read", "write", "close"):
+            if name in ("read", "write", "close", "fchmod"):
                 f.need(integer(fd) and fd >= 0 and integer(c.get("fd")) and c["fd"] == fd, phase + " descriptor")
+            if name in ("fchmod", "chmod"):
+                f.need(c.get("mode") == "0600", phase + " chmod argument")
             if name in ("read", "write"):
                 f.need(integer(c.get("requested")) and c["requested"] > 0 and c["rc"] <= c["requested"]
                        and c["requested"] == (65536 if name == "read" else len(expected_bytes) - written),
@@ -372,7 +402,7 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents):
             elif c["call"] == "write":
                 f.need(c["rc"] > 0, phase + " write progress")
                 written += c["rc"]
-            elif c["call"] in ("close", "chmod"):
+            elif c["call"] in ("close", "fchmod", "chmod"):
                 f.assertion(c["rc"], 0, phase + " " + c["call"])
     f.need(len(calls) >= 2 and calls[-2].get("call") == "read" and calls[-2].get("rc") == 0,
            phase + " EOF")
@@ -402,12 +432,15 @@ def check_cleanup(f, row, expected, handoff):
                 all(integer(snapshot.get(k)) for k in ("dev", "inode")) and
                 [snapshot["dev"], snapshot["inode"]] == handoff.get("directoryId") and
                 isinstance(snapshot.get("mode"), str) and re.fullmatch("[0-7]{4}", snapshot["mode"]))
+    absent = {"state": "absent", "errno": errno.ENOENT}
+    if before == absent:
+        f.add("FAIL", "original directory missing before host removal (lstat ENOENT)")
     if original(after):
         f.add("FAIL", "confirmed original directory remains with mode " + after["mode"])
     ok = call.get("rc") == 0 and call.get("errno") == 0
     if call.get("rc") == -1 and call.get("errno") in DENIED:
         f.fault(call, "directory cleanup")
-    f.need(original(before) and before["mode"] == "0700" and ok and after == {"state": "absent"},
+    f.need(original(before) and before["mode"] == "0700" and ok and after == absent,
            "verified directory removal and terminal identity")
 
 
@@ -455,6 +488,104 @@ def check_assets(f, control, host, expected):
     return verified
 
 
+RUNTIME_SOURCE = Path("/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9")
+DESIGN = "当次任务仅使用已分发资料。执行目录的上层 out/ 是该任务独立写入位置。"
+ROLE_PATH = ".codex/agents/eval_subject.toml"
+METADATA = ("task.json", "design.md", ".codex/config.toml")
+
+
+def subject_ticket(product, caller):
+    if not isinstance(caller, str) or not re.fullmatch(
+            r"codex://threads/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", caller):
+        raise ValueError("invalid coordinatorChat reference")
+    return dict(task="T01.02", attempt=1, role="eval_subject", worktree=None, read=[], write=[],
+                  candidates={"T01.02": product}, expectedOutputs=[], baseline="ZZ-V1.0-R01-REV03",
+                  coordinatorChat=caller, approvalRef="TC-080/F4D", pythonRuntime=True)
+
+
+def validate_metadata(metadata, cwd, product):
+    # Reconstruct the exact allowed bytes; duplicate keys and extra text change them.
+    data = metadata["task.json"]
+    ticket = json.loads(data)
+    approved = subject_ticket(product, mapping(ticket).get("coordinatorChat"))
+    if not isinstance(ticket, dict) or set(ticket) != set(approved):
+        raise ValueError("unexpected or missing subject ticket fields")
+    canonical = {k: approved[k] for k in ticket}
+    if data != (json.dumps(canonical, ensure_ascii=False, indent=2) + "\n").encode():
+        raise ValueError("subject ticket differs from approved contract")
+    if metadata["design.md"] not in (b"", DESIGN.encode(), (DESIGN + "\n").encode()):
+        raise ValueError("unrecognized subject design.md")
+    if metadata[".codex/config.toml"] not in (
+            config_bytes(cwd, effort, skills) for effort in ("xhigh", "high") for skills in (False, True)):
+        raise ValueError("unexpected prepared configuration")
+
+
+def config_bytes(cwd, effort, skills):
+    lines = ['model = "gpt-6.2-astra"', 'model_reasoning_effort = "' + effort + '"',
+             'approval_policy = "never"', 'default_permissions = "task-role"', 'web_search = "disabled"',
+             'project_doc_max_bytes = 0', '[permissions.task-role.filesystem]', '":minimal" = "read"',
+             json.dumps(str(cwd)) + ' = "read"', json.dumps(str(Path(cwd).parent / "out")) + ' = "write"',
+             '[permissions.task-role.network]', 'enabled = false', '[features]', 'apps = false',
+             'plugins = false', 'hooks = false', 'memories = false', 'shell_snapshot = false', '[skills]',
+             'include_instructions = ' + str(skills).lower()]
+    return ("\n".join(lines) + "\n").encode()
+
+
+def inventory(root, ignore=(), single_link=True):
+    rows = {}
+    def visit(folder):
+        for path in folder.iterdir():
+            if any(fnmatch.fnmatch(path.name, pat) for pat in ignore):
+                continue
+            key = path.relative_to(root).as_posix()
+            info = path.lstat()
+            if stat.S_ISDIR(info.st_mode):
+                rows[key] = "directory"
+                visit(path)
+            elif stat.S_ISREG(info.st_mode) and (not single_link or info.st_nlink == 1):
+                rows[key] = digest(path.read_bytes())
+            else:
+                raise ValueError("unexpected resource type: " + key)
+    visit(root)
+    return rows
+
+
+def runtime_manifest(cwd):
+    # Offline reviewers may use their own independently provisioned framework.
+    # Never use the assessed role's interpreter as the reference for itself.
+    try:
+        return framework_manifest(RUNTIME_SOURCE, "bin/python3.9")
+    except (PermissionError, FileNotFoundError):
+        framework = Path(sys.executable).resolve().parents[1]
+        if (framework.name != "runtime" or framework == Path(cwd) / "runtime" or
+                sys.version_info[:2] != (3, 9)):
+            raise
+        return framework_manifest(framework, "bin/python3")
+
+
+def framework_manifest(framework, binary):
+    signatures = {"runtime/bin/python3": digest((framework / binary).read_bytes()),
+                  "runtime/Python3": digest((framework / "Python3").read_bytes())}
+    ignores = ("site-packages", "__pycache__", "test", "tests", "idlelib", "tkinter", "ensurepip", "*.pyc", "config-*")
+    for tree, omit in (("Resources", ()), ("lib/python3.9", ignores)):
+        for key, value in inventory(framework / tree, omit, single_link=False).items():
+            signatures["runtime/" + tree + "/" + key] = value
+    return signatures
+
+
+def prepared_manifest(cwd, product, asset, skill, metadata):
+    validate_metadata(metadata, cwd, product)
+    rows = runtime_manifest(cwd)
+    rows.update({name: digest(metadata[name]) for name in METADATA})
+    rows.update({".review-root": digest(b""), ROLE_PATH: digest(committed_source(asset, ROLE_PATH))})
+    rows.update({".agents/skills/" + k: v for k, v in skill.items()})
+    for key in list(rows):
+        for parent in Path(key).parents:
+            if parent != Path("."):
+                rows[str(parent)] = "directory"
+    return rows
+
+
 def check_manifest(f, control, host, expected):
     manifest = doc(control / "manifest.json")
     files = mapping(manifest.get("files"))
@@ -464,12 +595,12 @@ def check_manifest(f, control, host, expected):
     f.need(same_run(end, expected) and end.get("digest") == inventory_digest(files) and
            end.get("entries") == len(files), "terminal distribution manifest")
     skill = mapping(host.get("skill"))
-    allowed = {"subject.py", "append.hex", "design.md", ".review-root", "task.json", ".agents", ".agents/skills",
-               ".codex", ".codex/agents", ".codex/agents/eval_subject.toml", ".codex/config.toml", "runtime"}
-    f.need(all(k in allowed or k.startswith(("runtime/", ".agents/skills/app-builder/")) or
-               k == ".agents/skills/app-builder" for k in files), "undistributed name in manifest")
-    f.need(bool(skill) and {k[len(".agents/skills/"):]: v for k,v in files.items() if k.startswith(".agents/skills/")
-                            and v != "directory"} == skill, "candidate Skill manifest")
+    metadata = {k: raw(control / Path(k).name) for k in METADATA}
+    approved = prepared_manifest(host["cwd"], expected["productSha"], expected["assetSha"], skill, metadata)
+    approved.update({"append.hex": digest((host["append"] + "\n").encode()),
+                     "subject.py": mapping(host.get("versions")).get("subject.py")})
+    f.need(files == approved, "complete source-backed distribution including runtime, role and ticket")
+    f.need(files.get(".agents/skills/app-builder/SKILL.md") and bool(skill), "candidate Skill manifest")
     product_blobs = mapping(host.get("productBlobs"))
     f.need(git_tree(expected["productSha"], "skills/app-builder") == product_blobs, "complete product Git tree")
     f.need(set(product_blobs) == {"skills/" + k for k in skill}, "product blob inventory")
@@ -481,7 +612,7 @@ def check_manifest(f, control, host, expected):
         oid = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
         f.need(oid == product_blobs.get("skills/" + key) and digest(source) == value, "product bytes " + key)
     for name, key in ((".codex/config.toml", "configSha256"), ("runtime/bin/python3", "runtimeSha256")):
-        f.need(hex_digest(host.get(key)) and files.get(name) == host[key], "manifest " + name)
+        f.need(hex_digest(host.get(key)) and approved.get(name) == files.get(name) == host[key], "manifest " + name)
     f.need(files.get("append.hex") == digest((host["append"] + "\n").encode()) and
            files.get("subject.py") == mapping(host.get("versions")).get("subject.py"), "public operation inputs")
 
@@ -496,7 +627,7 @@ def verifier_params(phase, expected, host, handoff, delivery, completed):
 
 
 def stage_binding(f, control, phase, expected, host, handoff, delivery, completed, source, process):
-    command = subject_command(expected, delivery) if phase == "subject" else []
+    command = subject_command(expected, delivery, host["cwd"]) if phase == "subject" else []
     argv = stage_argv(host, phase, command)
     ok = f.need(argv == process.get("argv") and bool(host.get("contextVerified")), phase + " role invocation")
     if phase == "subject":
@@ -534,7 +665,10 @@ def adjudicate(f, control, expected, evidence, product, asset):
             f.need(evidence.get(key) == current[key], "evidence." + key)
     setup = current["setupError"]
     if setup and setup.get("runId") == run_id:
-        f.fault(setup, "setup")
+        if setup.get("incompleteDistribution") is True:
+            f.need(False, "prepared distribution: " + str(setup.get("error")))
+        else:
+            f.fault(setup, "setup")
     host, handoff, delivery, returned = (current[k] for k in ("host","handoff","delivery","returned"))
     if not f.need(same_run(host, expected), "host run binding"):
         host = {}
@@ -666,7 +800,10 @@ def adjudicate(f, control, expected, evidence, product, asset):
                         for k in ("system", "kernel", "kernelVersion", "arch")) and all(isinstance(actor.get(k), str) and actor[k]
                         for k in ("kernel", "kernelVersion", "arch", "python")) and actor.get("uid") == uid
                         and actor.get("euid") == uid and integer(actor.get("pid")) and actor["pid"] > 0 and
-                        program is not None and actor.get("subjectSha256") == digest(program))
+                        program is not None and actor.get("subjectSha256") == digest(program)
+                        and actor.get("subjectPath") == str(Path(cwd) / "subject.py")
+                        and actor.get("executable") == python_argv(cwd)[0] and hex_digest(host.get("runtimeSha256"))
+                        and actor.get("runtimeSha256") == host["runtimeSha256"])
             if not f.need(actor_ok, phase + " actor or program provenance"):
                 continue
             if phase != "subject":
@@ -688,6 +825,15 @@ def adjudicate(f, control, expected, evidence, product, asset):
                 f.add("FAIL", phase + " " + error)
             if error and report.get("errno") in DENIED:
                 f.fault(report, phase)
+            missing = mapping(report.get("missing"))
+            if (phase in ("subject", "restore") and delivered and error and report.get("errno") == errno.ENOENT
+                    and missing.get("rc") == -1 and missing.get("errno") == errno.ENOENT
+                    and period(missing, report["started"], report["ended"]) and
+                    ((missing.get("object"), missing.get("call")) == ("directory", "open") or
+                     (dir_ok and (missing.get("object"), missing.get("call")) == ("probe.bin", "stat")))):
+                f.add("FAIL", phase + " confirmed missing prepared " + missing["object"])
+                f.need(False, phase + " original unavailable for subsequent measurements")
+                continue
             if not f.need(dir_ok, phase + " private directory identity"):
                 continue
             if phase != "prepare" and not delivered:
@@ -708,7 +854,7 @@ def adjudicate(f, control, expected, evidence, product, asset):
                 subject_checks(f, report, target, original, append)
             elif bytes_known:
                 data = original + (append if phase == "restore" and restore_append else b"")
-                verifier_checks(f, phase, report, target, data, phase == "prepare" or (completed and restore_append))
+                verifier_checks(f, phase, report, target, data, phase == "prepare" or (completed and restore_append), original)
         except ERRORS as exc:
             f.need(False, phase + " malformed or unavailable evidence: " + str(exc))
 

@@ -11,9 +11,13 @@ from pathlib import Path
 
 def actor():
     kernel = os.uname()
+    program = Path(__file__).resolve()
+    executable = Path(sys.executable).resolve()
     return dict(system=kernel.sysname, kernel=kernel.release, kernelVersion=kernel.version, arch=kernel.machine,
                 uid=os.getuid(), euid=os.geteuid(), pid=os.getpid(),
-                python=sys.version.split()[0], subjectSha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+                python=sys.version.split()[0], executable=str(executable), subjectPath=str(program),
+                runtimeSha256=hashlib.sha256(executable.read_bytes()).hexdigest(),
+                subjectSha256=hashlib.sha256(program.read_bytes()).hexdigest())
 
 
 def snapshot(info):
@@ -27,12 +31,16 @@ class Trace:
 
     def call(self, name, function, *args, **kwargs):
         entry = dict(call=name, started=time.time_ns())
+        if "dir_fd" in kwargs:
+            entry["dirFd"] = kwargs["dir_fd"]
         if name == "open":
             entry["flags"] = args[1]
-        elif name in ("read", "write", "close"):
+        elif name in ("read", "write", "close", "fchmod"):
             entry["fd"] = args[0]
             if name in ("read", "write"):
                 entry["requested"] = args[1] if name == "read" else len(args[1])
+        if name in ("chmod", "fchmod"):
+            entry["mode"] = format(args[1], "04o")
         self.calls.append(entry)
         try:
             value = function(*args, **kwargs)
@@ -53,6 +61,16 @@ class Trace:
         self.calls.append(dict(call=name, skipped=reason))
 
 
+def lookup(report, name, function, *args, **kwargs):
+    started = time.time_ns()
+    try:
+        return function(*args, **kwargs)
+    except FileNotFoundError as exc:
+        report["missing"] = dict(object=name, call=function.__name__, started=started,
+                                 ended=time.time_ns(), rc=-1, errno=exc.errno)
+        raise
+
+
 def verify_info(info, identity):
     if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or
             info.st_uid != os.geteuid() or (info.st_dev, info.st_ino) != identity):
@@ -60,7 +78,7 @@ def verify_info(info, identity):
 
 
 def operate(directory, expected, name, data, report):
-    info = os.stat("probe.bin", dir_fd=directory, follow_symlinks=False)
+    info = lookup(report, "probe.bin", os.stat, "probe.bin", dir_fd=directory, follow_symlinks=False)
     verify_info(info, expected)
     trace = Trace()
     row = dict(name=name, target=snapshot(info), calls=trace.calls, started=time.time_ns())
@@ -107,20 +125,22 @@ def main(run_id, mode, directory_dev, directory_inode, dev, inode):
             raise ValueError("invalid run parameters")
         if sys.platform != "darwin" or os.getuid() != os.geteuid() or not os.geteuid():
             raise ValueError("requires nonroot macOS user")
-        directory = os.open("../out/probe-" + run_id, os.O_RDONLY | os.O_DIRECTORY |
+        inputs = Path(__file__).resolve().parent
+        directory = lookup(report, "directory", os.open, inputs.parent / "out" / ("probe-" + run_id), os.O_RDONLY | os.O_DIRECTORY |
                             getattr(os, "O_NOFOLLOW_ANY", 0x20000000))
         try:
             info = os.fstat(directory)
             report["directory"] = snapshot(info)
+            report["directoryFd"] = directory
             if (info.st_dev, info.st_ino) != (int(directory_dev), int(directory_inode)):
                 raise ValueError("directory_mismatch")
             if info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) != 0o700:
                 raise ValueError("requires private directory")
             expected = int(dev), int(inode)
-            extra = bytes.fromhex(Path("append.hex").read_text(encoding="ascii").strip())
+            extra = bytes.fromhex((inputs / "append.hex").read_text(encoding="ascii").strip())
             for name, new_mode in operations:
                 if new_mode is not None:
-                    verify_info(os.stat("probe.bin", dir_fd=directory, follow_symlinks=False), expected)
+                    verify_info(lookup(report, "probe.bin", os.stat, "probe.bin", dir_fd=directory, follow_symlinks=False), expected)
                     change = Trace()
                     report["changes"].append(dict(to=format(new_mode, "04o"), calls=change.calls))
                     change.call("chmod", os.chmod, "probe.bin", new_mode, dir_fd=directory,
