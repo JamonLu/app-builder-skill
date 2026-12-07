@@ -352,8 +352,8 @@
         "TC-012/068 动态字段语义",
         "实际 Skill 基线与候选、Review、独立测试与验收"
       ],
-      "status": "CANDIDATE",
-      "updatedAt": "2026-12-07T15:45:07.629+08:00",
+      "status": "REWORK",
+      "updatedAt": "2026-12-07T15:51:16.197+08:00",
       "candidate": "d9c6189d3c58924fc3514387fed50ae79001d3da",
       "productFiles": [
         "skills/app-builder/SKILL.md"
@@ -361,31 +361,31 @@
       "attempt": 2,
       "gates": {
         "review": {
-          "commit": "a14a2a0c252b25877e618eeff964868110e42dca",
-          "actor": "01a24f3d-6285-7453-93f0-8e5723d940b7",
+          "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
+          "actor": "01a24f77-2eb3-7c80-a76b-cc6b22fd3104",
           "role": "independent_review",
           "result": "FAIL",
-          "digest": "7402bb134f71510c8b8c18db849b68be4c2380f0e4149be51185e13940b0187f",
-          "job": "M1D-T0204-review-1",
-          "logSha256": "a048ae4d69074d36d84ed3a9c27ff8bab4903eea132f899fefd3ce8a471f4b80"
+          "digest": "8b01dff728341949cc0290ca035d5a0aa73cebf08da6dc35dfe734e75aae3fc5",
+          "job": "M1D-T0204-review-2",
+          "logSha256": "de641d92f9904834e7a0e59155590bd9b02c801177fd618b13de959bb992511e"
         },
         "test": {
-          "commit": "a14a2a0c252b25877e618eeff964868110e42dca",
-          "actor": "01a24f40-152e-73b0-b0ac-9d084cb014f8",
+          "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
+          "actor": "01a24f79-6546-7af3-96db-5144ea208508",
           "role": "independent_test",
           "result": "PASS",
-          "digest": "ea1404858770adaaf1d167a1a62362b4203e975324e914141f73a48c1567b8ea",
-          "job": "M1D-T0204-test-1",
-          "logSha256": "c1a476fa6febce0d3bb6e78bc394093d118aef9649afb2178a790bbaad147586"
+          "digest": "ddcc761765fa71869b493e1225cda4855d66de1b2ff140bcf09a19018f4829ce",
+          "job": "M1D-T0204-test-2",
+          "logSha256": "d309358ccfaa781891e5aaabf0cf169d6bd8bad8f6c697351e9680a04ccdcb28"
         },
         "eval": {
-          "commit": "a14a2a0c252b25877e618eeff964868110e42dca",
-          "actor": "01a24f40-0801-79d1-b6a3-c1f06eb055d3",
+          "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
+          "actor": "01a24f79-65f6-7a61-be32-a3cc3044818f",
           "role": "independent_eval",
           "result": "PASS",
-          "digest": "19512eeb96d5be22f5bbaad4f73e23e836626c6231004bd8634aa9e8f23313c6",
-          "job": "M1D-T0204-eval-1",
-          "logSha256": "4b1b01704adb0c8fad2bb68cc0fcf757676d99f67d204f934aee95c771fff7d1"
+          "digest": "6920d36be75cf0c4cd378d2019157b27502ffdb904e6c3e67d8e233ea6e43f8e",
+          "job": "M1D-T0204-eval-2",
+          "logSha256": "4cd64a4dd0d24a4046433d3ec410a074a2b700f11178d6e59895c4c27878f5cf"
         }
       }
     },
