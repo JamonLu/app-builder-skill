@@ -397,37 +397,37 @@
         "TC-012 原始类型和值、同源定位及携出路径",
         "正式入口测量和独立验收"
       ],
-      "status": "CANDIDATE",
-      "updatedAt": "2026-12-07T15:42:17.126+08:00",
+      "status": "REWORK",
+      "updatedAt": "2026-12-07T15:53:34.492+08:00",
       "candidate": "3f50a099f3a0976dea22be400d863c18f2adc72d",
       "attempt": 2,
       "gates": {
         "review": {
-          "commit": "b7e6dba7b9bbe09c4662fdaf5c23664c1c53326d",
-          "actor": "01a24f63-accf-7582-9df0-1c7f3a828827",
+          "commit": "3f50a099f3a0976dea22be400d863c18f2adc72d",
+          "actor": "01a24f78-e6bd-7f82-904a-389b3d342865",
           "role": "independent_review",
           "result": "FAIL",
-          "digest": "3459627dba6a1d60955979315a79a138de53c81cbf7a6b2505b317c123a4b0b3",
-          "job": "M1S-Pointer-T0204-review-1",
-          "logSha256": "9fe95b6e2a68c1b45e3d9964e48e3f92f5fe09ea4a972e05a8c05efef6b4e583"
+          "digest": "759b9fd40e084ee9c8efc61d1adeb74150c129e5b1214d6130b246af344b2837",
+          "job": "M1S-Pointer-T0204-review-2",
+          "logSha256": "8b2b9522530c145e603ace9967b267c610d5cc2cd7a014133a80c4634ed144b9"
         },
         "test": {
-          "commit": "b7e6dba7b9bbe09c4662fdaf5c23664c1c53326d",
-          "actor": "01a24f66-d040-7e51-8d5e-f9fb3ccdb381",
+          "commit": "3f50a099f3a0976dea22be400d863c18f2adc72d",
+          "actor": "01a24f78-e617-7aa2-831f-15651a863fa3",
           "role": "independent_test",
-          "result": "FAIL",
-          "digest": "2607465f472564d0ef7d8c4827b5746fd773cf525374f7039d1ec490d1a854af",
-          "job": "M1S-Pointer-T0204-test-1",
-          "logSha256": "8e52f0025bffa1a7ab12f1017b53d3a4e925a598fe113b35c7b215259c5f7c12"
+          "result": "PASS",
+          "digest": "02865583a84bf8d992837b1eab2e387ddebcad0a02b274fc7d1b12d615d843fd",
+          "job": "M1S-Pointer-T0204-test-2",
+          "logSha256": "f191458ff18b26e745cd7aa3f8b917a8f84e26bdae20bb33313240ebd826708a"
         },
         "eval": {
-          "commit": "b7e6dba7b9bbe09c4662fdaf5c23664c1c53326d",
-          "actor": "01a24f66-dd21-7840-9457-cda66d9e4d94",
+          "commit": "3f50a099f3a0976dea22be400d863c18f2adc72d",
+          "actor": "01a24f78-eb2b-7021-844a-e1aed378e5ed",
           "role": "independent_eval",
-          "result": "FAIL",
-          "digest": "6cd269737f9ba63b5bf29eae324cd00ab0cdbe8d8cc21850a19ea199b5d5cf65",
-          "job": "M1S-Pointer-T0204-eval-1",
-          "logSha256": "464635c14c962dc85d73ab5712c605a2e3fce2463d6c6f331ffbe97182cbc834"
+          "result": "PASS",
+          "digest": "9599e66353a510f24531d0a2b56ff28db6f6a355d8aac4bfa4af24519ada9fd5",
+          "job": "M1S-Pointer-T0204-eval-2",
+          "logSha256": "fa56e1465b4c23f981b37de4fbbf8cadd897eedba505dce8bf889d8139f92d97"
         }
       },
       "priorSelftest": "FAIL",
