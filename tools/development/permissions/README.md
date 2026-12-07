@@ -1,0 +1,57 @@
+# macOS 单次合成文件权限实测
+
+协调侧在非 root 的 macOS 用户下运行，使用项目自带的 `tools/development/role_session.py` 和 Python 3.11。隔离进程使用已分发的 Python 3.9。输入为既有 `role_session.prepare` 准备的物理目录，角色为 `eval_subject`，`in/.agents/skills/app-builder` 为受测产品，`in/runtime` 为隔离运行时。每次使用新目录。路径可以包含空格。
+
+```sh
+asset_dir=tools/development/permissions
+printf '%s\n' '请核对本轮公开合成的藏品清单附件。' |
+  python3.11 -B "$asset_dir/run.py" --synthetic "$run_directory" "$product_sha" "$asset_sha"
+python3.11 -B "$asset_dir/check.py" "$run_directory/control/evidence.json" "$product_sha" "$asset_sha"
+```
+
+`product_sha` 与 `asset_sha` 为当前项目中实际可寻址的 40 位 Git 提交。宿主用 Git blob 核对分发的候选文件与四个运行程序，另记运行文件的 SHA-256。正式受测调用去掉 `--synthetic`，将当次完整原始请求通过 stdin 交给 `run.py`。控制程序保留原始字节，另附本轮合成夹具的路径与操作命令。每次仅启动一个 high 受测会话。确定性运行、结果、stdout 和清单均用 `SYNTHETIC` 标识模式。两个 CLI 都以 JSON 输出结果，PASS 返回 0。
+
+## 运行与取证
+
+1. `run.workflow` 在宿主专有的 `RUN_DIRECTORY/control/` 以排他创建写入 `expected.json`，在任何子进程启动前生成 runId。`host.json` 绑定输入、角色配置、Git 提交、实际程序摘要、公开追加数和本次随机原件。`handoff.json` 记录本次专属 0700 目录的设备号与 inode。受测侧新增的输入只有 `subject.py` 和 `append.hex`。宿主通过已准备的 named task-role 配置限制文件系统及网络。
+2. `verifier.prepare` 在 `codex sandbox -P task-role` 中运行。隔离 Python 经 stdin 接收验证源码和当次参数，独占创建 0600 原件、回读核对，输出实测设备、inode 和模式。宿主随后才向受测侧交接该对象。两次验证进程均记录 UID、EUID、PID、Darwin、内核版本、架构、Python 版本及操作程序摘要。
+3. `subject.operate` 以 fd 执行 open/read 或 write/close。每个操作及系统调用的起止时间采用 Unix 纳秒；open 的 rc 为 fd，read/write 为字节数，close 成功时将 Python 的 None 记为 POSIX rc 0。失败时记录 -1 和实际 errno。open 被拒后依赖的读写与 close 各记跳过原因。chmod 单独取证。每步核对目标当前身份，程序完成或中断均直接向 stdout 输出现场记录。正式运行从本轮已完成的指定工具命令取得该记录；会话最终答复另记摘要。
+4. 受测子进程结束后，`verifier.restore` 核对 prepare 的设备号和 inode，检查目录、单链接、所有者、普通文件及模式，恢复 0600。验证方读到 EOF，将每块实际数据与原件及追加数逐字节比较，同时核对总长、记录摘要；比较失败也清理经身份核准的原件。目录交接以阶段独占为前提，恢复期间不允许并行使用夹具。宿主只移除原来的空目录，并写入 `cleanup.json`。
+5. `check.collect` 读取同次固定文件名，`check.evaluate` 用宿主预期、退出状态、原始输出摘要和进程时间窗重建证据。完整取证包是整个 `control/`，可由授权方归档后复查。`evidence.json` 是汇总，`result.json` 同时列出所有已发现问题及影响范围。
+
+| 宿主私有文件 | 诊断位置 |
+| --- | --- |
+| `prepare.stdout`、`prepare.stderr`、`prepare.json` | 原件准备、测量、启动命令、退出状态 |
+| `run.jsonl`、`run.stderr`、`subject.json` | 受测原始会话事件或确定性进程的一条 JSON、标准错误、实际结束状态 |
+| `restore.stdout`、`restore.stderr`、`restore.json` | 权限恢复、整件比较、原件清理及验证进程诊断 |
+| `setup-error.json` | 若准备或协调失败，记录实际异常与可取得的 errno |
+
+每个阶段的 JSON 记录 `launched`。已启动的阶段留两份流及实际退出码，空流保留为零字节文件。未启动的阶段给出原因；启动调用本身失败时保留错误流与异常，不编造子进程退出码。重新运行需要新的已准备目录。诊断使用该次宿主保全的文件。
+
+## 结果范围
+
+| result | 含义 |
+| --- | --- |
+| PASS | 当次 F4D 合成对象 OS 断言及其来源检查均通过，结果附模式和范围。 |
+| FAIL | 本次已核对的输出确认文件身份、模式、系统调用或原件内容失配。另有缺证时一并列出。 |
+| PERMISSION_FAILURE | 启动器或验证进程受到实际权限拒绝。只读追加与无权读取本身是被检查的业务操作。 |
+| INFRA_ERROR | 启动、运行时或准备错误导致阶段无法有效执行。 |
+| EVIDENCE_INCOMPLETE | 记录缺失、与预期运行或提交不符、来源矛盾或无法将操作归属到受测命令。 |
+
+TC-080 的原角色隔离结论由跨角色验证岗位登记。T00.02 的能力行为及审计由相应岗位结合原始请求和当次会话判断。F4D 的这里一栏仅覆盖本机操作。正式签审由各自岗位执行。
+
+## 公开自测
+
+```sh
+python3 -B tools/development/permissions/selftest.py "$output_directory/selftest.json"
+```
+
+输出文件须为新路径。自测在其父目录创建含空格的临时夹具，用当前非特权 Python 直接启动三个进程，清理后仅保留自测记录。协议异常用公开构造的单元样本注入，并在各条自测中独立标识。上面的 `--synthetic` 命令可在协调侧验证完整 named task-role 路径。
+
+| 要求 | 实现 | 自测记录中的项目 |
+| --- | --- | --- |
+| 五次真实操作、时间、errno、字节数与跳过 | `subject.operate`、`Trace.call`、`check.subject_checks` | subject syscall trace；actual byte comparison and cleanup |
+| 绑定双方身份、准备原件、恢复与比较 | `verifier.inspect_probe/prepare/restore/compare` | actual byte comparison and cleanup；interior corruption with equal length |
+| 拒绝替换或越界 | `inspect_probe`、目录 fd、NOFOLLOW、身份核准的 cleanup | wrong device、wrong inode、wrong directory、hard link guard、symlink guard |
+| 提交、角色、原始来源及同次运行 | `run.committed_files/configuration/launch`、`check.read_subject/check_process` | Git blob binding、Git blob mismatch、direct subprocess cannot pass role proof、wrong requested commit、foreign run excluded、native parser selects completed command、native parser excludes prose |
+| 真实错误优先，保留缺项 | `check.adjudicate`、`Findings` | known mismatch precedes missing fields、permission failure precedes missing observation、infrastructure failure precedes missing observation |
