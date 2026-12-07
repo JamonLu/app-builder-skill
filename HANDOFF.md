@@ -4,7 +4,7 @@
 
 Sol 定向校准以完整签审规则核定 4/4 项，硬失败对照无漏判。另一个 Sol 受测接口资料样本未明确索取 HTTP 方法及参数位置，对该次产品观测判 FAIL。历史 T02.03 的签收仍关联原候选及配置。[定向校准](docs/development/m1/sol-eval-calibration.json)
 
-水文动态线已从正式入口生成语义和应用计划。匿名 HTTP 只准两个固定分页字段，当前已授权水文查询的完整请求体因此在生成及传输前被拒绝。必要安全门禁仍执行。动态用例的 Real 及最终交付待验证。[水文源码运行](docs/development/m1/T06.04-sol-hydro-source.json)
+水文动态源码已通过独立验收。同摘要装配页实际 Chrome Mock 通过，Real 授权查询预验取得 HTTP 200 和 1 条记录，页面四个字段与独立查询一致。正式用户签收、生成环境关闭后的复开及原 M1 端到端仍按冻结条件验收。[Mock 实测](docs/development/m1/T06.04-hydro-fixed-source-mock.json) · [Real 预验](docs/development/m1/T06.04-hydro-real-preview-actual.json)
 
 负责人已批准 T06.08 一次 TC-066 定向修正和原断言复验，也批准 T02.04、T04.06 仅在原合入提交补必要回归。这三项已并行启动。
 

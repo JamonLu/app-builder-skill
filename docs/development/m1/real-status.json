@@ -85,5 +85,19 @@
       "evidenceSha256": "477a2b7cd75b403d75c6cf00702860de09d305c78420e1d0d20b580ad8bc3be9",
       "controlledEvidence": "hydro/owner-recheck-01/local-file-feasibility.json"
     }
-  }
+  },
+  "preview": {
+    "result": "PASS",
+    "mode": "REAL_PREVIEW",
+    "candidate": "7447cdc7d0b00d3eab076876b5c8d7e9a6903ef8",
+    "openedSha256": "97f2837dbd0553c46f9512d607d7fb5179f7c11f6832152b4023e41e14d461ec",
+    "httpStatus": 200,
+    "businessRequests": 1,
+    "rowCount": 1,
+    "visibleFieldsMatchIndependentRecord": true,
+    "formalDelivery": false,
+    "evidence": "T06.04-hydro-real-preview-actual.json",
+    "summarySha256": "900d74d77855b4e93979bc5a9d7380ac7e7d5020f50de126b5dbe462fcee2179"
+  },
+  "next": "对用户正式签收的同摘要文件及生成环境关闭后的实际运行执行原 M1 Real 端到端评估。"
 }
