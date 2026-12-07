@@ -391,8 +391,10 @@
         "TC-012 原始类型和值、同源定位及携出路径",
         "正式入口测量和独立验收"
       ],
-      "status": "READY",
-      "updatedAt": "2026-12-07T15:10:55.819+08:00"
+      "status": "CANDIDATE",
+      "updatedAt": "2026-12-07T15:23:50.093+08:00",
+      "candidate": "b7e6dba7b9bbe09c4662fdaf5c23664c1c53326d",
+      "attempt": 1
     }
   }
 }
