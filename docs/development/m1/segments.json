@@ -1357,6 +1357,27 @@
           "logSha256": "41edbc0381dced8df59a495bd4afdddb659a330ff4b50573f9d18edc52a3ed95"
         }
       }
+    },
+    "T06.02-dynamic-concrete-plan": {
+      "parent": "T06.02",
+      "status": "SEGMENT_ACCEPTED",
+      "scope": "给足文档的公开合成动态计划，仅供 T06.04 隔离开发源文件",
+      "candidate": "6c429ec9bcdc08c78198d176af5cfb5676f16849",
+      "runId": "repair-orders-station",
+      "planSha256": "f428d34eb2169ba2ca79f4551fd1b5d5e11629f1fcd200a0fef40362cbff2f4f",
+      "lockSha256": "10274f9b7810b67cacf51f5fd482beeea3462b6aaa5f3889eeb595a7b92ebba8",
+      "gates": {
+        "acceptance": {
+          "commit": "6c429ec9bcdc08c78198d176af5cfb5676f16849",
+          "actor": "01a2503f-5bc4-7082-9ca6-17f8dd0c0306",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "d69c0ee1af44af2d89f237dec96d5cd197cd614636cba3418d234885dc32c59c",
+          "job": "M1S-T0602-accept-concrete-input-git-readback-6",
+          "logSha256": "1223e9b114770ec401e077505d3b378488558f94a2d94ace5ac9223652eb8c0a"
+        }
+      },
+      "updatedAt": "2026-12-07T19:27:24.152+08:00"
     }
   }
 }
