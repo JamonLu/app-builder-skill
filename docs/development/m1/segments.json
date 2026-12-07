@@ -237,7 +237,7 @@
     "T06.02": {
       "parent": "T06.02",
       "scope": "M1 静态分段",
-      "status": "REWORK",
+      "status": "CANDIDATE",
       "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
       "segmentDependencies": {
         "T02.04": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
@@ -253,16 +253,16 @@
       "verification": "仅冻结用例中静态适用项，完整卡依原 DAG",
       "conditionalEval": true,
       "formalParentStatus": "PENDING",
-      "candidate": "7f9002a562c63552512225f5090cf1d5695f9b84",
-      "attempt": 1,
+      "candidate": "778a9e046c3db97bc19f72b124aebb2a6cb8f5b1",
+      "attempt": 2,
       "productFiles": [
+        "skills/app-builder/SKILL.md",
         "skills/app-builder/references/app-design.md",
         "skills/app-builder/references/html-standard.md",
-        "skills/app-builder/resource-lock.json",
-        "skills/app-builder/SKILL.md",
-        "skills/app-builder/resource-index.json"
+        "skills/app-builder/resource-index.json",
+        "skills/app-builder/resource-lock.json"
       ],
-      "updatedAt": "2026-12-07T14:43:39.668+08:00",
+      "updatedAt": "2026-12-07T14:52:27.958+08:00",
       "gates": {
         "review": {
           "commit": "7f9002a562c63552512225f5090cf1d5695f9b84",
