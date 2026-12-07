@@ -207,7 +207,7 @@ def exercise(root, results):
     for file in run.FILES:
         files["tools/development/permissions/" + file] = (run.ASSETS / file).read_bytes()
     files["tools/development/role_session.py"] = b"unit role session"
-    files[check.ROLE_PATH] = b"public eval_subject role definition"
+    files[check.ROLE_PATH] = b'model = "gpt-6.2-astra"\nmodel_reasoning_effort = "high"\n'
     # Tiny, independent framework tree for public manifest/checker vectors.
     public = root / "source runtime"
     for rel in ("bin/python3.9", "Python3", "Resources/runtime.info", "lib/python3.9/re.py"):
@@ -1353,13 +1353,16 @@ sys.exit(check.main())
     with patch.object(check, "RUNTIME_SOURCE", public), patch.object(check, "committed_source", return_value=files[check.ROLE_PATH]):
         approved = check.prepared_manifest(prepared, expected["productSha"], expected["assetSha"], host["skill"], metadata)
     test("positive distribution manifest", check.inventory(prepared) == approved, sorted(approved))
+    # The CLI resolves the subject model from an actual Git object, unlike the in-process fixtures above.
+    cli_asset = subprocess.check_output(["git", "-C", str(run.ASSETS.parents[2]), "rev-parse", "HEAD"], text=True).strip()
+    cli_model = check.asset_model(cli_asset)
     for defect, wanted, code in (("missing", "INFRA_ERROR", errno.ENOENT), ("directory", "INFRA_ERROR", errno.ENOEXEC),
                                  ("no execute permission", "PERMISSION_FAILURE", errno.EACCES)):
         case_root = root / ("public runtime " + defect)
         inp = case_root / "in"
         shutil.copytree(prepared, inp)
         (case_root / "out").mkdir(mode=0o700)
-        (inp / ".codex/config.toml").write_bytes(check.config_bytes(inp, "xhigh", False))
+        (inp / ".codex/config.toml").write_bytes(check.config_bytes(inp, "high", False, model=cli_model))
         executable = inp / "runtime/bin/python3"
         executable.unlink()
         if defect == "directory":
@@ -1368,10 +1371,10 @@ sys.exit(check.main())
             executable.write_bytes(b"public unexecutable file")
             executable.chmod(0o600)
         run_cli = subprocess.run([sys.executable, "-B", str(run.ASSETS / "run.py"), "--synthetic", str(case_root),
-                                  expected["productSha"], expected["assetSha"]], input=request, capture_output=True)
+                                  expected["productSha"], cli_asset], input=request, capture_output=True)
         packet = case_root / "control"
         checker_cli = subprocess.run([sys.executable, "-B", str(run.ASSETS / "check.py"), str(packet / "evidence.json"),
-                                      expected["productSha"], expected["assetSha"]], capture_output=True)
+                                      expected["productSha"], cli_asset], capture_output=True)
         actual = json.loads(checker_cli.stdout)
         reasons = actual["issues"].get(wanted, [])
         setup = check.doc(packet / "setup-error.json")

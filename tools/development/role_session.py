@@ -12,10 +12,9 @@ import tomllib
 from urllib.request import getproxies
 
 PROJECT = Path(__file__).resolve().parents[2]
-PARENT = ("gpt-6.2-astra", "xhigh")
-EVAL = ("gpt-6.2-astra", "high")
-MODEL_TIERS = ("gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-astra")
-EFFORTS = ("low", "medium", "high", "xhigh", "max", "ultra")
+RESEARCH_MODEL = ("gpt-6.2-sol", "high")
+PARENT = EVAL = RESEARCH_MODEL
+LEGACY_UNROUTED = ("gpt-6.2-astra", "high")
 
 
 def read(path):
@@ -29,28 +28,19 @@ def model_pair(config):
 def select_model(ticket, config):
     name = ticket["role"]
     default = model_pair(config)
-    if config["name"] != name or default[0] not in MODEL_TIERS or default[1] not in EFFORTS:
-        raise ValueError("岗位或模型配置无效")
-    target = default
-    override = ticket.get("modelOverride")
-    if name in {"independent_eval", "eval_subject"} and (default != EVAL or override is not None):
-        raise ValueError("本策略保持 Eval 判定与受测配置")
-    if override is not None:
-        target = (override["model"], override["effort"])
-        if (not isinstance(override.get("reason"), str) or not override["reason"].strip()
-                or target[0] not in MODEL_TIERS or target[1] not in EFFORTS
-                or (MODEL_TIERS.index(target[0]), EFFORTS.index(target[1]))
-                <= (MODEL_TIERS.index(default[0]), EFFORTS.index(default[1]))):
-            raise ValueError("提档须指定更高配置并记录原因")
+    if config["name"] != name or default != RESEARCH_MODEL:
+        raise ValueError("岗位须使用统一研发模型 gpt-6.2-sol/high")
+    if ticket.get("modelOverride") is not None:
+        raise ValueError("新派单不允许覆盖统一研发模型")
     cli = subprocess.run(["codex", "debug", "models"], capture_output=True, text=True,
                          check=True, timeout=30)
     catalog = {item["slug"]: {level["effort"] for level in item["supported_reasoning_levels"]}
                for item in json.loads(cli.stdout)["models"]}
-    for model, effort in (PARENT, default, target):
-        if effort not in catalog.get(model, set()):
-            raise ValueError(f"本机 Codex 未列出 {model}/{effort}")
-    return {"role": name, "default": default, "selected": target, "parent": PARENT,
-            "reason": override["reason"] if override else None}
+    model, effort = RESEARCH_MODEL
+    if effort not in catalog.get(model, set()):
+        raise ValueError(f"本机 Codex 未列出 {model}/{effort}")
+    return {"role": name, "default": default, "selected": default, "parent": PARENT,
+            "reason": None}
 
 
 def prepare(ticket_file):
@@ -66,9 +56,6 @@ def prepare(ticket_file):
     source = role.read_text()
     selection = select_model(ticket, tomllib.loads(source))
     model, effort = selection["selected"]
-    if ticket.get("modelOverride"):
-        source = re.sub(r'(?m)^model = .*$', f'model = "{model}"', source)
-        source = re.sub(r'(?m)^model_reasoning_effort = .*$', f'model_reasoning_effort = "{effort}"', source)
     if model_pair(tomllib.loads(source)) != (model, effort):
         raise ValueError("角色配置与派单选择不符")
     outputs.mkdir(exist_ok=False)
@@ -133,7 +120,7 @@ def uses_routing(attempt, role):
         return True
     cfg = attempt / "in/.codex"
     if ((attempt / ".model-routing-v1").is_file() or "# model-routing-v1" in (cfg / "config.toml").read_text() or
-            model_pair(tomllib.loads((cfg / "agents" / (role + ".toml")).read_text())) != EVAL):
+            model_pair(tomllib.loads((cfg / "agents" / (role + ".toml")).read_text())) != LEGACY_UNROUTED):
         raise ValueError("缺少本次派单的模型快照")
     return False
 
@@ -146,7 +133,8 @@ def run(ticket_file):
            "--ephemeral","--json","--skip-git-repo-check",*cli_context(inputs),"-c",'default_permissions="task-role"',"-"]
     role = tomllib.loads((inputs / ".codex/agents" / (ticket["role"] + ".toml")).read_text())
     model, effort = model_pair(role)
-    prompt = ("你是干净的独立派单父线程 Astra/xhigh。只调度一个 "+ticket["role"]+
+    parent_model, parent_effort = model_pair(tomllib.loads((inputs / ".codex/config.toml").read_text()))
+    prompt = (f"你是干净的独立派单父线程 {parent_model}/{parent_effort}。只调度一个 "+ticket["role"]+
               f" 原生专用子 Agent，fork_turns=none，使用该角色的 {model}/{effort}，禁止模型覆盖、替换角色或回退。"
               "请把原协调聊天、直接授权、任务号、尝试和下列完整任务单传给子线程，父不得代做。"
               "等待唯一子线程完成，核文件和回执，报告真实父子线程标识和待办。跨聊天不可用则原协调收取本次回执。\n"+
@@ -165,7 +153,7 @@ def run(ticket_file):
     return code
 
 
-def run_observed(cmd, prompt, inputs, log, err):
+def run_observed(cmd, prompt, inputs, log, err, *, umask=-1):
     # CLI 的临时会话也会发出本地运行事件。只保留路由字段，原始任务和样本不进入模型记录。
     seen = set()
     env = dict(environment(), RUST_LOG="warn,codex_otel.trace_safe=info")
@@ -173,7 +161,7 @@ def run_observed(cmd, prompt, inputs, log, err):
         source.write(prompt)
         source.seek(0)
         with subprocess.Popen(cmd, stdin=source, stdout=log, stderr=subprocess.PIPE, text=True,
-                              cwd=inputs, env=env) as process:
+                              cwd=inputs, env=env, umask=umask) as process:
             for line in process.stderr:
                 if " INFO codex_otel.trace_safe: " not in line:
                     err.write(line)
@@ -191,13 +179,12 @@ def run_observed(cmd, prompt, inputs, log, err):
             return process.wait()
 
 
-def verify_models(attempt, parent, child):
-    selected = read(attempt / "model-selection.json")
+def verify_route(attempt, expected_threads):
     events = [json.loads(line) for line in (attempt / "model-events.jsonl").read_text().splitlines()]
-    if {thread for _, thread, *_ in events} != {parent, child}:
-        raise ValueError("Codex 实际线程与指定的独立父子线程不符")
+    if {thread for _, thread, *_ in events} != {thread for thread, _ in expected_threads.values()}:
+        raise ValueError("Codex 实际线程与指定的受限会话不符")
     actual = {}
-    for label, thread, expected in (("parent", parent, selected["parent"]), ("child", child, selected["selected"])):
+    for label, (thread, expected) in expected_threads.items():
         observed = [row for row in events if row[1] == thread]
         starts = {(model, effort) for kind, _, model, _, effort in observed if kind == "codex.conversation_starts"}
         replies = [row for row in observed if row[0] == "codex.sse_event"]
@@ -205,6 +192,19 @@ def verify_models(attempt, parent, child):
                 or any(model != expected[0] or slug != expected[0] for _, _, model, slug, _ in observed)):
             raise ValueError(f"{label} 运行模型、推理等级或响应记录与派单不符")
         actual[label] = list(starts.pop())
+    return actual
+
+
+def verify_models(attempt, parent, child):
+    selected = read(attempt / "model-selection.json")
+    actual = verify_route(attempt, {"parent": (parent, selected["parent"]),
+                                    "child": (child, selected["selected"])})
+    return dict(selected, observed=actual)
+
+
+def verify_subject_model(attempt, subject):
+    selected = read(attempt / "model-selection.json")
+    actual = verify_route(attempt, {"subject": (subject, selected["selected"])})
     return dict(selected, observed=actual)
 
 

@@ -1,3 +1,3 @@
-# 总协调、干净父线程及综合评审。新派发的岗位按各自 TOML 选用模型与推理等级。
-model = "gpt-6.2-astra"
-model_reasoning_effort = "xhigh"
+# 智造研发统一模型。受限派单封存并核对当次启动及响应。
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"

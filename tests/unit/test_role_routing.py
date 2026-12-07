@@ -16,39 +16,36 @@ spec.loader.exec_module(roles)
 
 class RoleRouting(unittest.TestCase):
     def test_role_defaults(self):
-        groups = {
-            ("gpt-6.1-terra", "low"): ("dev_a", "dev_b", "dev_c", "independent_acceptance"),
-            ("gpt-6-luna", "low"): ("dev_d", "dev_e", "dev_f", "independent_test"),
-            ("gpt-6.1-terra", "medium"): ("independent_review",),
-            ("gpt-6.2-astra", "high"): ("independent_eval", "eval_subject"),
-        }
-        self.assertEqual(roles.model_pair(tomllib.loads((ROOT / ".codex/config.toml").read_text())), roles.PARENT)
-        for pair, names in groups.items():
-            for name in names:
-                cfg = tomllib.loads((ROOT / ".codex/agents" / (name + ".toml")).read_text())
-                self.assertEqual((cfg["name"], roles.model_pair(cfg)), (name, pair))
+        expected = ("gpt-6.2-sol", "high")
+        self.assertEqual(roles.PARENT, expected)
+        self.assertEqual(roles.model_pair(tomllib.loads((ROOT / ".codex/config.toml").read_text())), expected)
+        for path in (ROOT / ".codex/agents").glob("*.toml"):
+            cfg = tomllib.loads(path.read_text())
+            self.assertEqual((cfg["name"], roles.model_pair(cfg)), (path.stem, expected))
 
-    def test_dispatch_requires_catalog_and_explicit_upgrade(self):
-        cfg = {"name": "dev_f", "model": "gpt-6-luna", "model_reasoning_effort": "low"}
+    def test_dispatch_requires_exact_catalog_entry_and_rejects_overrides(self):
+        model, effort = roles.RESEARCH_MODEL
+        cfg = {"name": "dev_f", "model": model, "model_reasoning_effort": effort}
         ticket = {"role": "dev_f"}
-        catalog = {"models": [{"slug": model, "supported_reasoning_levels": [{"effort": level}]}
-                              for model, level in (roles.PARENT, ("gpt-6-luna", "low"), ("gpt-6.1-terra", "medium"))]}
         with patch.object(roles.subprocess, "run") as cli:
-            cli.return_value.stdout = json.dumps(catalog)
-            request = {"model": "gpt-6.1-terra", "effort": "medium", "reason": "复杂度提高"}
-            self.assertEqual(roles.select_model(dict(ticket, modelOverride=request), cfg)["selected"],
-                             ("gpt-6.1-terra", "medium"))
-            self.assertEqual(roles.select_model(ticket, cfg)["selected"], ("gpt-6-luna", "low"))
-            for change in ({"reason": " "}, {"effort": "high"}, {"model": "unknown"}):
+            cli.return_value.stdout = json.dumps({"models": [
+                {"slug": model, "supported_reasoning_levels": [{"effort": effort}]}
+            ]})
+            self.assertEqual(roles.select_model(ticket, cfg)["selected"], (model, effort))
+            for override in ({"model": "gpt-6.2-astra"}, {"effort": "xhigh"}, {"model": model, "effort": effort}):
+                with self.subTest(override=override), self.assertRaises(ValueError):
+                    roles.select_model(dict(ticket, modelOverride=override), cfg)
+            for change in ({"model": "gpt-6.2-astra"}, {"model_reasoning_effort": "low"}):
                 with self.subTest(change=change), self.assertRaises(ValueError):
-                    roles.select_model(dict(ticket, modelOverride=request | change), cfg)
-            for role in ("independent_eval", "eval_subject"):
-                with self.subTest(role=role), self.assertRaises(ValueError):
-                    roles.select_model({"role": role, "modelOverride": request},
-                                       {"name": role, "model": roles.EVAL[0], "model_reasoning_effort": roles.EVAL[1]})
+                    roles.select_model(ticket, cfg | change)
+            cli.return_value.stdout = json.dumps({"models": [
+                {"slug": model, "supported_reasoning_levels": [{"effort": "low"}]}
+            ]})
+            with self.assertRaises(ValueError):
+                roles.select_model(ticket, cfg)
 
     def test_observed_route_is_bound_to_both_threads(self):
-        selection = {"parent": list(roles.PARENT), "selected": ["gpt-6-luna", "low"]}
+        selection = {"parent": ["gpt-6.2-astra", "xhigh"], "selected": ["gpt-6-luna", "low"]}
         events = []
         for thread, pair in (("p", selection["parent"]), ("c", selection["selected"])):
             events.extend([["codex.conversation_starts", thread, pair[0], pair[0], pair[1]],
@@ -67,3 +64,18 @@ class RoleRouting(unittest.TestCase):
                 write(wrong)
                 with self.assertRaises(ValueError):
                     roles.verify_models(path, "p", "c")
+
+
+    def test_native_subject_must_match_the_sealed_configuration(self):
+        pair = list(roles.RESEARCH_MODEL)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            (path / "model-selection.json").write_text(json.dumps({"selected": pair}))
+            log = path / "model-events.jsonl"
+            observed = [["codex.conversation_starts", "s", pair[0], pair[0], pair[1]],
+                        ["codex.sse_event", "s", pair[0], pair[0], ""]]
+            log.write_text("".join(json.dumps(row) + "\n" for row in observed))
+            self.assertEqual(roles.verify_subject_model(path, "s")["observed"]["subject"], pair)
+            log.write_text(json.dumps(observed[0]) + "\n")
+            with self.assertRaises(ValueError):
+                roles.verify_subject_model(path, "s")

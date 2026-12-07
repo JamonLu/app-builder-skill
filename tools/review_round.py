@@ -65,12 +65,17 @@ def config(role):
     return local(ROOT / ".codex/agents" / f"{role.lower()}_{ROLES[role]}.toml")
 
 
+def archived_config(path):
+    relative = path.relative_to(ROOT).as_posix()
+    return subprocess.check_output(["git", "-C", str(ROOT), "show", "ZZ-V1.0-R01-REV03:" + relative])
+
+
 def pack_inputs(role, docs):
     stem = f"{role}-{ROLES[role]}"
     files = [*docs, *(REVIEW / f for f in COMMON), REVIEW / "roles" / f"{stem}.md"]
     if role == "R07":
         files.append(REVIEW / "templates/traceability-template.md")
-    cfg = tomllib.loads(config(role).read_text())
+    cfg = tomllib.loads(archived_config(config(role)).decode())
     require(cfg["name"] == config(role).stem and cfg["description"].startswith(role)
             and cfg["model"] == MODEL and cfg["model_reasoning_effort"] == "high"
             and f"roles/{stem}.md" in cfg["developer_instructions"], f"{role} 角色配置异常")
@@ -108,7 +113,7 @@ def attempt_name(number):
 
 def parent_config():
     path = local(ROOT / ".codex/config.toml")
-    settings = tomllib.loads(path.read_text())
+    settings = tomllib.loads(archived_config(path).decode())
     require(settings.get("model") == MODEL and settings.get("model_reasoning_effort") == "xhigh",
             "总协调模型配置不符")
     return f'model = "{MODEL}"\nmodel_reasoning_effort = "xhigh"\n'
@@ -161,7 +166,7 @@ def stage(role, docs):
             dest.write_bytes(data)
         cfg_dir = attempt / "in/.codex/agents"
         cfg_dir.mkdir(parents=True)
-        shutil.copyfile(config(role), cfg_dir / config(role).name)
+        (cfg_dir / config(role).name).write_bytes(archived_config(config(role)))
         (attempt / "out").mkdir()
         (attempt / "in/.review-root").touch()
         (cfg_dir.parent / "config.toml").write_text(role_runtime(target))
@@ -245,7 +250,10 @@ def probe_roles():
         tmp = Path(scratch)
         home, project = tmp / "cli", tmp / "project"
         home.mkdir()
-        shutil.copytree(ROOT / ".codex/agents", project / ".codex/agents")
+        (project / ".codex/agents").mkdir(parents=True)
+        for role in ROLES:
+            path = config(role)
+            (project / path.relative_to(ROOT)).write_bytes(archived_config(path))
         (project / ".codex/config.toml").write_text(parent_config())
         (home / "config.toml").write_text(f'[projects.{json.dumps(str(project))}]\ntrust_level="trusted"\n')
         env = dict(os.environ, CODEX_HOME=str(home), TMPDIR=str(tmp))

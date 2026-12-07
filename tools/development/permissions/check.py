@@ -774,7 +774,17 @@ def subject_ticket(product, caller):
                   coordinatorChat=caller, approvalRef="TC-080/F4D", pythonRuntime=True)
 
 
-def validate_metadata(metadata, cwd, product):
+def asset_model(asset):
+    if asset is None:
+        return "gpt-6.2-astra"
+    config = committed_source(asset, ROLE_PATH).decode()
+    model = re.search(r'(?m)^model = "(gpt-6\.2-(?:astra|sol))"$', config)
+    if model is None or 'model_reasoning_effort = "high"' not in config.splitlines():
+        raise ValueError("unsupported committed subject role")
+    return model.group(1)
+
+
+def validate_metadata(metadata, cwd, product, asset=None):
     # Reconstruct the exact allowed bytes; duplicate keys and extra text change them.
     data = metadata["task.json"]
     ticket = json.loads(data)
@@ -786,13 +796,15 @@ def validate_metadata(metadata, cwd, product):
         raise ValueError("subject ticket differs from approved contract")
     if metadata["design.md"] not in (b"", DESIGN.encode(), (DESIGN + "\n").encode()):
         raise ValueError("unrecognized subject design.md")
+    model = asset_model(asset)
+    efforts = ("xhigh", "high") if model == "gpt-6.2-astra" else ("high",)
     if metadata[".codex/config.toml"] not in (
-            config_bytes(cwd, effort, skills) for effort in ("xhigh", "high") for skills in (False, True)):
+            config_bytes(cwd, effort, skills, model=model) for effort in efforts for skills in (False, True)):
         raise ValueError("unexpected prepared configuration")
 
 
-def config_bytes(cwd, effort, skills):
-    lines = ['model = "gpt-6.2-astra"', 'model_reasoning_effort = "' + effort + '"',
+def config_bytes(cwd, effort, skills, model="gpt-6.2-astra"):
+    lines = [f'model = "{model}"', 'model_reasoning_effort = "' + effort + '"',
              'approval_policy = "never"', 'default_permissions = "task-role"', 'web_search = "disabled"',
              'project_doc_max_bytes = 0', '[permissions.task-role.filesystem]', '":minimal" = "read"',
              json.dumps(str(cwd)) + ' = "read"', json.dumps(str(Path(cwd).parent / "out")) + ' = "write"',
@@ -845,7 +857,7 @@ def framework_manifest(framework, binary):
 
 
 def prepared_manifest(cwd, product, asset, skill, metadata):
-    validate_metadata(metadata, cwd, product)
+    validate_metadata(metadata, cwd, product, asset)
     rows = runtime_manifest(cwd)
     rows.update({name: digest(metadata[name]) for name in METADATA})
     rows.update({".review-root": digest(b""), ROLE_PATH: digest(committed_source(asset, ROLE_PATH))})
@@ -959,7 +971,7 @@ def adjudicate(f, control, expected, evidence, product, asset):
     context_ok = (isinstance(cwd, str) and os.path.isabs(cwd) and host.get("cliContext") == wanted_context and
                   isinstance(host.get("codexExecutable"), str) and os.path.isabs(host["codexExecutable"])
                   and Path(host["codexExecutable"]).name == "codex" and host.get("role") == "eval_subject"
-                  and host.get("profile") == "task-role" and host.get("model") == "gpt-6.2-astra")
+                  and host.get("profile") == "task-role" and host.get("model") == asset_model(asset))
     host = dict(host, contextVerified=f.need(context_ok, "prepared role, model and CLI context"))
     f.need(mapping(host.get("codexVersion")).get("exit") == 0 and bool(mapping(host.get("codexVersion")).get("stdout"))
            and hex_digest(host.get("roleSessionSha256")) and bool(host.get("coordinatorPython")), "host versions")

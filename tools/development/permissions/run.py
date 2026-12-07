@@ -54,12 +54,12 @@ class IncompleteDistribution(ValueError):
     pass
 
 
-def configuration(inputs, product):
+def configuration(inputs, product, asset):
     cfg = inputs / ".codex/config.toml"
     for name in check.METADATA:
         local_directory((inputs / name).parent)
     metadata = {k: check.raw(inputs / k) for k in check.METADATA}
-    check.validate_metadata(metadata, inputs, product)
+    check.validate_metadata(metadata, inputs, product, asset)
     skill = inputs / ".agents/skills"
     files = sorted(path for path in skill.rglob("*") if path.is_file())
     if not any(p.name == "SKILL.md" for p in files):
@@ -68,7 +68,7 @@ def configuration(inputs, product):
         if path.resolve() != path or not path.is_file():
             raise ValueError("invalid prepared file: " + str(path))
     return dict(role="eval_subject", profile="task-role", configSha256=hash_file(cfg),
-                model="gpt-6.2-astra",
+                model=check.asset_model(asset),
                 skill={str(p.relative_to(skill)): hash_file(p) for p in files})
 
 
@@ -143,7 +143,7 @@ def workflow(root, product, asset, request, synthetic):
         if any(outputs.iterdir()):
             raise ValueError("expected empty single-run output")
         try:
-            context = configuration(inputs, product)
+            context = configuration(inputs, product, asset)
         except (FileNotFoundError, ValueError, KeyError, TypeError) as exc:
             raise IncompleteDistribution(str(exc)) from exc
         runtime = inputs / "runtime/bin/python3"

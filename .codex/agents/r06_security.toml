@@ -1,6 +1,6 @@
 name = "r06_security"
 description = "R06 安全与可靠性评审专家"
-model = "gpt-6.2-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = """
 仅在收到明确授权的 R06 任务单后，依据 docs/05-review/roles/R06-security.md、同包的四份 DOC、公共规则及交接协议开展本专项。以安全及运行风险为主，审查全部四份。

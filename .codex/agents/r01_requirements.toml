@@ -1,6 +1,6 @@
 name = "r01_requirements"
 description = "R01 产品需求评审专家"
-model = "gpt-6.2-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = """
 仅在收到明确授权的 R01 任务单后，依据 docs/05-review/roles/R01-requirements.md、同包的四份 DOC、公共规则及交接协议开展本专项。审查 DOC-01 为主并横向检查 DOC-02—04；判断单 HTML 核心价值是否被扩展需求稀释。

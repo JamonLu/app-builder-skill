@@ -1,5 +1,7 @@
 # 智造 Skill V1.0 · 总协调接续
 
+负责人已批准所有研发岗位、总协调、独立派单父线程、被测执行及独立 Eval 统一使用 `gpt-6.2-sol/high`。本机模型目录已核验，后续新派单执行统一策略，原派单按封存配置收尾。历史 Eval 保留原模型标记，Sol 校准及评估单独登记。[岗位配置](docs/development/agent-roles.md) · [派单核验](docs/development/workflow.md) · [Eval 规则](docs/development/evaluation.md)
+
 T02.04 数据语义交接已按负责人授权直接合入 `5d73b16a548f`，追加回归未执行。[直接合并记录](docs/development/m1/T02.04-direct-merge.json)
 
 T04.06 请求工具已按负责人授权直接合入 `f03e9f967c80`。正式文件与已独立签收的请求工具逐字节一致。追加回归未执行，台账保留实际状态。[直接合并记录](docs/development/m1/T04.06-direct-merge.json)
@@ -14,8 +16,6 @@ T06.02 静态应用计划第六候选 `f4cb1fe3d11b` 已由独立测试、Review
 
 F4D 澄清交还顺序后的独立正式复验结果为 PASS。第五候选已重新合入，原 13＋6 例合入回归通过，T08.03 已完成。[实际执行及回归](docs/development/m1/TC-080-handoff-formal.json)
 
-新研发派单执行负责人调整后的[岗位模型表](docs/development/agent-roles.md)和[派单核验规则](docs/development/workflow.md)。独立 Eval 继续用已校准的 Astra/high。
-
 ## 目标与送审输入
 
 V1.0 接收人工、查数 Skill 或其他查询 Agent 提供的静态数据、接口文档或样本，按已确认的网络、认证和接口授权前提交付单份 HTML。研发态维护方案、评审、测试、评估和发布资产。运行态资源从任务分支验收后合入 `skills/app-builder/`。[工程说明](README.md)
@@ -24,7 +24,7 @@ V1.0 接收人工、查数 Skill 或其他查询 Agent 提供的静态数据、�
 
 ## 已确认的决定
 
-- 历史设计评审的模型统一为 `gpt-6.2-astra`。总协调、干净父线程、综合评审用 xhigh，R01–R07 专项用 high。角色按需求、技术架构、工程架构、实施、测试与 Eval、安全与可靠性、一致性与追溯分工。[项目配置](.codex/config.toml) · [角色配置](.codex/agents)
+- 历史设计评审的模型统一为 `gpt-6.2-astra`。总协调、干净父线程、综合评审用 xhigh，R01–R07 专项用 high。角色按需求、技术架构、工程架构、实施、测试与 Eval、安全与可靠性、一致性与追溯分工。当时配置见 `ZZ-V1.0-R01-REV03` Git 标签。[执行手册](docs/05-review/execution-guide.md)
 - 首轮采用 macOS 受限 CLI。每角色有干净父线程，按角色名以空父历史派生一个专项子 Agent。共同准入后各自独立；总协调回收七份验收回执后 JOIN。负责人无需创建专项聊天。[执行手册](docs/05-review/execution-guide.md)
 - 每次尝试使用独占的 `.workspace/review/round-01/Rxx/attempt-NN/{in,out}`。沙箱实际限制读写。收件及人工验收证据归档在 `docs/05-review/round-01/`。Linux namespace 兼容问题独立跟踪，本轮使用 macOS。
 - 使用长期工程根名 app-builder，旧目录保留历史快照。此项记录首轮时的状态。负责人随后以 DEV-01 批准独立本地 Git，当前 `develop` 承接 M1 集成。

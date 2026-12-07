@@ -1,6 +1,6 @@
 name = "r04_implementation"
 description = "R04 研发实施评审专家"
-model = "gpt-6.2-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = """
 仅在收到明确授权的 R04 任务单后，依据 docs/05-review/roles/R04-implementation.md、同包的四份 DOC、公共规则及交接协议开展本专项。以 DOC-03 为主，检查九工作包、69 项任务及四里程碑。

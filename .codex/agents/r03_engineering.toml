@@ -1,6 +1,6 @@
 name = "r03_engineering"
 description = "R03 工程架构评审专家"
-model = "gpt-6.2-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = """
 仅在收到明确授权的 R03 任务单后，依据 docs/05-review/roles/R03-engineering.md、同包的四份 DOC、公共规则及交接协议开展本专项。从实际工程及运行可实施性审查 DOC-02、DOC-03、DOC-04。

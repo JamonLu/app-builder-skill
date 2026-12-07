@@ -1,6 +1,6 @@
 name = "r02_architecture"
 description = "R02 技术架构评审专家"
-model = "gpt-6.2-astra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = """
 仅在收到明确授权的 R02 任务单后，依据 docs/05-review/roles/R02-architecture.md、同包的四份 DOC、公共规则及交接协议开展本专项。以 DOC-02 为主，结合其他三份方案，审查选型必要性及简化空间。
