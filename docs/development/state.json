@@ -335,14 +335,20 @@
       "evidence": "docs/development/m1/T02.03.json"
     },
     "T02.04": {
-      "status": "IN_PROGRESS",
+      "status": "MERGING",
       "attempt": 1,
       "readyAt": "2026-12-07T19:48:16.676+08:00",
       "baseCommit": "45ec7b12f23919a7fddc604ca2918e91381c7f8c",
       "branch": "task/T02.04",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-04/app-builder",
-      "updatedAt": "2026-12-07T20:00:22.273+08:00",
-      "expectedVersion": "2026-12-07T19:53:07+0800"
+      "updatedAt": "2026-12-07T20:11:18.477+08:00",
+      "expectedVersion": "2026-12-07T19:53:07+0800",
+      "codeMerged": true,
+      "candidate": "4059b0ca1afa3de5bb579550cd87cd7aeca60cc5",
+      "mergeCommit": "5d73b16a548f14d730b0633e99017057bb7009ab",
+      "regression": "NOT_RUN",
+      "regressionDecision": "OWNER_WAIVED_ADDITIONAL_REGRESSION",
+      "evidence": "docs/development/m1/T02.04-direct-merge.json"
     },
     "T02.05": {
       "status": "PENDING",
@@ -1491,6 +1497,13 @@
       "event": "按负责人授权直接合入；追加回归未运行",
       "integrationCommit": "f03e9f967c80b631fd9ef1ffafb96eb4d0f69607",
       "time": "2026-12-07T20:02:25.708+08:00"
+    },
+    {
+      "task": "T02.04",
+      "status": "MERGING",
+      "integrationCommit": "5d73b16a548f14d730b0633e99017057bb7009ab",
+      "event": "按负责人授权直接合并已完成开发；未追加回归",
+      "time": "2026-12-07T20:11:18.477+08:00"
     }
   ],
   "preflight": {
