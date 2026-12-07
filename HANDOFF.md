@@ -1,5 +1,7 @@
 # 智造 Skill V1.0 · 总协调接续
 
+负责人已批准 M1 静态、动态分段研发与按风险预定验收。当前并行推进 T02.04 静态语义、T04.04 本地表格和既有 TC-080 定向修正。[分段进度及证据](docs/development/m1/segments.json) · [获批提案](docs/development/m1/execution-strategy-proposal.md)。T08.03 整卡继续受原 13＋6 回归约束。
+
 **已授权 TC-080 / F4D 测试工程整改。** DEV-F 与独立测试角色建设确定性资产，保留 e51b62a2fcbc 与功能尝试 5。[本次登记](docs/development/m1/TC-080-test-engineering.md)
 
 本轮测试程序第五次提交通过独立测试和 Review，因时间证据缺项可掩盖后序失配，被独立验收退回。DEV-F 定向修正测试程序，正式 F4D 及产品合入待其独立验收。

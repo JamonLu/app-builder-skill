@@ -1,6 +1,6 @@
 {
   "milestone": "M1",
-  "status": "BLOCKED",
+  "status": "IN_PROGRESS",
   "authorizedBase": "8a315d6ebebaf21520c875844dc43f6e69a1beb1",
   "taskIds": [
     "T00.01",
@@ -35,7 +35,7 @@
     "chromiumMeasurement": "NOT_RUN"
   },
   "nextMilestoneAuthorized": false,
-  "updatedAt": "2026-12-07T10:33:20.921+08:00",
+  "updatedAt": "2026-12-07T13:34:30.319+08:00",
   "taskSummary": {
     "DONE": 6,
     "PENDING": 13,
@@ -43,5 +43,6 @@
   },
   "blockingTask": "T08.03",
   "readyTasks": [],
-  "decision": "TC-080-reintegration.md"
+  "decision": "execution-strategy-proposal.md",
+  "segmentRegister": "segments.json"
 }

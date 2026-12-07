@@ -1,0 +1,33 @@
+{
+  "baseline": "ZZ-V1.0-R01-REV03",
+  "approvedProposal": "3abaa4675d805908e037159299749ea9914eafa0",
+  "authorization": "原协调聊天负责人《M1 研发策略调整正式授权》§一至五",
+  "source": "codex://threads/01a24b47-2fa7-7fd1-84bd-799a208b2f43",
+  "scope": "阶段候选 / 原卡正式门禁继续适用",
+  "segments": {
+    "T02.04": {
+      "parent": "T02.04",
+      "scope": "静态语义生成",
+      "status": "EXPECTATIONS_IN_PROGRESS",
+      "base": "3abaa4675d805908e037159299749ea9914eafa0",
+      "role": "DEV-B",
+      "checks": [
+        "TC-012/068 静态",
+        "正式 Skill 基线及候选 Eval",
+        "独立 Review、测试及验收"
+      ]
+    },
+    "T04.04": {
+      "parent": "T04.04",
+      "scope": "M1 原序离线表格",
+      "status": "EXPECTATIONS_IN_PROGRESS",
+      "base": "3abaa4675d805908e037159299749ea9914eafa0",
+      "role": "DEV-D",
+      "checks": [
+        "TC-063 含十万行终端断言",
+        "实际 Chromium / 确定性 DOM 检查",
+        "独立 Review、测试及验收"
+      ]
+    }
+  }
+}

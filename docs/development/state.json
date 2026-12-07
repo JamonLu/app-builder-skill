@@ -1,6 +1,6 @@
 {
   "phase": "DEVELOPMENT",
-  "status": "M1_BLOCKED",
+  "status": "M1_IN_PROGRESS",
   "baseline": "ZZ-V1.0-R01-REV03",
   "formalM1Authorized": true,
   "tasks": {
@@ -1236,6 +1236,10 @@
       "task": "T08.03",
       "status": "BLOCKED",
       "event": "第五次测试资产独立验收退回，产品候选仍为第五次。按既有授权处理独立证据的时间边界，再验收测试程序。"
+    },
+    {
+      "time": "2026-12-07T13:34:30.317+08:00",
+      "event": "负责人批准 M1 双线分段和风险分层验收，静态两段先行；正式任务状态保持原判"
     }
   ],
   "preflight": {
@@ -1254,6 +1258,7 @@
     "tag": "preflight-20261207-evidence",
     "verifiedIntegrationCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
   },
-  "nextDecision": "先验收测试工程资产，再按原标准执行实际复验与重新集成",
-  "milestone": "M1"
+  "nextDecision": "按已批准的分段路径交付正式入口静态 HTML；整卡合入按 REV03",
+  "milestone": "M1",
+  "segmentRegister": "docs/development/m1/segments.json"
 }
