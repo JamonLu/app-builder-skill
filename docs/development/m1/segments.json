@@ -1436,6 +1436,18 @@
           "logSha256": "d05cdca2be957a64fa4cb2ee49fd975a1246883dc77a1b6d9662f5756dc7afdd"
         }
       }
+    },
+    "T04.06-hydro-fixed-projection": {
+      "parent": "T04.06",
+      "scope": "已授权水文端点的固定四列请求；独立候选",
+      "base": "f03e9f967c80b631fd9ef1ffafb96eb4d0f69607",
+      "candidate": "4f89c64ec564b8b3ca8a7868e855786ad627c643",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-hydro-fixed-projection/app-builder",
+      "status": "CANDIDATE",
+      "role": "DEV-D",
+      "authorization": "负责人在原协调聊天批准「仅适配现端点的固定四列请求」，保留无凭证、禁止重定向、单行及只读。",
+      "signed": "b8efd16b3730d22a7fa83cb76f9e19770f50bfa9d8fd64a65291f61b963984ae",
+      "updatedAt": "2026-12-07T21:15:02.137+08:00"
     }
   }
 }
