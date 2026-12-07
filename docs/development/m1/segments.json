@@ -817,6 +817,14 @@
             "job": "M1D-T0602-test-combined-schema-view-3",
             "original": 0,
             "target": 0
+          },
+          {
+            "candidate": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
+            "version": 4,
+            "result": "FAIL",
+            "job": "M1D-T0602-independent-date-and-original-4",
+            "receipt": "8137e2cd0b3da8aaee9d330730ea047912d4e02604858c0d622d368e2f8a93e7",
+            "detail": "1857b3e915979a93e5589f2df0d9063afa9c34175b1402c3bfe7c395fcaad14a"
           }
         ]
       },
@@ -827,7 +835,52 @@
         "action": "负责人已批准对当前组合候选定向修复并复验，原门禁保留。",
         "independentResultSha256": "4fe05310b9bff92e9fc4e82f778ae6698951afaed573f000280c30d456d5f927",
         "authorization": "批准定向修复并复验",
-        "approvedAt": "2026-12-07T17:56:42.064+08:00"
+        "approvedAt": "2026-12-07T17:56:42.064+08:00",
+        "candidateUnderTest": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
+        "independent": {
+          "modelRouting": {
+            "role": "independent_test",
+            "default": [
+              "gpt-6-luna",
+              "low"
+            ],
+            "selected": [
+              "gpt-6-luna",
+              "low"
+            ],
+            "parent": [
+              "gpt-6.2-astra",
+              "xhigh"
+            ],
+            "reason": null,
+            "observed": {
+              "parent": [
+                "gpt-6.2-astra",
+                "xhigh"
+              ],
+              "child": [
+                "gpt-6-luna",
+                "low"
+              ]
+            }
+          },
+          "task": "T06.02",
+          "role": "independent_test",
+          "attempt": 4,
+          "parent": "01a24ff6-8d72-7c92-928b-efb63d3769c0",
+          "child": "01a24ff6-f9b7-7d21-8bce-76c24bac2e94",
+          "candidates": {
+            "T06.02": "5bad4f86ca5456020a1258331ed5579e7e4bf71f"
+          },
+          "result": "FAIL",
+          "artifacts": {
+            "receipt.json": "3475878f141f37bf916cf67dab351e0f42c6012fd9cce8570d3166213bd37ba3",
+            "result.json": "1857b3e915979a93e5589f2df0d9063afa9c34175b1402c3bfe7c395fcaad14a",
+            "feedback.md": "cd13897bfeec412b9f4a69a6ffab5585296bd9ad53c1d982c8f15e955845dc36"
+          },
+          "logSha256": "b2ae2bccde9e54178e0a7435fbd16fc05b7572491900b6d011be55a72d018b10"
+        },
+        "detail": "1857b3e915979a93e5589f2df0d9063afa9c34175b1402c3bfe7c395fcaad14a"
       },
       "originDevelopment": {
         "modelRouting": {
