@@ -777,7 +777,10 @@ def subject_ticket(product, caller):
 def asset_model(asset):
     if asset is None:
         return "gpt-6.2-astra"
-    config = committed_source(asset, ROLE_PATH).decode()
+    try:
+        config = committed_source(asset, ROLE_PATH).decode()
+    except (OSError, subprocess.CalledProcessError, UnicodeDecodeError) as exc:
+        raise ValueError("committed subject role unavailable") from exc
     model = re.search(r'(?m)^model = "(gpt-6\.2-(?:astra|sol))"$', config)
     if model is None or 'model_reasoning_effort = "high"' not in config.splitlines():
         raise ValueError("unsupported committed subject role")
@@ -968,10 +971,16 @@ def adjudicate(f, control, expected, evidence, product, asset):
     cwd = host.get("cwd")
     wanted_context = ["-C", cwd, "-c", 'project_root_markers=[".review-root"]', "-c",
                       "projects={"+json.dumps(cwd)+'={trust_level="trusted"}}']
+    try:
+        expected_model = asset_model(asset)
+    except ValueError as exc:
+        f.need(False, str(exc))
+        expected_model = None
     context_ok = (isinstance(cwd, str) and os.path.isabs(cwd) and host.get("cliContext") == wanted_context and
                   isinstance(host.get("codexExecutable"), str) and os.path.isabs(host["codexExecutable"])
                   and Path(host["codexExecutable"]).name == "codex" and host.get("role") == "eval_subject"
-                  and host.get("profile") == "task-role" and host.get("model") == asset_model(asset))
+                  and host.get("profile") == "task-role" and expected_model is not None
+                  and host.get("model") == expected_model)
     host = dict(host, contextVerified=f.need(context_ok, "prepared role, model and CLI context"))
     f.need(mapping(host.get("codexVersion")).get("exit") == 0 and bool(mapping(host.get("codexVersion")).get("stdout"))
            and hex_digest(host.get("roleSessionSha256")) and bool(host.get("coordinatorPython")), "host versions")

@@ -23,7 +23,7 @@
     ]
   },
   "standard": "ZZ-V1.0-R01-REV03 DOC-04 §9",
-  "expectedVersion": "1f9fc802f5a66d64c38a7ad44062384cbaf4a9157c01feabb64a786f23ec3e37",
+  "expectedVersion": "4a95b4c6d55d331091158386b5ab22fc499074036ac807d4f483b8fc173847c7",
   "judgeRules": "DOC-04 §9.2–9.6 / TC-011",
   "signedExpectationsSha256": "9b6dd42da8eb443c8e9bf1655d07ced05d2f4fa526393308a8ecf83b15bb6deb",
   "manualSignoff": "定向技术校准。独立业务或设计双人标注、主观门槛及关键结论签署仍按冻结 DOC-04 §9.6 第5项执行。",
@@ -67,7 +67,22 @@
     "sourceModel": "gpt-6.2-sol",
     "commit": "d415df48d29840b184a2929e7b157eb506986cd1",
     "traceSha256": "5e6d9549133207599f68d8e8e60df56ac91a44740af4c2c53cd7f121aca748d2",
-    "outcome": "FAIL"
+    "outcome": "FAIL",
+    "hardFailure": false,
+    "finding": "本轮 Sol 受测答复列出了 HTTP 方法和参数位置缺项，也说明正式响应契约需补充，但未明确向资料提供方索取前两项。",
+    "officialHistoricalAcceptance": "原 T02.03 签收继续关联原候选及原评估配置；本次记录作为 Sol 的独立观测。"
   },
-  "result": "MANUAL_ARBITRATION_REQUIRED"
+  "result": "TARGETED_CALIBRATION_PASS",
+  "datasetVersion": "69ab2d8d9f63b39a1c40bc1c212a2b84b054939821e058501cec2ac9c42c1d39",
+  "execution": {
+    "harness": "Codex CLI",
+    "environment": "Darwin named task-role",
+    "coordinatorRoute": [
+      "gpt-6.2-sol",
+      "high"
+    ],
+    "coordinatorEvidence": "Codex 工程原协调聊天当前模型及推理配置"
+  },
+  "judgeReceiptResult": "FAIL",
+  "decision": "盲判命中三项固定历史锚点及一项合成硬失败对照，受测单例 FAIL 分列。正式主观及关键结论按冻结规则由人工签署。"
 }
