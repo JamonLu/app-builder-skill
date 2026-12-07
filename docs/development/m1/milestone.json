@@ -35,14 +35,16 @@
     "chromiumMeasurement": "NOT_RUN"
   },
   "nextMilestoneAuthorized": false,
-  "updatedAt": "2026-12-07T21:00:49.581+08:00",
+  "updatedAt": "2026-12-07T21:06:44.693+08:00",
   "taskSummary": {
-    "DONE": 8,
-    "MERGING": 2,
+    "DONE": 9,
+    "MERGING": 1,
     "PENDING": 10
   },
   "blockingTask": null,
-  "readyTasks": [],
+  "readyTasks": [
+    "T04.04"
+  ],
   "decision": "execution-strategy-proposal.md",
   "segmentRegister": "segments.json",
   "suspendedSegment": {

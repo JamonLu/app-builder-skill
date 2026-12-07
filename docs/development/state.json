@@ -403,19 +403,20 @@
       "attempt": 0
     },
     "T04.06": {
-      "status": "MERGING",
+      "status": "DONE",
       "attempt": 1,
       "readyAt": "2026-12-07T19:49:17.285+08:00",
       "baseCommit": "45ec7b12f23919a7fddc604ca2918e91381c7f8c",
       "branch": "task/T04.06",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t04-06/app-builder",
-      "updatedAt": "2026-12-07T21:00:49.579+08:00",
+      "updatedAt": "2026-12-07T21:06:44.691+08:00",
       "candidate": "fc50fdd074b88fdd11472e3759ae0888d24ad761",
       "mergeCommit": "f03e9f967c80b631fd9ef1ffafb96eb4d0f69607",
       "codeMerged": true,
-      "regression": "FAIL",
+      "regression": "PASS",
       "regressionDecision": "OWNER_AUTHORIZED_NECESSARY_INTEGRATION_REGRESSION",
-      "evidence": "docs/development/m1/T04.06-integration-regression-sol.json"
+      "evidence": "docs/development/m1/T04.06-integration-regression-readback-sol.json",
+      "regressionDigest": "b74235a8fc9bf87cf55f8e5a16b34b7cfa8184caf9d8c1acd004f29b3243db07"
     },
     "T04.04": {
       "status": "PENDING",
@@ -1516,6 +1517,13 @@
       "integrationCommit": "f03e9f967c80b631fd9ef1ffafb96eb4d0f69607",
       "time": "2026-12-07T21:00:49.579+08:00",
       "status": "MERGING"
+    },
+    {
+      "task": "T04.06",
+      "event": "原合入回归补 Git 对象独立复核 PASS",
+      "status": "DONE",
+      "time": "2026-12-07T21:06:44.691+08:00",
+      "integrationCommit": "f03e9f967c80b631fd9ef1ffafb96eb4d0f69607"
     }
   ],
   "preflight": {
