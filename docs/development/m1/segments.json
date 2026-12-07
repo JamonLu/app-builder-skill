@@ -278,8 +278,14 @@
         "TC-012/068 动态字段语义",
         "实际 Skill 基线与候选、Review、独立测试与验收"
       ],
-      "status": "READY",
-      "updatedAt": "2026-12-07T14:25:18.558+08:00"
+      "status": "CANDIDATE",
+      "updatedAt": "2026-12-07T14:42:05.273+08:00",
+      "candidate": "a14a2a0c252b25877e618eeff964868110e42dca",
+      "productFiles": [
+        "skills/app-builder/references/api-integration.md",
+        "skills/app-builder/resource-index.json"
+      ],
+      "attempt": 1
     }
   }
 }
