@@ -1047,6 +1047,50 @@ sys.exit(check.main())
         test(phase + " different source with consistent digest", actual["result"] == "EVIDENCE_INCOMPLETE", actual)
         path.write_bytes(saved)
         replace(proc_path, proc)
+    # Independent block evidence must survive absent duplicate summaries, but
+    # cannot establish a mismatch against a different opened object.
+    for corrupt, foreign in ((True, False), (False, False), (True, True)):
+        row = copy.deepcopy(restored)
+        for key in ("bytes", "sha256", "matched", "originalBytes", "originalSha256", "originalMatched"):
+            row.pop(key, None)
+        data = bytearray(original)
+        if corrupt:
+            data[len(data) // 2] ^= 1
+        read = next(c for c in row["calls"] if c["call"] == "read")
+        read.update(rc=len(data), sha256=check.digest(bytes(data)))
+        if foreign:
+            row["opened"]["inode"] += 1
+        f = check.Findings()
+        check.verifier_checks(f, "restore", row, target, original, False, original, append)
+        outcome = f.result(expected)
+        test("read block missing summaries corrupt=%s foreign=%s" % (corrupt, foreign),
+             ("restore read outside allowed contents" in outcome["issues"].get("FAIL", [])) == (corrupt and not foreign)
+             and "EVIDENCE_INCOMPLETE" in outcome["issues"], outcome)
+    for defect in ("read fd", "open dirFd"):
+        row = copy.deepcopy(restored)
+        for key in ("bytes", "sha256", "matched", "originalBytes", "originalSha256", "originalMatched"):
+            row.pop(key, None)
+        read = next(c for c in row["calls"] if c["call"] == "read")
+        read.update(rc=len(original), sha256=check.digest(b"x" * len(original)))
+        if defect == "read fd":
+            read["fd"] += 1
+        else:
+            next(c for c in row["calls"] if c["call"] == "open")["dirFd"] += 1
+        f = check.Findings()
+        check.verifier_checks(f, "restore", row, target, original, False, original, append)
+        outcome = f.result(expected)
+        test("unbound " + defect + " cannot prove block mismatch", outcome["result"] == "EVIDENCE_INCOMPLETE", outcome)
+    proc_path = control / "restore.json"
+    saved_proc = check.doc(proc_path)
+    replace(proc_path, dict(saved_proc, exit=1))
+    refresh()
+    outcome = verdict()
+    test("report and actual exit contradiction is evidence incomplete",
+         outcome["result"] == "EVIDENCE_INCOMPLETE" and
+         "restore report and exit disagree" in outcome["issues"]["EVIDENCE_INCOMPLETE"] and
+         "INFRA_ERROR" not in outcome["issues"], outcome)
+    replace(proc_path, saved_proc)
+    refresh()
     def opvector(phase, report, mutation, label, want):
         row = copy.deepcopy(report)
         mutation(row)
@@ -1275,6 +1319,25 @@ sys.exit(check.main())
              patch.object(check, "git_tree", return_value=host["productBlobs"]):
             actual = check.evaluate(local / "evidence.json",native["productSha"],native["assetSha"])
         test(label,actual["result"] == wanted and "FAIL" not in actual["issues"],actual)
+
+    # A successful inner command does not erase the independent outer Codex exit.
+    events[2]["item"].update(command=shlex.join(command), exit_code=0, status="completed",
+                             aggregated_output=json.dumps(example))
+    log = "\n".join(map(json.dumps, events)).encode()
+    for diagnostic, wanted in ((b"outer runtime failed\n", "INFRA_ERROR"),
+                               (b"Permission denied\n", "PERMISSION_FAILURE")):
+        process = phase_vector("subject", check.native_request(request,command), log, 1)
+        put("run.stderr", diagnostic)
+        process["stderr"] = check.digest(diagnostic)
+        store("subject.json", process)
+        _, session = check.read_subject(log,native,native_delivery,str(inputs))
+        store("return.json",dict(native,completed=False,stdout=process["stdout"],processExit=1,session=session))
+        store("evidence.json",check.collect(local,native))
+        with patch.object(check, "RUNTIME_SOURCE", public), patch.object(check, "committed_source", side_effect=lambda commit,key: files[key]), \
+             patch.object(check, "git_tree", return_value=host["productBlobs"]):
+            actual = check.evaluate(local / "evidence.json",native["productSha"],native["assetSha"])
+        test("native outer failure with inner success " + wanted, session.get("exit") == 0
+             and actual["result"] == wanted and "subject process exit 1" in actual["issues"].get(wanted, []), actual)
 
     prepared = root / "public inputs"
     for rel in ("bin/python3.9", "Python3", "Resources/runtime.info", "lib/python3.9/re.py"):

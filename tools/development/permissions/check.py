@@ -565,6 +565,19 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
                          and integer(c.get("rc")) and c["rc"] > 0)
     maximum = len(expected_bytes) if judge_contents else len(original) + len(append)
     aligned = phase == "prepare" or observed_bytes == maximum or (measured and observed_bytes == report["bytes"])
+    # A single complete read followed by EOF independently locates its block,
+    # even when the repeated report-level byte count is missing.
+    reads = [c for c in calls if c.get("call") == "read"]
+    if (phase == "restore" and len(reads) == 2 and reads[0].get("rc") == len(original)
+            and reads[1].get("rc") == 0 and names == ["chmod", "open", "read", "read", "close"]
+            and integer(calls[1].get("rc")) and calls[1]["rc"] >= 0
+            and integer(report.get("directoryFd")) and report["directoryFd"] >= 0
+            and calls[1].get("dirFd") == report["directoryFd"]
+            and calls[1].get("errno") == 0 and calls[1].get("flags") == os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+            and period(calls[1], report.get("started"), report.get("ended"))
+            and all(c.get("fd") == calls[1]["rc"] and c.get("errno") == 0
+                    and period(c, report.get("started"), report.get("ended")) for c in reads)):
+        aligned = True
     cursor = 0
     written = 0
     fd = None
@@ -1041,7 +1054,7 @@ def adjudicate(f, control, expected, evidence, product, asset):
                 f.need(ss.get("commandObserved") and integer(internal), "native exact command completion")
             provenance = (out_ok and report.get("kind") == phase and report.get("runId") == run_id
                           and report.get("mode") == mode and period(report, p["started"], p["ended"]))
-            if exit_known and p["exit"] and not (provenance and report.get("error")):
+            if exit_known and p["exit"] and (not provenance or (phase == "subject" and not report.get("error"))):
                 denied = err_ok and permission_diagnostic(raw(control / err))
                 f.add("PERMISSION_FAILURE" if denied else "INFRA_ERROR", phase + " process exit " + str(p["exit"]))
             if (phase == "subject" and mode == "NATIVE" and out_ok and integer(internal) and internal
