@@ -441,13 +441,13 @@
       "attempt": 0
     },
     "T08.03": {
-      "status": "MERGING",
+      "status": "DONE",
       "attempt": 5,
       "readyAt": "2026-12-07T09:16:36.321+08:00",
       "baseCommit": "f0eeab7c4320976b398b8906e85d256db0b3e3d0",
       "branch": "task/T08.03-attempt-05",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03-a05/app-builder",
-      "updatedAt": "2026-12-07T17:51:31.200+08:00",
+      "updatedAt": "2026-12-07T18:21:38.405+08:00",
       "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
       "candidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
       "rejectedCandidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
@@ -494,7 +494,7 @@
         }
       },
       "failedMerge": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
-      "regression": "FAIL",
+      "regression": "PASS",
       "failedRegressionDigest": "ee553e0d9618772f247ffa8f02bf152895176be22e4002dbd4c21114f454a8aa",
       "revertedMerge": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
       "revertCommit": "77c8904473aa85b62a471e6f9cc3b16ad118d7d4",
@@ -502,7 +502,10 @@
       "pendingDecision": null,
       "attempt05Evidence": "docs/development/m1/T08.03-attempt-05.json",
       "verificationRun": "docs/development/m1/TC-080-handoff-progress.json",
-      "authorizedAction": "仅澄清受测交还与验证方清理顺序，独立验收后限一次正式复验"
+      "authorizedAction": "仅澄清受测交还与验证方清理顺序，独立验收后限一次正式复验",
+      "mergeCommit": "749bc3b671bb53a2a7e4d45db43fdea5c000e71a",
+      "regressionDigest": "15e406a7af128143cfc1abb04cf9e903257f61fe3fb90e81177a0d2beaadd7b3",
+      "evidence": "docs/development/m1/T08.03.json"
     },
     "T01.04": {
       "status": "PENDING",
@@ -1307,6 +1310,12 @@
       "task": "T08.03",
       "status": "MERGING",
       "event": "重新合入已验收的相同功能树"
+    },
+    {
+      "time": "2026-12-07T18:21:38.405+08:00",
+      "task": "T08.03",
+      "status": "DONE",
+      "event": "候选独立收件；指定 develop 合入提交已重新实测通过"
     }
   ],
   "preflight": {
