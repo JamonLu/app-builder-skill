@@ -1,10 +1,10 @@
 # 智造 Skill V1.0 · 总协调接续
 
-**M1 等待 T08.03 续修决定。** 负责人已授权 M1 的 20 张任务卡。当前 6 张 DONE、1 张 BLOCKED、13 张 PENDING。十三张待执行卡均经依赖链等待 T08.03，当前可派发数为零。[研发与验收记录](docs/development/m1/report.md) · [状态台账](docs/development/state.json) · [里程碑退出项](docs/development/m1/milestone.json)
+**M1 正在执行 T08.03 第五次候选的定向修正。** 负责人已指定 DEV-A，并确认资料足以生成 HTML 时可以继续、Real 独立取证。原 13 例按原审签预期复验。[单项记录](docs/development/m1/T08.03-decision.md) · [研发状态](docs/development/state.json)
 
 已完成用例登记 T00.01、样本家族隔离 T00.02、Skill 入口 T01.02、需求理解 T01.03、基础亮色布局 T03.01 及静态输入剖析 T02.02。最新一项集成提交为 `599d410e42353aaeb7f4c7b0eda47b3c86a6150f`，合入回归覆盖 38 个用例。各任务的候选、验收和回归摘要见[证据总表](docs/development/m1/report.md)。
 
-T08.03 第四候选通过代码复审，两名独立岗位对同组 13 次原生运行均判为 12 项符合、1 项失败。三轮自主整改已用完。第三候选失败的合入已安全回退，第四候选保留在 `task/T08.03`。待负责人决定是否授权由 DEV-A 对人工资料设计绑定再修正一轮。[决定与复验范围](docs/development/m1/T08.03-decision.md) · [尝试与回退](docs/development/m1/rework-records.json)
+T08.03 第四候选通过代码复审，两名独立岗位对同组 13 次原生运行均判为 12 项符合、1 项失败。三轮自主整改已用完。第三候选失败的合入已安全回退，第四候选保留在 `task/T08.03`。负责人随后批准第五次候选的单项修正。[决定与复验范围](docs/development/m1/T08.03-decision.md) · [尝试与回退](docs/development/m1/rework-records.json)
 
 正式基线为 ZZ-V1.0-R01-REV03，启动提交为 `8a315d6ebebaf21520c875844dc43f6e69a1beb1`。指定 hydro-databank 抽中的行政区划面雨量监测月统计接口已登记，首次有界查询报网络错误，TCP 连接超时，浏览器 Real 为未验证。受控 Mock 已用于工具测试，正式交付示例、同摘要复验和端到端基线尚待后续任务。[接口取证](docs/development/m1/real-status.json) · [35 项实施取证](docs/development/m1/implementation.json) · [启动授权](docs/development/m1/authorization.md)
 

@@ -1,6 +1,6 @@
 {
   "phase": "DEVELOPMENT",
-  "status": "M1_BLOCKED",
+  "status": "M1_IN_PROGRESS",
   "baseline": "ZZ-V1.0-R01-REV03",
   "formalM1Authorized": true,
   "tasks": {
@@ -441,13 +441,13 @@
       "attempt": 0
     },
     "T08.03": {
-      "status": "BLOCKED",
-      "attempt": 4,
-      "readyAt": "2026-12-07T04:21:41.718+08:00",
+      "status": "READY",
+      "attempt": 5,
+      "readyAt": "2026-12-07T09:16:36.321+08:00",
       "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
       "branch": "task/T08.03",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03/app-builder",
-      "updatedAt": "2026-12-07T05:41:42.902+08:00",
+      "updatedAt": "2026-12-07T09:16:36.321+08:00",
       "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
       "candidate": "b819513dbde5bdcbc0a361e81cffb3b56d580a56",
       "rejectedCandidate": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
@@ -494,8 +494,8 @@
       "failedRegressionDigest": "f8d1e0e404a471859e2418ec681cc256bf641266e38177459078dc9084f66912",
       "revertedMerge": "d07a9ea8d385553ac38a124502ccbb171235a586",
       "revertCommit": "522e1ab4f7a6af1a4bf35e37f167d5c3c7a1a461",
-      "blockCategory": "AI 能力未达标",
-      "pendingDecision": "是否授权由 DEV-A 在相同验收条件下再定向整改一次"
+      "blockCategory": null,
+      "pendingDecision": null
     },
     "T01.04": {
       "status": "PENDING",
@@ -1164,6 +1164,18 @@
       "event": "核验本次 M1 启动授权及原启动提交的祖先关系。六张已完成卡的合入回归核验通过。T08.03 额外一次续修待决定，可派发数为零。",
       "verifiedDevelop": "df64e28d0c89f978b7a5878b93f1478b7dd9e005",
       "authorization": "docs/development/m1/authorization.md"
+    },
+    {
+      "time": "2026-12-07T09:16:36.320+08:00",
+      "task": "T08.03",
+      "status": "REWORK",
+      "event": "负责人在原协调聊天明确批准 DEV-A 额外一次单项修正，原判据和 Real 门槛继续适用"
+    },
+    {
+      "time": "2026-12-07T09:16:36.321+08:00",
+      "task": "T08.03",
+      "status": "READY",
+      "event": "复核冻结包、前置回归、原 13 例签名及人工授权"
     }
   ],
   "preflight": {
@@ -1182,6 +1194,6 @@
     "tag": "preflight-20261207-evidence",
     "verifiedIntegrationCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
   },
-  "nextDecision": "负责人决定是否授权由 DEV-A 对 T08.03 的人工资料设计绑定再定向修正一轮",
+  "nextDecision": "T08.03 第五候选及其合入回归按原门槛验收",
   "milestone": "M1"
 }
