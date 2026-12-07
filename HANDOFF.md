@@ -8,9 +8,11 @@ Sol 定向校准以完整签审规则核定 4/4 项，硬失败对照无漏判�
 
 负责人已批准 T06.08 一次 TC-066 定向修正和原断言复验，也批准 T02.04、T04.06 仅在原合入提交补必要回归。这三项已并行启动。
 
-T02.04 数据语义交接已按负责人授权直接合入 `5d73b16a548f`，追加回归未执行。[直接合并记录](docs/development/m1/T02.04-direct-merge.json)
+T06.08 第六候选已通过安装锁校验并拒绝越界资源。独立复验发现原签下拉选项插入仍被拒；负责人已批准第七候选，仅修本地选项插入和失败记录的资源锁摘要。T07.03 第四候选发现携出授权和必查模式缺口，负责人批准第五候选，严格复验并保留缺证状态。[分段台账](docs/development/m1/segments.json)
 
-T04.06 请求工具已按负责人授权直接合入 `f03e9f967c80`。正式文件与已独立签收的请求工具逐字节一致。追加回归未执行，台账保留实际状态。[直接合并记录](docs/development/m1/T04.06-direct-merge.json)
+T02.04 原合入提交 `5d73b16a548f` 的 Sol 回归为 4/5。别名更新场景给出了正确答复，没有写出正式语义交接文件。已有独立结论和事件记录保留。第二候选开发自测通过，开始独立审查。[原合入回归](docs/development/m1/T02.04-integration-regression-sol.json)
+
+T04.06 原合入提交 `f03e9f967c80` 的 53 项回归和独立取证已通过，任务登记 DONE，已解锁 T04.04。另获批准的固定四列匿名只读请求在独立候选通过了 84 项复跑和 13 项补充验收，正式入口加入同次生成证据。[原合入审核](docs/development/m1/T04.06-integration-regression-readback-sol.json) · [分段台账](docs/development/m1/segments.json)
 
 动态维修工单的具体源码及 Mock 交互通过独立样例验收，验证首开零请求、主动查询一次、重置零请求与上次条件复查。正式打包仍暂停合入，真实业务接口与最终交付由原门禁验收。[生成的源码](.workspace/development/m1/outputs/dynamic-repair-orders/6ae1e52889f4/index.html) · [浏览器实测](.workspace/development/m1/outputs/dynamic-repair-orders/6ae1e52889f4/mock-browser-result.json)
 
