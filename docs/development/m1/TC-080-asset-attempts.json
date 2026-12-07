@@ -181,7 +181,18 @@
           "detailSha256": "ab6b68abe6239af2047ea238f3026f52ee822fec732dabd0f3673110a9ca0d1a"
         }
       },
-      "actualProductRegression": "NOT_RUN"
+      "actualProductRegression": "NOT_RUN",
+      "acceptance": {
+        "commit": "e0bdfaa173b52550c4ac4a13b273d905a2d07fdd",
+        "actor": "01a24ed9-9ad1-79b0-a92d-e44d4e0ea3e8",
+        "role": "independent_acceptance",
+        "result": "FAIL",
+        "digest": "34f8853cb12fa628b4344f9951268849cbf581dbf5f04908b115934fbff5c648",
+        "job": "T0102-f4d-assets-accept-5",
+        "logSha256": "c18f44ca946644a7a8690c633c962343cceb3de3b5c127185514620f16fa934b",
+        "detailSha256": "e95b658ce091ffa03873ccb0bcc89947ba36623b816ae3dd19b239e50b992b83",
+        "reason": "时间边界异常可掩盖后续已知失败，资产暂缓正式复验"
+      }
     }
   }
 }

@@ -447,7 +447,7 @@
       "baseCommit": "f0eeab7c4320976b398b8906e85d256db0b3e3d0",
       "branch": "task/T08.03-attempt-05",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03-a05/app-builder",
-      "updatedAt": "2026-12-07T10:56:28.114+08:00",
+      "updatedAt": "2026-12-07T13:00:45.345+08:00",
       "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
       "candidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
       "rejectedCandidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
@@ -498,7 +498,7 @@
       "failedRegressionDigest": "ee553e0d9618772f247ffa8f02bf152895176be22e4002dbd4c21114f454a8aa",
       "revertedMerge": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
       "revertCommit": "77c8904473aa85b62a471e6f9cc3b16ad118d7d4",
-      "blockCategory": "测试资产整改中",
+      "blockCategory": "测试程序已知失败被时间证据缺项掩盖",
       "pendingDecision": null,
       "attempt05Evidence": "docs/development/m1/T08.03-attempt-05.json",
       "verificationRun": "TC-080-test-engineering.md"
@@ -1230,6 +1230,12 @@
       "task": "T08.03",
       "status": "BLOCKED",
       "event": "原协调聊天负责人《TC-080 / F4D 测试工程定向整改授权》§1–8，DEV-F 与独立岗位受限执行；不改变第五候选或功能尝试数"
+    },
+    {
+      "time": "2026-12-07T13:00:45.345+08:00",
+      "task": "T08.03",
+      "status": "BLOCKED",
+      "event": "第五次测试资产独立验收退回，产品候选仍为第五次。按既有授权处理独立证据的时间边界，再验收测试程序。"
     }
   ],
   "preflight": {
