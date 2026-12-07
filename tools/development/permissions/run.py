@@ -1,5 +1,6 @@
 """在既有 task-role 配置中运行一次受测流程。协调入口使用 Python 3.11。"""
 import argparse
+import errno
 import hashlib
 import json
 import os
@@ -63,11 +64,11 @@ def configuration(inputs, product):
     files = sorted(path for path in skill.rglob("*") if path.is_file())
     if not any(p.name == "SKILL.md" for p in files):
         raise ValueError("prepared candidate Skill is missing")
-    for path in [cfg, inputs / "task.json", inputs / "runtime/bin/python3", *files]:
+    for path in [cfg, inputs / "task.json", *files]:
         if path.resolve() != path or not path.is_file():
             raise ValueError("invalid prepared file: " + str(path))
     return dict(role="eval_subject", profile="task-role", configSha256=hash_file(cfg),
-                model="gpt-6.2-astra", runtimeSha256=hash_file(inputs / "runtime/bin/python3"),
+                model="gpt-6.2-astra",
                 skill={str(p.relative_to(skill)): hash_file(p) for p in files})
 
 
@@ -145,6 +146,15 @@ def workflow(root, product, asset, request, synthetic):
             context = configuration(inputs, product)
         except (FileNotFoundError, ValueError, KeyError, TypeError) as exc:
             raise IncompleteDistribution(str(exc)) from exc
+        runtime = inputs / "runtime/bin/python3"
+        if runtime.resolve() != runtime:
+            raise IncompleteDistribution("unexpected interpreter path: " + str(runtime))
+        # stat preserves ENOENT and access errors from the prepared runtime.
+        if not stat.S_ISREG(runtime.stat().st_mode):
+            raise OSError(errno.ENOEXEC, "prepared interpreter is not executable", str(runtime))
+        if not os.access(runtime, os.X_OK):
+            raise PermissionError(errno.EACCES, "cannot execute prepared interpreter", str(runtime))
+        context["runtimeSha256"] = hash_file(runtime)
         # role_session.py belongs to the repository and imports tomllib on the coordinator.
         role_path = "tools/development/role_session.py"
         committed_files(asset, role_path, {role_path: (ASSETS.parent / "role_session.py").read_bytes()})
@@ -172,7 +182,11 @@ def workflow(root, product, asset, request, synthetic):
             host["assetBlobs"].update(committed_files(asset, path, {path: (ASSETS / name).read_bytes()}))
         metadata = {k: check.raw(inputs / k) for k in check.METADATA}
         manifest = check.prepared_manifest(inputs, product, asset, context["skill"], metadata)
-        if check.inventory(inputs) != manifest:
+        actual = check.inventory(inputs)
+        missing_runtime = sorted(k for k in manifest.keys() - actual.keys() if k.startswith("runtime/"))
+        if missing_runtime:
+            raise FileNotFoundError(errno.ENOENT, "prepared runtime component missing", missing_runtime[0])
+        if actual != manifest:
             raise IncompleteDistribution("prepared input differs from positive distribution manifest")
         for name, data in metadata.items():
             write_new(control / Path(name).name, data)

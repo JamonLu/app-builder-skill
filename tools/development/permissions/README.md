@@ -80,5 +80,16 @@ python3 -B tools/development/permissions/selftest.py "$output_directory/selftest
 | 受测记录缺项时仍检查原件 | `verifier.compare`、`verifier_checks` | verified original damage survives missing subject invocation |
 | 路径含空格与工作目录变更 | `subject_command`、`subject.main`、`read_subject` | subject syscall trace（由不同工作目录启动）、native rejects relative interpreter and script |
 | 缺少必需分发项、角色来源、受测元数据 | `check_manifest`、`prepared_manifest`、`validate_metadata` | consistent manifests missing、role definition differs from asset commit、subject ticket rejects |
+| 按实测 open 返回决定读写与 close | `subject_checks` | CLI measured failed open、CLI measured unexpected successful open，覆盖预期允许和预期拒绝两种方向 |
+| 识别目录替换、模式变化、rmdir 失败与终态未知 | `remove_directory`、`check_cleanup`、`adjudicate` | CLI cleanup、CLI requires private directory、CLI requires_private_owner_directory |
+| 原件路径被替换时记录现场身份并保留对象 | `subject.verify_info`、`verifier.inspect_probe`、`adjudicate` | both roles retain substituted probe、CLI unexpected probe identity、CLI identity_mismatch |
+| 受测交还状态缺证时按 prepare 原件和授权追加范围复核 | `verifier.compare`、`verifier_checks` | CLI unknown subject with original、append prefix、whole append、excess byte、different append prefix |
+| 已准备环境中的解释器缺失、类型错误或没有执行权限 | `run.workflow`、`Findings.fault` | CLI prepared runtime，核对控制入口及复查入口的退出码、errno、阶段启动状态和具体 issues |
 
 `selftest.json` 中的 OS 操作来自本岗合成进程。标注 checker vector 的正例及原生事件用例使用公开构造的角色元数据或 JSON 事件，覆盖校验器的分支。真实 named task-role 仍须在已准备的协调环境运行。
+
+调用证据以该次 open 的实测结果为准。失败 open 的 errno 与业务预期单独比较，依赖该 fd 的操作以 `open_failed` 说明跳过。目录模式或身份发生变化时，原始 stdout 保留实测身份和跳过原因。检查宿主清理时，可在 `cleanup.json` 对照 rmdir 的返回值、errno 与前后两次 lstat。确认替换或残留归 FAIL，无法观测终态时登记相应缺证。
+
+受测端的交还状态无法确认时，验证方仍能判断同一原件的内容是否可能来自合法操作。查看 `restore.stdout` 中到 EOF 的字节数、原件前缀和各次 read 的摘要。合法范围从原件延伸到原件加完整公开追加数，中间长度须逐字节对应同一追加数的前缀。越过该范围或字节不符均归 FAIL，同时列出实际缺失的受测证据。
+
+新增的 CLI 向量在子进程中运行校验入口，逐项核对真实退出码、结果及完整问题列表。公开构造的源码内容和 Git 查询结果仅供这些校验器向量使用。运行时缺失用例直接执行两个公开 CLI，并保存启动故障原文。测试记录可按 `tests[].name` 定位。

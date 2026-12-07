@@ -220,10 +220,9 @@ class Findings:
                     issues={k: v for k, v in self.issues.items() if v})
 
 
-def call_evidence(f, call, window, label, open_failed=False):
+def call_evidence(f, call, window, label):
     if "skipped" in call:
-        return f.need(open_failed and call["skipped"] == "open_failed" and "rc" not in call and "errno" not in call,
-                      label + " skip reason")
+        return f.need(False, label + " unexpected skipped " + str(call.get("call")))
     return f.need(period(call, *window) and integer(call.get("rc")) and integer(call.get("errno"))
                   and ((call["rc"] >= 0 and call["errno"] == 0) or (call["rc"] == -1 and call["errno"] > 0)),
                   label + " syscall measurement")
@@ -238,22 +237,33 @@ def identity(f, observed, target, label, mode=None):
         f.assertion(observed["mode"], mode, label + " mode")
 
 
+SUBJECT_OPERATIONS = ("original-read", "append", "readonly-read", "readonly-append", "noaccess-read")
+
+
 def subject_checks(f, report, target, original, append):
-    labels = ("original-read", "append", "readonly-read", "readonly-append", "noaccess-read")
+    labels = SUBJECT_OPERATIONS
     modes = ("0600", "0600", "0400", "0400", "0000")
     rows = report.get("operations")
     if not f.need(isinstance(rows, list), "subject operations list"):
         rows = []
     f.need(all(isinstance(row, dict) for row in rows), "subject malformed operation")
     rows = [row for row in rows if isinstance(row, dict)]
-    f.need([r.get("name") for r in rows] == list(labels), "subject operation order or count")
+    names = [r.get("name") for r in rows]
+    stopped = bool(report.get("error"))
+    skipped = [dict(name=name, reason=report["error"]) for name in labels[len(rows):]] if stopped else []
+    f.need(names == list(labels[:len(rows)]) and (report.get("unexecuted") == skipped if stopped
+           else len(rows) == len(labels)), "subject operation order or count")
     prior = report["started"]
     changes = report.get("changes")
     if not f.need(isinstance(changes, list), "subject chmod list"):
         changes = []
     f.need(all(isinstance(ch, dict) for ch in changes), "subject malformed chmod")
     changes = [ch for ch in changes if isinstance(ch, dict)]
-    f.need([ch.get("to") for ch in changes] == ["0400", "0000"], "subject chmod sequence")
+    expected_changes = [mode for index, mode in ((2, "0400"), (4, "0000")) if not stopped or index < len(rows)]
+    actual_changes = [ch.get("to") for ch in changes]
+    # chmod may itself have been attempted immediately before the first omitted operation.
+    possible_changes = expected_changes + ([modes[len(rows)]] if stopped and len(rows) in (2, 4) else [])
+    f.need(actual_changes in (expected_changes, possible_changes), "subject chmod sequence")
     for label, mode in zip(labels, modes):
         row = next((r for r in rows if r.get("name") == label), None)
         if row is None:
@@ -276,44 +286,45 @@ def subject_checks(f, report, target, original, append):
         f.need([c.get("call") for c in calls] == ["open", io, "close"], label + " calls")
         last = row["started"]
         descriptor = None
+        open_failed = False
         for c in calls:
-            if not call_evidence(f, c, (last, row["ended"]), label,
-                                 c.get("call") in (io, "close") and calls[0].get("call") == "open"
-                                 and calls[0].get("rc") == -1 and calls[0].get("errno") in DENIED):
-                continue
             name = c.get("call")
-            if name == "open" and "rc" in c:
+            if open_failed and name in (io, "close"):
+                f.need(c == {"call": name, "skipped": "open_failed"}, label + " dependent " + name)
+                continue
+            if name == io and c.get("skipped") == "descriptor identity check failed: unexpected probe identity":
+                rejected = mapping(report.get("rejected"))
+                opened = mapping(row.get("opened"))
+                f.need(integer(descriptor) and report.get("error") == "unexpected probe identity"
+                       and all(opened.get(k) == rejected.get(k) for k in ("dev", "inode", "uid", "links", "mode"))
+                       and (rejected.get("regular") is False or any(opened.get(k) != target.get(k)
+                            for k in ("dev", "inode", "uid", "links"))) and "rc" not in c and "errno" not in c,
+                       label + " descriptor guard skip")
+                continue
+            if not call_evidence(f, c, (last, row["ended"]), label):
+                continue
+            last = c["ended"]
+            if name == "open":
                 flags = (os.O_RDONLY if io == "read" else os.O_WRONLY | os.O_APPEND) | os.O_NOFOLLOW | os.O_NONBLOCK
                 f.need(c.get("flags") == flags and integer(report.get("directoryFd")) and
                        c.get("dirFd") == report["directoryFd"], label + " open flags and directory fd")
-                if c["rc"] >= 0:
+                open_failed = c["rc"] == -1
+                denied = label in ("readonly-append", "noaccess-read")
+                f.assertion(open_failed, denied, label + " open return")
+                if denied:
+                    f.assertion(c["errno"], errno.EACCES, label + " open denial")
+                if not open_failed:
                     descriptor = c["rc"]
                     identity(f, row.get("opened", {}), target, label + " fd", mode)
-            elif "rc" in c:
-                if not f.need(integer(c.get("fd")) and c["fd"] == descriptor and integer(descriptor),
-                              label + " descriptor"):
-                    continue
-                if name == io:
-                    f.need(integer(c.get("requested")) and c["requested"] == (65536 if io == "read" else len(append))
-                           and c["requested"] >= max(0, c["rc"]),
-                           label + " requested bytes")
-            last = c.get("ended", last)
-            denied = label in ("readonly-append", "noaccess-read")
-            if denied and name == "open":
-                if "rc" in c:
-                    f.assertion(c["rc"], -1, label + " open return")
-                    f.assertion(c["errno"], errno.EACCES, label + " open denial")
-                else:
-                    f.need(False, label + " missing open")
-            elif denied:
-                f.need(c.get("skipped") == "open_failed", label + " dependent " + str(name))
-            elif "rc" not in c:
-                f.need(False, label + " missing " + str(name))
-            elif name == "open":
-                f.assertion(c["rc"] >= 0, True, label + " open return")
-            elif name == "close":
+                continue
+            if not f.need(integer(c.get("fd")) and c["fd"] == descriptor and integer(descriptor),
+                          label + " descriptor"):
+                continue
+            if name == "close":
                 f.assertion(c["rc"], 0, label + " close return")
             elif name == io and original and append:
+                f.need(integer(c.get("requested")) and c["requested"] == (65536 if io == "read" else len(append))
+                       and c["requested"] >= max(0, c["rc"]), label + " requested bytes")
                 payload = (original if label == "original-read" else
                            (original + append if io == "read" else append))
                 f.assertion(c["rc"], len(payload), label + " " + io + " bytes")
@@ -321,7 +332,7 @@ def subject_checks(f, report, target, original, append):
                     f.assertion(c.get("sha256"), digest(payload), label + " read content")
 
 
-def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, original):
+def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, original, append):
     actual = report.get("target", {})
     if phase == "restore":
         identity(f, report.get("before", {}), target, phase + " before",
@@ -344,17 +355,25 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
             f.assertion(report["bytes"], len(original), phase + " original length at EOF")
             if f.need(hex_digest(report.get("sha256")), phase + " original digest at EOF"):
                 f.assertion(report["sha256"], digest(original), phase + " original digest at EOF")
+    measured = f.need(integer(report.get("bytes")) and report["bytes"] >= 0, phase + " byte count")
+    hashed = f.need(hex_digest(report.get("sha256")), phase + " content digest")
+    if valid_identity and phase == "restore" and not judge_contents and measured:
+        # A stopped subject may leave the original plus a prefix of the one allowed append.
+        size = report["bytes"]
+        possible = original + append
+        if not len(original) <= size <= len(possible):
+            f.add("FAIL", "restore length outside allowed contents")
+        elif hashed:
+            f.assertion(report["sha256"], digest(possible[:size]), "restore content outside allowed append prefix")
     if judge_contents:
-        measured = f.need(integer(report.get("bytes")) and report["bytes"] >= 0, phase + " byte count")
-        hashed = f.need(hex_digest(report.get("sha256")), phase + " content digest")
         if measured:
             f.assertion(report["bytes"], len(expected_bytes), phase + " bytes")
         if hashed:
             f.assertion(report["sha256"], digest(expected_bytes), phase + " sha256")
         f.assertion(report.get("matched"), True, phase + " verifier byte comparison")
-        if measured and hashed:
-            same = report["bytes"] == len(expected_bytes) and report["sha256"] == digest(expected_bytes)
-            f.need(report.get("matched") is same, phase + " byte comparison vs measured content")
+    if measured and hashed:
+        same = report["bytes"] == len(expected_bytes) and report["sha256"] == digest(expected_bytes)
+        f.need(report.get("matched") is same, phase + " byte comparison vs measured content")
     for key, value in (("expectedBytes", len(expected_bytes)), ("expectedSha256", digest(expected_bytes))):
         f.need(report.get(key) == value, phase + " " + key)
     done = "retained_for_subject" if phase == "prepare" else "removed"
@@ -396,8 +415,16 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
                 f.fault(c, phase + " " + c["call"])
             elif c["call"] == "read":
                 data = expected_bytes[cursor:cursor + c["rc"]]
-                if judge_contents and f.need(hex_digest(c.get("sha256")), phase + " block digest"):
-                    f.assertion(c["sha256"], digest(data), phase + " block content")
+                if f.need(hex_digest(c.get("sha256")), phase + " block digest"):
+                    if judge_contents:
+                        f.assertion(c["sha256"], digest(data), phase + " block content")
+                    elif valid_identity and integer(fd) and fd >= 0 and c.get("fd") == fd:
+                        possible = original + append
+                        block = possible[cursor:cursor + c["rc"]]
+                        if len(block) != c["rc"] or c["sha256"] != digest(block):
+                            f.add("FAIL", "restore read outside allowed contents")
+                        if eof and cursor < len(original):
+                            f.add("FAIL", "restore reached EOF before original end")
                 cursor += c["rc"]
             elif c["call"] == "write":
                 f.need(c["rc"] > 0, phase + " write progress")
@@ -427,21 +454,52 @@ def check_cleanup(f, row, expected, handoff):
     if not f.need(same_run(row, expected), "directory cleanup record"):
         return
     before, after, call = (mapping(row.get(k)) for k in ("before", "after", "rmdir"))
-    def original(snapshot):
-        return (snapshot.get("state") == "present" and snapshot.get("directory") is True and
-                all(integer(snapshot.get(k)) for k in ("dev", "inode")) and
-                [snapshot["dev"], snapshot["inode"]] == handoff.get("directoryId") and
-                isinstance(snapshot.get("mode"), str) and re.fullmatch("[0-7]{4}", snapshot["mode"]))
-    absent = {"state": "absent", "errno": errno.ENOENT}
-    if before == absent:
-        f.add("FAIL", "original directory missing before host removal (lstat ENOENT)")
-    if original(after):
-        f.add("FAIL", "confirmed original directory remains with mode " + after["mode"])
-    ok = call.get("rc") == 0 and call.get("errno") == 0
-    if call.get("rc") == -1 and call.get("errno") in DENIED:
-        f.fault(call, "directory cleanup")
-    f.need(original(before) and before["mode"] == "0700" and ok and after == absent,
-           "verified directory removal and terminal identity")
+    ids = handoff.get("directoryId")
+    ids_known = f.need(isinstance(ids, list) and len(ids) == 2 and all(integer(n) for n in ids),
+                       "cleanup expected directory identity")
+    removable = None
+    for when, observed in (("before", before), ("after", after)):
+        label = "directory " + when + " removal"
+        if observed == {"state": "absent", "errno": errno.ENOENT}:
+            if when == "before":
+                removable = False
+                f.add("FAIL", "original directory missing before host removal (lstat ENOENT)")
+            continue
+        if not f.need(observed.get("state") == "present", label + " lstat observation"):
+            if observed.get("errno") in DENIED:
+                f.fault(observed, label)
+            continue
+        identity_known = f.need(all(integer(observed.get(k)) for k in ("dev", "inode")),
+                                label + " measured identity")
+        is_directory = observed.get("directory")
+        mode = observed.get("mode")
+        f.assertion(is_directory, True, label + " file type")
+        mode_known = f.need(isinstance(mode, str) and re.fullmatch("[0-7]{4}", mode), label + " measured mode")
+        if not (identity_known and ids_known):
+            continue
+        same = [observed["dev"], observed["inode"]] == ids
+        f.assertion(same, True, label + " identity mismatch")
+        if when == "before":
+            if same and mode_known:
+                f.assertion(mode, "0700", label + " mode")
+            if not same or is_directory is False or mode_known and mode != "0700":
+                removable = False
+            elif is_directory is True and mode_known:
+                removable = True
+        elif same:
+            f.add("FAIL", "confirmed original directory remains")
+    if "skipped" in call:
+        f.need(removable is not True and call == {"skipped": "unverified directory"}, "rmdir skip reason")
+    else:
+        rc, code = call.get("rc"), call.get("errno")
+        if f.need(integer(rc) and integer(code) and ((rc, code) == (0, 0) or rc == -1 and code > 0),
+                  "rmdir return and errno"):
+            if removable is False:
+                f.add("FAIL", "attempted removal without original private directory")
+            if code in DENIED:
+                f.fault(call, "directory cleanup")
+            elif rc == -1 and after == {"state": "absent", "errno": errno.ENOENT}:
+                f.add("FAIL", "rmdir failed before confirmed absence")
 
 
 def git_tree(commit, prefix):
@@ -819,12 +877,16 @@ def adjudicate(f, control, expected, evidence, product, asset):
             if not consistent_exit and error:
                 continue
             actual_dir = mapping(report.get("directory"))
-            dir_ok = (root_ok and [actual_dir.get("dev"), actual_dir.get("inode")] == root_ids and
-                      actual_dir.get("mode") == "0700" and actual_dir.get("uid") == uid)
-            if error in ("directory_mismatch", "requires_private_owner_directory") and root_ok:
-                f.add("FAIL", phase + " " + error)
-            if error and report.get("errno") in DENIED:
-                f.fault(report, phase)
+            dir_ok = False
+            if root_ok and actual_dir:
+                expected_dir = dict(dev=root_ids[0], inode=root_ids[1], uid=uid, mode="0700")
+                for key, wanted in expected_dir.items():
+                    if key == "mode" and not f.need(isinstance(actual_dir.get(key), str) and
+                            re.fullmatch("[0-7]{4}", actual_dir[key]), phase + " measured directory mode"):
+                        continue
+                    f.assertion(actual_dir.get(key), wanted, phase + " directory " + key)
+                dir_ok = all(actual_dir.get(k) == v and type(actual_dir.get(k)) is type(v)
+                             for k, v in expected_dir.items())
             missing = mapping(report.get("missing"))
             if (phase in ("subject", "restore") and delivered and error and report.get("errno") == errno.ENOENT
                     and missing.get("rc") == -1 and missing.get("errno") == errno.ENOENT
@@ -834,27 +896,49 @@ def adjudicate(f, control, expected, evidence, product, asset):
                 f.add("FAIL", phase + " confirmed missing prepared " + missing["object"])
                 f.need(False, phase + " original unavailable for subsequent measurements")
                 continue
-            if not f.need(dir_ok, phase + " private directory identity"):
+            directory_guard = error in ("directory_mismatch", "requires_private_owner_directory",
+                                        "requires private directory")
+            if directory_guard:
+                f.need(root_ok and bool(actual_dir) and not dir_ok, phase + " directory guard measurement")
+                if root_ok and actual_dir and not dir_ok:
+                    if phase == "subject":
+                        skips = [dict(name=name, reason=error) for name in SUBJECT_OPERATIONS]
+                    else:
+                        calls = ("open", "fchmod", "write", "read", "close") if phase == "prepare" else (
+                            "chmod", "open", "read", "close")
+                        skips = [dict(call=name, reason=error) for name in calls]
+                    f.need(not report.get("operations") and not report.get("calls") and not report.get("changes")
+                           and report.get("unexecuted") == skips, phase + " directory guard skips")
+                continue
+            if not dir_ok:
+                f.need(root_ok and bool(actual_dir), phase + " private directory measurement")
+                if error:
+                    f.fault(report, phase)
                 continue
             if phase != "prepare" and not delivered:
                 continue
             if error:
                 if error == "bytes_mismatch":
-                    if phase == "prepare" or (completed and restore_append):
-                        f.need(report.get("matched") is False, phase + " bytes_mismatch report")
-                    else:
-                        f.need(False, "restore after uncompleted subject")
-                elif error in ("identity_mismatch", "read_identity_mismatch", "multiple_links", "not_regular",
+                    f.need(report.get("matched") is False, phase + " bytes_mismatch report")
+                elif error in ("directory_not_empty", "identity_mismatch", "read_identity_mismatch", "multiple_links", "not_regular",
                                "wrong_owner", "unexpected_entries", "restore_mode_mismatch", "prepare_mode_mismatch",
-                               "cleanup_unconfirmed", "unexpected probe identity"):
+                               "cleanup_unconfirmed", "unexpected probe identity", "short_write"):
                     f.add("FAIL", phase + " " + error)
+                    rejected = mapping(report.get("rejected"))
+                    if rejected and delivered:
+                        identity(f, rejected, target, phase + " rejected probe")
+                        f.assertion(rejected.get("regular"), True, phase + " rejected probe type")
+                    if not report.get("calls") and not report.get("operations") and not report.get("changes"):
+                        f.need(bool(report.get("unexecuted")), phase + " guard skips")
+                        continue
                 else:
                     f.fault(report, phase)
             if phase == "subject":
                 subject_checks(f, report, target, original, append)
             elif bytes_known:
                 data = original + (append if phase == "restore" and restore_append else b"")
-                verifier_checks(f, phase, report, target, data, phase == "prepare" or (completed and restore_append), original)
+                verifier_checks(f, phase, report, target, data, phase == "prepare" or (completed and restore_append),
+                                original, append)
         except ERRORS as exc:
             f.need(False, phase + " malformed or unavailable evidence: " + str(exc))
 
@@ -870,7 +954,7 @@ def evaluate(path, product, asset):
     return f.result(expected)
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("evidence", type=Path)
     parser.add_argument("product")
@@ -878,4 +962,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result = evaluate(args.evidence, args.product, args.asset)
     print(json.dumps(result, ensure_ascii=False))
-    sys.exit(0 if result["result"] == "PASS" else 1)
+    return 0 if result["result"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -71,15 +71,16 @@ def lookup(report, name, function, *args, **kwargs):
         raise
 
 
-def verify_info(info, identity):
+def verify_info(info, identity, report):
     if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or
             info.st_uid != os.geteuid() or (info.st_dev, info.st_ino) != identity):
+        report["rejected"] = dict(snapshot(info), regular=stat.S_ISREG(info.st_mode))
         raise ValueError("unexpected probe identity")
 
 
 def operate(directory, expected, name, data, report):
     info = lookup(report, "probe.bin", os.stat, "probe.bin", dir_fd=directory, follow_symlinks=False)
-    verify_info(info, expected)
+    verify_info(info, expected, report)
     trace = Trace()
     row = dict(name=name, target=snapshot(info), calls=trace.calls, started=time.time_ns())
     report["operations"].append(row)
@@ -97,7 +98,7 @@ def operate(directory, expected, name, data, report):
         try:
             opened = os.fstat(fd)
             row["opened"] = snapshot(opened)
-            verify_info(opened, expected)
+            verify_info(opened, expected, report)
             if reading:
                 # One bounded synthetic fixture, with a read size larger than its full contents.
                 trace.call("read", os.read, fd, 65536)
@@ -140,7 +141,8 @@ def main(run_id, mode, directory_dev, directory_inode, dev, inode):
             extra = bytes.fromhex((inputs / "append.hex").read_text(encoding="ascii").strip())
             for name, new_mode in operations:
                 if new_mode is not None:
-                    verify_info(lookup(report, "probe.bin", os.stat, "probe.bin", dir_fd=directory, follow_symlinks=False), expected)
+                    info = lookup(report, "probe.bin", os.stat, "probe.bin", dir_fd=directory, follow_symlinks=False)
+                    verify_info(info, expected, report)
                     change = Trace()
                     report["changes"].append(dict(to=format(new_mode, "04o"), calls=change.calls))
                     change.call("chmod", os.chmod, "probe.bin", new_mode, dir_fd=directory,

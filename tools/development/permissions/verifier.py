@@ -24,10 +24,14 @@ def require(condition, reason):
 
 def inspect_probe(directory, expected, report):
     info = lookup(report, "probe.bin", os.stat, "probe.bin", dir_fd=directory, follow_symlinks=False)
-    require(stat.S_ISREG(info.st_mode), "not_regular")
-    require(info.st_uid == os.geteuid(), "wrong_owner")
-    require(info.st_nlink == 1, "multiple_links")
-    require((info.st_dev, info.st_ino) == expected, "identity_mismatch")
+    try:
+        require(stat.S_ISREG(info.st_mode), "not_regular")
+        require(info.st_uid == os.geteuid(), "wrong_owner")
+        require(info.st_nlink == 1, "multiple_links")
+        require((info.st_dev, info.st_ino) == expected, "identity_mismatch")
+    except Rejected:
+        report["rejected"] = dict(snapshot(info), regular=stat.S_ISREG(info.st_mode))
+        raise
     return info
 
 

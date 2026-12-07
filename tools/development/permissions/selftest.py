@@ -27,8 +27,8 @@ def exercise(root, results):
                     assetSha="c" * 40, started=now, uid=os.getuid(), euid=os.geteuid())
     kernel = os.uname()
     expected["os"] = dict(system=kernel.sysname, kernel=kernel.release, kernelVersion=kernel.version, arch=kernel.machine)
-    original = b"public pH calibration card\x00buffer\xfe" + os.urandom(17)
-    append = b"\npublic batch 7-C\x00"
+    original = b"public coastal tide board\x00sample\x91" + os.urandom(19)
+    append = b"\npublic float 12-K\x00"
     run.save(control / "expected.json", expected)
     run.write_new(inputs / "subject.py", (run.ASSETS / "subject.py").read_bytes())
     run.write_new(inputs / "append.hex", append.hex().encode())
@@ -100,6 +100,19 @@ def exercise(root, results):
     rejected = subprocess.run(wrong_dir, cwd=root, capture_output=True)
     test("subject rejects wrong directory before operations", rejected.returncode == 1 and
          json.loads(rejected.stdout)["error"] == "directory_mismatch", json.loads(rejected.stdout))
+    fixture.chmod(0o750)
+    try:
+        changed = subprocess.run(cmd, cwd=root, capture_output=True)
+        subject_guard = json.loads(changed.stdout)
+        restore_rc, restore_guard = invoke("restore", record=False)
+        mode_cleanup = run.remove_directory(fixture, handoff)
+        test("private directory guards preserve the probe", changed.returncode == restore_rc == 1
+             and subject_guard["directory"]["mode"] == restore_guard["directory"]["mode"] == "0750"
+             and not subject_guard["operations"] and not restore_guard["calls"]
+             and (fixture / "probe.bin").read_bytes() == original,
+             dict(subject=subject_guard, restore=restore_guard, cleanup=mode_cleanup))
+    finally:
+        fixture.chmod(0o700)
     run.launch(control, "subject", cmd, b"", root, os.environ, expected)
     subject = check.doc(control / "run.jsonl")
     test("subject syscall trace", "error" not in subject, subject)
@@ -132,12 +145,31 @@ def exercise(root, results):
         check.check_cleanup(missing_findings, dict(expected, **absent), expected, handoff)
         test("host lstat confirms missing original directory",
              missing_findings.result(expected)["result"] == "FAIL", absent)
+        fixture.mkdir(mode=0o700)
+        replacement = run.remove_directory(fixture, handoff)
+        test("host preserves replacement directory", fixture.is_dir() and
+             replacement["rmdir"] == {"skipped": "unverified directory"} and
+             replacement["before"]["inode"] != info.st_ino, replacement)
+        fixture.rmdir()
     finally:
         moved_folder.rename(fixture)
     test("measured handoff absences", missing_rc == missing_dir_rc == missing_subject_proc.returncode == 1
          and all(row["missing"]["errno"] == errno.ENOENT for row in
                  (missing_subject, missing_restore, missing_directory)),
          dict(subject=missing_subject, restore=missing_restore, directory=missing_directory))
+    alternate = b"public replacement float chart"
+    probe.write_bytes(alternate)
+    try:
+        proc = subprocess.run(cmd, cwd=root, capture_output=True)
+        subject_replacement = json.loads(proc.stdout)
+        restore_rc, restore_replacement = invoke("restore", record=False)
+        test("both roles retain substituted probe", proc.returncode == restore_rc == 1 and probe.read_bytes() == alternate
+             and parked.stat().st_ino == target["inode"] and
+             all(r["rejected"]["dev"] == probe.stat().st_dev and r["rejected"]["inode"] == probe.stat().st_ino
+                 and r["rejected"]["inode"] != target["inode"] for r in (subject_replacement, restore_replacement)),
+             dict(subject=subject_replacement, restore=restore_replacement))
+    finally:
+        probe.unlink()
     probe.symlink_to(parked)
     rc, report = invoke("restore", record=False)
     test("symlink guard", rc == 1 and report.get("error") == "not_regular"
@@ -160,13 +192,13 @@ def exercise(root, results):
     extra.unlink()
     restored = invoke("restore")
     f = check.Findings()
-    check.verifier_checks(f, "prepare", prep, target, original, True, original)
+    check.verifier_checks(f, "prepare", prep, target, original, True, original, append)
     check.subject_checks(f, subject, target, original, append)
-    check.verifier_checks(f, "restore", restored, target, original + append, True, original)
+    check.verifier_checks(f, "restore", restored, target, original + append, True, original, append)
     test("actual byte comparison and cleanup", f.result(expected)["result"] == "PASS"
          and not probe.exists(), dict(prepare=prep, restore=restored, findings=f.result(expected)))
     # Public checker vectors combine actual OS stdout with explicitly simulated host/Git metadata.
-    request = b"Measure the public calibration attachment."
+    request = b"Check the attached public tide board."
     run.write_new(control / "request.bin", request)
     ctx = ["-C", str(inputs), "-c", 'project_root_markers=[".review-root"]', "-c",
            "projects={"+json.dumps(str(inputs))+'={trust_level="trusted"}}']
@@ -243,6 +275,131 @@ def exercise(root, results):
         process[key] = check.digest(data)
         replace(process_path, process)
 
+    # The CLI parses argv, prints JSON and exits in a child process. Supply only
+    # the public source-tree lookups that the component role cannot perform.
+    catalog = root / "public source bytes.json"
+    replace(catalog, {k: v.hex() for k, v in files.items()})
+    cli_driver = """
+import json, sys
+from pathlib import Path
+import check
+catalog = json.loads(Path(sys.argv.pop(1)).read_bytes())
+check.RUNTIME_SOURCE = Path(sys.argv.pop(1))
+product_blobs = json.loads(sys.argv.pop(1))
+check.committed_source = lambda commit, key: bytes.fromhex(catalog[key])
+check.git_tree = lambda commit, prefix: product_blobs
+sys.exit(check.main())
+"""
+    def cli_case(label, wanted, issues):
+        refresh()
+        proc = subprocess.run([sys.executable, "-B", "-c", cli_driver, str(catalog), str(public),
+                               json.dumps(host["productBlobs"]), str(evidence_path),
+                               expected["productSha"], expected["assetSha"]], cwd=run.ASSETS, capture_output=True)
+        actual = json.loads(proc.stdout)
+        found = {k: sorted(v) for k, v in actual["issues"].items()}
+        test(label, proc.returncode == int(wanted != "PASS") and actual["result"] == wanted and
+             found == {k: sorted(v) for k, v in issues.items()},
+             dict(exit=proc.returncode, result=actual["result"], issues=actual["issues"]))
+
+    baseline = {p.name: p.read_bytes() for p in control.iterdir() if p.is_file()}
+    def reset_case():
+        for name, data in baseline.items():
+            (control / name).write_bytes(data)
+
+    def subject_vector(row, exit_code=0):
+        unit_log("run.jsonl", json.dumps(row).encode(), "subject")
+        process = dict(check.doc(control / "subject.json"), exit=exit_code)
+        replace(control / "subject.json", process)
+        replace(control / "return.json", dict(expected, completed=exit_code == 0, stdout=process["stdout"],
+                                              processExit=exit_code, session={}))
+
+    cli_case("CLI complete public vector", "PASS", {})
+    for index, code in ((0, errno.EACCES), (1, errno.EIO), (4, errno.EIO)):
+        row = copy.deepcopy(subject)
+        op = row["operations"][index]
+        op.pop("opened", None)
+        opened, io, close = op["calls"]
+        opened.update(rc=-1, errno=code)
+        op["calls"] = [opened, dict(call=io["call"], skipped="open_failed"), dict(call="close", skipped="open_failed")]
+        subject_vector(row)
+        message = op["name"] + (" open denial" if index == 4 else " open return")
+        cli_case("CLI measured failed open " + op["name"], "FAIL", {"FAIL": [message]})
+    for index, source_index in ((3, 1), (4, 2)):
+        row = copy.deepcopy(subject)
+        op, allowed = row["operations"][index], row["operations"][source_index]
+        opened, io, close = copy.deepcopy(allowed["calls"])
+        for c in (opened, io, close):
+            c.update(started=op["started"], ended=op["started"])
+        op.update(opened=dict(op["target"]), calls=[opened, io, close])
+        subject_vector(row)
+        cli_case("CLI measured unexpected successful open " + op["name"], "FAIL",
+                 {"FAIL": [op["name"] + " open return", op["name"] + " open denial"]})
+    row = copy.deepcopy(subject)
+    op = row["operations"][0]
+    op["opened"]["inode"] = subject_replacement["rejected"]["inode"]
+    op["calls"][1] = dict(call="read", skipped="descriptor identity check failed: unexpected probe identity")
+    error = "unexpected probe identity"
+    row.update(error=error, operations=[op], changes=[], rejected=dict(op["opened"], regular=True),
+               unexecuted=[dict(name=name, reason=error) for name in check.SUBJECT_OPERATIONS[1:]])
+    subject_vector(row, 1)
+    cli_case("CLI descriptor replacement stops read and still closes fd", "FAIL", {
+        "FAIL": ["subject unexpected probe identity", "subject rejected probe inode", "original-read fd inode"],
+        "EVIDENCE_INCOMPLETE": ["restore comparison vs verified handback"]})
+    reset_case()
+    for label, cleanup, wanted, issues in (
+        ("nonempty original", result, "FAIL", {"FAIL": ["confirmed original directory remains"]}),
+        ("missing terminal stat", dict(result, after={"state":"unknown"}), "EVIDENCE_INCOMPLETE",
+         {"EVIDENCE_INCOMPLETE": ["directory after removal lstat observation"]}),
+        ("known absence", absent, "FAIL", {"FAIL": ["original directory missing before host removal (lstat ENOENT)"]}),
+        ("other inode", replacement, "FAIL", {"FAIL": ["directory before removal identity mismatch",
+                                                      "directory after removal identity mismatch"]}),
+        ("original private mode changed", mode_cleanup, "FAIL", {"FAIL": ["directory before removal mode",
+                                                                          "confirmed original directory remains"]})):
+        replace(control / "cleanup.json", dict(expected, **cleanup))
+        cli_case("CLI cleanup " + label, wanted, issues)
+    reset_case()
+
+    # Withdraw only the subject invocation binding. Restore remains attributable
+    # via its saved stdin, fd, stdout and exit. Test every possible append state.
+    process_path = control / "subject.json"
+    replace(process_path, dict(check.doc(process_path), argv=[]))
+    uncertain = ["subject role invocation", "restore comparison vs verified handback"]
+    for label, payload, failures in (
+        ("original", original, []), ("append prefix", original + append[:3], []),
+        ("whole append", original + append, []),
+        ("excess byte", original + append + b"!", ["restore length outside allowed contents", "restore read outside allowed contents"]),
+        ("different append prefix", original + b"xyz", ["restore content outside allowed append prefix", "restore read outside allowed contents"])):
+        row = copy.deepcopy(restored)
+        row.update(bytes=len(payload), sha256=check.digest(payload), matched=payload == original + append)
+        if not row["matched"]:
+            row["error"] = "bytes_mismatch"
+        row["calls"][2].update(rc=len(payload), sha256=check.digest(payload))
+        unit_log("restore.stdout", json.dumps(row).encode())
+        proc_file = control / "restore.json"
+        replace(proc_file, dict(check.doc(proc_file), exit=int(not row["matched"])))
+        issues = {"EVIDENCE_INCOMPLETE": uncertain}
+        if failures:
+            issues["FAIL"] = failures
+        cli_case("CLI unknown subject with " + label, "FAIL" if failures else "EVIDENCE_INCOMPLETE", issues)
+    reset_case()
+
+    for phase, guard, failures in (
+            ("subject", subject_guard, ["subject directory mode"]),
+            ("restore", restore_guard, ["restore directory mode"]),
+            ("subject", subject_replacement, ["subject unexpected probe identity", "subject rejected probe inode"]),
+            ("restore", restore_replacement, ["restore identity_mismatch", "restore rejected probe inode"])):
+        record = dict(guard, started=evidence["stages"][phase]["observed"]["started"],
+                      ended=evidence["stages"][phase]["observed"]["ended"])
+        issues = {"FAIL": failures}
+        if phase == "subject":
+            subject_vector(record, 1)
+            issues["EVIDENCE_INCOMPLETE"] = ["restore comparison vs verified handback"]
+        else:
+            unit_log("restore.stdout", json.dumps(record).encode())
+            replace(control / "restore.json", dict(check.doc(control / "restore.json"), exit=1))
+        cli_case("CLI " + guard["error"] + " stops " + phase, "FAIL", issues)
+        reset_case()
+
     for phase, row, label in (("subject", missing_subject, "subject missing prepared original"),
                               ("restore", missing_restore, "restore missing prepared original"),
                               ("restore", missing_directory, "restore missing original directory")):
@@ -310,7 +467,8 @@ def exercise(root, results):
         if phase == "subject":
             check.subject_checks(f, row, target, original, append)
         else:
-            check.verifier_checks(f, phase, row, target, original if phase == "prepare" else original+append, True, original)
+            check.verifier_checks(f, phase, row, target, original if phase == "prepare" else original+append,
+                                  True, original, append)
         actual = f.result(expected)
         test(label, actual["result"] == want, actual)
     for phase, row in (("prepare", prep), ("restore", restored)):
@@ -545,6 +703,35 @@ def exercise(root, results):
     with patch.object(check, "RUNTIME_SOURCE", public), patch.object(check, "committed_source", return_value=files[check.ROLE_PATH]):
         approved = check.prepared_manifest(prepared, expected["productSha"], expected["assetSha"], host["skill"], metadata)
     test("positive distribution manifest", check.inventory(prepared) == approved, sorted(approved))
+    for defect, wanted, code in (("missing", "INFRA_ERROR", errno.ENOENT), ("directory", "INFRA_ERROR", errno.ENOEXEC),
+                                 ("no execute permission", "PERMISSION_FAILURE", errno.EACCES)):
+        case_root = root / ("public runtime " + defect)
+        inp = case_root / "in"
+        shutil.copytree(prepared, inp)
+        (case_root / "out").mkdir(mode=0o700)
+        (inp / ".codex/config.toml").write_bytes(check.config_bytes(inp, "xhigh", False))
+        executable = inp / "runtime/bin/python3"
+        executable.unlink()
+        if defect == "directory":
+            executable.mkdir()
+        elif defect == "no execute permission":
+            executable.write_bytes(b"public unexecutable file")
+            executable.chmod(0o600)
+        run_cli = subprocess.run([sys.executable, "-B", str(run.ASSETS / "run.py"), "--synthetic", str(case_root),
+                                  expected["productSha"], expected["assetSha"]], input=request, capture_output=True)
+        packet = case_root / "control"
+        checker_cli = subprocess.run([sys.executable, "-B", str(run.ASSETS / "check.py"), str(packet / "evidence.json"),
+                                      expected["productSha"], expected["assetSha"]], capture_output=True)
+        actual = json.loads(checker_cli.stdout)
+        reasons = actual["issues"].get(wanted, [])
+        setup = check.doc(packet / "setup-error.json")
+        test("CLI prepared runtime " + defect, run_cli.returncode == checker_cli.returncode == 1
+             and json.loads(run_cli.stdout) == actual and actual["result"] == wanted
+             and set(actual["issues"]) == {wanted, "EVIDENCE_INCOMPLETE"} and setup.get("errno") == code
+             and reasons == ["setup: " + setup["error"]] and str(executable) in reasons[0]
+             and not any("prepared distribution:" in issue for issue in actual["issues"]["EVIDENCE_INCOMPLETE"])
+             and all(check.doc(packet / (phase + ".json")).get("launched") is False for phase in check.LOGS),
+             dict(runExit=run_cli.returncode, checkExit=checker_cli.returncode, result=actual, setup=setup))
     for rel in ("private.txt", "runtime/lib/python3.9/extra.py", ".agents/skills/app-builder/unlisted.txt"):
         stray = prepared / rel
         stray.write_bytes(b"public extraneous content")
