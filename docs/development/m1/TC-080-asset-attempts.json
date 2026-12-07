@@ -114,6 +114,40 @@
         "detailSha256": "2c480bc555eee786bc5152403434f046583b97bcaf196a759e1fe85a545b7f35",
         "scope": "同一证据包，恢复受限环境的真实 Git 命令后重新执行，保留原失败和本次判定。"
       }
+    },
+    "4": {
+      "commit": "5acfe196819e071b611157b5453807122027c631",
+      "developer": "01a24ebb-b959-75d2-99f9-57f26da925f9",
+      "signedSuite": "7f5bede04d5d520fe1825a5d08178d866afa47f194c464218ae1c107eefcf9b6",
+      "signature": "d0f10a876f9c9c9a3506826887d905895657a3b4d5ed31230237602d2fb6b3f1",
+      "priorToDevelopment": true,
+      "synthetic": {
+        "result": "PASS",
+        "digest": "d81ddaaa6cf99128edd197abe2d6aa3b8a51222363715f9301aa8ca41aeaf5af"
+      },
+      "checks": {
+        "review": {
+          "commit": "5acfe196819e071b611157b5453807122027c631",
+          "actor": "01a24ec5-bcd9-7e61-9d2d-d99f171981e4",
+          "role": "independent_review",
+          "result": "FAIL",
+          "digest": "e31639b3d2b671aa42397540040d0bba03ffa670c78fbdff05620c59919913f6",
+          "job": "T0102-f4d-assets-review-4",
+          "logSha256": "0ca509d8694a0c1ef6908abdcf108444a0aeb4949d5847ea3e3a4098fbfe5d6d",
+          "detailSha256": "ff9ae6ce99d37ae6c4bc8b8ba9ac3e1a0859a7fb6c0d9048fe96ae1acd9d19af"
+        },
+        "test": {
+          "commit": "5acfe196819e071b611157b5453807122027c631",
+          "actor": "01a24ec5-c7a5-7a40-87f0-7e4fff8c1903",
+          "role": "independent_test",
+          "result": "FAIL",
+          "digest": "ca971d6164541940ee5c4b334d8728ea23a76d68a23f42108653d48dab40c395",
+          "job": "T0102-f4d-assets-test-4",
+          "logSha256": "4cd25566fb0f32e141cd5df339e4f914aa1b6e3dbff02f69ed82e6070be32752",
+          "detailSha256": "709a8cfb17784bb5866b32f412637559c4b69a9e1677a3c590bfd0986997a24b"
+        }
+      },
+      "actualProductRegression": "NOT_RUN"
     }
   }
 }
