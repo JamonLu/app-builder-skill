@@ -352,12 +352,52 @@
         "TC-012/068 动态字段语义",
         "实际 Skill 基线与候选、Review、独立测试与验收"
       ],
-      "status": "REWORK",
-      "updatedAt": "2026-12-07T16:14:13.500+08:00",
+      "status": "SEGMENT_ACCEPTED",
+      "updatedAt": "2026-12-07T16:15:19.995+08:00",
       "candidate": "d9c6189d3c58924fc3514387fed50ae79001d3da",
       "productFiles": [],
       "attempt": 4,
       "gates": {
+        "test": {
+          "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
+          "actor": "01a24f79-6546-7af3-96db-5144ea208508",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "ddcc761765fa71869b493e1225cda4855d66de1b2ff140bcf09a19018f4829ce",
+          "job": "M1D-T0204-test-2",
+          "logSha256": "d309358ccfaa781891e5aaabf0cf169d6bd8bad8f6c697351e9680a04ccdcb28"
+        },
+        "eval": {
+          "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
+          "actor": "01a24f79-65f6-7a61-be32-a3cc3044818f",
+          "role": "independent_eval",
+          "result": "PASS",
+          "digest": "6920d36be75cf0c4cd378d2019157b27502ffdb904e6c3e67d8e233ea6e43f8e",
+          "job": "M1D-T0204-eval-2",
+          "logSha256": "4cd64a4dd0d24a4046433d3ec410a074a2b700f11178d6e59895c4c27878f5cf"
+        },
+        "review": {
+          "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
+          "actor": "01a24f81-faf5-7080-a796-fec8717e190d",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "4c6c9264ced4b554ce3aeceb46211b8c7fce074b3934cc30a3f822b226e5b3c6",
+          "job": "M1D-T0204-review-observed-empty-2",
+          "logSha256": "88d0ad33c3247a3829c1d6e4b18bb504cbc2f167875c439583c10e08c788b411"
+        },
+        "acceptance": {
+          "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
+          "actor": "01a24f88-b598-7bf2-8637-3e50d9e43fbd",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "a268f1969e7dcaea2df586b12462203c86cbda7b0904a8fd08cf944f5bb23987",
+          "job": "M1D-T0204-accept-complete-archive-2",
+          "logSha256": "fb8f88454940e856bfb4970eb4281f5922ba94c7f648d1f7b7f478206054315e"
+        }
+      },
+      "supplementalObservations": "六次原生完整记录，含有列、无列空数组",
+      "signedAttempt": 2,
+      "supplementalAttempt4": {
         "review": {
           "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
           "actor": "01a24f89-e5f3-7ab2-b16a-ac5dff72aed8",
@@ -386,7 +426,7 @@
           "logSha256": "68386d2bdbf1d7071605553400805f3783ba14674c33226c6a6d219b0d3fcba5"
         }
       },
-      "supplementalObservations": "六次原生完整记录，含有列、无列空数组"
+      "receiptReconciliation": "同一提交再次评估的 Review 缺运行材料。补证独立验收已核六次完整原生运行；保留两组原始回执。"
     },
     "T02.04-pointers": {
       "parent": "T02.04",
