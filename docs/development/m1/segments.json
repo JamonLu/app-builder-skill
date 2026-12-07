@@ -763,7 +763,7 @@
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
       "status": "REWORK",
-      "updatedAt": "2026-12-07T18:18:49.772+08:00",
+      "updatedAt": "2026-12-07T18:23:51.109+08:00",
       "attempt": 4,
       "candidate": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
       "productFiles": [
@@ -1067,6 +1067,46 @@
         "updatedAt": "2026-12-07T18:17:22.837+08:00",
         "approvedAt": "2026-12-07T18:18:49.772+08:00",
         "authorization": "负责人在本协调聊天明确批准一次动态计划及资源读取定向整改。限定查询触发、同条件重查、空条件、请求能力限制适用范围、模型只读可参考资源；原静态和动态验收继续执行。"
+      },
+      "directedImplementation": {
+        "modelRouting": {
+          "role": "dev_a",
+          "default": [
+            "gpt-6.1-terra",
+            "low"
+          ],
+          "selected": [
+            "gpt-6.1-terra",
+            "high"
+          ],
+          "parent": [
+            "gpt-6.2-astra",
+            "xhigh"
+          ],
+          "reason": "多轮专项失败后的 Scope-only 补正，保持原静态行为与共用资源。",
+          "observed": {
+            "parent": [
+              "gpt-6.2-astra",
+              "xhigh"
+            ],
+            "child": [
+              "gpt-6.1-terra",
+              "high"
+            ]
+          }
+        },
+        "task": "T06.02",
+        "role": "dev_a",
+        "attempt": 5,
+        "parent": "01a25003-6976-73f2-bc34-8ac121de163b",
+        "child": "01a25003-e7e1-7453-a347-92f00db24a46",
+        "candidates": {},
+        "result": "FAIL",
+        "artifacts": {
+          "receipt.json": "11e8370daf4ea0f4cff47bd455fb0454c41aee23ce9a444e83bdef1eb5ccb905",
+          "selftest.json": "422504c924d6804411f301ac7352b97bce24d23c2ee555c8a85078cd5bdd1669"
+        },
+        "logSha256": "c3f55e6926b22d435ed2c6c98ae8e70be9f5a8aaa6fa3d616904e947b9412ddb"
       }
     },
     "T06.08": {
