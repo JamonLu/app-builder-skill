@@ -8,14 +8,20 @@
     "T02.04": {
       "parent": "T02.04",
       "scope": "静态语义生成",
-      "status": "EXPECTATIONS_IN_PROGRESS",
+      "status": "CANDIDATE",
       "base": "3abaa4675d805908e037159299749ea9914eafa0",
       "role": "DEV-B",
       "checks": [
         "TC-012/068 静态",
         "正式 Skill 基线及候选 Eval",
         "独立 Review、测试及验收"
-      ]
+      ],
+      "candidate": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-static-t02-04/app-builder",
+      "branch": "task/T02.04-static",
+      "signed": "6fa30c8a6510ab65f06202e3ce2c49d101dea20cef89f52a239b478d7f60bec9",
+      "attempt": 1,
+      "updatedAt": "2026-12-07T13:50:31.197+08:00"
     },
     "T04.04": {
       "parent": "T04.04",
