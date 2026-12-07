@@ -678,7 +678,15 @@
         "T08.03",
         "T08.13"
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "task": "T08.03",
+          "commit": "749bc3b671bb53a2a7e4d45db43fdea5c000e71a",
+          "scope": "通用收件 13 例及关联入口 6 例实测通过，覆盖来源、参数位置、响应路径、错位及缺项；实际选用指定上游的收发与界面验收待相应任务取证",
+          "ref": "docs/development/m1/TC-080-handoff-formal.json",
+          "sha256": "8e211b392cbec331291e7280bb1053011e116fae8cf9faa131d799cae6a51125"
+        }
+      ]
     },
     "N-02": {
       "status": "IMPLEMENTATION_PENDING",

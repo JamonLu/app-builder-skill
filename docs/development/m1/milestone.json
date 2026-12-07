@@ -35,10 +35,11 @@
     "chromiumMeasurement": "NOT_RUN"
   },
   "nextMilestoneAuthorized": false,
-  "updatedAt": "2026-12-07T18:21:38.462+08:00",
+  "updatedAt": "2026-12-07T18:24:27.925+08:00",
   "taskSummary": {
     "DONE": 7,
-    "PENDING": 13
+    "READY": 1,
+    "PENDING": 12
   },
   "blockingTask": null,
   "readyTasks": [

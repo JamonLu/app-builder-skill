@@ -281,8 +281,12 @@
       "evidence": "docs/development/m1/T02.02.json"
     },
     "T02.03": {
-      "status": "PENDING",
-      "attempt": 0
+      "status": "READY",
+      "attempt": 0,
+      "readyAt": "2026-12-07T18:21:45.244+08:00",
+      "baseCommit": "dae8127d529ab201d23ae6165d97d02c5cb48e62",
+      "branch": "task/T02.03",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-03/app-builder"
     },
     "T02.04": {
       "status": "PENDING",
@@ -1321,6 +1325,12 @@
       "time": "2026-12-07T18:21:38.460+08:00",
       "task": "T08.03",
       "event": "交还说明独立验收后的正式复验 PASS，原 13＋6 集成回归 PASS"
+    },
+    {
+      "time": "2026-12-07T18:21:45.258+08:00",
+      "task": "T02.03",
+      "status": "READY",
+      "event": "检查所有前置已独立验收、合入且回归通过"
     }
   ],
   "preflight": {
