@@ -1,0 +1,68 @@
+{
+  "task": "T02.03",
+  "baseCommit": "dae8127d529ab201d23ae6165d97d02c5cb48e62",
+  "candidate": "c6af0454dcde2175c13046fba731ca909b2db684",
+  "mergeCommit": "d415df48d29840b184a2929e7b157eb506986cd1",
+  "developer": "01a2502d-a553-71d3-8314-d287242db37c",
+  "tests": [
+    "TC-011"
+  ],
+  "receipts": {
+    "review": {
+      "commit": "c6af0454dcde2175c13046fba731ca909b2db684",
+      "actor": "01a2502f-6ac7-7863-82cc-908502ddff6e",
+      "role": "independent_review",
+      "result": "PASS",
+      "digest": "cd93ec1733e271119b892983450506e434dc1688268b65e67b768a348bea7690",
+      "job": "T0203-review-02",
+      "logSha256": "95b108499bc1433e5c1a6b8685627dacacd8e694086903fc47d6f41afbfdeb45"
+    },
+    "test": {
+      "commit": "c6af0454dcde2175c13046fba731ca909b2db684",
+      "actor": "01a25034-ee43-7911-953f-8ec1e7b1bf34",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "143a4fec79b98a3d3f753eea3c79199e8e04454631701fb9b62ff03fa1dbffde",
+      "job": "T0203-test-02",
+      "logSha256": "7d9a011b12202cb881aaf486aca7d2b295a42a0554699d62da774d98cc9aabcb"
+    },
+    "eval": {
+      "commit": "c6af0454dcde2175c13046fba731ca909b2db684",
+      "actor": "01a25035-00bf-7011-a3b5-42ad429e7512",
+      "role": "independent_eval",
+      "result": "PASS",
+      "digest": "4bf9a42f86387f14380f7068a7a143d4128e832be0e65dcbd33601e247bf8c26",
+      "job": "T0203-eval-02",
+      "logSha256": "a8cb664322e3b026882b6a8186167194cf468ca323f8ef97a2e58d8cb4a3da05"
+    },
+    "acceptance": {
+      "commit": "c6af0454dcde2175c13046fba731ca909b2db684",
+      "actor": "01a25040-10ad-70a0-98ad-b48c4ca6131b",
+      "role": "independent_acceptance",
+      "result": "PASS",
+      "digest": "475331b70892847323ad1e6bf10353c50521d0198e935c4722f3f1e15d1ce237",
+      "job": "T0203-accept-02-readback",
+      "logSha256": "53337ced81f8d591ac965b6f62437db1cdcc3b9c97a597bf7ed831eed2fe2c8e"
+    }
+  },
+  "mergedRegression": {
+    "commit": "d415df48d29840b184a2929e7b157eb506986cd1",
+    "result": "PASS",
+    "digest": "ba9f97e60ce5e84acab5817e7868be5678c096529949fbdedfc0db4fe22783a0",
+    "actor": "01a25046-2cf8-7453-b3dc-f942baae31ed",
+    "upstream": {
+      "job": "T0102-T0203-upstream-python-readback",
+      "digest": "10900a2b8afbcee3e248e853de10517820b1d51460ab575b4dab305ef692647a",
+      "candidate": "d415df48d29840b184a2929e7b157eb506986cd1",
+      "previousEvidenceMissing": "T0102-T0203-upstream-judge"
+    }
+  },
+  "signedExpectations": "9b6dd42da8eb443c8e9bf1655d07ced05d2f4fa526393308a8ecf83b15bb6deb",
+  "details": {
+    "cases": [
+      "TC-011"
+    ],
+    "FormalTC011": 7,
+    "real": "UNVERIFIED"
+  }
+}

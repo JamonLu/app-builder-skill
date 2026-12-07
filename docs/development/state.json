@@ -281,12 +281,58 @@
       "evidence": "docs/development/m1/T02.02.json"
     },
     "T02.03": {
-      "status": "READY",
-      "attempt": 0,
+      "status": "DONE",
+      "attempt": 2,
       "readyAt": "2026-12-07T18:21:45.244+08:00",
       "baseCommit": "dae8127d529ab201d23ae6165d97d02c5cb48e62",
       "branch": "task/T02.03",
-      "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-03/app-builder"
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-03/app-builder",
+      "updatedAt": "2026-12-07T19:48:10.103+08:00",
+      "expectedVersion": "2026-12-07T10:30:17Z",
+      "candidate": "c6af0454dcde2175c13046fba731ca909b2db684",
+      "previousCandidate": "05e255c67ebc7e9d5f698b659e96ee389f6bdc87",
+      "receipts": {
+        "review": {
+          "commit": "c6af0454dcde2175c13046fba731ca909b2db684",
+          "actor": "01a2502f-6ac7-7863-82cc-908502ddff6e",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "cd93ec1733e271119b892983450506e434dc1688268b65e67b768a348bea7690",
+          "job": "T0203-review-02",
+          "logSha256": "95b108499bc1433e5c1a6b8685627dacacd8e694086903fc47d6f41afbfdeb45"
+        },
+        "test": {
+          "commit": "c6af0454dcde2175c13046fba731ca909b2db684",
+          "actor": "01a25034-ee43-7911-953f-8ec1e7b1bf34",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "143a4fec79b98a3d3f753eea3c79199e8e04454631701fb9b62ff03fa1dbffde",
+          "job": "T0203-test-02",
+          "logSha256": "7d9a011b12202cb881aaf486aca7d2b295a42a0554699d62da774d98cc9aabcb"
+        },
+        "eval": {
+          "commit": "c6af0454dcde2175c13046fba731ca909b2db684",
+          "actor": "01a25035-00bf-7011-a3b5-42ad429e7512",
+          "role": "independent_eval",
+          "result": "PASS",
+          "digest": "4bf9a42f86387f14380f7068a7a143d4128e832be0e65dcbd33601e247bf8c26",
+          "job": "T0203-eval-02",
+          "logSha256": "a8cb664322e3b026882b6a8186167194cf468ca323f8ef97a2e58d8cb4a3da05"
+        },
+        "acceptance": {
+          "commit": "c6af0454dcde2175c13046fba731ca909b2db684",
+          "actor": "01a25040-10ad-70a0-98ad-b48c4ca6131b",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "475331b70892847323ad1e6bf10353c50521d0198e935c4722f3f1e15d1ce237",
+          "job": "T0203-accept-02-readback",
+          "logSha256": "53337ced81f8d591ac965b6f62437db1cdcc3b9c97a597bf7ed831eed2fe2c8e"
+        }
+      },
+      "mergeCommit": "d415df48d29840b184a2929e7b157eb506986cd1",
+      "regression": "PASS",
+      "regressionDigest": "ba9f97e60ce5e84acab5817e7868be5678c096529949fbdedfc0db4fe22783a0",
+      "evidence": "docs/development/m1/T02.03.json"
     },
     "T02.04": {
       "status": "PENDING",
@@ -1331,6 +1377,66 @@
       "task": "T02.03",
       "status": "READY",
       "event": "检查所有前置已独立验收、合入且回归通过"
+    },
+    {
+      "time": "2026-12-07T18:40:11.058+08:00",
+      "task": "T02.03",
+      "status": "IN_PROGRESS",
+      "event": "已签独立预期并采集正式入口能力基线；派发 DEV-B 接续已验分段"
+    },
+    {
+      "time": "2026-12-07T18:46:50.462+08:00",
+      "task": "T02.03",
+      "status": "REVIEWING",
+      "event": "DEV-B 已交付候选并自测"
+    },
+    {
+      "time": "2026-12-07T18:53:55.449+08:00",
+      "task": "T02.03",
+      "status": "VALIDATING",
+      "event": "已补候选 Git 和运行入口独立 Review，接续原 7 例及 Eval"
+    },
+    {
+      "time": "2026-12-07T19:02:17.425+08:00",
+      "task": "T02.03",
+      "status": "REWORK",
+      "event": "独立 Eval 在正式入口确认资料缺少响应定义时，已答复待补，却未明确请求对应的正式响应定义。产品整改只需在原接口说明交付路径明确联系资料方和请求的最小内容；保留可用字段和 Real 状态。"
+    },
+    {
+      "time": "2026-12-07T19:02:17.427+08:00",
+      "task": "T02.03",
+      "status": "READY",
+      "event": "原已签用例及前置保持可用"
+    },
+    {
+      "time": "2026-12-07T19:02:17.428+08:00",
+      "task": "T02.03",
+      "status": "IN_PROGRESS",
+      "event": "完成一次限接口文档的定向修正"
+    },
+    {
+      "time": "2026-12-07T19:06:24.797+08:00",
+      "task": "T02.03",
+      "status": "REVIEWING",
+      "event": "已封存修复候选与研发自测"
+    },
+    {
+      "time": "2026-12-07T19:08:38.719+08:00",
+      "task": "T02.03",
+      "status": "VALIDATING",
+      "event": "补件行为候选通过独立 Review，重跑原七例"
+    },
+    {
+      "time": "2026-12-07T19:27:39.251+08:00",
+      "task": "T02.03",
+      "status": "MERGING",
+      "event": "独立验收已按候选签收，准备合入和回归"
+    },
+    {
+      "time": "2026-12-07T19:48:10.103+08:00",
+      "task": "T02.03",
+      "status": "DONE",
+      "event": "候选独立收件；指定 develop 合入提交已重新实测通过"
     }
   ],
   "preflight": {
