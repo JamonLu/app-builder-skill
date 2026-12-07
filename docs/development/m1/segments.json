@@ -800,7 +800,34 @@
           "job": "M1D-T0602-impl-eval-1",
           "logSha256": "8e4e1495d3a4acd6a9c962bcf6dcfa384fb7b098b4cc058da5934972aee29cd3"
         }
+      },
+      "viewReferenceDecision": {
+        "authorization": "项目负责人在原协调聊天批准「定向补正并复验」。组合候选仅增补静态操作到已声明视图的引用校验，保留原签 11 项。动态卡原范围独立执行。",
+        "redCandidate": "3cd7acfadf33bcc0ee0c218a3e762189eca17c83",
+        "originalProbe": "a7b747b29394a3894cd5bd45d64af297f21db89b9e8efb8f0bbe4c96652109ba",
+        "requirement": "有效目标 seal/verify 通过；不存在目标 seal/verify 拒绝；原签 11 项不变。",
+        "status": "IN_PROGRESS",
+        "source": "M1D-T0602-impl-eval-1"
       }
+    },
+    "T06.08": {
+      "parent": "T06.08",
+      "scope": "M1 静态分段",
+      "status": "READY",
+      "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
+      "segmentDependencies": {
+        "T06.03": "827306b756fbf12eb26f0e0e25932cc3aa2b506f"
+      },
+      "base": "827306b756fbf12eb26f0e0e25932cc3aa2b506f",
+      "branch": "task/T06.08-static",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-static-t06-08/app-builder",
+      "checks": [
+        "TC-031",
+        "TC-066"
+      ],
+      "verification": "仅冻结用例中静态适用项，完整卡依原 DAG",
+      "conditionalEval": false,
+      "formalParentStatus": "PENDING"
     }
   }
 }
