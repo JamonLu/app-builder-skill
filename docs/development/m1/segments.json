@@ -1072,7 +1072,7 @@
     "T06.08": {
       "parent": "T06.08",
       "scope": "M1 静态分段",
-      "status": "CANDIDATE_SELFTEST_PENDING",
+      "status": "CANDIDATE",
       "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
       "segmentDependencies": {
         "T06.03": "827306b756fbf12eb26f0e0e25932cc3aa2b506f"
@@ -1095,7 +1095,7 @@
         "skills/app-builder/resource-lock.json",
         "skills/app-builder/scripts/build.py"
       ],
-      "updatedAt": "2026-12-07T17:56:49.775+08:00",
+      "updatedAt": "2026-12-07T18:20:21.046+08:00",
       "gates": {
         "review": {
           "commit": "60dfdd9fb6827b089fec3ffb3b0480c940070446",
@@ -1155,6 +1155,48 @@
           "selftest.json": "1d8790eab0552cd4fe21d98f3b14c0d2974991e764c43983a4a33aa013c1ec7e"
         },
         "logSha256": "b069fbed5a78283451e24ae12ab9388635bf0031737c303d1fe406c0495186a1"
+      },
+      "sameCandidateSelftest": {
+        "modelRouting": {
+          "role": "dev_f",
+          "default": [
+            "gpt-6-luna",
+            "low"
+          ],
+          "selected": [
+            "gpt-6-luna",
+            "low"
+          ],
+          "parent": [
+            "gpt-6.2-astra",
+            "xhigh"
+          ],
+          "reason": null,
+          "observed": {
+            "parent": [
+              "gpt-6.2-astra",
+              "xhigh"
+            ],
+            "child": [
+              "gpt-6-luna",
+              "low"
+            ]
+          }
+        },
+        "task": "T06.08",
+        "role": "dev_f",
+        "attempt": 2,
+        "parent": "01a24ff3-63c1-79f1-8f90-d73cfb2a7631",
+        "child": "01a24ff3-d7d6-7980-ac19-38bb8e1fabf9",
+        "candidates": {
+          "T06.08": "d80ee0e587674ce19505121dd82d8a312f8e162a"
+        },
+        "result": "PASS",
+        "artifacts": {
+          "receipt.json": "e08d6bd0263d76f1fef248629ff0277cfedefeb53df7bffaf0541c2565d8b495",
+          "selftest.json": "ac8b87c7d5f5d88a9c8025b92e6df7b2e11b61a89ad3bdb658db47312b00bab4"
+        },
+        "logSha256": "8dd5cbaabbe8c60625a24ef64f45dbf0863f4485705b5e8e1c2e609526291834"
       }
     },
     "T06.08-inspection-instance": {
