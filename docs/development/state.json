@@ -499,9 +499,10 @@
       "revertedMerge": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
       "revertCommit": "77c8904473aa85b62a471e6f9cc3b16ad118d7d4",
       "blockCategory": "HARNESS_EVIDENCE_LIFECYCLE",
-      "pendingDecision": "是否准许仅明确验证方恢复、清理和受测侧交还顺序，再对同一候选进行一次正式定向复验。",
+      "pendingDecision": null,
       "attempt05Evidence": "docs/development/m1/T08.03-attempt-05.json",
-      "verificationRun": "TC-080-formal-evidence.json"
+      "verificationRun": "TC-080-formal-evidence.json",
+      "authorizedAction": "仅澄清受测交还与验证方清理顺序，独立验收后限一次正式复验"
     },
     "T01.04": {
       "status": "PENDING",
@@ -1265,6 +1266,11 @@
       "time": "2026-12-07T17:22:58.994+08:00",
       "task": "T08.03",
       "event": "受测会话执行原文件操作后自行清理了合成演练目录。验证方恢复时得到 ENOENT，无法在同一文件完成恢复、逐字节比对及其后清理。独立测试判定 FAIL。"
+    },
+    {
+      "time": "2026-12-07T17:35:40.991+08:00",
+      "task": "T08.03",
+      "event": "负责人在本协调聊天批准「澄清交还顺序并复验」一次。仅改变测试执行说明。保留原题原字节、断言、受限权限、第五候选、失败记录及测试程序原版本。"
     }
   ],
   "preflight": {
