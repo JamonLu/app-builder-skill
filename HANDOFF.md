@@ -1,6 +1,6 @@
 # 智造 Skill V1.0 · 总协调接续
 
-负责人已批准 M1 静态、动态分段研发与按风险预定验收。当前并行推进 T02.04 静态语义、T04.04 本地表格和既有 TC-080 定向修正。[分段进度及证据](docs/development/m1/segments.json) · [获批提案](docs/development/m1/execution-strategy-proposal.md)。T08.03 整卡继续受原 13＋6 回归约束。
+M1 双线研发已启动。本地分页表格通过原预签十万行逐页浏览器测试和独立验收，动态接口理解分段通过三组正式入口测试。静态语义模型已落盘，应用计划、源码、打包、签收及整卡状态见[分段台账](docs/development/m1/segments.json)。hydro-databank 月雨量接口已在 Chromium 本地文件与服务同源环境直连，四个字段均与独立脚本实查一致；交付 HTML 尚待实际查询。[真实接口记录](docs/development/m1/real-status.json)。
 
 **已授权 TC-080 / F4D 测试工程整改。** DEV-F 与独立测试角色建设确定性资产，保留 e51b62a2fcbc 与功能尝试 5。[本次登记](docs/development/m1/TC-080-test-engineering.md)
 

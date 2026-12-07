@@ -31,7 +31,7 @@
       "controlledEvidence": "hydro/owner-recheck-01/response.json"
     }
   ],
-  "browser": "已在业务同源 Chromium 页面直连 POST，与原生查询回执的 4 个字段逐值相等；空白页 fetch 失败。实际生成并签收的 HTML 仍待验。",
+  "browser": "业务服务同源和本机 file: 入口均可直连，4 个业务值与独立 CLI 一致。下一步以实际签收 HTML 的查询按钮复验。",
   "evidenceRequired": "可达的授权浏览器、同摘要 HTML、真实查询及可见值独立核对",
   "catalogProof": {
     "release": 5,
@@ -72,6 +72,18 @@
       "fourFieldsMatchIndependentCLI": true,
       "evidenceSha256": "1d6d01a820bbd511378dd52c504c46038a0b8529bddecf64ae1bcf08fed5a361",
       "controlledEvidence": "hydro/owner-recheck-01/browser-origin-direct.json"
+    },
+    "localFile": {
+      "time": "2026-12-07T06:18:52.543Z",
+      "browser": "ego-browser Chromium",
+      "protocol": "file:",
+      "fixture": "本机无脚本的纯文本，环境校验",
+      "status": 200,
+      "rows": 1,
+      "fourFieldsMatchIndependentCLI": true,
+      "credentialsMode": "omit",
+      "evidenceSha256": "477a2b7cd75b403d75c6cf00702860de09d305c78420e1d0d20b580ad8bc3be9",
+      "controlledEvidence": "hydro/owner-recheck-01/local-file-feasibility.json"
     }
   }
 }
