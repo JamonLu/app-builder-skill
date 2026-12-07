@@ -1057,6 +1057,14 @@
           "feedback.md": "cd13897bfeec412b9f4a69a6ffab5585296bd9ad53c1d982c8f15e955845dc36"
         },
         "logSha256": "b2ae2bccde9e54178e0a7435fbd16fc05b7572491900b6d011be55a72d018b10"
+      },
+      "dynamicAcceptancePendingDecision": {
+        "detail": "动态用例实测发现主动查询触发、同条件复查和空条件参数依据缺口；资源加载需核对模型输入及可参考规则。定向小数秒及静态断言已经签收。",
+        "testReportSha256": "d0cf9796484c06fdc5101bac733a1f221113089da1f8838a67fbd31c034fb213",
+        "testJob": "M1D-T0602-impl-test-4",
+        "evalJob": "M1D-T0602-impl-eval-4",
+        "status": "待负责人决定是否增加一次动态定向修正",
+        "updatedAt": "2026-12-07T18:17:22.837+08:00"
       }
     },
     "T06.08": {
