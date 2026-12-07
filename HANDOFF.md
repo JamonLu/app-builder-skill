@@ -1,5 +1,7 @@
 # 智造 Skill V1.0 · 总协调接续
 
+T04.06 请求工具已按负责人授权直接合入 `f03e9f967c80`。正式文件与已独立签收的请求工具逐字节一致。追加回归未执行，台账保留实际状态。[直接合并记录](docs/development/m1/T04.06-direct-merge.json)
+
 动态维修工单的具体源码及 Mock 交互通过独立样例验收，验证首开零请求、主动查询一次、重置零请求与上次条件复查。正式打包仍暂停合入，真实业务接口与最终交付由原门禁验收。[生成的源码](.workspace/development/m1/outputs/dynamic-repair-orders/6ae1e52889f4/index.html) · [浏览器实测](.workspace/development/m1/outputs/dynamic-repair-orders/6ae1e52889f4/mock-browser-result.json)
 
 T02.03 已合入 `d415df48d298` 并完成原 7 例与关联入口的回归，包含 F4D 既有合入证据的独立运行时复算。T02.04 与 T04.06 现可按冻结 DAG 推进。[正式接口验收](docs/development/m1/T02.03.json)

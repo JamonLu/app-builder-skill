@@ -335,8 +335,14 @@
       "evidence": "docs/development/m1/T02.03.json"
     },
     "T02.04": {
-      "status": "PENDING",
-      "attempt": 0
+      "status": "IN_PROGRESS",
+      "attempt": 1,
+      "readyAt": "2026-12-07T19:48:16.676+08:00",
+      "baseCommit": "45ec7b12f23919a7fddc604ca2918e91381c7f8c",
+      "branch": "task/T02.04",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-04/app-builder",
+      "updatedAt": "2026-12-07T20:00:22.273+08:00",
+      "expectedVersion": "2026-12-07T19:53:07+0800"
     },
     "T02.05": {
       "status": "PENDING",
@@ -391,8 +397,19 @@
       "attempt": 0
     },
     "T04.06": {
-      "status": "PENDING",
-      "attempt": 0
+      "status": "MERGING",
+      "attempt": 1,
+      "readyAt": "2026-12-07T19:49:17.285+08:00",
+      "baseCommit": "45ec7b12f23919a7fddc604ca2918e91381c7f8c",
+      "branch": "task/T04.06",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t04-06/app-builder",
+      "updatedAt": "2026-12-07T20:02:25.708+08:00",
+      "candidate": "fc50fdd074b88fdd11472e3759ae0888d24ad761",
+      "mergeCommit": "f03e9f967c80b631fd9ef1ffafb96eb4d0f69607",
+      "codeMerged": true,
+      "regression": "NOT_RUN",
+      "regressionDecision": "OWNER_WAIVED_ADDITIONAL_REGRESSION",
+      "evidence": "docs/development/m1/T04.06-direct-merge.json"
     },
     "T04.04": {
       "status": "PENDING",
@@ -1437,6 +1454,43 @@
       "task": "T02.03",
       "status": "DONE",
       "event": "候选独立收件；指定 develop 合入提交已重新实测通过"
+    },
+    {
+      "time": "2026-12-07T19:48:16.694+08:00",
+      "task": "T02.04",
+      "status": "READY",
+      "event": "检查所有前置已独立验收、合入且回归通过"
+    },
+    {
+      "time": "2026-12-07T19:49:17.298+08:00",
+      "task": "T04.06",
+      "status": "READY",
+      "event": "检查所有前置已独立验收、合入且回归通过"
+    },
+    {
+      "time": "2026-12-07T19:51:32.287+08:00",
+      "task": "T04.06",
+      "status": "IN_PROGRESS",
+      "event": "复用独立签署的原 19 项、匿名 HTTP 23 项及获准时钟回归；正式接入已验代码"
+    },
+    {
+      "time": "2026-12-07T19:59:51.525+08:00",
+      "task": "T04.06",
+      "status": "REVIEWING",
+      "event": "正式候选与已验请求工具原字节一致，进入独立审查"
+    },
+    {
+      "time": "2026-12-07T20:00:22.274+08:00",
+      "task": "T02.04",
+      "status": "IN_PROGRESS",
+      "event": "已校验前置提交并签收独立预期，复用三个已独立验收语义分段"
+    },
+    {
+      "task": "T04.06",
+      "status": "MERGING",
+      "event": "按负责人授权直接合入；追加回归未运行",
+      "integrationCommit": "f03e9f967c80b631fd9ef1ffafb96eb4d0f69607",
+      "time": "2026-12-07T20:02:25.708+08:00"
     }
   ],
   "preflight": {
