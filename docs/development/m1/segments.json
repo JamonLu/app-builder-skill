@@ -1495,6 +1495,16 @@
           "logSha256": "56ec0a88384f15266b5aac785c25e06efa7c33be53fdb61b5cdf9889735a4bf5"
         }
       }
+    },
+    "T06.04-hydro-fixed-source": {
+      "parent": "T06.04",
+      "base": "6ae1e52889f4e1abf935cbd98cb22c76375583b0",
+      "candidate": "7447cdc7d0b00d3eab076876b5c8d7e9a6903ef8",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-hydro-fixed-source/app-builder",
+      "status": "CANDIDATE",
+      "authorization": "负责人在原协调聊天批准「仅适配现端点的固定四列请求」，保留无凭证、禁止重定向、单行及只读。",
+      "requestCandidate": "4f89c64ec564b8b3ca8a7868e855786ad627c643",
+      "updatedAt": "2026-12-07T21:32:49.539+08:00"
     }
   }
 }
