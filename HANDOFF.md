@@ -1,5 +1,9 @@
 # 智造 Skill V1.0 · 总协调接续
 
+**已授权 TC-080 / F4D 测试工程整改。** DEV-F 与独立测试角色建设确定性资产，保留 e51b62a2fcbc 与功能尝试 5。[本次登记](docs/development/m1/TC-080-test-engineering.md)
+
+上次执行结果如下。
+
 第五候选 `e51b62a2fcbc` 的 TC-080 定向复验为 FAIL。原先缺失的同文件恢复、38 字节逐字节比对和清理均已取得证据。受测进程漏记本次机器架构，两次 EACCES 仅记录在复合读写动作上，未区分具体系统调用。建议保持第五候选及原断言，授权一次仅补充取证记录的复验：在同一受测进程记录架构、UID、时间，分别记录打开、读取和追加的返回值或 errno，再交原门槛独立判定。本轮未重新合入，13+6 集成回归均为 NOT_RUN。[本轮记录](docs/development/m1/TC-080-reintegration.md) · [研发状态](docs/development/state.json)
 
 静态最终交付、同摘要 HTML 的浏览器 Real 验收仍待后续实际取证。[M1 里程碑](docs/development/m1/milestone.json)

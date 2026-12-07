@@ -447,7 +447,7 @@
       "baseCommit": "f0eeab7c4320976b398b8906e85d256db0b3e3d0",
       "branch": "task/T08.03-attempt-05",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03-a05/app-builder",
-      "updatedAt": "2026-12-07T10:33:20.920+08:00",
+      "updatedAt": "2026-12-07T10:56:28.114+08:00",
       "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
       "candidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
       "rejectedCandidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
@@ -498,10 +498,10 @@
       "failedRegressionDigest": "ee553e0d9618772f247ffa8f02bf152895176be22e4002dbd4c21114f454a8aa",
       "revertedMerge": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
       "revertCommit": "77c8904473aa85b62a471e6f9cc3b16ad118d7d4",
-      "blockCategory": "取证执行问题 / EVIDENCE_INCOMPLETE",
-      "pendingDecision": "原先缺失的同文件恢复、38 字节逐字节比对和清理均已取得证据。受测进程漏记本次机器架构，两次 EACCES 仅记录在复合读写动作上，未区分具体系统调用。建议保持第五候选及原断言，授权一次仅补充取证记录的复验：在同一受测进程记录架构、UID、时间，分别记录打开、读取和追加的返回值或 errno，再交原门槛独立判定。本轮未重新合入，13+6 集成回归均为 NOT_RUN。",
+      "blockCategory": "测试资产整改中",
+      "pendingDecision": null,
       "attempt05Evidence": "docs/development/m1/T08.03-attempt-05.json",
-      "verificationRun": "TC-080-reintegration.json"
+      "verificationRun": "TC-080-test-engineering.md"
     },
     "T01.04": {
       "status": "PENDING",
@@ -1224,6 +1224,12 @@
       "task": "T08.03",
       "status": "BLOCKED",
       "event": "TC-080 独立定向复验未获签收；新集成及其两组回归均未启动。"
+    },
+    {
+      "time": "2026-12-07T10:56:28.114+08:00",
+      "task": "T08.03",
+      "status": "BLOCKED",
+      "event": "原协调聊天负责人《TC-080 / F4D 测试工程定向整改授权》§1–8，DEV-F 与独立岗位受限执行；不改变第五候选或功能尝试数"
     }
   ],
   "preflight": {
@@ -1242,6 +1248,6 @@
     "tag": "preflight-20261207-evidence",
     "verifiedIntegrationCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
   },
-  "nextDecision": "原先缺失的同文件恢复、38 字节逐字节比对和清理均已取得证据。受测进程漏记本次机器架构，两次 EACCES 仅记录在复合读写动作上，未区分具体系统调用。建议保持第五候选及原断言，授权一次仅补充取证记录的复验：在同一受测进程记录架构、UID、时间，分别记录打开、读取和追加的返回值或 errno，再交原门槛独立判定。本轮未重新合入，13+6 集成回归均为 NOT_RUN。",
+  "nextDecision": "先验收测试工程资产，再按原标准执行实际复验与重新集成",
   "milestone": "M1"
 }
