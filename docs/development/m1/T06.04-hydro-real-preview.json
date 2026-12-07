@@ -1,0 +1,15 @@
+{
+  "spaceId": 12,
+  "mode": "REAL_PREVIEW",
+  "finalDelivery": false,
+  "artifactSha256": "97f2837dbd0553c46f9512d607d7fb5179f7c11f6832152b4023e41e14d461ec",
+  "oracleSha256": "93eb151069d236538b4a4e19b596fa6c9af078bf9f7208b88515706531503057",
+  "result": "UNVERIFIED",
+  "requestPerformed": false,
+  "guardPassed": false,
+  "error": "exact egress restriction not observable",
+  "candidate": "7447cdc7d0b00d3eab076876b5c8d7e9a6903ef8",
+  "evidenceSha256": "90fdabb24ccb388e96583baef4007ba045e4db3a20c93e15a9e158d0faa54d88",
+  "exitCode": 0,
+  "scope": "同一已开 Mock 装配文件的授权真实查询预验；尚未完成正式单文件签收。"
+}
