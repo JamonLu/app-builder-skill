@@ -441,56 +441,19 @@
       "attempt": 0
     },
     "T08.03": {
-      "status": "READY",
+      "status": "IN_PROGRESS",
       "attempt": 5,
       "readyAt": "2026-12-07T09:16:36.321+08:00",
-      "baseCommit": "fbd1760fceff152ac9b5fc709a5a28b7031b5c55",
-      "branch": "task/T08.03",
-      "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03/app-builder",
-      "updatedAt": "2026-12-07T09:16:36.321+08:00",
+      "baseCommit": "f0eeab7c4320976b398b8906e85d256db0b3e3d0",
+      "branch": "task/T08.03-attempt-05",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03-a05/app-builder",
+      "updatedAt": "2026-12-07T09:16:36.472+08:00",
       "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
-      "candidate": "b819513dbde5bdcbc0a361e81cffb3b56d580a56",
+      "candidate": null,
       "rejectedCandidate": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
-      "receipts": {
-        "review": {
-          "commit": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
-          "actor": "01a24d26-d415-7c32-b14f-026bfe06e1f0",
-          "role": "independent_review",
-          "result": "PASS",
-          "digest": "76ae6bf165d23dff289443c57149f08f91b85536f326c3925ec94f441d0bc16a",
-          "job": "T0803-review-03",
-          "logSha256": "aecce72912dc5daf037269376a3617f93c7920ec68d7327f0c1aa6a70d1e3752"
-        },
-        "test": {
-          "commit": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
-          "actor": "01a24d2d-df6e-77b2-873e-27516b7ddea4",
-          "role": "independent_test",
-          "result": "PASS",
-          "digest": "c7317d75f0d3ac041d5b5f06f9f121a610fd1b27d006a6ee9bf31310f13a7d54",
-          "job": "T0803-test-03",
-          "logSha256": "a9c4166f82400c25f2aee357a318abd83823409b68fa0a6310dc442288078252"
-        },
-        "eval": {
-          "commit": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
-          "actor": "01a24d2d-db6c-7141-8f52-9be26213e8bf",
-          "role": "independent_eval",
-          "result": "PASS",
-          "digest": "765ef867417569b09aa603586a9b3c14ba8e9454a35a05d993e7f8e04aea9fb1",
-          "job": "T0803-eval-03",
-          "logSha256": "becaf405a6d25a29e1eea45ac0fc00596c7357601a40d85cdbf32384b4c33b72"
-        },
-        "acceptance": {
-          "commit": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
-          "actor": "01a24d32-39a7-7653-b286-c3b918b12b6b",
-          "role": "independent_acceptance",
-          "result": "PASS",
-          "digest": "7682c60a126e2383b0f886bb585768682ce724aa1ec175348fb2c322d0a341e2",
-          "job": "T0803-accept-03",
-          "logSha256": "5c4ab83b43b19013c2a506ae6a1cbf432a99a674eec875b5ecc50e077a26cc70"
-        }
-      },
+      "receipts": {},
       "failedMerge": "d07a9ea8d385553ac38a124502ccbb171235a586",
-      "regression": "FAIL",
+      "regression": "NOT_RUN",
       "failedRegressionDigest": "f8d1e0e404a471859e2418ec681cc256bf641266e38177459078dc9084f66912",
       "revertedMerge": "d07a9ea8d385553ac38a124502ccbb171235a586",
       "revertCommit": "522e1ab4f7a6af1a4bf35e37f167d5c3c7a1a461",
@@ -1176,6 +1139,12 @@
       "task": "T08.03",
       "status": "READY",
       "event": "复核冻结包、前置回归、原 13 例签名及人工授权"
+    },
+    {
+      "time": "2026-12-07T09:16:36.472+08:00",
+      "task": "T08.03",
+      "status": "IN_PROGRESS",
+      "event": "派发文件级权限隔离的 DEV-A 第五次候选"
     }
   ],
   "preflight": {

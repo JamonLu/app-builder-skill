@@ -39,11 +39,9 @@
   "taskSummary": {
     "DONE": 6,
     "PENDING": 13,
-    "READY": 1
+    "IN_PROGRESS": 1
   },
   "blockingTask": null,
-  "readyTasks": [
-    "T08.03"
-  ],
+  "readyTasks": [],
   "decision": "T08.03-decision.md"
 }

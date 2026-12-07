@@ -269,6 +269,12 @@
         "skills/app-builder/resource-index.json"
       ],
       "checks": "恢复三份运行资源到此前已验版本；第四候选及独立证据仍在任务分支和受控库。"
+    },
+    "attempt05Infrastructure": {
+      "role": "dev_a",
+      "type": "INFRA_ERROR",
+      "observed": "首次派单的模型传输遇 TLS 握手中断，未产生候选或开发回执，任务树的三份起始材料经字节核对与第四候选一致。按同一派单恢复。",
+      "logSha256": "35d85a784f0587515696e8ee90141e720ce5d998f7370a6c933257251d5ef6ef"
     }
   },
   "T02.02": {
