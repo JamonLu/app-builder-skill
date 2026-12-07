@@ -1378,6 +1378,23 @@
           "followupCandidate": "230ce01abfa732416214ed623c1af5c28cc2872b"
         },
         "started": "2026-12-07T22:06:55.809+08:00"
+      },
+      "attempt10Authorization": {
+        "approval": "负责人在原协调聊天批准「固定列读取及原用例复验」，仅原签源码的已嵌入数据固定列投影。",
+        "base": "eb438dc4e7a24870d2dcdb9f01880ce15f0c56fd",
+        "scope": "嵌入数据固定列读取、原型路径和越界反例",
+        "priorHold": {
+          "status": "OWNER_AUTHORIZED_FOR_REVIEW",
+          "authorization": "负责人在原协调聊天选择「暂缓打包合入，继续其他任务」。",
+          "reason": "TC-066 的第四候选独立 Review 未通过，首轮及三次修复已用完。",
+          "candidate": "f32f543e1d6c98d2b1a1610bcde4f7b1c73d897b",
+          "reviewSha256": "b5dc473146f8a4136e30bab60f5a5567aad2cf681c1e1f8788895490ccfb7aba",
+          "time": "2026-12-07T19:14:57.490+08:00",
+          "followupAuthorization": "负责人在原协调聊天批准「这两处补正及原用例复验」，仅标准本地 Option 构造和实际资源锁摘要。",
+          "result": "FAIL",
+          "followupCandidate": "230ce01abfa732416214ed623c1af5c28cc2872b"
+        },
+        "started": "2026-12-07T22:23:26.034+08:00"
       }
     },
     "T06.08-inspection-instance": {
