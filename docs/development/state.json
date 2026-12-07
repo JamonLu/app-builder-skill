@@ -336,19 +336,28 @@
     },
     "T02.04": {
       "status": "REVIEWING",
-      "attempt": 2,
+      "attempt": 3,
       "readyAt": "2026-12-07T19:48:16.676+08:00",
       "baseCommit": "45ec7b12f23919a7fddc604ca2918e91381c7f8c",
       "branch": "task/T02.04",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-04/app-builder",
-      "updatedAt": "2026-12-07T21:38:41.219+08:00",
+      "updatedAt": "2026-12-07T21:55:03.305+08:00",
       "expectedVersion": "2026-12-07T19:53:07+0800",
       "codeMerged": true,
-      "candidate": "af331ad1c54c679624c0a333dbd00b04e754ed16",
+      "candidate": "a7ce6ec5a0c6dc6c1948af3b422fac3eaf6e04c9",
       "mergeCommit": "5d73b16a548f14d730b0633e99017057bb7009ab",
       "regression": "FAIL",
       "regressionDecision": "OWNER_AUTHORIZED_NECESSARY_INTEGRATION_REGRESSION",
-      "evidence": "docs/development/m1/T02.04-integration-regression-sol.json"
+      "evidence": "docs/development/m1/T02.04-integration-regression-sol.json",
+      "review": {
+        "commit": "af331ad1c54c679624c0a333dbd00b04e754ed16",
+        "actor": "01a250bc-85ce-78f3-8824-88f13297f4de",
+        "role": "independent_review",
+        "result": "FAIL",
+        "digest": "e0f27877bdd8fca38b76a84693daf0fa0f453358a940da5a297a5e97530d6ec5",
+        "job": "T0204-sol-alias-2-review",
+        "logSha256": "5de7a8e000d02509076d06335976e739f1a0bfbc6a1fe7828089c3a21360ce4f"
+      }
     },
     "T02.05": {
       "status": "PENDING",
@@ -419,9 +428,9 @@
       "regressionDigest": "b74235a8fc9bf87cf55f8e5a16b34b7cfa8184caf9d8c1acd004f29b3243db07"
     },
     "T04.04": {
-      "status": "REVIEWING",
+      "status": "VALIDATING",
       "attempt": 1,
-      "updatedAt": "2026-12-07T21:18:35.688+08:00",
+      "updatedAt": "2026-12-07T21:50:48.050+08:00",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t04-04/app-builder",
       "baseCommit": "112a5aee6601e7e0cec52c11569e7a33d2a353e2",
       "candidate": "9e286fba4964fce99455287121e40870986feb4b"
@@ -1577,6 +1586,36 @@
       "task": "T02.04",
       "status": "REVIEWING",
       "event": "初次合入正反测试依据保留，第二候选开始独立审查"
+    },
+    {
+      "time": "2026-12-07T21:45:41.970+08:00",
+      "task": "T02.04",
+      "status": "REWORK",
+      "event": "第二候选独立 Review 未通过"
+    },
+    {
+      "time": "2026-12-07T21:47:22.094+08:00",
+      "task": "T02.04",
+      "status": "READY",
+      "event": "保持原签审用例，独立候选仅修已复现的入口分流及实际文件交付"
+    },
+    {
+      "time": "2026-12-07T21:47:22.095+08:00",
+      "task": "T02.04",
+      "status": "IN_PROGRESS",
+      "event": "沿用 M1 默认整改额度，接续 T02.04 第三候选"
+    },
+    {
+      "time": "2026-12-07T21:50:48.051+08:00",
+      "task": "T04.04",
+      "status": "VALIDATING",
+      "event": "独立 Review 通过，验 TC-021 与 TC-063"
+    },
+    {
+      "time": "2026-12-07T21:55:03.305+08:00",
+      "task": "T02.04",
+      "status": "REVIEWING",
+      "event": "初次合入正反测试依据保留，第三候选开始独立审查"
     }
   ],
   "preflight": {
