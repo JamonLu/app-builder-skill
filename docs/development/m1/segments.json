@@ -805,8 +805,20 @@
         "redCandidate": "3cd7acfadf33bcc0ee0c218a3e762189eca17c83",
         "originalProbe": "a7b747b29394a3894cd5bd45d64af297f21db89b9e8efb8f0bbe4c96652109ba",
         "requirement": "有效目标 seal/verify 通过；不存在目标 seal/verify 拒绝；原签 11 项不变。",
-        "status": "IN_PROGRESS",
-        "source": "M1D-T0602-impl-eval-1"
+        "status": "VERIFIED_ON_CANDIDATE",
+        "source": "M1D-T0602-impl-eval-1",
+        "runs": [
+          {
+            "candidate": "6f13e9af393c5d26935b4b358c5addb73595337a",
+            "version": 3,
+            "result": "PASS",
+            "receipt": "26d419c2ad2c6b32e12656aa1f3e4a3f948b9220352d2d035e66913e72d9c4bd",
+            "detail": "b545efed1bee0b1c5071220773219548e69c8efaea6c051a4ec7435304dfe97a",
+            "job": "M1D-T0602-test-combined-schema-view-3",
+            "original": 0,
+            "target": 0
+          }
+        ]
       }
     },
     "T06.08": {
