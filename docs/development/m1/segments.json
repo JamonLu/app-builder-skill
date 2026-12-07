@@ -763,7 +763,7 @@
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
       "status": "CANDIDATE",
-      "updatedAt": "2026-12-07T18:36:56.324+08:00",
+      "updatedAt": "2026-12-07T18:52:53.786+08:00",
       "attempt": 5,
       "candidate": "b5659e748dee1ded07b37d964e2ed4b3b62681f5",
       "productFiles": [
@@ -1064,10 +1064,10 @@
         "testReportSha256": "d0cf9796484c06fdc5101bac733a1f221113089da1f8838a67fbd31c034fb213",
         "testJob": "M1D-T0602-impl-test-4",
         "evalJob": "M1D-T0602-impl-eval-4",
-        "status": "负责人批准一次定向整改",
+        "status": "负责人批准仅补接口说明并复验",
         "updatedAt": "2026-12-07T18:17:22.837+08:00",
-        "approvedAt": "2026-12-07T18:29:54.694+08:00",
-        "authorization": "负责人在本协调聊天明确批准一次动态计划及资源读取定向整改。限定查询触发、同条件重查、空条件、请求能力限制适用范围、模型只读可参考资源；原静态和动态验收继续执行。"
+        "approvedAt": "2026-12-07T18:52:53.786+08:00",
+        "authorization": "负责人在原协调聊天批准「仅补接口说明并复验」。公开可参考接口说明及规划资源读取指引，和其版本摘要；保留原签动态查询及所有静态门禁。"
       },
       "directedImplementation": {
         "modelRouting": {
