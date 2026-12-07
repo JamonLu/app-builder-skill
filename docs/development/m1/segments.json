@@ -8,7 +8,7 @@
     "T02.04": {
       "parent": "T02.04",
       "scope": "静态语义生成",
-      "status": "REWORK",
+      "status": "SEGMENT_ACCEPTED",
       "base": "3abaa4675d805908e037159299749ea9914eafa0",
       "role": "DEV-B",
       "checks": [
@@ -21,7 +21,7 @@
       "branch": "task/T02.04-static",
       "signed": "6fa30c8a6510ab65f06202e3ce2c49d101dea20cef89f52a239b478d7f60bec9",
       "attempt": 1,
-      "updatedAt": "2026-12-07T14:09:54.936+08:00",
+      "updatedAt": "2026-12-07T14:23:12.309+08:00",
       "gates": {
         "review": {
           "commit": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
@@ -52,18 +52,28 @@
         },
         "acceptance": {
           "commit": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
-          "actor": "01a24f1b-1d14-7870-8f72-f79f4572abeb",
+          "actor": "01a24f29-2565-7bf1-8442-5f66d2d1d8e6",
           "role": "independent_acceptance",
-          "result": "FAIL",
-          "digest": "bf281c6a747aa12b35622a7e8bbc5cfed4e4e311d01a66ac08bdf692519ae5c9",
-          "job": "M1S-T0204-accept-1",
-          "logSha256": "2da99f34e41f2e02373a980b3cb4d6c9b119bd108d1e4402dd4923a23a4a957a"
+          "result": "PASS",
+          "digest": "f61a94712215ac48d7eccf952aa72f5a4258e9e3740a6bf11bf4f7eeeb74f205",
+          "job": "M1S-T0204-accept-preparation-1",
+          "logSha256": "041d3b9cde2fed5c121a911c7dd66b222155873f487759bcd592f76baa219942"
+        },
+        "preparationTest": {
+          "commit": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
+          "actor": "01a24f26-d881-77a0-9e6e-2031e9abf0ad",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "f6db16e9b7602dbf013648dea23e84c92b9d7bb4a208e1b0af6e7871759f5951",
+          "job": "M1S-T0204-test-preparation-1",
+          "logSha256": "e3268960351e5e6fe8562739f6382a740713958d8b812aaa81bea901507a09a9"
         }
       },
       "productFiles": [
         "skills/app-builder/references/data-understanding.md",
         "skills/app-builder/resource-index.json"
-      ]
+      ],
+      "previousAcceptance": "原 Review 准备场景缺少原件，已在两版新原生会话重测；未更换产品候选。"
     },
     "T04.04": {
       "parent": "T04.04",
