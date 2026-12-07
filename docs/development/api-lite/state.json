@@ -1,7 +1,7 @@
 {
   "workstream": "API_LITE",
   "branch": "codex/api-lite",
-  "status": "IN_DEVELOPMENT",
+  "status": "LOCAL_ACCEPTANCE_PASSED",
   "archive": {
     "branch": "archive/rev03-m1-20261207-223422",
     "tag": "archive-rev03-m1-20261207-223422",
@@ -16,5 +16,12 @@
   "model": {
     "id": "gpt-6.2-sol",
     "reasoningEffort": "high"
-  }
+  },
+  "verifiedCases": {
+    "hydro": "PASS",
+    "usgs": "PASS"
+  },
+  "acceptanceEvidence": "docs/development/api-lite/acceptance.json",
+  "localDeliveryAvailable": true,
+  "userReceipt": "AWAITING_CONFIRMATION"
 }

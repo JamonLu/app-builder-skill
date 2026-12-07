@@ -1,6 +1,6 @@
 # 智造 Skill · app-builder
 
-当前分支 `codex/api-lite` 提议优先以用户需求和 API 文档生成可交互、可独立打开的动态 HTML。负责人已批准首阶段研发，优先验证一个实际水文动态应用。[精简版方案](docs/development/api-lite/README.md) · [新版状态](docs/development/api-lite/state.json)
+当前分支 `codex/api-lite` 根据用户需求和 API 文档生成可交互、可独立打开的动态 HTML。阶段产物与打开方式见[首阶段交付](docs/development/api-lite/delivery.md)，浏览器实测及独立验收见[成品证据](docs/development/api-lite/acceptance.json)。[精简版方案](docs/development/api-lite/README.md) · [新版状态](docs/development/api-lite/state.json)
 
 ## REV03 完整架构归档
 
