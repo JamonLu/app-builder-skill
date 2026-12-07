@@ -762,12 +762,11 @@
         "d9c6189d3c58924fc3514387fed50ae79001d3da",
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
-      "status": "REWORK",
-      "updatedAt": "2026-12-07T17:26:23.736+08:00",
-      "attempt": 2,
-      "candidate": "0958fa0464988e62b0cee223fe610512ce8f954f",
+      "status": "CANDIDATE",
+      "updatedAt": "2026-12-07T17:30:52.268+08:00",
+      "attempt": 3,
+      "candidate": "6f13e9af393c5d26935b4b358c5addb73595337a",
       "productFiles": [
-        "skills/app-builder/SKILL.md",
         "skills/app-builder/references/app-design.md",
         "skills/app-builder/resource-index.json",
         "skills/app-builder/resource-lock.json"
