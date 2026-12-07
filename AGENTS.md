@@ -1,6 +1,6 @@
 # 智造 Skill V1.0 工程协作
 
-正式设计基线 ZZ-V1.0-R01-REV03。[冻结登记](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md)保存摘要与变更审批规则。先读 [HANDOFF.md](HANDOFF.md)、[研发状态](docs/development/state.json)及本次任务卡。当前授权覆盖 M1 正式研发；派单前须按冻结任务依赖核对就绪条件，阶段切换由负责人批准。
+正式设计基线 ZZ-V1.0-R01-REV03。[冻结登记](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md)保存摘要与变更审批规则。先读 [HANDOFF.md](HANDOFF.md)和[研发状态](docs/development/state.json)。原 M1 研发已暂停，恢复须获负责人授权。恢复后按冻结任务依赖核对派单条件。
 
 - 总协调维护台账、证据和集成分支。派单注明原协调聊天及直接授权。接手者在完成、阻塞或切换前回报状态、交付、验证和待办；跨聊天不可用时由协调者收取执行回执。
 - 总协调与新派发的所有岗位统一使用 `gpt-6.2-sol/high`。已派发任务使用原配置收件。模型目录核验、派单与 Eval 校准见研发协作规范。

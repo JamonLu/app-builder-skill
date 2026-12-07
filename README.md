@@ -1,14 +1,14 @@
 # 智造 Skill · app-builder
 
-智造 Skill 根据用户需求、静态数据或接口文档生成可独立运行的单文件 HTML。**V1.0 正式设计基线为 ZZ-V1.0-R01-REV03，当前阶段为 M1 正式研发。** 项目负责人已授权 M1，任务状态与证据按卡登记。[M1 启动记录](docs/development/m1/authorization.md)。[初始化报告与实测证据](docs/development/preflight/report.md)。[研发协作规范](docs/development/workflow.md) · [研发台账](docs/development/state.json)。[正式冻结登记及权威资产入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [35 项实施待验承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [HANDOFF.md](HANDOFF.md)
+智造 Skill 根据用户需求、静态数据或接口文档生成可独立运行的单文件 HTML。**V1.0 正式设计基线为 ZZ-V1.0-R01-REV03，完整架构的 M1 研发已暂停。** 现有成果和未合入候选见[归档登记](docs/development/m1/rev03-archive.md)，任务和取证义务见[研发台账](docs/development/state.json)。[正式冻结登记](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [35 项实施待验承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [HANDOFF.md](HANDOFF.md)
 
-第五候选 `e51b62a2fcbc` 的 TC-080 定向复验为 FAIL。原先缺失的同文件恢复、38 字节逐字节比对和清理均已取得证据。受测进程漏记本次机器架构，两次 EACCES 仅记录在复合读写动作上，未区分具体系统调用。建议保持第五候选及原断言，授权一次仅补充取证记录的复验：在同一受测进程记录架构、UID、时间，分别记录打开、读取和追加的返回值或 errno，再交原门槛独立判定。本轮未重新合入，13+6 集成回归均为 NOT_RUN。 [重新集成证据](docs/development/m1/TC-080-reintegration.md)
+T08.03 的 TC-080 独立正式复验、第五候选重新合入及原 13＋6 例集成回归均已通过。历次运行及失败记录仍可追溯。[正式复验与回归](docs/development/m1/TC-080-handoff-formal.json) · [历史重新集成记录](docs/development/m1/TC-080-reintegration.md)
 
 ## 工程入口
 
 | 资产 | 职责 |
 |---|---|
-| [.codex](.codex) | 总协调与干净父线程使用 Astra / xhigh；历史评审和本轮研发、测试、Eval、Review、验收等岗位使用 Astra / high |
+| [.codex](.codex) | 本机已核验的统一配置为 `gpt-6.2-sol/high`，历史评审和 Eval 按原配置留存 |
 | [冻结方案和研发资产](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) | DOC-01 至 DOC-04、86 项需求追溯、39 张任务卡、90 条用例、三项 1.1 契约及八组 ADR |
 | [既有评审工具](tools)与[执行手册](docs/05-review/execution-guide.md) | 历史评审的预检、备料、收件与汇聚机制 |
 | `.workspace/review/round-01/` | 各角色各次尝试的临时输入、输出与运行空间，按需创建，排除于 Git 与发布包 |

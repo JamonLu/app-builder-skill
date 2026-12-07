@@ -1,6 +1,6 @@
 {
   "milestone": "M1",
-  "status": "IN_PROGRESS",
+  "status": "PAUSED",
   "authorizedBase": "8a315d6ebebaf21520c875844dc43f6e69a1beb1",
   "taskIds": [
     "T00.01",
@@ -35,12 +35,11 @@
     "chromiumMeasurement": "NOT_RUN"
   },
   "nextMilestoneAuthorized": false,
-  "updatedAt": "2026-12-07T21:32:02.846+08:00",
+  "updatedAt": "2026-12-07T22:34:22+08:00",
   "taskSummary": {
     "DONE": 9,
-    "MERGING": 1,
-    "REVIEWING": 1,
-    "PENDING": 9
+    "PENDING": 9,
+    "VALIDATING": 2
   },
   "blockingTask": null,
   "readyTasks": [],
@@ -52,5 +51,6 @@
     "decision": "负责人暂缓，其他已就绪任务继续",
     "evidence": "segments.json",
     "candidate": "f32f543e1d6c98d2b1a1610bcde4f7b1c73d897b"
-  }
+  },
+  "archive": "rev03-archive.md"
 }

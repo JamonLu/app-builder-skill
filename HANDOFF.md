@@ -1,5 +1,9 @@
 # 智造 Skill V1.0 · 总协调接续
 
+**当前状态为 REV03 完整架构暂停研发。** 负责人授权归档并另开 API 驱动精简版，近期研发、合入及验证记录作为历史交接保留。M1 停在 9 项 DONE、2 项 VALIDATING 和 9 项 PENDING。恢复原线须另获负责人授权。[归档登记](docs/development/m1/rev03-archive.md) · [研发状态](docs/development/state.json)
+
+## 暂停前研发记录
+
 负责人已批准所有研发岗位、总协调、独立派单父线程、被测执行及独立 Eval 统一使用 `gpt-6.2-sol/high`。本机模型目录已核验，后续新派单执行统一策略，原派单按封存配置收尾。历史 Eval 保留原模型标记，Sol 校准及评估单独登记。[岗位配置](docs/development/agent-roles.md) · [派单核验](docs/development/workflow.md) · [Eval 规则](docs/development/evaluation.md)
 
 Sol 定向校准以完整签审规则核定 4/4 项，硬失败对照无漏判。另一个 Sol 受测接口资料样本未明确索取 HTTP 方法及参数位置，对该次产品观测判 FAIL。历史 T02.03 的签收仍关联原候选及配置。[定向校准](docs/development/m1/sol-eval-calibration.json)
