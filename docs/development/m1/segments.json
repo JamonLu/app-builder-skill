@@ -1306,6 +1306,20 @@
         "1440": "5eb59bc480878cccb89fbf22bb99925fff6f9e016c200106ad3e20750574d468"
       },
       "updatedAt": "2026-12-07T17:57:05.150+08:00"
+    },
+    "T07.03-initial-validator": {
+      "parent": "T07.03",
+      "status": "CANDIDATE",
+      "candidate": "a48fb15de1e78c98dbfb688035bb8435b1fb95b1",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-validator-observation/app-builder",
+      "base": "60dfdd9fb6827b089fec3ffb3b0480c940070446",
+      "files": [
+        "skills/app-builder/references/quality-standard.md",
+        "skills/app-builder/scripts/validate.py"
+      ],
+      "developer": "M1S-T0703-develop-on-verified-input",
+      "scope": "真实静态页面初检器，待同新版打包器组合后的独立验收。",
+      "updatedAt": "2026-12-07T18:46:18.756+08:00"
     }
   }
 }
