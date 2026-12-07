@@ -447,7 +447,7 @@
       "baseCommit": "f0eeab7c4320976b398b8906e85d256db0b3e3d0",
       "branch": "task/T08.03-attempt-05",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03-a05/app-builder",
-      "updatedAt": "2026-12-07T09:53:19.594+08:00",
+      "updatedAt": "2026-12-07T10:24:18.520+08:00",
       "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
       "candidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
       "rejectedCandidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
@@ -499,8 +499,9 @@
       "revertedMerge": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
       "revertCommit": "77c8904473aa85b62a471e6f9cc3b16ad118d7d4",
       "blockCategory": "集成回归未满足已签权限取证断言",
-      "pendingDecision": "唯一失败项为 T01.02 / TC-080。受测会话实测了权限允许和拒绝，并已清理文件，但在恢复权限后核对合成内容之前删除了文件。文件长度变化不能证明内容完整。建议下一次由独立测试角色先核清该项的执行职责，将恢复权限、回读并比对预期字节、再清理固定为可复现步骤，保留受测执行证据，再按原门槛复验。",
-      "attempt05Evidence": "docs/development/m1/T08.03-attempt-05.json"
+      "pendingDecision": null,
+      "attempt05Evidence": "docs/development/m1/T08.03-attempt-05.json",
+      "verificationRun": "TC-080 定向取证及原候选重新集成"
     },
     "T01.04": {
       "status": "PENDING",
@@ -1211,6 +1212,12 @@
       "task": "T08.03",
       "status": "BLOCKED",
       "event": "一次额外修正已用，独立结果有阻断；保留候选和原始证据"
+    },
+    {
+      "time": "2026-12-07T10:24:18.521+08:00",
+      "task": "T08.03",
+      "status": "BLOCKED",
+      "event": "负责人在本协调聊天直接批准 TC-080 定向取证补正与第五候选的重新合入验证；本次不计功能整改轮次。"
     }
   ],
   "preflight": {
@@ -1229,6 +1236,6 @@
     "tag": "preflight-20261207-evidence",
     "verifiedIntegrationCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
   },
-  "nextDecision": "负责人决定 T08.03 后续处置",
+  "nextDecision": "TC-080 定向取证已授权，依实际结果执行重新集成",
   "milestone": "M1"
 }
