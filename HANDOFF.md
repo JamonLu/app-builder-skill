@@ -1,10 +1,8 @@
 # 智造 Skill V1.0 · 总协调接续
 
-**TC-080 定向补证与重新集成已获授权，正在按原标准取证。** [本轮记录](docs/development/m1/TC-080-reintegration.md)
+第五候选 `e51b62a2fcbc` 的 TC-080 定向复验为 FAIL。原先缺失的同文件恢复、38 字节逐字节比对和清理均已取得证据。受测进程漏记本次机器架构，两次 EACCES 仅记录在复合读写动作上，未区分具体系统调用。建议保持第五候选及原断言，授权一次仅补充取证记录的复验：在同一受测进程记录架构、UID、时间，分别记录打开、读取和追加的返回值或 errno，再交原门槛独立判定。本轮未重新合入，13+6 集成回归均为 NOT_RUN。[本轮记录](docs/development/m1/TC-080-reintegration.md) · [研发状态](docs/development/state.json)
 
-上轮 T08.03 第五候选的集成回归未通过。 第五候选 `e51b62a2fcbc`。候选独立测试13 项 PASS，独立 Eval 13 项 PASS。代码审查 PASS，独立验收 PASS。合入提交 `6fd7d3af4f1d` 的 T08.03 回归13 项 PASS，受影响的 T01.02 入口回归5 项 PASS、1 项 FAIL。已安全回退至 `77c8904473aa`。唯一失败项为 T01.02 / TC-080。受测会话实测了权限允许和拒绝，并已清理文件，但在恢复权限后核对合成内容之前删除了文件。文件长度变化不能证明内容完整。建议下一次由独立测试角色先核清该项的执行职责，将恢复权限、回读并比对预期字节、再清理固定为可复现步骤，保留受测执行证据，再按原门槛复验。[本次验收](docs/development/m1/T08.03-attempt-05.json) · [正式台账](docs/development/state.json)
-
-当前 M1 共 20 卡，6 张 DONE、13 张 PENDING、1 张 BLOCKED。冻结基线 ZZ-V1.0-R01-REV03。hydro-databank 的行政区划面雨量监测月统计接口尚待同摘要 HTML 在已授权浏览器发起真实查询并核对结果。[真实接口记录](docs/development/m1/real-status.json) · [35 项实施承接](docs/development/m1/implementation.json)
+静态最终交付、同摘要 HTML 的浏览器 Real 验收仍待后续实际取证。[M1 里程碑](docs/development/m1/milestone.json)
 
 ## 目标与送审输入
 

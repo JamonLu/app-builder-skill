@@ -35,7 +35,7 @@
     "chromiumMeasurement": "NOT_RUN"
   },
   "nextMilestoneAuthorized": false,
-  "updatedAt": "2026-12-07T09:53:19.596+08:00",
+  "updatedAt": "2026-12-07T10:33:20.921+08:00",
   "taskSummary": {
     "DONE": 6,
     "PENDING": 13,
@@ -43,5 +43,5 @@
   },
   "blockingTask": "T08.03",
   "readyTasks": [],
-  "decision": "T08.03-decision.md"
+  "decision": "TC-080-reintegration.md"
 }

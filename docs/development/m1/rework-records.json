@@ -282,6 +282,12 @@
       "merge": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
       "revert": "77c8904473aa85b62a471e6f9cc3b16ad118d7d4",
       "evidence": "docs/development/m1/T08.03-attempt-05.json"
+    },
+    "attempt05VerificationCorrection": {
+      "candidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
+      "integration": null,
+      "result": "FAIL",
+      "receipt": "TC-080-reintegration.json"
     }
   },
   "T02.02": {
