@@ -192,7 +192,7 @@
     "T04.06": {
       "parent": "T04.06",
       "scope": "已验接口资料的只读网络请求工具，受控 Mock；Real 浏览器联查在交付环节",
-      "status": "CANDIDATE",
+      "status": "REWORK",
       "role": "DEV-D",
       "checks": [
         "TC-019",
@@ -212,25 +212,25 @@
       "productFiles": [
         "skills/app-builder/assets/common/request.js"
       ],
-      "updatedAt": "2026-12-07T14:52:40.408+08:00",
+      "updatedAt": "2026-12-07T14:58:16.671+08:00",
       "gates": {
         "review": {
-          "commit": "58fe4f95180d0ccb566a76c8401b46f32eecec25",
-          "actor": "01a24f3b-a443-76c3-adc9-dc1cad5075a9",
+          "commit": "122dd61848af680fbb5181db0a9e16ab5fce0a44",
+          "actor": "01a24f47-179c-7e53-9932-9fe77a61eeb5",
           "role": "independent_review",
           "result": "FAIL",
-          "digest": "b4e29671ab3f27ef7f3218fcfc76cce3c374a5d06181a358bbdefa73c5d7d53d",
-          "job": "M1S-T0406-review-3",
-          "logSha256": "b079df646bd739da03f30594601f061a7ec34701a95da28b6fc81a29369f0274"
+          "digest": "c3e3ee933ddb8880c624417908ad55a0902b3d04f88fdf21e8019a19e91fbd17",
+          "job": "M1S-T0406-review-4",
+          "logSha256": "638e631f0ed750604b0b562aad4d12944c485bdc3893bf09b46dddfdd869d560"
         },
         "test": {
-          "commit": "58fe4f95180d0ccb566a76c8401b46f32eecec25",
-          "actor": "01a24f3b-a30f-7e11-870b-ccac5b2ae724",
+          "commit": "122dd61848af680fbb5181db0a9e16ab5fce0a44",
+          "actor": "01a24f47-32bf-7ba1-850e-95c7bfdbe76b",
           "role": "independent_test",
-          "result": "PASS",
-          "digest": "ebcf42650e0392e32f80dad1c5d3a40f811e5c226646eead15a96691f977514d",
-          "job": "M1S-T0406-test-3",
-          "logSha256": "7a95106347655990b9b4aa8b47975495685853c9bfc655e9dddb7e6fd2025aee"
+          "result": "FAIL",
+          "digest": "443e06976a87070a2cc8ca3953e5eada4d12359c85e1d15c5fe7559bf110fdf3",
+          "job": "M1S-T0406-test-4",
+          "logSha256": "4466717bf421ea5939b97d760cc830c0446578d7a158daf3933606a9e82ae8cb"
         }
       }
     },
