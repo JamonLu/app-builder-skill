@@ -192,7 +192,7 @@
     "T04.06": {
       "parent": "T04.06",
       "scope": "已验接口资料的只读网络请求工具，受控 Mock；Real 浏览器联查在交付环节",
-      "status": "REWORK",
+      "status": "CANDIDATE",
       "role": "DEV-D",
       "checks": [
         "TC-019",
@@ -207,12 +207,12 @@
       "worktree": "/Users/lujamon/.codex/worktrees/m1-dynamic-t04-06/app-builder",
       "branch": "task/T04.06-dynamic",
       "formalParentStatus": "PENDING",
-      "candidate": "b68d562d12d4a5c6c43cbe7ef6d27939b52b1c94",
-      "attempt": 2,
+      "candidate": "58fe4f95180d0ccb566a76c8401b46f32eecec25",
+      "attempt": 3,
       "productFiles": [
         "skills/app-builder/assets/common/request.js"
       ],
-      "updatedAt": "2026-12-07T14:35:59.645+08:00",
+      "updatedAt": "2026-12-07T14:40:09.324+08:00",
       "gates": {
         "review": {
           "commit": "b68d562d12d4a5c6c43cbe7ef6d27939b52b1c94",
