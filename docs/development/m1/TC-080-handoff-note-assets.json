@@ -1,0 +1,44 @@
+{
+  "asset": "58a88ecee5850ab3adb8a5699e464c4681bc25b5",
+  "base": "e78594f5515746de9f0803396cda163ce067a56a",
+  "assetMerge": "f823bdcd7a13066cc00b58e889b14b7e3ada4b89",
+  "assetTree": "bf3b79094f0c5d7a1e1a5ace29bcdc0d3aa2569e",
+  "product": "e51b62a2fcbc8788905728624469eda15efbbc65",
+  "gates": {
+    "review": {
+      "commit": "58a88ecee5850ab3adb8a5699e464c4681bc25b5",
+      "actor": "01a24fe0-225d-7962-be3d-a7c02fb23f0b",
+      "role": "independent_review",
+      "result": "PASS",
+      "digest": "02dd56d3123e673a7f28c49901ff37fc4977b8f2208cb14d19847d03ab8772ba",
+      "job": "T0102-handoff-note-review",
+      "logSha256": "a42b5183f1fae30cec5a0442d709b97d029be686318bd66fadf52046eed1bec8"
+    },
+    "test": {
+      "commit": "58a88ecee5850ab3adb8a5699e464c4681bc25b5",
+      "actor": "01a24fe0-16a7-7633-b78c-251a2490e6ab",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "20772702ca052c10c95a5a1a1d371b9e8f486d83440104208c6648419cb9049a",
+      "job": "T0102-handoff-note-test",
+      "logSha256": "568be27eeb73077bcf361003bfeffad8f77da3afa12a3ca24131eada88466e5c"
+    },
+    "acceptance": {
+      "commit": "58a88ecee5850ab3adb8a5699e464c4681bc25b5",
+      "actor": "01a24fe4-41b2-7931-83a8-9b7ae0fc1d31",
+      "role": "independent_acceptance",
+      "result": "PASS",
+      "digest": "4f722586762521e4b96b3f271c8ba2b4d953497f65d617b49b520c98feaa341b",
+      "job": "T0102-handoff-note-accept",
+      "logSha256": "91e24339e80f1575a707515781a24149f17bf69602bf9e27a033c73ead01c9ea"
+    }
+  },
+  "files": {
+    "tools/development/permissions/README.md": "56b10aa4d8c21fca314f02e2a681c7f04f0e2d5752366480234cc932f752b608",
+    "tools/development/permissions/check.py": "e955c262a38c33c41aff4d40b284422da93888743af68ace167d74188234ae9f",
+    "tools/development/permissions/run.py": "438671476931d7ec1e0313a2ec67c9c9291851a1c5eb973a0aed21476df2a711",
+    "tools/development/permissions/selftest.py": "036d2f06c7e6dc80d4c27734c7611d945b0ce89547a058db6de0fbdb4b899357",
+    "tools/development/permissions/subject.py": "2f94769a59614d00fca9cb1bcebe92c93ccf3d6cc1c95268e08b81e726868724",
+    "tools/development/permissions/verifier.py": "2b072d55150fea6bee47bf4518105154951b7e2cbeaf0a54ad1899763e7fed57"
+  }
+}
