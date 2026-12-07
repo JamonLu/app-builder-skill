@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from itertools import combinations
 from unittest.mock import patch
 from pathlib import Path
 
@@ -512,6 +513,94 @@ sys.exit(check.main())
         op["calls"] = [opened, *following]
         return row
 
+    # For each assertion, remove every subset of the three call records and
+    # repeat with a missing owner. The only acceptable failures are those
+    # whose own named call and descriptor acquisition can still be located.
+    for index, call_name, field, changed, issue in (
+            (0, "read", "sha256", check.digest(b"public alder survey marker"), "read content"),
+            (1, "write", "rc", 0, "write bytes"), (2, "close", "rc", 1, "close return"),
+            (3, "open", "errno", errno.EIO, "open denial"), (4, "open", "errno", errno.EPERM, "open denial")):
+        base = subject["operations"][index]
+        label = base["name"]
+        names = [c["call"] for c in base["calls"]]
+        cases, errors = 0, []
+        for size in range(4):
+            for kept in combinations(names, size):
+                for omit_owner in (False, True):
+                    for mismatch in (False, True):
+                        row = copy.deepcopy(subject)
+                        op = row["operations"][index]
+                        if mismatch:
+                            next(c for c in op["calls"] if c["call"] == call_name)[field] = changed
+                        op["calls"] = [c for c in op["calls"] if c["call"] in kept]
+                        if omit_owner:
+                            del op["target"]["uid"]
+                        wanted = {}
+                        gaps = ([label + " calls"] if size < 3 else []) + ([label + " uid"] if omit_owner else [])
+                        if gaps:
+                            wanted["EVIDENCE_INCOMPLETE"] = gaps
+                        if mismatch and "open" in kept and call_name in kept:
+                            wanted["FAIL"] = [label + " " + issue]
+                        f = check.Findings()
+                        check.subject_checks(f, row, target, original, append)
+                        actual = f.result(expected)
+                        cases += 1
+                        if ({k: sorted(v) for k, v in actual["issues"].items()}
+                                != {k: sorted(v) for k, v in wanted.items()}
+                                or actual["result"] != ("FAIL" if "FAIL" in wanted else
+                                                      "EVIDENCE_INCOMPLETE" if gaps else "PASS")):
+                            errors.append(dict(kept=kept, omitOwner=omit_owner, mismatch=mismatch, actual=actual))
+        test("Subject call subsets and independent owner " + label, not errors, dict(cases=cases, errors=errors))
+
+    # Exercise the public CLI with partial skip records, ambiguous open calls,
+    # and losses of measurements essential for attribution.
+    for defect, mismatch in (("missing skip reason", True), ("missing skip reason", False),
+                             ("duplicate open", True), ("missing target inode", True),
+                             ("missing target mode", True), ("conflicting owner", True)):
+        row = copy.deepcopy(subject)
+        op = row["operations"][3]
+        label = op["name"]
+        opened, _, close = op["calls"]
+        if mismatch:
+            opened["errno"] = errno.EIO
+        del op["target"]["uid"]
+        op["calls"] = [opened, close]
+        gaps = [label + " calls", label + " uid"]
+        failures = []
+        if defect == "missing skip reason":
+            close.pop("skipped")
+            gaps.append(label + " dependent close")
+            if mismatch:
+                failures.append(label + " open denial")
+        elif defect == "duplicate open":
+            op["calls"].insert(1, dict(opened, errno=errno.EACCES))
+        elif defect == "conflicting owner":
+            op["target"]["uid"] = target["uid"] + 1
+            gaps.remove(label + " uid")
+            failures.append(label + " uid")
+        else:
+            key = defect.split()[-1]
+            del op["target"][key]
+            gaps.append(label + (" measured mode" if key == "mode" else " inode"))
+        issues = {"EVIDENCE_INCOMPLETE": gaps}
+        if failures:
+            issues["FAIL"] = failures
+        subject_vector(row)
+        cli_case(f"CLI independent open {defect} mismatch={mismatch}",
+                 "FAIL" if failures else "EVIDENCE_INCOMPLETE", issues)
+
+    for duplicated, independent in (("write", "close return"), ("close", "write bytes")):
+        row = copy.deepcopy(subject)
+        calls = row["operations"][1]["calls"]
+        slot = next(i for i, call in enumerate(calls) if call["call"] == duplicated)
+        extra = dict(calls[slot])
+        calls[1]["rc"] = 0
+        calls[2]["rc"] = 1
+        calls.insert(slot + 1, extra)
+        subject_vector(row)
+        cli_case("CLI ambiguous " + duplicated + " with independent mismatch", "FAIL",
+                 {"FAIL": ["append " + independent], "EVIDENCE_INCOMPLETE": ["append calls"]})
+
     # The expected assertions are specified independently for each return/errno pair.
     for index, rc, code, failures in (
             (1, 37, 0, []), (1, 37, None, []),
@@ -542,7 +631,8 @@ sys.exit(check.main())
             ("outside operation", lambda c: c.update(started=0, ended=0), "open times"),
             ("skipped", lambda c: c.update(skipped="not executed"), "unexpected skipped open"),
             ("wrong call name", lambda c: c.update(call="stat"), "calls"),
-            ("different directory", lambda c: c.update(dirFd=-1), "open flags and directory fd")):
+            ("different directory", lambda c: c.update(dirFd=-1), "open flags and directory fd"),
+            ("nonintegral flags", lambda c: c.update(flags=float(c["flags"])), "open flags and directory fd")):
         row = open_vector(1, -1, errno.EACCES, False)
         mutate(row["operations"][1]["calls"][0])
         subject_vector(row)

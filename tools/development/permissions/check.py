@@ -293,8 +293,19 @@ def subject_checks(f, report, target, original, append):
             # The next fully timed operation bounds this one even when its end was lost.
             limit = next((r["started"] for r in rows[position+1:] if period(r, prior, report_end)), report_end)
         window = operation_window(f, row, prior, limit, label)
+        io = "read" if label.endswith("read") else "write"
+        wanted_names = ["open", io, "close"]
         calls = row.get("calls")
-        opened = mapping(calls[0]) if isinstance(calls, list) and calls else {}
+        entries = [mapping(c) for c in calls] if isinstance(calls, list) else []
+        names_seen = [c.get("call") for c in entries]
+        # A missing record or label does not shift the identity of named calls.
+        # Conflicting order cannot describe this operation. Never pick between duplicates.
+        ranks = [wanted_names.index(name) for name in names_seen if name in wanted_names]
+        located = {}
+        if ranks == sorted(ranks):
+            located = {name: entries[names_seen.index(name)] for name in wanted_names
+                       if names_seen.count(name) == 1}
+        opened = located.get("open", {})
         if label in ("readonly-read", "noaccess-read"):
             change = next((ch for ch in changes if ch.get("to") == mode), {})
             change_calls = change.get("calls")
@@ -319,16 +330,8 @@ def subject_checks(f, report, target, original, append):
             prior = window[0]
         path_info = mapping(row.get("target"))
         target_bound = identity(f, path_info, target, label, mode)
-        io = "read" if label.endswith("read") else "write"
-        # A missing suffix leaves earlier calls in their original positions.
-        if not f.need(isinstance(calls, list) and 0 < len(calls) <= 3, label + " calls"):
-            continue
-        call_names = [mapping(c).get("call") for c in calls]
-        wanted_names = ["open", io, "close"]
-        if not f.need(call_names == wanted_names, label + " calls"):
-            if any(isinstance(name, str) and name != want for name, want in zip(call_names, wanted_names)):
-                continue
-        if opened.get("call") != "open":
+        f.need(names_seen == wanted_names, label + " calls")
+        if not opened:
             continue
         if not f.need("skipped" not in opened, label + " unexpected skipped open"):
             continue
@@ -336,7 +339,8 @@ def subject_checks(f, report, target, original, append):
             continue
         prior = max(prior, opened["ended"])
         flags = (os.O_RDONLY if io == "read" else os.O_WRONLY | os.O_APPEND) | os.O_NOFOLLOW | os.O_NONBLOCK
-        if not f.need(opened.get("flags") == flags and integer(report.get("directoryFd"))
+        if not f.need(integer(opened.get("flags")) and opened["flags"] == flags
+                      and integer(report.get("directoryFd")) and report["directoryFd"] >= 0
                       and integer(opened.get("dirFd")) and opened["dirFd"] == report["directoryFd"],
                       label + " open flags and directory fd"):
             continue
@@ -350,19 +354,26 @@ def subject_checks(f, report, target, original, append):
         if errno_known:
             errno_known = f.need(code > 0 if open_failed else code == 0, label + " open errno inconsistent with return")
         denied = label in ("readonly-append", "noaccess-read")
-        if target_bound and path_info.get("mode") == mode and path_info.get("uid") == target.get("uid"):
+        # prepare measured the owner of this device/inode. The independently
+        # verified actor's euid binds the permission class when a repeated stat
+        # field is lost. A conflicting measured owner still prevents attribution.
+        owner = target.get("uid")
+        actor_uid = mapping(report.get("actor")).get("euid")
+        observed_uid = path_info.get("uid")
+        if (target_bound and path_info.get("mode") == mode and integer(owner)
+                and integer(actor_uid) and actor_uid == owner
+                and (not integer(observed_uid) or observed_uid == owner)):
             f.assertion(open_failed, denied, label + " open return")
             if denied and errno_known:
                 f.assertion(code, errno.EACCES, label + " open denial")
         descriptor = None if open_failed else rc
         fd_bound = not open_failed and identity(f, row.get("opened", {}), target, label + " fd", mode)
         last = opened["ended"]
-        for item in calls[1:]:
-            c = mapping(item)
-            name = c.get("call")
-            if name not in (io, "close"):
+        for name in (io, "close"):
+            if name not in located:
                 continue
-            if open_failed and name in (io, "close"):
+            c = located[name]
+            if open_failed:
                 f.need(c == {"call": name, "skipped": "open_failed"}, label + " dependent " + name)
                 continue
             if name == io and c.get("skipped") == "descriptor identity check failed: unexpected probe identity":
