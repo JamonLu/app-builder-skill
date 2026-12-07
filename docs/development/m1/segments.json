@@ -825,6 +825,14 @@
             "job": "M1D-T0602-independent-date-and-original-4",
             "receipt": "8137e2cd0b3da8aaee9d330730ea047912d4e02604858c0d622d368e2f8a93e7",
             "detail": "1857b3e915979a93e5589f2df0d9063afa9c34175b1402c3bfe7c395fcaad14a"
+          },
+          {
+            "candidate": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
+            "version": 4,
+            "result": "PASS",
+            "job": "M1D-T0602-directed-git-readback-4",
+            "previous": "M1D-T0602-independent-date-and-original-4",
+            "detail": "825708395d95e047b4cc427596fcf31314e474f94bb48bbd3db70a749ca156f6"
           }
         ]
       },
@@ -880,7 +888,50 @@
           },
           "logSha256": "b2ae2bccde9e54178e0a7435fbd16fc05b7572491900b6d011be55a72d018b10"
         },
-        "detail": "1857b3e915979a93e5589f2df0d9063afa9c34175b1402c3bfe7c395fcaad14a"
+        "detail": "1857b3e915979a93e5589f2df0d9063afa9c34175b1402c3bfe7c395fcaad14a",
+        "independentToolReadback": {
+          "modelRouting": {
+            "role": "independent_test",
+            "default": [
+              "gpt-6-luna",
+              "low"
+            ],
+            "selected": [
+              "gpt-6-luna",
+              "low"
+            ],
+            "parent": [
+              "gpt-6.2-astra",
+              "xhigh"
+            ],
+            "reason": null,
+            "observed": {
+              "parent": [
+                "gpt-6.2-astra",
+                "xhigh"
+              ],
+              "child": [
+                "gpt-6-luna",
+                "low"
+              ]
+            }
+          },
+          "task": "T06.02",
+          "role": "independent_test",
+          "attempt": 4,
+          "parent": "01a24ffb-43c2-75b2-9b68-c4b792e983fb",
+          "child": "01a24ffb-af16-7400-85f2-fe53c285c6b1",
+          "candidates": {
+            "T06.02": "5bad4f86ca5456020a1258331ed5579e7e4bf71f"
+          },
+          "result": "PASS",
+          "artifacts": {
+            "receipt.json": "7f6169cb56ac7a612bdd7252dce79fa3baa39ab67f4918adcf622a02a30a145c",
+            "result.json": "825708395d95e047b4cc427596fcf31314e474f94bb48bbd3db70a749ca156f6",
+            "feedback.md": "af9ebdd1198cec81715ca6e9023c0fa40bdf743377a8de1e409bc63e4e07b077"
+          },
+          "logSha256": "1b03f42b86fd1ac2a13a06e70de76c121f545aa4d59b784443dbb2e49e474dbe"
+        }
       },
       "originDevelopment": {
         "modelRouting": {
