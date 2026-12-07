@@ -274,7 +274,7 @@
     "T06.02": {
       "parent": "T06.02",
       "scope": "M1 静态分段",
-      "status": "REWORK",
+      "status": "CANDIDATE",
       "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
       "segmentDependencies": {
         "T02.04": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
@@ -297,8 +297,26 @@
         "skills/app-builder/resource-index.json",
         "skills/app-builder/resource-lock.json"
       ],
-      "updatedAt": "2026-12-07T16:25:03.537+08:00",
-      "gates": {
+      "updatedAt": "2026-12-07T16:29:27.786+08:00",
+      "priorSelftest": "M1S-T0602-dev-4",
+      "readOnlySelftest": "M1S-T0602-readonly-selftest-4",
+      "ownerAttempt5": {
+        "authorization": "负责人在原协调聊天该次决策「批准一次定向修正」：仅部分行缺字段、有列零行、date/datetime 三类合法输入；字段绑定、授权、资源摘要原断言保留。",
+        "base": "3f505393c3a194368aa063cdd52c638d8163e9d8",
+        "attempt": 5,
+        "executor": "dev_a",
+        "model": "gpt-6.1-terra/high",
+        "priorReview": "0b167ab151b1d8fc480f7a30e7fd47d59dca0dd5f32470af66671b06e1b94fc0"
+      },
+      "ownerAttempt6": {
+        "authorization": "项目负责人于原协调聊天明确「批准仅修零行空态」，基于第五候选；保留原签 11 项断言。",
+        "base": "2c4a96c356d36a9504629277d8e4b87e44a259d4",
+        "attempt": 6,
+        "executor": "dev_a",
+        "model": "gpt-6.1-terra/high",
+        "previousScore": "10/11"
+      },
+      "fifthGates": {
         "review": {
           "commit": "2c4a96c356d36a9504629277d8e4b87e44a259d4",
           "actor": "01a24f94-039d-7691-882b-a296b7ecfbaf",
@@ -327,23 +345,10 @@
           "logSha256": "3e96fba6e7a53481bba4c553beed543a6851c71e894cb13d463a24f2bb841390"
         }
       },
-      "priorSelftest": "M1S-T0602-dev-4",
-      "readOnlySelftest": "M1S-T0602-readonly-selftest-4",
-      "ownerAttempt5": {
-        "authorization": "负责人在原协调聊天该次决策「批准一次定向修正」：仅部分行缺字段、有列零行、date/datetime 三类合法输入；字段绑定、授权、资源摘要原断言保留。",
-        "base": "3f505393c3a194368aa063cdd52c638d8163e9d8",
-        "attempt": 5,
-        "executor": "dev_a",
-        "model": "gpt-6.1-terra/high",
-        "priorReview": "0b167ab151b1d8fc480f7a30e7fd47d59dca0dd5f32470af66671b06e1b94fc0"
-      },
-      "ownerAttempt6": {
-        "authorization": "项目负责人于原协调聊天明确「批准仅修零行空态」，基于第五候选；保留原签 11 项断言。",
-        "base": "2c4a96c356d36a9504629277d8e4b87e44a259d4",
-        "attempt": 6,
-        "executor": "dev_a",
-        "model": "gpt-6.1-terra/high",
-        "previousScore": "10/11"
+      "directedCheck": {
+        "candidate": "f4cb1fe3d11b66fe4359d57ee60b9399eac4b0f4",
+        "score": "11/11",
+        "digest": "643a574636fc6fe0be588cdb8db37f36ff38556c15b376e6738aae705b3399a8"
       }
     },
     "T02.04-dynamic": {
