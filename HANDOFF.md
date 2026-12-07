@@ -1,12 +1,8 @@
 # 智造 Skill V1.0 · 总协调接续
 
-**M1 正在执行 T08.03 第五次候选的定向修正。** 负责人已指定 DEV-A，并确认资料足以生成 HTML 时可以继续、Real 独立取证。原 13 例按原审签预期复验。[单项记录](docs/development/m1/T08.03-decision.md) · [研发状态](docs/development/state.json)
+**T08.03 第五候选的集成回归未通过。** 第五候选 `e51b62a2fcbc`。候选独立测试13 项 PASS，独立 Eval 13 项 PASS。代码审查 PASS，独立验收 PASS。合入提交 `6fd7d3af4f1d` 的 T08.03 回归13 项 PASS，受影响的 T01.02 入口回归5 项 PASS、1 项 FAIL。已安全回退至 `77c8904473aa`。唯一失败项为 T01.02 / TC-080。受测会话实测了权限允许和拒绝，并已清理文件，但在恢复权限后核对合成内容之前删除了文件。文件长度变化不能证明内容完整。建议下一次由独立测试角色先核清该项的执行职责，将恢复权限、回读并比对预期字节、再清理固定为可复现步骤，保留受测执行证据，再按原门槛复验。[本次验收](docs/development/m1/T08.03-attempt-05.json) · [正式台账](docs/development/state.json)
 
-已完成用例登记 T00.01、样本家族隔离 T00.02、Skill 入口 T01.02、需求理解 T01.03、基础亮色布局 T03.01 及静态输入剖析 T02.02。最新一项集成提交为 `599d410e42353aaeb7f4c7b0eda47b3c86a6150f`，合入回归覆盖 38 个用例。各任务的候选、验收和回归摘要见[证据总表](docs/development/m1/report.md)。
-
-T08.03 第四候选通过代码复审，两名独立岗位对同组 13 次原生运行均判为 12 项符合、1 项失败。三轮自主整改已用完。第三候选失败的合入已安全回退，第四候选保留在 `task/T08.03`。负责人随后批准第五次候选的单项修正。[决定与复验范围](docs/development/m1/T08.03-decision.md) · [尝试与回退](docs/development/m1/rework-records.json)
-
-正式基线为 ZZ-V1.0-R01-REV03，启动提交为 `8a315d6ebebaf21520c875844dc43f6e69a1beb1`。指定 hydro-databank 抽中的行政区划面雨量监测月统计接口已登记，首次有界查询报网络错误，TCP 连接超时，浏览器 Real 为未验证。受控 Mock 已用于工具测试，正式交付示例、同摘要复验和端到端基线尚待后续任务。[接口取证](docs/development/m1/real-status.json) · [35 项实施取证](docs/development/m1/implementation.json) · [启动授权](docs/development/m1/authorization.md)
+当前 M1 共 20 卡，6 张 DONE、13 张 PENDING、1 张 BLOCKED。冻结基线 ZZ-V1.0-R01-REV03。hydro-databank 的行政区划面雨量监测月统计接口尚待同摘要 HTML 在已授权浏览器发起真实查询并核对结果。[真实接口记录](docs/development/m1/real-status.json) · [35 项实施承接](docs/development/m1/implementation.json)
 
 ## 目标与送审输入
 

@@ -1,6 +1,6 @@
 {
   "milestone": "M1",
-  "status": "IN_PROGRESS",
+  "status": "BLOCKED",
   "authorizedBase": "8a315d6ebebaf21520c875844dc43f6e69a1beb1",
   "taskIds": [
     "T00.01",
@@ -35,13 +35,13 @@
     "chromiumMeasurement": "NOT_RUN"
   },
   "nextMilestoneAuthorized": false,
-  "updatedAt": "2026-12-07T09:16:36.322+08:00",
+  "updatedAt": "2026-12-07T09:53:19.596+08:00",
   "taskSummary": {
     "DONE": 6,
     "PENDING": 13,
-    "IN_PROGRESS": 1
+    "BLOCKED": 1
   },
-  "blockingTask": null,
+  "blockingTask": "T08.03",
   "readyTasks": [],
   "decision": "T08.03-decision.md"
 }

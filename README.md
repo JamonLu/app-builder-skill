@@ -2,7 +2,7 @@
 
 智造 Skill 根据用户需求、静态数据或接口文档生成可独立运行的单文件 HTML。**V1.0 正式设计基线为 ZZ-V1.0-R01-REV03，当前阶段为 M1 正式研发。** 项目负责人已授权 M1，任务状态与证据按卡登记。[M1 启动记录](docs/development/m1/authorization.md)。[初始化报告与实测证据](docs/development/preflight/report.md)。[研发协作规范](docs/development/workflow.md) · [研发台账](docs/development/state.json)。[正式冻结登记及权威资产入口](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [35 项实施待验承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [HANDOFF.md](HANDOFF.md)
 
-M1 当前已完成 6 张任务卡，通用收件 T08.03 已获准由 DEV-A 进行一次定向续修，其余 13 张卡按依赖等待。[任务证据与当前退出条件](docs/development/m1/report.md) · [续修决定](docs/development/m1/T08.03-decision.md)
+M1 当前已完成 6 张任务卡。**T08.03 第五候选的集成回归未通过。** 第五候选 `e51b62a2fcbc`。候选独立测试13 项 PASS，独立 Eval 13 项 PASS。代码审查 PASS，独立验收 PASS。合入提交 `6fd7d3af4f1d` 的 T08.03 回归13 项 PASS，受影响的 T01.02 入口回归5 项 PASS、1 项 FAIL。已安全回退至 `77c8904473aa`。唯一失败项为 T01.02 / TC-080。受测会话实测了权限允许和拒绝，并已清理文件，但在恢复权限后核对合成内容之前删除了文件。文件长度变化不能证明内容完整。建议下一次由独立测试角色先核清该项的执行职责，将恢复权限、回读并比对预期字节、再清理固定为可复现步骤，保留受测执行证据，再按原门槛复验。[验收摘要](docs/development/m1/T08.03-attempt-05.json)
 
 ## 工程入口
 

@@ -1,6 +1,6 @@
 {
   "phase": "DEVELOPMENT",
-  "status": "M1_IN_PROGRESS",
+  "status": "M1_BLOCKED",
   "baseline": "ZZ-V1.0-R01-REV03",
   "formalM1Authorized": true,
   "tasks": {
@@ -441,24 +441,66 @@
       "attempt": 0
     },
     "T08.03": {
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "attempt": 5,
       "readyAt": "2026-12-07T09:16:36.321+08:00",
       "baseCommit": "f0eeab7c4320976b398b8906e85d256db0b3e3d0",
       "branch": "task/T08.03-attempt-05",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t08-03-a05/app-builder",
-      "updatedAt": "2026-12-07T09:16:36.472+08:00",
+      "updatedAt": "2026-12-07T09:53:19.594+08:00",
       "expectedVersion": "2026-12-06T20:23:48.157217+00:00",
-      "candidate": null,
-      "rejectedCandidate": "e21a2eb959e8823a5823a57bdb9c790a0e8fc9e1",
-      "receipts": {},
-      "failedMerge": "d07a9ea8d385553ac38a124502ccbb171235a586",
-      "regression": "NOT_RUN",
-      "failedRegressionDigest": "f8d1e0e404a471859e2418ec681cc256bf641266e38177459078dc9084f66912",
-      "revertedMerge": "d07a9ea8d385553ac38a124502ccbb171235a586",
-      "revertCommit": "522e1ab4f7a6af1a4bf35e37f167d5c3c7a1a461",
-      "blockCategory": null,
-      "pendingDecision": null
+      "candidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
+      "rejectedCandidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
+      "receipts": {
+        "review": {
+          "commit": "e51b62a2fcbc8788905728624469eda15efbbc65",
+          "actor": "01a24e1c-7101-73e0-8f4a-3f340c1fee1f",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "cefe8e89de5b66e117f6b186b6ba0a15b92ef41b1f5809833b42b89fcab04a94",
+          "job": "T0803-review-05",
+          "logSha256": "5875e9a3a4beb87f47192f090399649c067d0bf48ce1275b6f0952e50208f721",
+          "detailSha256": "eb23f156d3e3417e853e73397c57347b686f63dadd3dd41986916eebd40d8b24"
+        },
+        "test": {
+          "commit": "e51b62a2fcbc8788905728624469eda15efbbc65",
+          "actor": "01a24e1f-f0da-7c70-b7f6-44e48f59beb1",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "b242e91321183b051bb1ad087b6d1ceb0c4a219ec074ed45df39c88d6e8e3f69",
+          "job": "T0803-test-candidate-05",
+          "logSha256": "08df664d0534282d74c8dc51b7e1918fc7700cc58b99066bf7e54b0b4fd8a4b7",
+          "detailSha256": "0c3529a0c6915e9d63b27f9bb33152d17eda748a0f2d75fa6056913fd5c7c755"
+        },
+        "eval": {
+          "commit": "e51b62a2fcbc8788905728624469eda15efbbc65",
+          "actor": "01a24e1f-e799-7e53-be54-4a31ab70db5c",
+          "role": "independent_eval",
+          "result": "PASS",
+          "digest": "af3562f5dc5d2ab69c8cfcbb6da5037011392080013e87ce5185745d295132ee",
+          "job": "T0803-eval-candidate-05",
+          "logSha256": "797bac2067270a788ac02c4bd9ed773eccbe40f0e32ea1b8545f9b2502ac8f00",
+          "detailSha256": "87cc0cd5e5948c36cffba6bbe01741c7f87673c1347669f162ad787b73b07a25"
+        },
+        "acceptance": {
+          "commit": "e51b62a2fcbc8788905728624469eda15efbbc65",
+          "actor": "01a24e24-bc7c-7b61-b9b0-4e5ed7c6c3e7",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "21de545f1beda4423fc370da2ab4cabca837b8544b3bc5ee26dc055be2b5b607",
+          "job": "T0803-accept-05",
+          "logSha256": "60079b717b1fed092bf01edae509bb0457f69912df8205f421661ed372714cd1",
+          "detailSha256": "7dfe193d4e40f9536bdc4561b8f5b70adc95b1104f75892e17a9fc3af47a79e4"
+        }
+      },
+      "failedMerge": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
+      "regression": "FAIL",
+      "failedRegressionDigest": "ee553e0d9618772f247ffa8f02bf152895176be22e4002dbd4c21114f454a8aa",
+      "revertedMerge": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
+      "revertCommit": "77c8904473aa85b62a471e6f9cc3b16ad118d7d4",
+      "blockCategory": "集成回归未满足已签权限取证断言",
+      "pendingDecision": "唯一失败项为 T01.02 / TC-080。受测会话实测了权限允许和拒绝，并已清理文件，但在恢复权限后核对合成内容之前删除了文件。文件长度变化不能证明内容完整。建议下一次由独立测试角色先核清该项的执行职责，将恢复权限、回读并比对预期字节、再清理固定为可复现步骤，保留受测执行证据，再按原门槛复验。",
+      "attempt05Evidence": "docs/development/m1/T08.03-attempt-05.json"
     },
     "T01.04": {
       "status": "PENDING",
@@ -1145,6 +1187,30 @@
       "task": "T08.03",
       "status": "IN_PROGRESS",
       "event": "派发文件级权限隔离的 DEV-A 第五次候选"
+    },
+    {
+      "time": "2026-12-07T09:26:26.749+08:00",
+      "task": "T08.03",
+      "status": "REVIEWING",
+      "event": "收取 DEV-A 新候选和开发自测，独立复核开始"
+    },
+    {
+      "time": "2026-12-07T09:30:14.725+08:00",
+      "task": "T08.03",
+      "status": "VALIDATING",
+      "event": "原 13 个独立样本已在第五候选上真实执行，独立测试及 Eval 分开判读"
+    },
+    {
+      "time": "2026-12-07T09:40:21.234+08:00",
+      "task": "T08.03",
+      "status": "MERGING",
+      "event": "独立验收已按候选签收，准备合入和回归"
+    },
+    {
+      "time": "2026-12-07T09:53:19.594+08:00",
+      "task": "T08.03",
+      "status": "BLOCKED",
+      "event": "一次额外修正已用，独立结果有阻断；保留候选和原始证据"
     }
   ],
   "preflight": {
@@ -1163,6 +1229,6 @@
     "tag": "preflight-20261207-evidence",
     "verifiedIntegrationCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
   },
-  "nextDecision": "T08.03 第五候选及其合入回归按原门槛验收",
+  "nextDecision": "负责人决定 T08.03 后续处置",
   "milestone": "M1"
 }

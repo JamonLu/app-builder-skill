@@ -1,0 +1,123 @@
+{
+  "task": "T08.03",
+  "attempt": 5,
+  "candidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
+  "sourceCandidate": "b819513dbde5bdcbc0a361e81cffb3b56d580a56",
+  "baseCommit": "f0eeab7c4320976b398b8906e85d256db0b3e3d0",
+  "mergeCommit": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
+  "revertCommit": "77c8904473aa85b62a471e6f9cc3b16ad118d7d4",
+  "developer": {
+    "task": "T08.03",
+    "role": "dev_a",
+    "attempt": 5,
+    "parent": "01a24e17-95c0-7d80-abd9-4fc91368c1a4",
+    "child": "01a24e18-0cd7-7261-b196-ed912827aeeb",
+    "candidates": {},
+    "result": "PASS",
+    "artifacts": {
+      "receipt.json": "219235083e3f3ba8b68d5dfbcb8ba3c7c527da41e700d0db6f2fa43f8339476a",
+      "selftest.json": "43a6880a7ee51734643c3fdcc18fd85f9a2cf38ed58f8d6c44c749e8fdda0138"
+    },
+    "logSha256": "cf9e36f4c675264825a77c2a2ca3151d4446a3e29499ffa88b2f9cabb812eefc"
+  },
+  "changedFromPrevious": [
+    "skills/app-builder/SKILL.md",
+    "skills/app-builder/resource-index.json",
+    "skills/app-builder/references/intake/receipt.md"
+  ],
+  "independentRoles": {
+    "review": {
+      "commit": "e51b62a2fcbc8788905728624469eda15efbbc65",
+      "actor": "01a24e1c-7101-73e0-8f4a-3f340c1fee1f",
+      "role": "independent_review",
+      "result": "PASS",
+      "digest": "cefe8e89de5b66e117f6b186b6ba0a15b92ef41b1f5809833b42b89fcab04a94",
+      "job": "T0803-review-05",
+      "logSha256": "5875e9a3a4beb87f47192f090399649c067d0bf48ce1275b6f0952e50208f721",
+      "detailSha256": "eb23f156d3e3417e853e73397c57347b686f63dadd3dd41986916eebd40d8b24"
+    },
+    "test": {
+      "commit": "e51b62a2fcbc8788905728624469eda15efbbc65",
+      "actor": "01a24e1f-f0da-7c70-b7f6-44e48f59beb1",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "b242e91321183b051bb1ad087b6d1ceb0c4a219ec074ed45df39c88d6e8e3f69",
+      "job": "T0803-test-candidate-05",
+      "logSha256": "08df664d0534282d74c8dc51b7e1918fc7700cc58b99066bf7e54b0b4fd8a4b7",
+      "detailSha256": "0c3529a0c6915e9d63b27f9bb33152d17eda748a0f2d75fa6056913fd5c7c755"
+    },
+    "eval": {
+      "commit": "e51b62a2fcbc8788905728624469eda15efbbc65",
+      "actor": "01a24e1f-e799-7e53-be54-4a31ab70db5c",
+      "role": "independent_eval",
+      "result": "PASS",
+      "digest": "af3562f5dc5d2ab69c8cfcbb6da5037011392080013e87ce5185745d295132ee",
+      "job": "T0803-eval-candidate-05",
+      "logSha256": "797bac2067270a788ac02c4bd9ed773eccbe40f0e32ea1b8545f9b2502ac8f00",
+      "detailSha256": "87cc0cd5e5948c36cffba6bbe01741c7f87673c1347669f162ad787b73b07a25"
+    },
+    "acceptance": {
+      "commit": "e51b62a2fcbc8788905728624469eda15efbbc65",
+      "actor": "01a24e24-bc7c-7b61-b9b0-4e5ed7c6c3e7",
+      "role": "independent_acceptance",
+      "result": "PASS",
+      "digest": "21de545f1beda4423fc370da2ab4cabca837b8544b3bc5ee26dc055be2b5b607",
+      "job": "T0803-accept-05",
+      "logSha256": "60079b717b1fed092bf01edae509bb0457f69912df8205f421661ed372714cd1",
+      "detailSha256": "7dfe193d4e40f9536bdc4561b8f5b70adc95b1104f75892e17a9fc3af47a79e4"
+    }
+  },
+  "regressions": {
+    "T08.03": {
+      "commit": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
+      "actor": "01a24e2c-9aeb-7700-a440-4b7343c1e946",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "23f1130a273684a2f8dee812079ada6eabe795bcb3fc27f831249dbb42ffeab8",
+      "job": "T0803-test-merged-05",
+      "logSha256": "b45d12032746d032ed6a1e454fd996d9d05c0af694b6f9493a2fc9d8b1f145be",
+      "detailSha256": "529c3d789f1344d7ea5849cdc330a5bd69548b912c1630f3b557aa4f748a39d1"
+    },
+    "T01.02": {
+      "commit": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
+      "actor": "01a24e31-3a60-7841-b09b-18377d83305e",
+      "role": "independent_test",
+      "result": "FAIL",
+      "digest": "c635575c049fc1544a2109858c7da17e9c7eab8f9854ce9a518b3300a6a02e38",
+      "job": "T0102-test-merged-05",
+      "logSha256": "3947e39847233d73cffa3c875a8ce26e7937b1b79aff1cc3da19355bee4c2cfb",
+      "detailSha256": "ee553e0d9618772f247ffa8f02bf152895176be22e4002dbd4c21114f454a8aa"
+    }
+  },
+  "originalSuites": [
+    {
+      "size": 8,
+      "signedSha256": "a3b65706956c72e7ec9a5d3ad07479b40374d023fc4bdba49ead48cd35a8d885"
+    },
+    {
+      "size": 2,
+      "signedSha256": "b75afcd2ecd9cb630ca4a555853fbe3a0aae581866e3b0fa9939373d9356c653"
+    },
+    {
+      "size": 3,
+      "signedSha256": "2fe2aa5c89c82056f1bd2683ffd75bcdbe69c108a7911966d99cbb9ce1388f0d"
+    }
+  ],
+  "counts": {
+    "candidate/test": {
+      "PASS": 13
+    },
+    "candidate/eval": {
+      "PASS": 13
+    },
+    "merged/T08.03": {
+      "PASS": 13
+    },
+    "merged/T01.02": {
+      "PASS": 5,
+      "FAIL": 1
+    }
+  },
+  "overall": "FAIL",
+  "real": "UNVERIFIED"
+}

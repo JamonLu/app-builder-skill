@@ -275,6 +275,13 @@
       "type": "INFRA_ERROR",
       "observed": "首次派单的模型传输遇 TLS 握手中断，未产生候选或开发回执，任务树的三份起始材料经字节核对与第四候选一致。按同一派单恢复。",
       "logSha256": "35d85a784f0587515696e8ee90141e720ce5d998f7370a6c933257251d5ef6ef"
+    },
+    "attempt05": {
+      "result": "FAIL",
+      "candidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
+      "merge": "6fd7d3af4f1d75b1dca842a24bac3a5e2bab4b04",
+      "revert": "77c8904473aa85b62a471e6f9cc3b16ad118d7d4",
+      "evidence": "docs/development/m1/T08.03-attempt-05.json"
     }
   },
   "T02.02": {
