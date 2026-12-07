@@ -1378,6 +1378,22 @@
         }
       },
       "updatedAt": "2026-12-07T19:27:24.152+08:00"
+    },
+    "T06.04-dynamic-source-input": {
+      "parent": "T06.04",
+      "status": "CANDIDATE",
+      "candidate": "6ae1e52889f4e1abf935cbd98cb22c76375583b0",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-dynamic-source-concrete/app-builder",
+      "predecessor": "T06.02-dynamic-concrete-plan",
+      "files": [
+        "skills/app-builder/SKILL.md",
+        "skills/app-builder/references/html-standard.md",
+        "skills/app-builder/resource-index.json",
+        "skills/app-builder/resource-lock.json"
+      ],
+      "developer": "01a25042-9cba-7f60-83e0-2c76b26c62c0",
+      "updatedAt": "2026-12-07T19:39:08.706+08:00",
+      "scope": "具体计划的隔离开发，正式任务及 Real 留原门禁"
     }
   }
 }
