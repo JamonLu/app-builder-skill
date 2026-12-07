@@ -1164,7 +1164,7 @@
     "T06.08": {
       "parent": "T06.08",
       "scope": "M1 静态分段",
-      "status": "CANDIDATE",
+      "status": "REWORK",
       "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
       "segmentDependencies": {
         "T06.03": "827306b756fbf12eb26f0e0e25932cc3aa2b506f"
@@ -1186,25 +1186,25 @@
         "skills/app-builder/resource-lock.json",
         "skills/app-builder/scripts/build.py"
       ],
-      "updatedAt": "2026-12-07T21:23:48.150+08:00",
+      "updatedAt": "2026-12-07T21:31:29.551+08:00",
       "gates": {
         "review": {
-          "commit": "27b4252689f3103abe78f79fa6caaa8ea873f7fc",
-          "actor": "01a2509c-2e37-7261-b486-8cf715fe59e2",
+          "commit": "230ce01abfa732416214ed623c1af5c28cc2872b",
+          "actor": "01a250ad-3045-7e41-be76-b7179bdde3e2",
           "role": "independent_review",
           "result": "FAIL",
-          "digest": "294e3d8d4e9b5ee459f98e027f89d06b8c38362e109068c1a05eed5e784a97ac",
-          "job": "M1S-T0608-review-5",
-          "logSha256": "50c68e5698b1579a489572e0db98dc2c3433a7413891d4f1b05c634c83335bf2"
+          "digest": "7087d6882151e22c3531f9154966e89bc4b9ad782ba3ccd193d8bfd854d84443",
+          "job": "M1S-T0608-review-6",
+          "logSha256": "78d9e7e1032baa2016a44c895806d803e7eafbc2b7791356fb3d5771bd426233"
         },
         "test": {
-          "commit": "27b4252689f3103abe78f79fa6caaa8ea873f7fc",
-          "actor": "01a2509c-352e-7a00-92fb-ecea58c88ed7",
+          "commit": "230ce01abfa732416214ed623c1af5c28cc2872b",
+          "actor": "01a250ad-db6b-74c2-bfbf-aca3e4f4411f",
           "role": "independent_test",
           "result": "FAIL",
-          "digest": "87dd62ef17c29b5fbf919c670f37ffe8b7a1307115566fb5444a8781542b9845",
-          "job": "M1S-T0608-test-5",
-          "logSha256": "a7bb1f03058ba06b94f8e0ed03172c3a91b94ad4ab61c33ba5f5948ad3566035"
+          "digest": "03aca0dd1af8fcadde26f0ef34451ee718889bf790c386d87bb3421ec2cab6e7",
+          "job": "M1S-T0608-test-6",
+          "logSha256": "e0398296500cf5e5ea88fe96d68a1b465e0bc9dd12a3bc1e32857c4131755214"
         }
       },
       "originalSelftest": {
