@@ -307,14 +307,43 @@
         "TC-012/068 动态字段语义",
         "实际 Skill 基线与候选、Review、独立测试与验收"
       ],
-      "status": "CANDIDATE",
-      "updatedAt": "2026-12-07T14:42:05.273+08:00",
+      "status": "REWORK",
+      "updatedAt": "2026-12-07T14:50:18.285+08:00",
       "candidate": "a14a2a0c252b25877e618eeff964868110e42dca",
       "productFiles": [
         "skills/app-builder/references/api-integration.md",
         "skills/app-builder/resource-index.json"
       ],
-      "attempt": 1
+      "attempt": 1,
+      "gates": {
+        "review": {
+          "commit": "a14a2a0c252b25877e618eeff964868110e42dca",
+          "actor": "01a24f3d-6285-7453-93f0-8e5723d940b7",
+          "role": "independent_review",
+          "result": "FAIL",
+          "digest": "7402bb134f71510c8b8c18db849b68be4c2380f0e4149be51185e13940b0187f",
+          "job": "M1D-T0204-review-1",
+          "logSha256": "a048ae4d69074d36d84ed3a9c27ff8bab4903eea132f899fefd3ce8a471f4b80"
+        },
+        "test": {
+          "commit": "a14a2a0c252b25877e618eeff964868110e42dca",
+          "actor": "01a24f40-152e-73b0-b0ac-9d084cb014f8",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "ea1404858770adaaf1d167a1a62362b4203e975324e914141f73a48c1567b8ea",
+          "job": "M1D-T0204-test-1",
+          "logSha256": "c1a476fa6febce0d3bb6e78bc394093d118aef9649afb2178a790bbaad147586"
+        },
+        "eval": {
+          "commit": "a14a2a0c252b25877e618eeff964868110e42dca",
+          "actor": "01a24f40-0801-79d1-b6a3-c1f06eb055d3",
+          "role": "independent_eval",
+          "result": "PASS",
+          "digest": "19512eeb96d5be22f5bbaad4f73e23e836626c6231004bd8634aa9e8f23313c6",
+          "job": "M1D-T0204-eval-1",
+          "logSha256": "4b1b01704adb0c8fad2bb68cc0fcf757676d99f67d204f934aee95c771fff7d1"
+        }
+      }
     }
   }
 }
