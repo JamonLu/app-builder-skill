@@ -1156,6 +1156,14 @@
       "milestone": "M1",
       "status": "BLOCKED",
       "event": "6 张任务已验收合入并通过回归。唯一未关闭阻塞 T08.03 达三轮自主整改上限，其余 13 张 M1 卡均经依赖链等待。"
+    },
+    {
+      "time": "2026-12-07T09:13:22+08:00",
+      "milestone": "M1",
+      "status": "M1_BLOCKED",
+      "event": "核验本次 M1 启动授权及原启动提交的祖先关系。六张已完成卡的合入回归核验通过。T08.03 额外一次续修待决定，可派发数为零。",
+      "verifiedDevelop": "df64e28d0c89f978b7a5878b93f1478b7dd9e005",
+      "authorization": "docs/development/m1/authorization.md"
     }
   ],
   "preflight": {
