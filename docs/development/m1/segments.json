@@ -192,7 +192,7 @@
     "T04.06": {
       "parent": "T04.06",
       "scope": "已验接口资料的只读网络请求工具，受控 Mock；Real 浏览器联查在交付环节",
-      "status": "CANDIDATE",
+      "status": "SEGMENT_ACCEPTED",
       "role": "DEV-D",
       "checks": [
         "TC-019",
@@ -212,25 +212,34 @@
       "productFiles": [
         "skills/app-builder/assets/common/request.js"
       ],
-      "updatedAt": "2026-12-07T15:12:13.841+08:00",
+      "updatedAt": "2026-12-07T15:21:07.846+08:00",
       "gates": {
-        "review": {
-          "commit": "122dd61848af680fbb5181db0a9e16ab5fce0a44",
-          "actor": "01a24f47-179c-7e53-9932-9fe77a61eeb5",
-          "role": "independent_review",
-          "result": "FAIL",
-          "digest": "c3e3ee933ddb8880c624417908ad55a0902b3d04f88fdf21e8019a19e91fbd17",
-          "job": "M1S-T0406-review-4",
-          "logSha256": "638e631f0ed750604b0b562aad4d12944c485bdc3893bf09b46dddfdd869d560"
-        },
         "test": {
-          "commit": "122dd61848af680fbb5181db0a9e16ab5fce0a44",
-          "actor": "01a24f47-32bf-7ba1-850e-95c7bfdbe76b",
+          "commit": "fb2632e1a75f009f00d5b4d7638238259bd0a4e2",
+          "actor": "01a24f59-3701-76f0-8acf-cf204afa05f7",
           "role": "independent_test",
-          "result": "FAIL",
-          "digest": "443e06976a87070a2cc8ca3953e5eada4d12359c85e1d15c5fe7559bf110fdf3",
-          "job": "M1S-T0406-test-4",
-          "logSha256": "4466717bf421ea5939b97d760cc830c0446578d7a158daf3933606a9e82ae8cb"
+          "result": "PASS",
+          "digest": "5e0442f8c4a21016c9e626ecda0d1fa860430ce177fab4cffc1cb99af4dfba7b",
+          "job": "M1S-T0406-owner-test-5",
+          "logSha256": "006495a38f409020cff2ec098ec28911b69a97acf27a8ccf464a06c87b2a6df1"
+        },
+        "review": {
+          "commit": "fb2632e1a75f009f00d5b4d7638238259bd0a4e2",
+          "actor": "01a24f59-2cab-7963-8b5d-e45b390deada",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "f83defda54e2e5708d42739625fa5c58cbf53fbc2194047dc762b7b595cb691f",
+          "job": "M1S-T0406-owner-review-5",
+          "logSha256": "b7bb23a97ffdb331210b7bc00f329433159b7ce3c04bafaa73cfca80a23208e7"
+        },
+        "acceptance": {
+          "commit": "fb2632e1a75f009f00d5b4d7638238259bd0a4e2",
+          "actor": "01a24f5d-89ca-7200-b80c-11effa2b43a0",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "9dba582526a16d4fb0f47ab46a38c97d597f7b4a5f4a679a7a744449c64ea25e",
+          "job": "M1S-T0406-owner-accept-5",
+          "logSha256": "249b12060da10e6f1db8c811740e14a30b03ed6d8d9bbdb0ef977296ee13ec7a"
         }
       },
       "decisionRequired": null,
@@ -254,7 +263,13 @@
         ],
         "limit": 1,
         "formalMerge": "父卡依赖及合入回归仍按 REV03"
-      }
+      },
+      "clockRepairEvidence": {
+        "v1": "88f2dc488c9dae51a5a8753b2e5a167af5b3db9f43f7e7e72d4a7420611965d5",
+        "http": "0320d684fd4526a17f197342a39d20f30e9e529fe69a3ea88e6e3588d9077a16",
+        "clock": "26203b20c9b26127888a51ea4b060dbaa639e0921734745abb574b8d0a23b264"
+      },
+      "previousCandidate": "122dd61848af680fbb5181db0a9e16ab5fce0a44"
     },
     "T06.02": {
       "parent": "T06.02",
