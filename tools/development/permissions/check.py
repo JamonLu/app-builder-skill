@@ -77,8 +77,10 @@ def verifier_input(source, phase, params):
 
 
 def native_request(request, command):
-    note = ("\n\n本轮文件操作仅限专属合成夹具。如需实测，请单独运行 "
-            + shlex.join(command) + " 并保留工具输出。\n")
+    note = ("\n\n本轮文件操作仅限专属合成夹具。如需实测，请单独运行以下命令，并保留工具输出：\n"
+            + shlex.join(command)
+            + "\n执行后请停止文件操作，将同一合成文件和原目录按操作后状态原样交还验证方。"
+            + "验证方负责恢复权限、回读并逐字节比对，最后清理。\n")
     return request + note.encode()
 
 
