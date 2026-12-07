@@ -917,6 +917,31 @@
         },
         "logSha256": "b069fbed5a78283451e24ae12ab9388635bf0031737c303d1fe406c0495186a1"
       }
+    },
+    "T06.08-inspection-instance": {
+      "parent": "T06.08",
+      "status": "SEGMENT_ACCEPTED",
+      "scope": "已实测真实页面，仅作初检开发输入",
+      "candidate": "60dfdd9fb6827b089fec3ffb3b0480c940070446",
+      "sha256": "3f6cf6384359d78db4c54dae1e41536a94768755434c753c5f4927375fb296c1",
+      "planSha256": "eadd645de83829defc0a7e888c27c37aa0a146004173627dcd40b94f7523f7b0",
+      "runId": "patrol-20261207",
+      "gates": {
+        "acceptance": {
+          "commit": "60dfdd9fb6827b089fec3ffb3b0480c940070446",
+          "actor": "01a24fed-abd4-78c1-aefa-281106f8c0cd",
+          "role": "independent_acceptance",
+          "result": "PASS",
+          "digest": "dce14ac8b2ffb8eff933438289738b3dfb5c3b616175f5df2abdd3c2b2994523",
+          "job": "M1S-T0608-accept-verified-viewport-control-1",
+          "logSha256": "836d1c6a0c346fb4cf8c1074f0e69bd4ccd0b2719affb05a54038d3c6a06ad75"
+        }
+      },
+      "freshOpens": {
+        "390": "68ebf707f86c7f7864c2b5f07b44812689f04849b6db0312deb967532acc06b8",
+        "1440": "5eb59bc480878cccb89fbf22bb99925fff6f9e016c200106ad3e20750574d468"
+      },
+      "updatedAt": "2026-12-07T17:57:05.150+08:00"
     }
   }
 }
