@@ -659,6 +659,21 @@
       "conditionalEval": true,
       "formalParentStatus": "PENDING",
       "updatedAt": "2026-12-07T16:39:07.160+08:00"
+    },
+    "T06.02-dynamic-plan": {
+      "parent": "T06.02",
+      "scope": "动态基础计划及可复用资源",
+      "base": "5225ca1f86eafa39fe25a2eb3d923045311a1019",
+      "branch": "task/T06.02-dynamic-build",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-dynamic-build-t06-02/app-builder",
+      "segmentDependencies": [
+        "f4cb1fe3d11b66fe4359d57ee60b9399eac4b0f4",
+        "3f50a099f3a0976dea22be400d863c18f2adc72d",
+        "d9c6189d3c58924fc3514387fed50ae79001d3da",
+        "b6c73ee84056d926fd29fd2c86df42aba29e07db"
+      ],
+      "status": "READY",
+      "updatedAt": "2026-12-07T16:50:07.469+08:00"
     }
   }
 }
