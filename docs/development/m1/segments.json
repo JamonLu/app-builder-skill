@@ -680,8 +680,16 @@
         "d9c6189d3c58924fc3514387fed50ae79001d3da",
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
-      "status": "READY",
-      "updatedAt": "2026-12-07T16:50:07.469+08:00"
+      "status": "CANDIDATE",
+      "updatedAt": "2026-12-07T17:00:44.499+08:00",
+      "attempt": 1,
+      "candidate": "3cd7acfadf33bcc0ee0c218a3e762189eca17c83",
+      "productFiles": [
+        "skills/app-builder/SKILL.md",
+        "skills/app-builder/references/app-design.md",
+        "skills/app-builder/resource-index.json",
+        "skills/app-builder/resource-lock.json"
+      ]
     }
   }
 }
