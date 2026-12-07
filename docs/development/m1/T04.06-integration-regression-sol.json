@@ -1,0 +1,52 @@
+{
+  "task": "T04.06",
+  "authorization": "负责人在原协调聊天批准「仅补原有必要回归」，只在原 T02.04 和 T04.06 合入提交取证。",
+  "candidate": "fc50fdd074b88fdd11472e3759ae0888d24ad761",
+  "mergeCommit": "f03e9f967c80b631fd9ef1ffafb96eb4d0f69607",
+  "files": {
+    "skills/app-builder/assets/common/request.js": "0fab224479d3c0c6d19d0e4eb633e46519ec09211b6ead155e84cdb0fee9550c"
+  },
+  "result": "FAIL",
+  "review": {
+    "T0406-sol-approved-integration-01-test": {
+      "commit": "f03e9f967c80b631fd9ef1ffafb96eb4d0f69607",
+      "actor": "01a25091-a7d9-7d92-8d5d-00264eb7af43",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "ac1916cc741206d6518611719595387fd9776c57e7362ec410680c0204c4beb6",
+      "job": "T0406-sol-approved-integration-01-test",
+      "logSha256": "ecd140abd0d311b995da1d10ab0a68f32261e1a4170d1fc2ca841a9e360946f3",
+      "resultSha256": "8eadb12c9f8640fd3d05af5fb7a5fa90f8c55818adae30afcf12b9af62f00bd9",
+      "model": {
+        "parent": [
+          "gpt-6.2-sol",
+          "high"
+        ],
+        "child": [
+          "gpt-6.2-sol",
+          "high"
+        ]
+      }
+    },
+    "T0406-sol-approved-integration-01-accept": {
+      "commit": "f03e9f967c80b631fd9ef1ffafb96eb4d0f69607",
+      "actor": "01a25095-5ce8-7150-9e5f-b5c6cd317ee6",
+      "role": "independent_acceptance",
+      "result": "FAIL",
+      "digest": "4ad86045553732597976ac780564e0a5fad54b4d3befe0251346ace387076418",
+      "job": "T0406-sol-approved-integration-01-accept",
+      "logSha256": "1bf9cade6ab9cb2147e313b9ec96b31ed3eaac0a2e73ec3ade10e210c0d4788e",
+      "resultSha256": "5a07828072d908de4f577d024eaf1e0e236ee6fc44a1193e4626257e26fbf8be",
+      "model": {
+        "parent": [
+          "gpt-6.2-sol",
+          "high"
+        ],
+        "child": [
+          "gpt-6.2-sol",
+          "high"
+        ]
+      }
+    }
+  }
+}
