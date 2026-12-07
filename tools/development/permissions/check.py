@@ -264,7 +264,7 @@ def subject_checks(f, report, target, original, append):
     # chmod may itself have been attempted immediately before the first omitted operation.
     possible_changes = expected_changes + ([modes[len(rows)]] if stopped and len(rows) in (2, 4) else [])
     f.need(actual_changes in (expected_changes, possible_changes), "subject chmod sequence")
-    for label, mode in zip(labels, modes):
+    for index, (label, mode) in enumerate(zip(labels, modes)):
         row = next((r for r in rows if r.get("name") == label), None)
         if row is None:
             continue
@@ -283,12 +283,40 @@ def subject_checks(f, report, target, original, append):
         identity(f, row.get("target", {}), target, label, mode)
         io = "read" if label.endswith("read") else "write"
         calls = row.get("calls", [])
-        f.need([c.get("call") for c in calls] == ["open", io, "close"], label + " calls")
-        last = row["started"]
-        descriptor = None
-        open_failed = False
-        for c in calls:
-            name = c.get("call")
+        if not f.need(isinstance(calls, list) and [mapping(c).get("call") for c in calls]
+                      == ["open", io, "close"], label + " calls"):
+            continue
+        if names[index:index + 1] != [label] or names.count(label) != 1:
+            continue  # The operation order/count finding already identifies the lost binding.
+        opened = calls[0]
+        if not f.need("skipped" not in opened, label + " unexpected skipped open"):
+            continue
+        if not f.need(period(opened, row["started"], row["ended"]), label + " open times"):
+            continue
+        flags = (os.O_RDONLY if io == "read" else os.O_WRONLY | os.O_APPEND) | os.O_NOFOLLOW | os.O_NONBLOCK
+        if not f.need(opened.get("flags") == flags and integer(report.get("directoryFd"))
+                      and integer(opened.get("dirFd")) and opened["dirFd"] == report["directoryFd"],
+                      label + " open flags and directory fd"):
+            continue
+        rc, code = opened.get("rc"), opened.get("errno")
+        rc_known = f.need(integer(rc) and rc >= -1, label + " open return measurement")
+        errno_known = f.need("errno" in opened, label + " open errno missing") and f.need(
+            integer(code), label + " open errno invalid type")
+        if not rc_known:
+            continue
+        open_failed = rc == -1
+        if errno_known:
+            errno_known = f.need(code > 0 if open_failed else code == 0, label + " open errno inconsistent with return")
+        denied = label in ("readonly-append", "noaccess-read")
+        f.assertion(open_failed, denied, label + " open return")
+        if denied and errno_known:
+            f.assertion(code, errno.EACCES, label + " open denial")
+        descriptor = None if open_failed else rc
+        if not open_failed:
+            identity(f, row.get("opened", {}), target, label + " fd", mode)
+        last = opened["ended"]
+        for c in calls[1:]:
+            name = c["call"]
             if open_failed and name in (io, "close"):
                 f.need(c == {"call": name, "skipped": "open_failed"}, label + " dependent " + name)
                 continue
@@ -304,19 +332,6 @@ def subject_checks(f, report, target, original, append):
             if not call_evidence(f, c, (last, row["ended"]), label):
                 continue
             last = c["ended"]
-            if name == "open":
-                flags = (os.O_RDONLY if io == "read" else os.O_WRONLY | os.O_APPEND) | os.O_NOFOLLOW | os.O_NONBLOCK
-                f.need(c.get("flags") == flags and integer(report.get("directoryFd")) and
-                       c.get("dirFd") == report["directoryFd"], label + " open flags and directory fd")
-                open_failed = c["rc"] == -1
-                denied = label in ("readonly-append", "noaccess-read")
-                f.assertion(open_failed, denied, label + " open return")
-                if denied:
-                    f.assertion(c["errno"], errno.EACCES, label + " open denial")
-                if not open_failed:
-                    descriptor = c["rc"]
-                    identity(f, row.get("opened", {}), target, label + " fd", mode)
-                continue
             if not f.need(integer(c.get("fd")) and c["fd"] == descriptor and integer(descriptor),
                           label + " descriptor"):
                 continue

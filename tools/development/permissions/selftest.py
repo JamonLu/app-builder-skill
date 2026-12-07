@@ -334,6 +334,85 @@ sys.exit(check.main())
         subject_vector(row)
         cli_case("CLI measured unexpected successful open " + op["name"], "FAIL",
                  {"FAIL": [op["name"] + " open return", op["name"] + " open denial"]})
+    # Start each public CLI vector from this run's own handoff. Use a fresh
+    # reported descriptor so accepting a different descriptor is observable.
+    def open_vector(index, rc, code, executed):
+        row = copy.deepcopy(subject)
+        op = row["operations"][index]
+        opened = op["calls"][0]
+        opened.update(rc=rc, errno=code)
+        if code is None:
+            del opened["errno"]
+        if rc == -1:
+            op.pop("opened", None)
+        else:
+            op["opened"] = dict(op["target"])
+        if executed:
+            following = copy.deepcopy(subject["operations"][1]["calls"][1:])
+            for call in following:
+                call.update(fd=37, started=opened["ended"], ended=opened["ended"])
+        else:
+            following = [dict(call=name, skipped="open_failed") for name in ("write", "close")]
+        op["calls"] = [opened, *following]
+        return row
+
+    # The expected assertions are specified independently for each return/errno pair.
+    for index, rc, code, failures in (
+            (1, 37, 0, []), (1, 37, None, []),
+            (1, -1, errno.EACCES, ["open return"]), (1, -1, None, ["open return"]),
+            (3, 37, 0, ["open return", "open denial"]), (3, 37, None, ["open return"]),
+            (3, -1, errno.EACCES, []), (3, -1, None, [])):
+        for executed in (True, False):
+            row = open_vector(index, rc, code, executed)
+            label = row["operations"][index]["name"]
+            gaps = ["open errno missing"] if code is None else []
+            if rc == -1 and executed:
+                gaps.extend(["dependent write", "dependent close"])
+            if rc >= 0 and not executed:
+                gaps.extend(["unexpected skipped write", "unexpected skipped close"])
+            issues = {}
+            if failures:
+                issues["FAIL"] = [label + " " + item for item in failures]
+            if gaps:
+                issues["EVIDENCE_INCOMPLETE"] = [label + " " + item for item in gaps]
+            subject_vector(row)
+            cli_case(f"CLI open matrix {label} rc={rc} errno={code} dependentsExecuted={executed}",
+                     "FAIL" if failures else "EVIDENCE_INCOMPLETE" if gaps else "PASS", issues)
+
+    for defect, mutate, issue in (
+            ("absent rc", lambda c: c.pop("rc"), "open return measurement"),
+            ("out-of-range rc", lambda c: c.update(rc=-2), "open return measurement"),
+            ("boolean rc", lambda c: c.update(rc=False), "open return measurement"),
+            ("outside operation", lambda c: c.update(started=0, ended=0), "open times"),
+            ("skipped", lambda c: c.update(skipped="not executed"), "unexpected skipped open"),
+            ("wrong call name", lambda c: c.update(call="stat"), "calls"),
+            ("different directory", lambda c: c.update(dirFd=-1), "open flags and directory fd")):
+        row = open_vector(1, -1, errno.EACCES, False)
+        mutate(row["operations"][1]["calls"][0])
+        subject_vector(row)
+        cli_case("CLI unbound open " + defect, "EVIDENCE_INCOMPLETE", {"EVIDENCE_INCOMPLETE": ["append " + issue]})
+    row = open_vector(1, -1, errno.EACCES, False)
+    calls = row["operations"][1]["calls"]
+    calls[1], calls[2] = calls[2], calls[1]
+    subject_vector(row)
+    cli_case("CLI unbound open call order", "EVIDENCE_INCOMPLETE", {"EVIDENCE_INCOMPLETE": ["append calls"]})
+    for index, rc, code, issue in ((1, -1, False, "open errno invalid type"),
+                                    (3, 37, errno.EACCES, "open errno inconsistent with return"),
+                                    (3, -1, 0, "open errno inconsistent with return")):
+        row = open_vector(index, rc, code, rc >= 0)
+        label = row["operations"][index]["name"]
+        issues = {"EVIDENCE_INCOMPLETE": [label + " " + issue]}
+        if index == 1 or rc == 37:
+            issues["FAIL"] = [label + " open return"]
+        subject_vector(row)
+        cli_case(f"CLI inconsistent open {label} rc={rc} errno={code}",
+                 "FAIL" if "FAIL" in issues else "EVIDENCE_INCOMPLETE", issues)
+    row = open_vector(1, 37, None, True)
+    row["operations"][1]["calls"][1]["fd"] = 38
+    row["operations"][1]["calls"][2]["rc"] = 1
+    subject_vector(row)
+    cli_case("CLI missing open errno binds write and close to the measured fd", "FAIL", {
+        "FAIL": ["append close return"], "EVIDENCE_INCOMPLETE": ["append open errno missing", "append descriptor"]})
     row = copy.deepcopy(subject)
     op = row["operations"][0]
     op["opened"]["inode"] = subject_replacement["rejected"]["inode"]
