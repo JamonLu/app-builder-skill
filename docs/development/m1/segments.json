@@ -1518,10 +1518,19 @@
       "base": "6ae1e52889f4e1abf935cbd98cb22c76375583b0",
       "candidate": "7447cdc7d0b00d3eab076876b5c8d7e9a6903ef8",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-hydro-fixed-source/app-builder",
-      "status": "CANDIDATE",
+      "status": "REWORK",
       "authorization": "负责人在原协调聊天批准「仅适配现端点的固定四列请求」，保留无凭证、禁止重定向、单行及只读。",
       "requestCandidate": "4f89c64ec564b8b3ca8a7868e855786ad627c643",
-      "updatedAt": "2026-12-07T21:32:49.539+08:00"
+      "updatedAt": "2026-12-07T21:38:21.523+08:00",
+      "review": {
+        "commit": "7447cdc7d0b00d3eab076876b5c8d7e9a6903ef8",
+        "actor": "01a250b5-7c6e-76c3-a746-5c9c53e390de",
+        "role": "independent_review",
+        "result": "FAIL",
+        "digest": "ec3fa86f8dc9c4afff94df21973402155cdd544228d0d1e6bd9723efb6aa44bd",
+        "job": "M1D-T0604-hydro-fixed-source-review-1",
+        "logSha256": "d3dfc50e421c629cc3fd1993f4037817c24a3afd9247cb85a98cd6b8858dbb11"
+      }
     }
   }
 }
