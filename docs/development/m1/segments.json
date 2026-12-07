@@ -297,7 +297,7 @@
         "skills/app-builder/resource-index.json",
         "skills/app-builder/resource-lock.json"
       ],
-      "updatedAt": "2026-12-07T16:15:37.249+08:00",
+      "updatedAt": "2026-12-07T16:18:29.103+08:00",
       "gates": {
         "review": {
           "commit": "3f505393c3a194368aa063cdd52c638d8163e9d8",
@@ -336,6 +336,14 @@
         "executor": "dev_a",
         "model": "gpt-6.1-terra/high",
         "priorReview": "0b167ab151b1d8fc480f7a30e7fd47d59dca0dd5f32470af66671b06e1b94fc0"
+      },
+      "ownerAttempt6": {
+        "authorization": "项目负责人于原协调聊天明确「批准仅修零行空态」，基于第五候选；保留原签 11 项断言。",
+        "base": "2c4a96c356d36a9504629277d8e4b87e44a259d4",
+        "attempt": 6,
+        "executor": "dev_a",
+        "model": "gpt-6.1-terra/high",
+        "previousScore": "10/11"
       }
     },
     "T02.04-dynamic": {
