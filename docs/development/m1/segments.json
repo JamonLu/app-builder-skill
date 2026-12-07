@@ -1150,6 +1150,15 @@
           "selftest.json": "b3266a308fd5a41ac7cd8cecd2edde3d3b88c9737c50b456d5943cba88128410"
         },
         "logSha256": "b72d62a75dea83157ecc5a29610cfeb986a1ba35cf3adb041e650e38b8256d2e"
+      },
+      "isolatedChartRuntimeRecheck": {
+        "commit": "6c429ec9bcdc08c78198d176af5cfb5676f16849",
+        "actor": "01a25035-c180-7dd0-8fee-77fdf6e03220",
+        "role": "independent_eval",
+        "result": "PASS",
+        "digest": "63da4b0f31b7665565f155488ddbcac889b933ab0c57ccd27cd85c89ba7df8b0",
+        "job": "M1S-T0602-chart-runtime-only-6",
+        "logSha256": "1e68b329c682d128b3c46afd3d3a4f2a82c99d6d7ffed66b92d8666ab596366d"
       }
     },
     "T06.08": {
