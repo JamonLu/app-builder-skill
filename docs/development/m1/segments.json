@@ -290,14 +290,14 @@
       "verification": "仅冻结用例中静态适用项，完整卡依原 DAG",
       "conditionalEval": true,
       "formalParentStatus": "PENDING",
-      "candidate": "2c4a96c356d36a9504629277d8e4b87e44a259d4",
-      "attempt": 5,
+      "candidate": "f4cb1fe3d11b66fe4359d57ee60b9399eac4b0f4",
+      "attempt": 6,
       "productFiles": [
         "skills/app-builder/references/app-design.md",
         "skills/app-builder/resource-index.json",
         "skills/app-builder/resource-lock.json"
       ],
-      "updatedAt": "2026-12-07T16:18:29.103+08:00",
+      "updatedAt": "2026-12-07T16:24:09.414+08:00",
       "gates": {
         "review": {
           "commit": "3f505393c3a194368aa063cdd52c638d8163e9d8",
