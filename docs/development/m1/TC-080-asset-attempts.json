@@ -1,0 +1,40 @@
+{
+  "scope": "仅测试工程资产，T08.03 功能尝试 5",
+  "product": "e51b62a2fcbc8788905728624469eda15efbbc65",
+  "attempts": {
+    "1": {
+      "commit": "35568dd315e689ca0d010546f64850107788376e",
+      "developer": "01a24e75-0aa5-7fa2-9e8d-5aeab1cb6db1",
+      "signedSuite": "7f5bede04d5d520fe1825a5d08178d866afa47f194c464218ae1c107eefcf9b6",
+      "signature": "d0f10a876f9c9c9a3506826887d905895657a3b4d5ed31230237602d2fb6b3f1",
+      "priorToDevelopment": true,
+      "synthetic": {
+        "result": "PASS",
+        "digest": "bd64744bf34044a116413966ebc0600f9d770828de1baedbc947cc90e86e4ca0"
+      },
+      "checks": {
+        "review": {
+          "commit": "35568dd315e689ca0d010546f64850107788376e",
+          "actor": "01a24e83-bc0c-7b40-874d-76c7eef4546e",
+          "role": "independent_review",
+          "result": "FAIL",
+          "digest": "5789bc5d604fcb8debdf6c56903dbfbc6e9d41cb5a8cb4ab83f11bfe7f618abd",
+          "job": "T0102-f4d-assets-review-1",
+          "logSha256": "0a772dd52ab4ae78da156f1e640339795648483db61a1fe567e35f6a4cc2c4c5",
+          "detailSha256": "c3ca85b594dd12ceb6463063c9cd0b1c075b5e6a24ca5dfdc9493faa48100f37"
+        },
+        "test": {
+          "commit": "35568dd315e689ca0d010546f64850107788376e",
+          "actor": "01a24e83-b509-74b2-8b8b-4909a529fae5",
+          "role": "independent_test",
+          "result": "FAIL",
+          "digest": "adf7991bb2133e1de7237a07f872f75ca9128a9e6b5c941b72944d36ab2c486a",
+          "job": "T0102-f4d-assets-test-1",
+          "logSha256": "f8102ad2c3d3ec4080e030a2b4669c0577e4194d166ff0617f5be3185bb6fee0",
+          "detailSha256": "63b02b809fe6a651356e9bdcf2cfb584a6c7b3d3992482e7e3319d195a79912d"
+        }
+      },
+      "actualProductRegression": "NOT_RUN"
+    }
+  }
+}
