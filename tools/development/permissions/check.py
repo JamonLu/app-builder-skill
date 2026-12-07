@@ -249,6 +249,9 @@ def identity(f, observed, target, label, mode=None):
     if mode is not None and f.need(isinstance(observed.get("mode"), str) and
                                    re.fullmatch("[0-7]{4}", observed["mode"]), label + " measured mode"):
         f.assertion(observed["mode"], mode, label + " mode")
+    # Device and inode bind the object even if another stat field is missing.
+    return all(integer(observed.get(k)) and integer(target.get(k)) and observed[k] == target[k]
+               for k in ("dev", "inode"))
 
 
 SUBJECT_OPERATIONS = ("original-read", "append", "readonly-read", "readonly-append", "noaccess-read")
@@ -314,9 +317,11 @@ def subject_checks(f, report, target, original, append):
             prior = row["ended"]
         else:
             prior = window[0]
-        identity(f, row.get("target", {}), target, label, mode)
+        path_info = mapping(row.get("target"))
+        target_bound = identity(f, path_info, target, label, mode)
         io = "read" if label.endswith("read") else "write"
-        if not f.need(isinstance(calls, list) and len(calls) == 3, label + " calls"):
+        # A missing suffix leaves earlier calls in their original positions.
+        if not f.need(isinstance(calls, list) and 0 < len(calls) <= 3, label + " calls"):
             continue
         call_names = [mapping(c).get("call") for c in calls]
         wanted_names = ["open", io, "close"]
@@ -345,12 +350,12 @@ def subject_checks(f, report, target, original, append):
         if errno_known:
             errno_known = f.need(code > 0 if open_failed else code == 0, label + " open errno inconsistent with return")
         denied = label in ("readonly-append", "noaccess-read")
-        f.assertion(open_failed, denied, label + " open return")
-        if denied and errno_known:
-            f.assertion(code, errno.EACCES, label + " open denial")
+        if target_bound and path_info.get("mode") == mode and path_info.get("uid") == target.get("uid"):
+            f.assertion(open_failed, denied, label + " open return")
+            if denied and errno_known:
+                f.assertion(code, errno.EACCES, label + " open denial")
         descriptor = None if open_failed else rc
-        if not open_failed:
-            identity(f, row.get("opened", {}), target, label + " fd", mode)
+        fd_bound = not open_failed and identity(f, row.get("opened", {}), target, label + " fd", mode)
         last = opened["ended"]
         for item in calls[1:]:
             c = mapping(item)
@@ -379,8 +384,11 @@ def subject_checks(f, report, target, original, append):
             if name == "close":
                 f.assertion(c["rc"], 0, label + " close return")
             elif name == io and original and append:
-                f.need(integer(c.get("requested")) and c["requested"] == (65536 if io == "read" else len(append))
-                       and c["requested"] >= max(0, c["rc"]), label + " requested bytes")
+                requested = c.get("requested")
+                request_bound = f.need(integer(requested) and requested == (65536 if io == "read" else len(append))
+                                       and requested >= c["rc"], label + " requested bytes")
+                if not (fd_bound and request_bound):
+                    continue
                 payload = (original if label == "original-read" else
                            (original + append if io == "read" else append))
                 f.assertion(c["rc"], len(payload), label + " " + io + " bytes")

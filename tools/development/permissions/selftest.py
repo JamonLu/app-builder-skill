@@ -339,6 +339,64 @@ sys.exit(check.main())
             cli_case(label + " with independent data and permission mismatches", "FAIL", {
                 "EVIDENCE_INCOMPLETE": gaps, "FAIL": ["readonly-read read content", "noaccess-read open denial"]})
 
+    # Drop only the terminal close record from this run's original trace.
+    for index, field, changed, mismatch in (
+            (2, "sha256", check.digest(b"public harbor gauge reading 7"), "read content"),
+            (4, "errno", errno.EIO, "open denial")):
+        row = copy.deepcopy(subject)
+        op = row["operations"][index]
+        op["calls"].pop()
+        gap = op["name"] + " calls"
+        label = "CLI missing close " + op["name"]
+        subject_vector(row)
+        cli_case(label, "EVIDENCE_INCOMPLETE", {"EVIDENCE_INCOMPLETE": [gap]})
+        call = op["calls"][1 if field == "sha256" else 0]
+        call[field] = changed
+        subject_vector(row)
+        cli_case(label + " with measured mismatch", "FAIL", {
+            "EVIDENCE_INCOMPLETE": [gap], "FAIL": [op["name"] + " " + mismatch]})
+        del op["ended"]
+        subject_vector(row)
+        cli_case(label + " with missing end and measured mismatch", "FAIL", {
+            "EVIDENCE_INCOMPLETE": [gap, op["name"] + " operation times"],
+            "FAIL": [op["name"] + " " + mismatch]})
+
+    for defect, mutate, detail in (
+            ("other fd", lambda op: op["calls"][1].update(fd=-1), "descriptor"),
+            ("unknown inode", lambda op: op["opened"].pop("inode"), "fd inode"),
+            ("other read size", lambda op: op["calls"][1].update(requested=7), "requested bytes"),
+            ("unmeasured read", lambda op: op["calls"][1].pop("ended"), "syscall measurement"),
+            ("no open", lambda op: op["calls"].pop(0), None),
+            ("no read", lambda op: op["calls"].pop(), None),
+            ("reversed calls", lambda op: op["calls"].reverse(), None)):
+        row = copy.deepcopy(subject)
+        op = row["operations"][0]
+        op["calls"].pop()
+        op["calls"][1]["sha256"] = check.digest(b"public float gauge at low tide")
+        mutate(op)
+        gaps = ["original-read calls"]
+        if detail:
+            gaps.append("original-read " + detail)
+        subject_vector(row)
+        cli_case("CLI missing close and " + defect, "EVIDENCE_INCOMPLETE", {"EVIDENCE_INCOMPLETE": gaps})
+
+    row = copy.deepcopy(subject)
+    op = row["operations"][4]
+    op["calls"].pop()
+    op["calls"][0].update(dirFd=-1, errno=errno.EIO)
+    subject_vector(row)
+    cli_case("CLI missing close and unrelated denial", "EVIDENCE_INCOMPLETE", {
+        "EVIDENCE_INCOMPLETE": ["noaccess-read calls", "noaccess-read open flags and directory fd"]})
+
+    row = copy.deepcopy(subject)
+    op = row["operations"][0]
+    op["calls"].pop()
+    del op["opened"]["links"]
+    op["calls"][1]["sha256"] = check.digest(b"public wind gauge correction")
+    subject_vector(row)
+    cli_case("CLI missing close with content bound by device and inode", "FAIL", {
+        "FAIL": ["original-read read content"], "EVIDENCE_INCOMPLETE": ["original-read calls", "original-read fd links"]})
+
     row = copy.deepcopy(subject)
     del row["operations"][2]["started"]
     row["changes"][0]["calls"][0]["rc"] = 1
