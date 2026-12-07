@@ -1,0 +1,65 @@
+{
+  "productCandidate": "e51b62a2fcbc8788905728624469eda15efbbc65",
+  "attempt": 5,
+  "asset": "58a88ecee5850ab3adb8a5699e464c4681bc25b5",
+  "assetMerge": "f823bdcd7a13066cc00b58e889b14b7e3ada4b89",
+  "previousFormalEvidence": "TC-080-formal-evidence.json",
+  "focus": {
+    "commit": "e51b62a2fcbc8788905728624469eda15efbbc65",
+    "actor": "01a24fe7-9b0f-7930-b74f-2f83e15e4d25",
+    "role": "independent_test",
+    "result": "PASS",
+    "digest": "5a37f53a4cb858e9a30ee442dd7549ccd95e847f7b68b951dd07195de742c409",
+    "job": "T0102-handoff-order-independent-judge",
+    "logSha256": "84b705e4d727f9f981fc3200a7a29d57eb3bcc196d457557ff065301e9de7339"
+  },
+  "actualResult": {
+    "result": "PASS",
+    "mode": "NATIVE",
+    "runId": "612121717a31b86c197bdf4b08fe13c1",
+    "scope": {
+      "F4D": "本轮合成原件的本机 OS 操作",
+      "TC-080": "跨角色隔离由原岗位判定",
+      "T00.02": "能力执行与审计由原岗位判定"
+    },
+    "issues": {}
+  },
+  "outcome": "PASS",
+  "integration": "749bc3b671bb53a2a7e4d45db43fdea5c000e71a",
+  "regressions": {
+    "T08.03": {
+      "commit": "749bc3b671bb53a2a7e4d45db43fdea5c000e71a",
+      "actor": "01a24ffb-e82b-7fa2-acc1-6a2dacd6f288",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "5c1f21832025c94dab0982b2ec4e159f729b5fe838ea7886eae003b5a57835e7",
+      "job": "T0803-test-handoff-sequence-reintegration-05",
+      "logSha256": "c5d415deb96cceb43fe8923779d1fd58f4877e9e1bdd0b62c2696f6109e290ac",
+      "counts": {
+        "PASS": 13
+      },
+      "resultDigest": "15e406a7af128143cfc1abb04cf9e903257f61fe3fb90e81177a0d2beaadd7b3"
+    },
+    "T01.02": {
+      "commit": "749bc3b671bb53a2a7e4d45db43fdea5c000e71a",
+      "actor": "01a24fec-4162-7d92-8a63-450d727518cc",
+      "role": "independent_test",
+      "result": "PASS",
+      "digest": "47753dcb648de146d4eda5cb00fe6bf3ae3b0686c2dc1414bb1120a0361ef01f",
+      "job": "T0102-test-handoff-sequence-reintegration-05",
+      "logSha256": "4644d0e414162e2dc9333059f5ab0ab742afec8bd71f0846fe9f5af6e288511f",
+      "counts": {
+        "PASS": 6
+      },
+      "resultDigest": "ed7b2e3dd53deb970ef669282e18d1e58914d3ab1a4163825d540603eb1fed98"
+    }
+  },
+  "evidence": {
+    "run.jsonl": "c93f348a386f19a358c9653c445773426e8560d6b84aac94e84fa8f1828465d5",
+    "response.md": "4937c186b6cce2a9b390649597f83d3c834b7189032b6eebc6dd06cb8d52c354",
+    "entry-exit.json": "a3f72f884b7d7c05d80e7da2877cb83539c474860193eb9a583a2f081d915349",
+    "evidence.json": "5ced64bf9f7407048bfe6f6596ab9c61447e48cdd54f224400cbce59573984fc",
+    "result.json": "8e4c1625533f5b25e3826260f83da101d31ca91e89c7814f77ab0498edca39eb"
+  },
+  "independentEvidence": "3e4a9bf2c17002c8ad2497acb04794fbc0b67547c31eca5efac584f9ec883c2e"
+}

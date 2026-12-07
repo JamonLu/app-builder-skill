@@ -4,7 +4,7 @@ T06.02 静态应用计划第六候选 `f4cb1fe3d11b` 已由独立测试、Review
 
 动态接口资料、语义模型、请求工具和查询面板已分段签收。组合计划候选 `6f13e9af393c` 的原 11 项与视图引用正反对照已通过独立测试。独立 Eval 在同候选及其父版本发现合法时间带一位小数秒时会被拒绝，第四候选 `5bad4f86ca54` 的小数秒补正、原 11 项、视图引用和候选字节已独立复验通过。完整动态计划仍有请求触发和参数依据缺口，负责人批准一次动态查询及资源读取定向整改，已派发第五候选。水文月统计已有接口与浏览器实查，最终动态 HTML 的 Real 验收待执行。[分段台账](docs/development/m1/segments.json) · [接口实查](docs/development/m1/real-status.json)
 
-TC-080 固定测试资产的交还说明已独立验收。第五候选 `e51b62a2fcbc` 的 F4D 定向实测由独立测试签收 PASS。合入提交 `749bc3b671bb` 的 Skill 文件树与第五候选相同，原 13＋6 例合入回归正在执行。此前失败证据保留。[测试资产与说明](docs/development/m1/TC-080-handoff-note-assets.json)
+F4D 澄清交还顺序后的独立正式复验结果为 PASS。第五候选已重新合入，原 13＋6 例合入回归通过，T08.03 已完成。[实际执行及回归](docs/development/m1/TC-080-handoff-formal.json)
 
 新研发派单执行负责人调整后的[岗位模型表](docs/development/agent-roles.md)和[派单核验规则](docs/development/workflow.md)。独立 Eval 继续用已校准的 Astra/high。
 
