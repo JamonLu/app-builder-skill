@@ -1,0 +1,83 @@
+{
+  "spaceId": 13,
+  "mode": "REAL_PREVIEW",
+  "finalDelivery": false,
+  "artifactSha256": "97f2837dbd0553c46f9512d607d7fb5179f7c11f6832152b4023e41e14d461ec",
+  "oracleSha256": "93eb151069d236538b4a4e19b596fa6c9af078bf9f7208b88515706531503057",
+  "result": "UNVERIFIED",
+  "requestPerformed": false,
+  "controlBlockedByClient": false,
+  "controlEvents": [
+    {
+      "method": "Network.dataReceived"
+    },
+    {
+      "method": "Page.frameStartedNavigating"
+    },
+    {
+      "method": "Page.frameStartedLoading"
+    },
+    {
+      "method": "Page.frameStartedLoading"
+    },
+    {
+      "method": "Network.policyUpdated"
+    },
+    {
+      "method": "Page.frameStartedNavigating"
+    },
+    {
+      "method": "Page.frameStartedLoading"
+    },
+    {
+      "method": "Network.requestWillBeSent"
+    },
+    {
+      "method": "Page.frameNavigated"
+    },
+    {
+      "method": "Network.loadingFailed",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "method": "Page.frameStoppedLoading"
+    },
+    {
+      "method": "Network.policyUpdated"
+    },
+    {
+      "method": "Page.domContentEventFired"
+    },
+    {
+      "method": "Page.loadEventFired"
+    },
+    {
+      "method": "Page.frameStoppedLoading"
+    },
+    {
+      "method": "Page.frameStartedNavigating"
+    },
+    {
+      "method": "Page.frameStartedLoading"
+    },
+    {
+      "method": "Network.requestWillBeSent"
+    },
+    {
+      "method": "Network.requestWillBeSentExtraInfo"
+    },
+    {
+      "method": "Network.loadingFailed",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "method": "Page.frameStoppedLoading"
+    }
+  ],
+  "guardPassed": false,
+  "error": "exact egress restriction not observable",
+  "candidate": "7447cdc7d0b00d3eab076876b5c8d7e9a6903ef8",
+  "evidenceSha256": "2bfb7f0a5abaa402e4f9e986608e1772b2cede658ab5415e4adf402915c9f915",
+  "exitCode": 0,
+  "scope": "同一已开 Mock 装配文件的授权真实查询预验；尚未完成正式单文件签收。"
+}
