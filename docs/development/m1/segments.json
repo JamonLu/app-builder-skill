@@ -8,7 +8,7 @@
     "T02.04": {
       "parent": "T02.04",
       "scope": "静态语义生成",
-      "status": "CANDIDATE",
+      "status": "REWORK",
       "base": "3abaa4675d805908e037159299749ea9914eafa0",
       "role": "DEV-B",
       "checks": [
@@ -21,7 +21,49 @@
       "branch": "task/T02.04-static",
       "signed": "6fa30c8a6510ab65f06202e3ce2c49d101dea20cef89f52a239b478d7f60bec9",
       "attempt": 1,
-      "updatedAt": "2026-12-07T13:50:31.197+08:00"
+      "updatedAt": "2026-12-07T14:09:54.936+08:00",
+      "gates": {
+        "review": {
+          "commit": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
+          "actor": "01a24f12-0323-7cc0-8697-f43f987157ca",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "f8c1fe4713497ca1fc1a7af0cf185c2f88db766a1c50c3cb3154690212a30541",
+          "job": "M1S-T0204-review-packet-1",
+          "logSha256": "d369945ac11ddbcc445a7800156f1817fee15010ffcf7630337f1ed9d915084e"
+        },
+        "test": {
+          "commit": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
+          "actor": "01a24f17-e9c2-7653-be9f-a5aa27f8a51d",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "dee75ca7e8232e65053e090c0da2e1aa4056514eaeea853bfa90790d8d949405",
+          "job": "M1S-T0204-test-receipt-1",
+          "logSha256": "e93e06cb22ea829d2d49a9966cf79a389225a64bc4a7ffc88473a62ddf1f7c2c"
+        },
+        "eval": {
+          "commit": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
+          "actor": "01a24f17-f32b-7aa1-b111-0f009a829779",
+          "role": "independent_eval",
+          "result": "PASS",
+          "digest": "41d2da98663f69a58a8c7ab02a762412cebef1065910e156b479d3beffd7e990",
+          "job": "M1S-T0204-eval-receipt-1",
+          "logSha256": "358165eea907d1411e6e38cd9dcbcc4ae9211734aeaccd44b50971d9f3a6b4f1"
+        },
+        "acceptance": {
+          "commit": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
+          "actor": "01a24f1b-1d14-7870-8f72-f79f4572abeb",
+          "role": "independent_acceptance",
+          "result": "FAIL",
+          "digest": "bf281c6a747aa12b35622a7e8bbc5cfed4e4e311d01a66ac08bdf692519ae5c9",
+          "job": "M1S-T0204-accept-1",
+          "logSha256": "2da99f34e41f2e02373a980b3cb4d6c9b119bd108d1e4402dd4923a23a4a957a"
+        }
+      },
+      "productFiles": [
+        "skills/app-builder/references/data-understanding.md",
+        "skills/app-builder/resource-index.json"
+      ]
     },
     "T04.04": {
       "parent": "T04.04",
