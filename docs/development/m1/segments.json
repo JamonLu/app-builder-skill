@@ -762,8 +762,8 @@
         "d9c6189d3c58924fc3514387fed50ae79001d3da",
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
-      "status": "REWORK",
-      "updatedAt": "2026-12-07T18:09:05.145+08:00",
+      "status": "CANDIDATE_SELFTEST_PENDING",
+      "updatedAt": "2026-12-07T18:10:07.346+08:00",
       "attempt": 4,
       "candidate": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
       "productFiles": [
