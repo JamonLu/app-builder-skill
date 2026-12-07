@@ -35,15 +35,15 @@
     "chromiumMeasurement": "NOT_RUN"
   },
   "nextMilestoneAuthorized": false,
-  "updatedAt": "2026-12-07T19:14:57.491+08:00",
+  "updatedAt": "2026-12-07T19:48:10.157+08:00",
   "taskSummary": {
-    "DONE": 7,
-    "READY": 1,
+    "DONE": 8,
     "PENDING": 12
   },
   "blockingTask": null,
   "readyTasks": [
-    "T02.03"
+    "T02.04",
+    "T04.06"
   ],
   "decision": "execution-strategy-proposal.md",
   "segmentRegister": "segments.json",
