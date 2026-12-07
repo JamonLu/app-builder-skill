@@ -1407,8 +1407,8 @@
     },
     "T07.03-initial-validator": {
       "parent": "T07.03",
-      "status": "REWORK",
-      "candidate": "f6b1c63026fe59e16378ff56ef9296ef4a10e58b",
+      "status": "CANDIDATE",
+      "candidate": "95ae1a17267bcb08306799022012cab62a258b4b",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-validator-observation/app-builder",
       "base": "60dfdd9fb6827b089fec3ffb3b0480c940070446",
       "files": [
@@ -1417,7 +1417,7 @@
       ],
       "developer": "M1S-T0703-develop-on-verified-input",
       "scope": "真实静态页面初检器，待同新版打包器组合后的独立验收。",
-      "updatedAt": "2026-12-07T21:57:51.233+08:00",
+      "updatedAt": "2026-12-07T22:22:55.600+08:00",
       "isolatedGates": {
         "public-input-review": {
           "commit": "f6b1c63026fe59e16378ff56ef9296ef4a10e58b",
@@ -1438,8 +1438,8 @@
           "logSha256": "d62a6119a92c816f7be5f5a55a43437c466f7df9b23081c5a607c8e3a387c1e9"
         }
       },
-      "attempt": 5,
-      "previousCandidate": "09dceed2d36e85e5dedf4eaa4ab6a3d11947554f"
+      "attempt": 6,
+      "previousCandidate": "f6b1c63026fe59e16378ff56ef9296ef4a10e58b"
     },
     "T06.02-dynamic-concrete-plan": {
       "parent": "T06.02",
