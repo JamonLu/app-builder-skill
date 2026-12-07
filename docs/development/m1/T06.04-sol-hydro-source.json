@@ -6,9 +6,28 @@
   ],
   "trace": "6b8bb94dd5b1626a086a16c576fb35a2f211b10dc92b96c08519940e37dc838a",
   "response": "3663fe36a339c5b8d8d8bd0b17961c580250a3f5374db03f1bd178114e3637c0",
-  "mode": "Real-source prepared from authorized interface structure; actual page query pending",
+  "mode": "正式入口基于已授权接口结构运行；尚未生成源码或查询业务接口。",
   "sourceCount": 0,
   "productReceipt": "PENDING",
   "real": "UNVERIFIED",
-  "protectedRun": "M1D-T0604-sol-hydro-source-01"
+  "protectedRun": "M1D-T0604-sol-hydro-source-01",
+  "status": "SOURCE_BLOCKED",
+  "processAssets": {
+    "analysis/semantic-model.json": "9357bfae93145d3c2e7d971dca070e35370a707e6b7b47d38935b4fa3c289095",
+    "design/app-plan.json": "24fdc7cd0124dec6ac318e5ac1e3295ee5944f85fd3473b1d30b7af9187b006b",
+    "design/plan-gaps.json": "b375001129c1268ebbfa0846a9414a2c2cad2faf391ce327d8b67ad6267fb1d6"
+  },
+  "planStatus": "UNLOCKED",
+  "blocker": "公开请求组件在匿名 HTTP 下只准固定首页单条的两个分页键。所选服务的已授权资料将选列及其他结构纳入请求体，当前组件在传输前拒绝。",
+  "controlledDiagnosis": {
+    "mode": "Mock",
+    "integratedCode": "f03e9f967c80",
+    "fileSha256": "0fab224479d3c0c6d19d0e4eb633e46519ec09211b6ead155e84cdb0fee9550c",
+    "fullContract": "blocked",
+    "reason": "invalid_parameters",
+    "fullContractTransportCalls": 0,
+    "paginationControlTransportCalls": 1,
+    "paginationControl": "success",
+    "actualRequestAttempted": false
+  }
 }

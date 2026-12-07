@@ -2,6 +2,10 @@
 
 负责人已批准所有研发岗位、总协调、独立派单父线程、被测执行及独立 Eval 统一使用 `gpt-6.2-sol/high`。本机模型目录已核验，后续新派单执行统一策略，原派单按封存配置收尾。历史 Eval 保留原模型标记，Sol 校准及评估单独登记。[岗位配置](docs/development/agent-roles.md) · [派单核验](docs/development/workflow.md) · [Eval 规则](docs/development/evaluation.md)
 
+Sol 定向校准以完整签审规则核定 4/4 项，硬失败对照无漏判。另一个 Sol 受测接口资料样本未明确索取 HTTP 方法及参数位置，对该次产品观测判 FAIL。历史 T02.03 的签收仍关联原候选及配置。[定向校准](docs/development/m1/sol-eval-calibration.json)
+
+水文动态线已从正式入口生成语义和应用计划。匿名 HTTP 只准两个固定分页字段，当前已授权水文查询的完整请求体因此在生成及传输前被拒绝。必要安全门禁仍执行。动态用例的 Real 及最终交付待验证。[水文源码运行](docs/development/m1/T06.04-sol-hydro-source.json)
+
 T02.04 数据语义交接已按负责人授权直接合入 `5d73b16a548f`，追加回归未执行。[直接合并记录](docs/development/m1/T02.04-direct-merge.json)
 
 T04.06 请求工具已按负责人授权直接合入 `f03e9f967c80`。正式文件与已独立签收的请求工具逐字节一致。追加回归未执行，台账保留实际状态。[直接合并记录](docs/development/m1/T04.06-direct-merge.json)
