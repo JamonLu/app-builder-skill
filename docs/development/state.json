@@ -1527,7 +1527,7 @@
     "tag": "preflight-20261207-evidence",
     "verifiedIntegrationCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
   },
-  "nextDecision": "正式集成待负责人决定是否恢复 T06.08 的 TC-066 定向修正，以及是否补 T02.04、T04.06 原有必要合入回归。可独立研发分段继续。",
+  "nextDecision": "已批准 T06.08 单次定向修正，T02.04 和 T04.06 在原合入提交上补必要回归。水文 Real 继续受当前匿名 HTTP 请求组件约束。",
   "milestone": "M1",
   "segmentRegister": "docs/development/m1/segments.json"
 }
