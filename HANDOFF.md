@@ -1,6 +1,6 @@
 # 智造 Skill V1.0 · 总协调接续
 
-**当前分支为 API 驱动精简版 `codex/api-lite`，阶段范围及验收标准待负责人确认。** 负责人已授权归档 REV03 并完成精简版方案调整，新版研发待确认后启动。[精简版方案](docs/development/api-lite/README.md) · [新版状态](docs/development/api-lite/state.json) · [REV03 归档](docs/development/m1/rev03-archive.md)
+**当前分支为 API 驱动精简版 `codex/api-lite`，负责人已授权正式研发。** 先交付基于行政区划面雨量监测月统计接口的单文件 HTML，再验证不同接口结构。[精简版方案](docs/development/api-lite/README.md) · [新版状态](docs/development/api-lite/state.json) · [REV03 归档](docs/development/m1/rev03-archive.md)
 
 REV03 沿独立归档分支及快照保留。M1 暂停前为 9 项 DONE、2 项 VALIDATING、9 项 PENDING，静态和混合数据能力的阶段验收安排待负责人确认。
 

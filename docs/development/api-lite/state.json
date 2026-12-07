@@ -1,7 +1,7 @@
 {
   "workstream": "API_LITE",
   "branch": "codex/api-lite",
-  "status": "AWAITING_OWNER_CONFIRMATION",
+  "status": "IN_DEVELOPMENT",
   "archive": {
     "branch": "archive/rev03-m1-20261207-223422",
     "tag": "archive-rev03-m1-20261207-223422",
@@ -9,6 +9,12 @@
     "frozenDesign": "ZZ-V1.0-R01-REV03"
   },
   "proposal": "docs/development/api-lite/README.md",
-  "developmentAuthorized": false,
-  "nextDecision": "确认新版首阶段范围、代表性业务样例及交付验收标准"
+  "developmentAuthorized": true,
+  "nextDecision": null,
+  "authorization": "负责人于 2026-12-07 确认阶段方案并正式授权新版研发",
+  "representativeCase": "行政区划面雨量监测月统计",
+  "model": {
+    "id": "gpt-6.2-sol",
+    "reasoningEffort": "high"
+  }
 }
