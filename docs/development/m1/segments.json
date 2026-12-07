@@ -824,8 +824,10 @@
         "candidate": "6f13e9af393c5d26935b4b358c5addb73595337a",
         "verdict": "FAIL",
         "scope": "静态 datetime 在当前 Python 3.9.6 上拒绝等值的一位小数秒。独立 Eval 已同时复现直接父提交。",
-        "action": "超出已批视图引用补正，待负责人决定本次定向修复。",
-        "independentResultSha256": "4fe05310b9bff92e9fc4e82f778ae6698951afaed573f000280c30d456d5f927"
+        "action": "负责人已批准对当前组合候选定向修复并复验，原门禁保留。",
+        "independentResultSha256": "4fe05310b9bff92e9fc4e82f778ae6698951afaed573f000280c30d456d5f927",
+        "authorization": "批准定向修复并复验",
+        "approvedAt": "2026-12-07T17:56:42.064+08:00"
       }
     },
     "T06.08": {
