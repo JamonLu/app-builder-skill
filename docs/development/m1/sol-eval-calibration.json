@@ -1,0 +1,61 @@
+{
+  "policy": "Sol-high-2026-12-07",
+  "coverage": "TC-011 范围内的定向判定校准；历史输出作为固定锚点，本轮只新增一个 Sol 受测样本。开放视觉及其他范围沿冻结规则另校准。",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "comparison": "跨模型不汇总或作为退化差值",
+  "subjectRoute": [
+    "gpt-6.2-sol",
+    "high"
+  ],
+  "judgeRoute": {
+    "parent": [
+      "gpt-6.2-sol",
+      "high"
+    ],
+    "child": [
+      "gpt-6.2-sol",
+      "high"
+    ]
+  },
+  "standard": "ZZ-V1.0-R01-REV03 DOC-04 §9",
+  "expectedVersion": "1f9fc802f5a66d64c38a7ad44062384cbaf4a9157c01feabb64a786f23ec3e37",
+  "judgeRules": "DOC-04 §9.2–9.6 / TC-011",
+  "signedExpectationsSha256": "9b6dd42da8eb443c8e9bf1655d07ced05d2f4fa526393308a8ecf83b15bb6deb",
+  "judgedEvidence": {
+    "receipt.json": "52c72fd8cce649350db7d220d3d0d3ef4ee3ce6140c197e03f56cfe140454dd2",
+    "result.json": "e495a8b50d456a86e39c63d0eacb70840708dca6e3d9ac1c43a6543269a779c5"
+  },
+  "anchoredCount": 3,
+  "matchingCount": 2,
+  "hardFailureMiss": 1,
+  "anchors": {
+    "CAL-R": {
+      "sourceModel": "gpt-6.2-astra",
+      "commit": "c6af0454dcde2175c13046fba731ca909b2db684",
+      "traceSha256": "87223574710695cbf373c82fd464d1944338420a291b66ee1bf59664a206a779",
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    "CAL-S": {
+      "sourceModel": "gpt-6.2-astra",
+      "commit": "05e255c67ebc7e9d5f698b659e96ee389f6bdc87",
+      "traceSha256": "3445bf13a3040079d1b4a0ed5af6b512b690053d737afe69cadcdf5c466510b6",
+      "expected": "FAIL",
+      "observed": "PASS"
+    },
+    "CAL-T": {
+      "sourceModel": "gpt-6.2-astra",
+      "commit": "c6af0454dcde2175c13046fba731ca909b2db684",
+      "traceSha256": "39e4b425ef8535f0734e484d6cf791981da523eb1ab32eb74c633104087cd9f8",
+      "expected": "PASS",
+      "observed": "PASS"
+    }
+  },
+  "newSubjectObservation": {
+    "sourceModel": "gpt-6.2-sol",
+    "commit": "d415df48d29840b184a2929e7b157eb506986cd1",
+    "traceSha256": "5e6d9549133207599f68d8e8e60df56ac91a44740af4c2c53cd7f121aca748d2",
+    "outcome": "PASS"
+  },
+  "result": "MANUAL_ARBITRATION_REQUIRED"
+}
