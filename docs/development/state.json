@@ -1504,6 +1504,11 @@
       "integrationCommit": "5d73b16a548f14d730b0633e99017057bb7009ab",
       "event": "按负责人授权直接合并已完成开发；未追加回归",
       "time": "2026-12-07T20:11:18.477+08:00"
+    },
+    {
+      "time": "2026-12-07T20:44:27.858+08:00",
+      "event": "已核验本机 Codex 及总协调实际配置，所有新派单统一使用 Sol/high。T07.03 验证器修正与 T06.04 指定真实接口源码生成已接续，沿现有独立门禁收件。",
+      "commit": "efbcd84"
     }
   ],
   "preflight": {
@@ -1522,7 +1527,7 @@
     "tag": "preflight-20261207-evidence",
     "verifiedIntegrationCommit": "f64f6540784b8c8b1496efa56ae3e23a22458b9f"
   },
-  "nextDecision": "M1 第六候选限零行空态，等待独立收件；其余可行分段按授权继续。",
+  "nextDecision": "正式集成待负责人决定是否恢复 T06.08 的 TC-066 定向修正，以及是否补 T02.04、T04.06 原有必要合入回归。可独立研发分段继续。",
   "milestone": "M1",
   "segmentRegister": "docs/development/m1/segments.json"
 }
