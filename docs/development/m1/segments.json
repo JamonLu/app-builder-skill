@@ -26,7 +26,7 @@
     "T04.04": {
       "parent": "T04.04",
       "scope": "M1 原序离线表格",
-      "status": "CANDIDATE",
+      "status": "REWORK",
       "base": "3abaa4675d805908e037159299749ea9914eafa0",
       "role": "DEV-D",
       "checks": [
@@ -39,7 +39,39 @@
       "branch": "task/T04.04-static",
       "signed": "d1a8a036c24958346907f463a251547a8648f7b890734854e0257f4c02eb0646",
       "attempt": 1,
-      "updatedAt": "2026-12-07T13:48:40.808+08:00"
+      "updatedAt": "2026-12-07T13:55:33.286+08:00",
+      "gates": {
+        "review": {
+          "commit": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772",
+          "actor": "01a24f0c-8516-7e80-9de0-52bdefc7e318",
+          "role": "independent_review",
+          "result": "PASS",
+          "digest": "ffcf48ca674ac5202aab41fe282158e2b749fb81a17f4a1875086f7dc619ac4e",
+          "job": "M1S-T0404-review-1",
+          "logSha256": "ad49dc6825df4c67605514f19abfa8ef6d9dc3ff4d6056cc2d9a7e705e195aa3"
+        },
+        "test": {
+          "commit": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772",
+          "actor": "01a24f0c-910e-7d01-b06d-1b87eef30db0",
+          "role": "independent_test",
+          "result": "PASS",
+          "digest": "d731dc893455dd3652ad64f7bfd217cd9924afa71519f25a01125b8e483ac5a0",
+          "job": "M1S-T0404-test-1",
+          "logSha256": "3127f2acefbd5906219c7c76f67dd758cb8d04317e9a1b8c1a2d723d51d22694"
+        },
+        "acceptance": {
+          "commit": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772",
+          "actor": "01a24f0f-cec6-7fd2-8d7f-aff979a1b7a4",
+          "role": "independent_acceptance",
+          "result": "FAIL",
+          "digest": "2790503ccabd48272f6c9a73e56278984dbccc2825ade2f02462c87d7f3764d1",
+          "job": "M1S-T0404-accept-1",
+          "logSha256": "9cf944fa20aad3046f922dc03b57eafbb867cf2ce63827bc34eabb0896f11b59"
+        }
+      },
+      "productFiles": [
+        "skills/app-builder/assets/components/data-table.js"
+      ]
     },
     "T02.03": {
       "parent": "T02.03",
