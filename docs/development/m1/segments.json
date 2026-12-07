@@ -427,6 +427,20 @@
       },
       "priorSelftest": "FAIL",
       "readOnlySelftest": "M1S-Pointer-T0204-readonly-selftest-2"
+    },
+    "T04.04-query": {
+      "parent": "T04.04",
+      "scope": "查询面板与请求及可见状态协作，TC-021",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-dynamic-t04-04-panel/app-builder",
+      "branch": "task/T04.04-query-panel",
+      "role": "DEV-D",
+      "base": "23b3a4435c7a5383e643d984e6eb48a9a01f123f",
+      "segmentDependencies": {
+        "T04.04": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772",
+        "T04.06": "fb2632e1a75f009f00d5b4d7638238259bd0a4e2"
+      },
+      "status": "READY",
+      "updatedAt": "2026-12-07T15:43:50.100+08:00"
     }
   }
 }
