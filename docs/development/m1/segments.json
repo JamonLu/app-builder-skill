@@ -174,6 +174,25 @@
         "skills/app-builder/references/api-integration.md",
         "skills/app-builder/resource-index.json"
       ]
+    },
+    "T04.06": {
+      "parent": "T04.06",
+      "scope": "已验接口资料的只读网络请求工具，受控 Mock；Real 浏览器联查在交付环节",
+      "status": "READY",
+      "role": "DEV-D",
+      "checks": [
+        "TC-019",
+        "TC-020",
+        "TC-054",
+        "独立确定性程序、Review 和验收"
+      ],
+      "segmentDependencies": {
+        "T02.03": "7dffb7526c9b120a551d6cc7e95d192f44a1763b"
+      },
+      "base": "7dffb7526c9b120a551d6cc7e95d192f44a1763b",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-dynamic-t04-06/app-builder",
+      "branch": "task/T04.06-dynamic",
+      "formalParentStatus": "PENDING"
     }
   }
 }
