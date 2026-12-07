@@ -454,10 +454,30 @@
         "T04.04": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772",
         "T04.06": "fb2632e1a75f009f00d5b4d7638238259bd0a4e2"
       },
-      "status": "CANDIDATE",
-      "updatedAt": "2026-12-07T16:04:11.439+08:00",
+      "status": "REWORK",
+      "updatedAt": "2026-12-07T16:11:31.646+08:00",
       "candidate": "b6c73ee84056d926fd29fd2c86df42aba29e07db",
-      "attempt": 1
+      "attempt": 1,
+      "gates": {
+        "review": {
+          "commit": "b6c73ee84056d926fd29fd2c86df42aba29e07db",
+          "actor": "01a24f88-9153-7c42-8f4c-90fd277b0e10",
+          "role": "independent_review",
+          "result": "FAIL",
+          "digest": "47657a98076e403af100832adfe2e7a44219279c847ce82537d036892f415d14",
+          "job": "M1D-T0404-panel-review-1",
+          "logSha256": "7e01d772372c6e0d2f22e8c4fd81c0a49b8323e7aea621b4e08a09a84c27c452"
+        },
+        "test": {
+          "commit": "b6c73ee84056d926fd29fd2c86df42aba29e07db",
+          "actor": "01a24f88-a104-7cc2-a70e-6ef2d48c72ce",
+          "role": "independent_test",
+          "result": "FAIL",
+          "digest": "cd1c6f1665eaa2d06b0bf242ff147940c82852a713da8065174115fcd1834a2d",
+          "job": "M1D-T0404-panel-test-1",
+          "logSha256": "08e01514518e65c2cb5af7e1503eba193cbe043f4de3cf53241301914d2d1d35"
+        }
+      }
     }
   }
 }
