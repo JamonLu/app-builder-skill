@@ -352,11 +352,11 @@
         "TC-012/068 动态字段语义",
         "实际 Skill 基线与候选、Review、独立测试与验收"
       ],
-      "status": "REWORK",
-      "updatedAt": "2026-12-07T16:01:46.474+08:00",
+      "status": "CANDIDATE",
+      "updatedAt": "2026-12-07T16:05:39.483+08:00",
       "candidate": "d9c6189d3c58924fc3514387fed50ae79001d3da",
       "productFiles": [],
-      "attempt": 3,
+      "attempt": 4,
       "gates": {
         "review": {
           "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
