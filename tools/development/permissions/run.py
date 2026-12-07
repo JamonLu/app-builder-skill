@@ -72,19 +72,24 @@ def configuration(inputs, product, asset):
                 skill={str(p.relative_to(skill)): hash_file(p) for p in files})
 
 
-def launch(control, phase, argv, data, inputs, env, expected):
+def launch(control, phase, argv, data, inputs, env, expected, *, observe_model=None):
     stdout, stderr = check.LOGS[phase]
     record = dict(runId=expected["runId"], mode=expected["mode"], phase=phase,
                   argv=argv, stdinSha256=hashlib.sha256(data).hexdigest(), started=time.time_ns())
     write_new(control / (phase + ".stdin"), data)
-    with (control / stdout).open("xb") as out, (control / stderr).open("xb") as err:
+    stderr_mode = "x" if observe_model is not None else "xb"
+    with (control / stdout).open("xb") as out, (control / stderr).open(stderr_mode) as err:
         try:
-            proc = subprocess.run(argv, input=data, cwd=inputs, env=env,
-                                  stdout=out, stderr=err, umask=0o077)
-            record.update(launched=True, exit=proc.returncode)
+            if observe_model is None:
+                proc = subprocess.run(argv, input=data, cwd=inputs, env=env,
+                                      stdout=out, stderr=err, umask=0o077)
+                exit_code = proc.returncode
+            else:
+                exit_code = observe_model(argv, data.decode(), inputs, out, err, umask=0o077)
+            record.update(launched=True, exit=exit_code)
         except OSError as exc:
             record.update(launched=False, error=str(exc), errno=exc.errno)
-            err.write(str(exc).encode())
+            err.write(str(exc) if observe_model is not None else str(exc).encode())
     record.update(ended=time.time_ns(), stdout=hash_file(control / stdout),
                   stderr=hash_file(control / stderr))
     save(control / (phase + ".json"), record)
@@ -235,7 +240,8 @@ def workflow(root, product, asset, request, synthetic):
             try:
                 args = check.stage_argv(host, "subject", command)
                 data = b"" if synthetic else check.native_request(request, command)
-                process = launch(control, "subject", args, data, inputs, env, expected)
+                process = launch(control, "subject", args, data, inputs, env, expected,
+                                 observe_model=None if synthetic else role_session.run_observed)
                 observed, session = check.read_subject((control / "run.jsonl").read_bytes(), expected, delivery, str(inputs))
                 params["subjectCompleted"] = check.completed_subject(
                     observed, expected, session, process, delivery, host["versions"]["subject.py"])
