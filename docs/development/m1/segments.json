@@ -192,7 +192,7 @@
     "T04.06": {
       "parent": "T04.06",
       "scope": "已验接口资料的只读网络请求工具，受控 Mock；Real 浏览器联查在交付环节",
-      "status": "CANDIDATE",
+      "status": "REWORK",
       "role": "DEV-D",
       "checks": [
         "TC-019",
@@ -212,25 +212,25 @@
       "productFiles": [
         "skills/app-builder/assets/common/request.js"
       ],
-      "updatedAt": "2026-12-07T14:40:09.324+08:00",
+      "updatedAt": "2026-12-07T14:43:44.753+08:00",
       "gates": {
         "review": {
-          "commit": "b68d562d12d4a5c6c43cbe7ef6d27939b52b1c94",
-          "actor": "01a24f33-a0ff-7481-bbce-4e1566d177c2",
+          "commit": "58fe4f95180d0ccb566a76c8401b46f32eecec25",
+          "actor": "01a24f3b-a443-76c3-adc9-dc1cad5075a9",
           "role": "independent_review",
           "result": "FAIL",
-          "digest": "b09c244518ef4963b63ca5c1609675c3cb25ddb020d859e62f6afed5f1a6ed4a",
-          "job": "M1S-T0406-review-2",
-          "logSha256": "14200322e9572621e4ae5646d9762964b20dd14e47dd881a29356b9dbb97d07f"
+          "digest": "b4e29671ab3f27ef7f3218fcfc76cce3c374a5d06181a358bbdefa73c5d7d53d",
+          "job": "M1S-T0406-review-3",
+          "logSha256": "b079df646bd739da03f30594601f061a7ec34701a95da28b6fc81a29369f0274"
         },
         "test": {
-          "commit": "b68d562d12d4a5c6c43cbe7ef6d27939b52b1c94",
-          "actor": "01a24f33-b1be-7ce0-a8c6-469af8051897",
+          "commit": "58fe4f95180d0ccb566a76c8401b46f32eecec25",
+          "actor": "01a24f3b-a30f-7e11-870b-ccac5b2ae724",
           "role": "independent_test",
           "result": "PASS",
-          "digest": "26e2f2617698e6d230bc48fafe723158b75d3f2024f5f5c939aabbda841475c7",
-          "job": "M1S-T0406-test-2",
-          "logSha256": "4344e9771fc10280655669e0746b9761510c3ad22bd6900c1acc489995eed8d8"
+          "digest": "ebcf42650e0392e32f80dad1c5d3a40f811e5c226646eead15a96691f977514d",
+          "job": "M1S-T0406-test-3",
+          "logSha256": "7a95106347655990b9b4aa8b47975495685853c9bfc655e9dddb7e6fd2025aee"
         }
       }
     },
