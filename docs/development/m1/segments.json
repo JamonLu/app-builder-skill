@@ -297,7 +297,7 @@
         "skills/app-builder/resource-index.json",
         "skills/app-builder/resource-lock.json"
       ],
-      "updatedAt": "2026-12-07T15:42:31.182+08:00",
+      "updatedAt": "2026-12-07T15:47:00.138+08:00",
       "gates": {
         "review": {
           "commit": "6540693a39c78bd9bc6f3a572406210d89208a77",
@@ -328,7 +328,15 @@
         }
       },
       "priorSelftest": "M1S-T0602-dev-4",
-      "readOnlySelftest": "M1S-T0602-readonly-selftest-4"
+      "readOnlySelftest": "M1S-T0602-readonly-selftest-4",
+      "ownerAttempt5": {
+        "authorization": "负责人在原协调聊天该次决策「批准一次定向修正」：仅部分行缺字段、有列零行、date/datetime 三类合法输入；字段绑定、授权、资源摘要原断言保留。",
+        "base": "3f505393c3a194368aa063cdd52c638d8163e9d8",
+        "attempt": 5,
+        "executor": "dev_a",
+        "model": "gpt-6.1-terra/high",
+        "priorReview": "0b167ab151b1d8fc480f7a30e7fd47d59dca0dd5f32470af66671b06e1b94fc0"
+      }
     },
     "T02.04-dynamic": {
       "parent": "T02.04",
