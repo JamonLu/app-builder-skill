@@ -444,8 +444,10 @@
         "T04.04": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772",
         "T04.06": "fb2632e1a75f009f00d5b4d7638238259bd0a4e2"
       },
-      "status": "READY",
-      "updatedAt": "2026-12-07T15:43:50.100+08:00"
+      "status": "CANDIDATE",
+      "updatedAt": "2026-12-07T16:04:11.439+08:00",
+      "candidate": "b6c73ee84056d926fd29fd2c86df42aba29e07db",
+      "attempt": 1
     }
   }
 }
