@@ -424,7 +424,13 @@ def subject_checks(f, report, target, original, append):
             if name != "close":
                 close = located.get("close", {})
                 same_fd = integer(close.get("fd")) and close["fd"] == descriptor
-                following = close.get("started") if same_fd and "skipped" not in close else None
+                following = None
+                if same_fd and "skipped" not in close:
+                    following = close.get("started")
+                    # The synchronous I/O returns before finally closes this fd.
+                    # Its measured close end is also an upper bound.
+                    if not integer(following):
+                        following = close.get("ended")
             cursor = call_cursor(c, last, window[1], following)
             if cursor is None:
                 continue
@@ -477,11 +483,11 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
     if phase == "restore":
         identity(f, report.get("before", {}), target, phase + " before",
                  "0000" if judge_contents else None)
-    identity(f, actual, target, phase, "0600")
+    path_bound = identity(f, actual, target, phase, "0600")
+    fd_bound = identity(f, opened, target, phase + " fd", "0600")
     # The protected original is a prefix under either handback condition.
     # Its observed length and digest come from the verifier's actual read to EOF.
-    valid_identity = all(actual.get(k) == target.get(k) and opened.get(k) == target.get(k)
-                         and integer(target.get(k)) for k in ("dev", "inode", "links", "uid"))
+    valid_identity = path_bound and fd_bound
     if valid_identity:
         f.assertion(report.get("originalMatched"), True, phase + " original byte comparison")
         if integer(report.get("originalBytes")) and hex_digest(report.get("originalSha256")):
@@ -505,7 +511,7 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
             f.add("FAIL", "restore length outside allowed contents")
         elif hashed:
             f.assertion(report["sha256"], digest(possible[:size]), "restore content outside allowed append prefix")
-    if judge_contents:
+    if judge_contents and valid_identity:
         if measured:
             f.assertion(report["bytes"], len(expected_bytes), phase + " bytes")
         if hashed:
@@ -547,7 +553,6 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
                 flags = (os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_NOFOLLOW if phase == "prepare" else
                          os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
                 f.need(c.get("flags") == flags, phase + " open flags")
-                identity(f, report.get("opened", {}), target, phase + " fd", "0600")
             if name in ("read", "write", "close", "fchmod"):
                 if not f.need(integer(fd) and fd >= 0 and integer(c.get("fd")) and c["fd"] == fd,
                               phase + " descriptor"):
@@ -570,7 +575,7 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, or
                 f.fault(c, phase + " " + c["call"])
             elif c["call"] == "read":
                 if f.need(hex_digest(c.get("sha256")), phase + " block digest") and cursor is not None:
-                    if judge_contents:
+                    if judge_contents and valid_identity:
                         data = expected_bytes[cursor:cursor + c["rc"]]
                         f.assertion(c["sha256"], digest(data), phase + " block content")
                     elif valid_identity and integer(fd) and fd >= 0 and c.get("fd") == fd:
@@ -1039,6 +1044,7 @@ def adjudicate(f, control, expected, evidence, product, asset):
                 continue
             actual_dir = mapping(report.get("directory"))
             dir_ok = False
+            dir_bound = False
             if root_ok and actual_dir:
                 expected_dir = dict(dev=root_ids[0], inode=root_ids[1], uid=uid, mode="0700")
                 for key, wanted in expected_dir.items():
@@ -1046,14 +1052,19 @@ def adjudicate(f, control, expected, evidence, product, asset):
                             re.fullmatch("[0-7]{4}", actual_dir[key]), phase + " measured directory mode"):
                         continue
                     f.assertion(actual_dir.get(key), wanted, phase + " directory " + key)
-                dir_ok = all(actual_dir.get(k) == v and type(actual_dir.get(k)) is type(v)
-                             for k, v in expected_dir.items())
+                # Device and inode identify the handoff directory. Missing
+                # owner/mode measurements remain gaps; conflicting ones still
+                # preclude operations past the program's directory guard.
+                dir_bound = all(type(actual_dir.get(k)) is type(wanted) and actual_dir[k] == wanted
+                                for k, wanted in expected_dir.items()
+                                if k in ("dev", "inode") or actual_dir.get(k) is not None)
+                dir_ok = dir_bound and all(actual_dir.get(k) is not None for k in ("uid", "mode"))
             missing = mapping(report.get("missing"))
             if (phase in ("subject", "restore") and delivered and error and report.get("errno") == errno.ENOENT
                     and missing.get("rc") == -1 and missing.get("errno") == errno.ENOENT
                     and period(missing, report["started"], report["ended"]) and
                     ((missing.get("object"), missing.get("call")) == ("directory", "open") or
-                     (dir_ok and (missing.get("object"), missing.get("call")) == ("probe.bin", "stat")))):
+                     (dir_bound and (missing.get("object"), missing.get("call")) == ("probe.bin", "stat")))):
                 f.add("FAIL", phase + " confirmed missing prepared " + missing["object"])
                 f.need(False, phase + " original unavailable for subsequent measurements")
                 continue
@@ -1071,9 +1082,9 @@ def adjudicate(f, control, expected, evidence, product, asset):
                     f.need(not report.get("operations") and not report.get("calls") and not report.get("changes")
                            and report.get("unexecuted") == skips, phase + " directory guard skips")
                 continue
-            if not dir_ok:
+            if not dir_bound:
                 f.need(root_ok and bool(actual_dir), phase + " private directory measurement")
-                if error:
+                if error and error != "bytes_mismatch":
                     f.fault(report, phase)
                 continue
             if phase != "prepare" and not delivered:

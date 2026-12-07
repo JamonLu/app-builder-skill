@@ -315,6 +315,49 @@ sys.exit(check.main())
                                               processExit=exit_code, session={}))
 
     cli_case("CLI complete public vector", "PASS", {})
+    for case in ("correct", "changed", "reversed bounds", "other close fd"):
+        row = copy.deepcopy(subject)
+        read, close = row["operations"][0]["calls"][1:]
+        del read["ended"], close["started"]
+        gaps = ["original-read syscall measurement"]
+        if case != "correct":
+            read["sha256"] = check.digest(b"public orchard thermometer strip")
+        if case == "reversed bounds":
+            close["ended"] = read["started"] - 1
+        if case == "other close fd":
+            close["fd"] += 1
+            gaps.append("original-read descriptor")
+        issues = {"EVIDENCE_INCOMPLETE": gaps}
+        if case == "changed":
+            issues["FAIL"] = ["original-read read content"]
+        subject_vector(row)
+        cli_case("CLI partial read and close clocks " + case,
+                 "FAIL" if "FAIL" in issues else "EVIDENCE_INCOMPLETE", issues)
+    reset_case()
+
+    for case in ("correct", "changed", "unknown directory", "unknown opened file"):
+        row = copy.deepcopy(restored)
+        del row["directory"]["mode"]
+        gaps = ["restore measured directory mode"]
+        if case != "correct":
+            # Change one appended byte so the original prefix remains intact.
+            changed = original + append[:-1] + bytes([append[-1] ^ 1])
+            row.update(sha256=check.digest(changed), matched=False, error="bytes_mismatch")
+            next(c for c in row["calls"] if c["call"] == "read")["sha256"] = row["sha256"]
+        if case == "unknown directory":
+            del row["directory"]["inode"]
+            gaps.append("restore directory inode")
+        if case == "unknown opened file":
+            del row["opened"]["inode"]
+            gaps.append("restore fd inode")
+        unit_log("restore.stdout", json.dumps(row).encode())
+        replace(control / "restore.json", dict(check.doc(control / "restore.json"), exit=int(case != "correct")))
+        issues = {"EVIDENCE_INCOMPLETE": gaps}
+        if case == "changed":
+            issues["FAIL"] = ["restore sha256", "restore verifier byte comparison", "restore block content"]
+        cli_case("CLI partial restore directory stat " + case,
+                 "FAIL" if "FAIL" in issues else "EVIDENCE_INCOMPLETE", issues)
+    reset_case()
     # Start from the local trace each time. The second variant changes only a
     # separately timed observation, so an unknown timestamp alone cannot pass as FAIL.
     missing_time = object()
