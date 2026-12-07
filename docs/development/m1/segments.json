@@ -233,6 +233,23 @@
       "verification": "仅冻结用例中静态适用项，完整卡依原 DAG",
       "conditionalEval": true,
       "formalParentStatus": "PENDING"
+    },
+    "T02.04-dynamic": {
+      "parent": "T02.04",
+      "scope": "动态接口字段语义，人工文档和真实或代表响应分别注明",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-dynamic-t02-04/app-builder",
+      "role": "DEV-B",
+      "base": "8af721bd736a44d438be96911cd98ffa9291cfc2",
+      "segmentDependencies": {
+        "T02.04": "0dd93591f761200a80b14bfda1fd4bc493e7bbc4",
+        "T02.03": "7dffb7526c9b120a551d6cc7e95d192f44a1763b"
+      },
+      "checks": [
+        "TC-012/068 动态字段语义",
+        "实际 Skill 基线与候选、Review、独立测试与验收"
+      ],
+      "status": "READY",
+      "updatedAt": "2026-12-07T14:25:18.558+08:00"
     }
   }
 }
