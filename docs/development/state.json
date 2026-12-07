@@ -336,27 +336,27 @@
     },
     "T02.04": {
       "status": "REVIEWING",
-      "attempt": 3,
+      "attempt": 4,
       "readyAt": "2026-12-07T19:48:16.676+08:00",
       "baseCommit": "45ec7b12f23919a7fddc604ca2918e91381c7f8c",
       "branch": "task/T02.04",
       "worktree": "/Users/lujamon/.codex/worktrees/m1-t02-04/app-builder",
-      "updatedAt": "2026-12-07T21:55:03.305+08:00",
+      "updatedAt": "2026-12-07T22:09:18.653+08:00",
       "expectedVersion": "2026-12-07T19:53:07+0800",
       "codeMerged": true,
-      "candidate": "a7ce6ec5a0c6dc6c1948af3b422fac3eaf6e04c9",
+      "candidate": "5224759b2537dc915cc77fd41b0fd04cfee0790a",
       "mergeCommit": "5d73b16a548f14d730b0633e99017057bb7009ab",
       "regression": "FAIL",
       "regressionDecision": "OWNER_AUTHORIZED_NECESSARY_INTEGRATION_REGRESSION",
       "evidence": "docs/development/m1/T02.04-integration-regression-sol.json",
       "review": {
-        "commit": "af331ad1c54c679624c0a333dbd00b04e754ed16",
-        "actor": "01a250bc-85ce-78f3-8824-88f13297f4de",
+        "commit": "a7ce6ec5a0c6dc6c1948af3b422fac3eaf6e04c9",
+        "actor": "01a250c9-d1b2-78c2-82d0-1bce79fc1c81",
         "role": "independent_review",
         "result": "FAIL",
-        "digest": "e0f27877bdd8fca38b76a84693daf0fa0f453358a940da5a297a5e97530d6ec5",
-        "job": "T0204-sol-alias-2-review",
-        "logSha256": "5de7a8e000d02509076d06335976e739f1a0bfbc6a1fe7828089c3a21360ce4f"
+        "digest": "e311f7ff39d637776abac6743e98b1f9d64db131c4a47c4acc2e7caeaf7a3c8e",
+        "job": "T0204-sol-alias-3-review",
+        "logSha256": "662822cece297519ec96fb5c66c211d8c019a69f2979d78122c804a2ba2dd274"
       }
     },
     "T02.05": {
@@ -1616,6 +1616,30 @@
       "task": "T02.04",
       "status": "REVIEWING",
       "event": "初次合入正反测试依据保留，第三候选开始独立审查"
+    },
+    {
+      "time": "2026-12-07T21:59:57.827+08:00",
+      "task": "T02.04",
+      "status": "REWORK",
+      "event": "第三候选独立 Review 未通过"
+    },
+    {
+      "time": "2026-12-07T22:02:31.072+08:00",
+      "task": "T02.04",
+      "status": "READY",
+      "event": "保持原签审用例，独立候选仅修已复现的入口分流及实际文件交付"
+    },
+    {
+      "time": "2026-12-07T22:02:31.073+08:00",
+      "task": "T02.04",
+      "status": "IN_PROGRESS",
+      "event": "沿用 M1 默认整改额度，接续 T02.04 第四候选"
+    },
+    {
+      "time": "2026-12-07T22:09:18.653+08:00",
+      "task": "T02.04",
+      "status": "REVIEWING",
+      "event": "初次合入正反测试依据保留，第四候选开始独立审查"
     }
   ],
   "preflight": {
