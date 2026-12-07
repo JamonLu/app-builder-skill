@@ -762,8 +762,8 @@
         "d9c6189d3c58924fc3514387fed50ae79001d3da",
         "b6c73ee84056d926fd29fd2c86df42aba29e07db"
       ],
-      "status": "CANDIDATE_SELFTEST_PENDING",
-      "updatedAt": "2026-12-07T18:10:29.018+08:00",
+      "status": "REWORK",
+      "updatedAt": "2026-12-07T18:17:16.559+08:00",
       "attempt": 4,
       "candidate": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
       "productFiles": [
@@ -773,31 +773,31 @@
       ],
       "gates": {
         "review": {
-          "commit": "6f13e9af393c5d26935b4b358c5addb73595337a",
-          "actor": "01a24fe1-b5c2-7822-ab22-5bbf8b40250f",
+          "commit": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
+          "actor": "01a24ffc-43cb-79e0-abdf-40705ecbddaa",
           "role": "independent_review",
           "result": "FAIL",
-          "digest": "e754376a2e7816ea4ab45b7b214ce56929ae72e8083f769811dec1b2d1cdc9b6",
-          "job": "M1D-T0602-impl-review-3",
-          "logSha256": "db5dcc6da873fa84cac1299e434151567368699939296c1b0daaf9a9534859a0"
+          "digest": "c96a76e039f5ac6d3400d16719b24eaf7b5b04192f41f08b240ef76e395ea1a1",
+          "job": "M1D-T0602-impl-review-4",
+          "logSha256": "673beb3412015e2cd5177dcd642b47d2a76f615c10ffff1caf079f8e6c6b3402"
         },
         "test": {
-          "commit": "6f13e9af393c5d26935b4b358c5addb73595337a",
-          "actor": "01a24fe1-c60e-74a0-a4f0-635cd0d7e38e",
+          "commit": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
+          "actor": "01a24ffc-445e-7553-a15a-59c9bde4c88c",
           "role": "independent_test",
           "result": "FAIL",
-          "digest": "fdf8710997f8f1d5a50409cf1f2e652ada56f253fce09e45e00cf12656946621",
-          "job": "M1D-T0602-impl-test-3",
-          "logSha256": "d9b58ecb5c1e61bef8dc3f34634e366e6689c1ad58dce8f5b21b651cb6079b6f"
+          "digest": "aab3260f193ead38da1e3a6a55ce7a4e3d88b44ec73f967ef3da495f562d911f",
+          "job": "M1D-T0602-impl-test-4",
+          "logSha256": "2dfd903ac20126bd5f2f762124de07301271940eb67020cc272465746975d91c"
         },
         "eval": {
-          "commit": "6f13e9af393c5d26935b4b358c5addb73595337a",
-          "actor": "01a24fe1-b6ee-7fc2-ab33-60b5cb06b62a",
+          "commit": "5bad4f86ca5456020a1258331ed5579e7e4bf71f",
+          "actor": "01a24ffc-3dcf-7031-9933-c02093f66961",
           "role": "independent_eval",
           "result": "FAIL",
-          "digest": "034a7f6667e4e445edf3ac4a03eb3add66ff855a27e1ce3dcb492fd858cc27ad",
-          "job": "M1D-T0602-impl-eval-3",
-          "logSha256": "415bf2568efdd602dda5e77ea883d335bdc11bc2bd23363da5e7396e2a32a4f6"
+          "digest": "4127f64c01d5629bb986ae232ca83a4472f0c61b444efede6343bdae25bc3eab",
+          "job": "M1D-T0602-impl-eval-4",
+          "logSha256": "0740ae380f2e0e2195cf922c4bb0a2ac53999e7475bb5af3927191c6b6da825d"
         }
       },
       "viewReferenceDecision": {
