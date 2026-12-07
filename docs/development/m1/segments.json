@@ -352,38 +352,38 @@
         "TC-012/068 动态字段语义",
         "实际 Skill 基线与候选、Review、独立测试与验收"
       ],
-      "status": "CANDIDATE",
-      "updatedAt": "2026-12-07T15:53:22.314+08:00",
+      "status": "REWORK",
+      "updatedAt": "2026-12-07T16:01:46.474+08:00",
       "candidate": "d9c6189d3c58924fc3514387fed50ae79001d3da",
       "productFiles": [],
       "attempt": 3,
       "gates": {
         "review": {
           "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
-          "actor": "01a24f77-2eb3-7c80-a76b-cc6b22fd3104",
+          "actor": "01a24f7e-aa7b-7293-8fde-509f78afa00c",
           "role": "independent_review",
           "result": "FAIL",
-          "digest": "8b01dff728341949cc0290ca035d5a0aa73cebf08da6dc35dfe734e75aae3fc5",
-          "job": "M1D-T0204-review-2",
-          "logSha256": "de641d92f9904834e7a0e59155590bd9b02c801177fd618b13de959bb992511e"
+          "digest": "296320b7a241a33a00fd0580443e53b86fdf146c30d858f687bdef160f859caa",
+          "job": "M1D-T0204-review-3",
+          "logSha256": "849f5b574def5892fa8d607de3d25c8241c7bcd99c69abe0118d2ea3b246b8ca"
         },
         "test": {
           "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
-          "actor": "01a24f79-6546-7af3-96db-5144ea208508",
+          "actor": "01a24f81-91cf-7163-b952-32bf402aadc1",
           "role": "independent_test",
           "result": "PASS",
-          "digest": "ddcc761765fa71869b493e1225cda4855d66de1b2ff140bcf09a19018f4829ce",
-          "job": "M1D-T0204-test-2",
-          "logSha256": "d309358ccfaa781891e5aaabf0cf169d6bd8bad8f6c697351e9680a04ccdcb28"
+          "digest": "a7c2ab40930f9328072060860fd224eb114904ce750a31d705361968040348be",
+          "job": "M1D-T0204-test-3",
+          "logSha256": "17dae49453b794294986241d1487664b11abf2df32c40edb0a4222a97e163ede"
         },
         "eval": {
           "commit": "d9c6189d3c58924fc3514387fed50ae79001d3da",
-          "actor": "01a24f79-65f6-7a61-be32-a3cc3044818f",
+          "actor": "01a24f81-91d2-7261-93d3-c1c9d83f8f2a",
           "role": "independent_eval",
           "result": "PASS",
-          "digest": "6920d36be75cf0c4cd378d2019157b27502ffdb904e6c3e67d8e233ea6e43f8e",
-          "job": "M1D-T0204-eval-2",
-          "logSha256": "4cd64a4dd0d24a4046433d3ec410a074a2b700f11178d6e59895c4c27878f5cf"
+          "digest": "065463214d5399a18ab961073518c6e1f40bf08ede35fe4ce8f6bd39ced20239",
+          "job": "M1D-T0204-eval-3",
+          "logSha256": "73231c364f3cefe4cc2768148e472bcb6386b834bee11ca0e458f3dcbec33c30"
         }
       }
     },
