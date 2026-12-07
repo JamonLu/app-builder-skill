@@ -552,6 +552,144 @@ sys.exit(check.main())
                             errors.append(dict(kept=kept, omitOwner=omit_owner, mismatch=mismatch, actual=actual))
         test("Subject call subsets and independent owner " + label, not errors, dict(cases=cases, errors=errors))
 
+    # Drop every subset of the fields of one bound call. The return and the
+    # digest have separate oracles, including when one or both are absent.
+    sample_hash = check.digest(b"public river level chart / station 42")
+    for index, call_name, wrong_count, wrong_digest in (
+            (0, "read", None, None), (0, "read", -1, None),
+            (2, "read", 2, sample_hash), (1, "write", None, None),
+            (1, "write", -1, None), (1, "write", 3, None),
+            (0, "close", None, None), (0, "close", -1, None)):
+        op = subject["operations"][index]
+        label = op["name"]
+        call_index = next(i for i, c in enumerate(op["calls"]) if c["call"] == call_name)
+        base_call = dict(op["calls"][call_index])
+        if wrong_count is not None:
+            base_call["rc"] = wrong_count
+        if wrong_count == -1:
+            base_call["errno"] = errno.EIO
+            base_call.pop("sha256", None)
+        if wrong_digest:
+            base_call["sha256"] = wrong_digest
+        fields = [k for k in ("started", "ended", "errno", "requested", "rc", "sha256") if k in base_call]
+        errors = []
+        for size in range(len(fields) + 1):
+            for missing in combinations(fields, size):
+                row = copy.deepcopy(subject)
+                row["operations"][index]["calls"][call_index] = {
+                    k: v for k, v in base_call.items() if k not in missing}
+                faults = []
+                if wrong_count is not None and "rc" not in missing:
+                    faults.append(label + (" close return" if call_name == "close" else " " + call_name + " bytes"))
+                if wrong_digest and "sha256" not in missing:
+                    faults.append(label + " read content")
+                f = check.Findings()
+                check.subject_checks(f, row, target, original, append)
+                verdict_row = f.result(expected)
+                wanted = "FAIL" if faults else "EVIDENCE_INCOMPLETE" if missing else "PASS"
+                issues = verdict_row["issues"]
+                if (verdict_row["result"] != wanted or sorted(issues.get("FAIL", [])) != sorted(faults)
+                        or bool(issues.get("EVIDENCE_INCOMPLETE")) != bool(missing)):
+                    errors.append(dict(missing=missing, expected=faults, actual=verdict_row))
+        test(f"Bound {label} {call_name} fields rc={wrong_count} changedDigest={bool(wrong_digest)}",
+             not errors, dict(cases=2 ** len(fields), errors=errors))
+
+    # The prepared device and inode plus an acquired fd bind I/O even when
+    # measurements of the open itself are partial. Conflicting arguments and
+    # time ranges, unlike absent fields, can identify a different acquisition.
+    for label, fields, conflicting, failures in (
+            ("clock", ("started", "ended"), {}, True),
+            ("arguments", ("dirFd", "flags"), {}, True),
+            ("clock and arguments", ("started", "ended", "dirFd", "flags"), {}, True),
+            ("wrong flags", ("started",), dict(flags=os.O_RDONLY), False),
+            ("wrong directory", ("ended",), dict(dirFd=-1), False),
+            ("wrong clock", ("flags",), dict(ended=0), False)):
+        row = copy.deepcopy(subject)
+        op = row["operations"][1]
+        opened, write, close = op["calls"]
+        for field in fields:
+            opened.pop(field)
+        opened.update(conflicting)
+        write.update(rc=-1, errno=errno.EIO)
+        close.update(rc=-1, errno=errno.EIO)
+        gaps = []
+        if {"started", "ended"}.intersection(fields) or "ended" in conflicting:
+            gaps.append("append open times")
+        if {"dirFd", "flags"}.intersection(fields) or {"dirFd", "flags"}.intersection(conflicting):
+            gaps.append("append open flags and directory fd")
+        issues = {"EVIDENCE_INCOMPLETE": gaps}
+        if failures:
+            issues["FAIL"] = ["append write bytes", "append close return"]
+        subject_vector(row)
+        cli_case("CLI acquired fd with partial open " + label, "FAIL" if failures else "EVIDENCE_INCOMPLETE", issues)
+
+    # A recorded value of the wrong type or a contradictory errno is still
+    # a gap. A separately measured return or digest has its own verdict.
+    for updates, gaps, faults in (
+            (dict(rc=-1, errno=0), ["read errno inconsistent with return"], ["read bytes"]),
+            (dict(rc=1, errno=False), ["read errno"], ["read bytes"]),
+            (dict(rc=True, sha256=sample_hash), ["read return measurement"], ["read content"]),
+            (dict(rc=1, sha256=None), ["read digest"], ["read bytes"]),
+            (dict(errno="missing"), ["read errno"], [])):
+        row = copy.deepcopy(subject)
+        op = row["operations"][0]
+        call = op["calls"][1]
+        call.update(updates)
+        if call["rc"] == -1:
+            del call["sha256"]
+        issues = {"EVIDENCE_INCOMPLETE": ["original-read " + x for x in gaps]}
+        if faults:
+            issues["FAIL"] = ["original-read " + x for x in faults]
+        subject_vector(row)
+        cli_case("CLI typed read facts " + gaps[0], "FAIL" if faults else "EVIDENCE_INCOMPLETE", issues)
+
+    row = copy.deepcopy(subject)
+    op = row["operations"][1]
+    del op["ended"]
+    close = op["calls"][2]
+    del close["ended"], close["started"], close["errno"]
+    close["rc"] = -1
+    subject_vector(row)
+    cli_case("CLI terminal close bounded by next operation", "FAIL", {
+        "FAIL": ["append close return"], "EVIDENCE_INCOMPLETE": ["append operation times",
+            "append syscall measurement", "append close errno"]})
+
+    # Hold the fault constant while changing only the evidence that binds it.
+    for name, index, slot, updates, remove, issue in (
+            ("negative read", 0, 1, dict(rc=-1), ("errno", "sha256", "requested"), "read bytes"),
+            ("short write", 1, 1, dict(rc=2), ("errno", "started", "ended", "requested"), "write bytes"),
+            ("read digest", 2, 1, dict(sha256=sample_hash), ("rc", "errno", "requested"), "read content"),
+            ("close error", 2, 2, dict(rc=-1), ("errno", "started", "ended"), "close return")):
+        for binding in ("same fd", "unrelated fd", "out of order"):
+            row = copy.deepcopy(subject)
+            op = row["operations"][index]
+            call = op["calls"][slot]
+            call.update(updates)
+            for field in remove:
+                call.pop(field)
+            gaps = []
+            if binding == "unrelated fd":
+                call["fd"] = op["calls"][0]["rc"] + 1
+                gaps.append("descriptor")
+            if binding == "out of order":
+                call["started"] = op["started"] - 1
+            if "started" in remove or binding == "out of order":
+                gaps.append("syscall measurement")
+            if binding == "same fd":
+                gaps.append(call["call"] + " errno")
+                if "rc" in remove:
+                    gaps.append(call["call"] + " return measurement")
+                if "requested" in remove:
+                    gaps.append("requested bytes")
+            label = op["name"] + " "
+            issues = {"EVIDENCE_INCOMPLETE": [label + part for part in gaps]}
+            if binding == "same fd":
+                issues["FAIL"] = [label + issue]
+            subject_vector(row)
+            cli_case("CLI partial " + name + " " + binding, "FAIL" if binding == "same fd" else
+                     "EVIDENCE_INCOMPLETE", issues)
+    reset_case()
+
     # Exercise the public CLI with partial skip records, ambiguous open calls,
     # and losses of measurements essential for attribution.
     for defect, mismatch in (("missing skip reason", True), ("missing skip reason", False),

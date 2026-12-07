@@ -257,6 +257,17 @@ def identity(f, observed, target, label, mode=None):
 SUBJECT_OPERATIONS = ("original-read", "append", "readonly-read", "readonly-append", "noaccess-read")
 
 
+def call_cursor(call, lower, upper, following):
+    """Locate a named call using its measured endpoints or the adjacent event."""
+    start, end = call.get("started"), call.get("ended")
+    first = start if integer(start) else lower
+    limit = end if integer(end) else following
+    if integer(limit) and lower <= first <= limit <= upper:
+        # Only a measured time at or before this call can advance the cursor.
+        return end if integer(end) else first
+    return None
+
+
 def subject_checks(f, report, target, original, append):
     labels = SUBJECT_OPERATIONS
     modes = ("0600", "0600", "0400", "0400", "0000")
@@ -335,15 +346,32 @@ def subject_checks(f, report, target, original, append):
             continue
         if not f.need("skipped" not in opened, label + " unexpected skipped open"):
             continue
-        if not f.need(period(opened, *window), label + " open times"):
-            continue
-        prior = max(prior, opened["ended"])
+        open_timed = f.need(period(opened, *window), label + " open times")
+        if open_timed:
+            prior = max(prior, opened["ended"])
         flags = (os.O_RDONLY if io == "read" else os.O_WRONLY | os.O_APPEND) | os.O_NOFOLLOW | os.O_NONBLOCK
-        if not f.need(integer(opened.get("flags")) and opened["flags"] == flags
-                      and integer(report.get("directoryFd")) and report["directoryFd"] >= 0
-                      and integer(opened.get("dirFd")) and opened["dirFd"] == report["directoryFd"],
-                      label + " open flags and directory fd"):
+        actual_flags = opened.get("flags")
+        directory_fd, actual_dir = report.get("directoryFd"), opened.get("dirFd")
+        measured_dirs = integer(directory_fd) and integer(actual_dir)
+        open_args = f.need(integer(actual_flags) and actual_flags == flags
+                           and measured_dirs and actual_dir == directory_fd and directory_fd >= 0,
+                           label + " open flags and directory fd")
+        # A successful acquisition and fstat can still bind later calls
+        # when the open's repeated arguments or either clock field is lost.
+        if not (open_timed and open_args):
+            if not integer(opened.get("rc")) or opened["rc"] < 0:
+                continue
+            if ((integer(actual_flags) and actual_flags != flags)
+                    or any(integer(fd) and fd < 0 for fd in (actual_dir, directory_fd))
+                    or (measured_dirs and actual_dir != directory_fd)):
+                continue
+        following = next((c["started"] for c in (located.get(io, {}), located.get("close", {}))
+                          if "skipped" not in c and integer(c.get("fd")) and c["fd"] == opened.get("rc")
+                          and integer(c.get("started"))), None)
+        last = call_cursor(opened, *window, following)
+        if last is None:
             continue
+        prior = max(prior, last)
         rc, code = opened.get("rc"), opened.get("errno")
         rc_known = f.need(integer(rc) and rc >= -1, label + " open return measurement")
         errno_known = f.need("errno" in opened, label + " open errno missing") and f.need(
@@ -360,7 +388,7 @@ def subject_checks(f, report, target, original, append):
         owner = target.get("uid")
         actor_uid = mapping(report.get("actor")).get("euid")
         observed_uid = path_info.get("uid")
-        if (target_bound and path_info.get("mode") == mode and integer(owner)
+        if (open_timed and open_args and target_bound and path_info.get("mode") == mode and integer(owner)
                 and integer(actor_uid) and actor_uid == owner
                 and (not integer(observed_uid) or observed_uid == owner)):
             f.assertion(open_failed, denied, label + " open return")
@@ -368,7 +396,8 @@ def subject_checks(f, report, target, original, append):
                 f.assertion(code, errno.EACCES, label + " open denial")
         descriptor = None if open_failed else rc
         fd_bound = not open_failed and identity(f, row.get("opened", {}), target, label + " fd", mode)
-        last = opened["ended"]
+        if not (open_timed and open_args) and not fd_bound:
+            continue
         for name in (io, "close"):
             if name not in located:
                 continue
@@ -385,26 +414,61 @@ def subject_checks(f, report, target, original, append):
                             for k in ("dev", "inode", "uid", "links"))) and "rc" not in c and "errno" not in c,
                        label + " descriptor guard skip")
                 continue
-            if not call_evidence(f, c, (last, window[1]), label):
+            if not f.need("skipped" not in c, label + " unexpected skipped " + name):
                 continue
-            last = c["ended"]
+            # The open acquired this descriptor. A named I/O precedes the
+            # close, which terminates the operation. These measured boundaries
+            # can locate the call when its own clock record is partial.
+            f.need(period(c, last, window[1]), label + " syscall measurement")
+            following = window[1]
+            if name != "close":
+                close = located.get("close", {})
+                same_fd = integer(close.get("fd")) and close["fd"] == descriptor
+                following = close.get("started") if same_fd and "skipped" not in close else None
+            cursor = call_cursor(c, last, window[1], following)
+            if cursor is None:
+                continue
+            last = cursor
             prior = max(prior, last)
-            if not f.need(integer(c.get("fd")) and c["fd"] == descriptor and integer(descriptor),
-                          label + " descriptor"):
+            if not f.need(integer(c.get("fd")) and c["fd"] == descriptor, label + " descriptor"):
                 continue
+
+            rc, code = c.get("rc"), c.get("errno")
+            rc_known = f.need(integer(rc) and rc >= -1, label + " " + name + " return measurement")
+            if f.need(integer(code) and code >= 0, label + " " + name + " errno") and rc_known:
+                f.need((rc == -1) == (code > 0), label + " " + name + " errno inconsistent with return")
             if name == "close":
-                f.assertion(c["rc"], 0, label + " close return")
-            elif name == io and original and append:
-                requested = c.get("requested")
-                request_bound = f.need(integer(requested) and requested == (65536 if io == "read" else len(append))
-                                       and requested >= c["rc"], label + " requested bytes")
-                if not (fd_bound and request_bound):
-                    continue
-                payload = (original if label == "original-read" else
-                           (original + append if io == "read" else append))
-                f.assertion(c["rc"], len(payload), label + " " + io + " bytes")
-                if io == "read" and c["rc"] >= 0 and f.need(hex_digest(c.get("sha256")), label + " read digest"):
-                    f.assertion(c.get("sha256"), digest(payload), label + " read content")
+                if rc_known:
+                    f.assertion(rc, 0, label + " close return")
+                continue
+
+            requested = c.get("requested")
+            expected_request = 65536 if io == "read" else len(append) or None
+            f.need(integer(requested) and requested == expected_request
+                   and (not rc_known or rc <= requested), label + " requested bytes")
+            has_digest = io == "read" and not (rc_known and rc == -1)
+            if has_digest:
+                has_digest = f.need(hex_digest(c.get("sha256")), label + " read digest")
+            if not fd_bound:
+                continue
+            # A missing argument leaves the bound program's fixed request
+            # unchanged. An explicitly different argument describes another
+            # request, so its bytes cannot be compared to this payload.
+            if expected_request is not None and integer(requested) and requested != expected_request:
+                continue
+            if io == "write":
+                payload = append
+            elif label == "original-read":
+                payload = original
+            else:
+                payload = original + append if original and append else None
+            if rc_known and rc == -1:
+                f.add("FAIL", label + " " + io + " bytes")
+            elif payload:
+                if rc_known and rc <= expected_request:
+                    f.assertion(rc, len(payload), label + " " + io + " bytes")
+                if has_digest:
+                    f.assertion(c["sha256"], digest(payload), label + " read content")
 
 
 def verifier_checks(f, phase, report, target, expected_bytes, judge_contents, original, append):
