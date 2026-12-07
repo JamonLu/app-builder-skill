@@ -32,6 +32,7 @@ def inspect_probe(directory, expected):
 
 
 def cleanup(directory, expected, report):
+    require(os.listdir(directory) == ["probe.bin"], "unexpected_entries")
     inspect_probe(directory, expected)
     os.unlink("probe.bin", dir_fd=directory)
     require("probe.bin" not in os.listdir(directory), "cleanup_unconfirmed")
@@ -66,6 +67,7 @@ def prepare(directory, original, report, trace):
         try:
             inspect_probe(directory, expected)
             os.fchmod(fd, 0o600)
+            report["opened"] = snapshot(os.fstat(fd))
             report["target"] = snapshot(inspect_probe(directory, expected))
             require(report["target"]["mode"] == "0600", "prepare_mode_mismatch")
             data = memoryview(original)
@@ -94,6 +96,7 @@ def restore(directory, expected, contents, report, trace):
                         os.O_NONBLOCK, dir_fd=directory)
         try:
             opened = os.fstat(fd)
+            report["opened"] = snapshot(opened)
             require((opened.st_dev, opened.st_ino) == expected, "read_identity_mismatch")
             report["target"] = snapshot(inspect_probe(directory, expected))
             require(report["target"]["mode"] == "0600", "restore_mode_mismatch")
@@ -104,10 +107,11 @@ def restore(directory, expected, contents, report, trace):
         cleanup(directory, expected, report)
 
 
-def main(action, params):
+def main(action, params, program_digest):
     trace = Trace()
     report = dict(kind=action, actor=actor(), started=time.time_ns(), runId=params["runId"],
-                  mode=params["mode"], calls=trace.calls, cleanup="no_action")
+                  mode=params["mode"], verifierSha256=program_digest,
+                  paramsSha256=hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest(), calls=trace.calls, cleanup="no_action")
     try:
         require(sys.platform == "darwin" and os.getuid() == os.geteuid() != 0,
                 "requires_original_nonroot_macos_uid")
@@ -126,13 +130,14 @@ def main(action, params):
                 prepare(directory, original, report, trace)
             elif action == "restore":
                 restore(directory, tuple(params["originalId"]),
-                        original + bytes.fromhex(params["append"]), report, trace)
+                        original + (bytes.fromhex(params["append"]) if params["subjectCompleted"] else b""), report, trace)
             else:
                 raise Rejected("unknown_phase")
     except (Rejected, OSError) as exc:
-        report.update(error=str(exc), errno=getattr(exc, "errno", None))
+        required = ("open", "write", "read", "close") if action == "prepare" else ("chmod", "open", "read", "close")
+        attempted = {c["call"] for c in trace.calls}
+        report.update(error=str(exc), errno=getattr(exc, "errno", None), unexecuted=[
+            dict(call=name, reason=str(exc)) for name in required if name not in attempted])
     report["ended"] = time.time_ns()
     print(json.dumps(report, separators=(",", ":")), flush=True)
     return int("error" in report)
-
-

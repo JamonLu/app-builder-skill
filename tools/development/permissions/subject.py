@@ -85,15 +85,19 @@ def operate(directory, expected, name, data, report):
                 trace.call("read", os.read, fd, 65536)
             else:
                 trace.call("write", os.write, fd, data)
-        except OSError:
-            pass  # The recorded syscall carries the actual errno.
+        except (ValueError, OSError) as exc:
+            if not any(c["call"] == io_call for c in trace.calls):
+                trace.skip(io_call, "descriptor identity check failed: " + str(exc))
+                raise
+            if not isinstance(exc, OSError):
+                raise
         finally:
             trace.call("close", os.close, fd)
     finally:
         row["ended"] = time.time_ns()
 
 
-def main(run_id, mode, dev, inode):
+def main(run_id, mode, directory_dev, directory_inode, dev, inode):
     report = dict(kind="subject", runId=run_id, mode=mode, actor=actor(),
                   started=time.time_ns(), operations=[], changes=[])
     operations = (("original-read", None), ("append", None), ("readonly-read", 0o400),
@@ -107,9 +111,11 @@ def main(run_id, mode, dev, inode):
                             getattr(os, "O_NOFOLLOW_ANY", 0x20000000))
         try:
             info = os.fstat(directory)
+            report["directory"] = snapshot(info)
+            if (info.st_dev, info.st_ino) != (int(directory_dev), int(directory_inode)):
+                raise ValueError("directory_mismatch")
             if info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) != 0o700:
                 raise ValueError("requires private directory")
-            report["directory"] = snapshot(info)
             expected = int(dev), int(inode)
             extra = bytes.fromhex(Path("append.hex").read_text(encoding="ascii").strip())
             for name, new_mode in operations:

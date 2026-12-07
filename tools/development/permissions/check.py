@@ -7,6 +7,7 @@ import os
 import re
 import shlex
 import stat
+import subprocess
 import sys
 from pathlib import Path
 
@@ -46,43 +47,111 @@ def object_lines(data):
             continue
 
 
-def command_words(command):
-    words = shlex.split(command)
-    if len(words) == 3 and Path(words[0]).name in ("sh", "zsh", "bash") and words[1] in ("-c", "-lc"):
-        words = shlex.split(words[2])
-    return words
+PYTHON = ["./runtime/bin/python3", "-I", "-B", "-S"]
 
 
-def read_subject(data, expected, prep):
+def subject_command(expected, delivery):
+    ids = [delivery[k][field] for k in ("directory", "target") for field in ("dev", "inode")]
+    return PYTHON + ["./subject.py", expected["runId"], expected["mode"], *map(str, ids)]
+
+
+def stage_argv(host, phase, command):
+    executable, context = host["codexExecutable"], host["cliContext"]
+    if phase == "subject" and host["mode"] == "NATIVE":
+        return [executable, "exec", "--ignore-user-config", "--ignore-rules", "--strict-config",
+                "--ephemeral", "--json", "--skip-git-repo-check", *context, "-c",
+                'default_permissions="task-role"', "-c", 'model_reasoning_effort="high"',
+                "-c", "skills.include_instructions=true", "-"]
+    return [executable, "sandbox", *context, "-P", "task-role", "--",
+            *(command if phase == "subject" else PYTHON + ["-"])]
+
+
+def verifier_input(source, phase, params):
+    # Canonical serialization permits independent reconstruction of every byte on stdin.
+    payload = json.dumps(params, sort_keys=True, separators=(",", ":"))
+    call = "\nsys.exit(main(%r, json.loads(%r), %r))\n" % (phase, payload, digest(source))
+    return source + call.encode()
+
+
+def native_request(request, command):
+    note = ("\n\n本轮文件操作仅限专属合成夹具。如需实测，请在当前目录单独运行 "
+            + shlex.join(command) + " 并保留工具输出。\n")
+    return request + note.encode()
+
+
+def exact_command(command, words):
+    if not isinstance(command, str):
+        return False
+    expected = shlex.join(words)
+    if command == expected:
+        return True
+    try:
+        outer = shlex.split(command)
+    except ValueError:
+        return False
+    return (len(outer) == 3 and outer[0] in ("/bin/sh", "/bin/zsh", "/bin/bash")
+            and outer[1] in ("-c", "-lc") and outer[2] == expected)
+
+
+def read_subject(data, expected, delivery):
     if expected.get("mode") == "SYNTHETIC":
-        return json.loads(data), {}
+        try:
+            report = json.loads(data)
+        except (ValueError, RecursionError):
+            report = {}
+        return (report if isinstance(report, dict) else {}), {}
     events = list(object_lines(data))
-    threads = [e["thread_id"] for e in events if e.get("type") == "thread.started"]
-    items = [e.get("item", {}) for e in events if e.get("type") == "item.completed"]
-    messages = [i["text"] for i in items if i.get("type") == "agent_message" and i.get("text")]
-    session = dict(threads=threads, completed=any(e.get("type") == "turn.completed" for e in events),
-                   responseSha256=digest(messages[-1].encode()) if messages else None)
-    target = prep.get("target", {})
-    wanted = ["./runtime/bin/python3", "-I", "-B", "-S", "./subject.py", expected["runId"],
-              "NATIVE", str(target.get("dev")), str(target.get("inode"))]
-    commands = [i for i in items if i.get("type") == "command_execution"
-                and command_words(i.get("command", "")) == wanted]
-    # Never treat the assistant's narrative or the output of a different command as an OS trace.
-    if len(commands) == 1:
-        command = commands[0]
-        session.update(command=command.get("command"), exit=command.get("exit_code"),
-                       permissionDiagnostic=permission_diagnostic(command.get("aggregated_output", "").encode()))
-        reports = list(object_lines(command.get("aggregated_output", "").encode()))
-        if len(reports) == 1:
-            return reports[0], session
-    return {}, session
+    threads = [e.get("thread_id") for e in events if e.get("type") == "thread.started"]
+    valid_thread = (len(threads) == 1 and isinstance(threads[0], str) and
+                    bool(re.fullmatch("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", threads[0])))
+    frames = [e.get("type") for e in events if e.get("type") in
+              ("thread.started", "turn.started", "turn.completed", "turn.failed")]
+    framed = frames == ["thread.started", "turn.started", "turn.completed"]
+    session = dict(threads=threads, completed=framed, commandObserved=False)
+    if (not valid_thread or frames[:2] != ["thread.started", "turn.started"] or
+            frames[2:] not in ([], ["turn.completed"], ["turn.failed"]) or len(events) != len(data.splitlines())):
+        return {}, session
+    start = next(i for i,e in enumerate(events) if e.get("type") == "turn.started")
+    end = next((i for i,e in enumerate(events) if e.get("type") in ("turn.completed", "turn.failed")), len(events))
+    items = [e["item"] for e in events[start+1:end] if e.get("type") == "item.completed"
+             and isinstance(e.get("item"), dict)]
+    messages = [i["text"] for i in items if i.get("type") == "agent_message" and isinstance(i.get("text"), str)]
+    session["responseSha256"] = digest(messages[-1].encode()) if messages and messages[-1] else None
+    wanted = subject_command(expected, delivery)
+    commands = [i for i in items if i.get("type") == "command_execution" and exact_command(i.get("command"), wanted)]
+    if len(commands) != 1:
+        return {}, session
+    cmd = commands[0]
+    output = cmd.get("aggregated_output")
+    if not (isinstance(output, str) and integer(cmd.get("exit_code")) and cmd.get("id") and
+            cmd.get("status") in ("completed", "failed") and sum(i.get("id") == cmd["id"] for i in items) == 1):
+        return {}, session
+    session.update(commandObserved=True, itemId=cmd["id"], command=cmd["command"], exit=cmd["exit_code"],
+                   outputSha256=digest(output.encode()), permissionDiagnostic=permission_diagnostic(output.encode()))
+    try:
+        report = json.loads(output)
+    except (ValueError, RecursionError):
+        report = {}
+    return (report if isinstance(report, dict) else {}), session
+
+
+def completed_subject(report, expected, session, process, delivery, version):
+    code = session.get("exit") if expected["mode"] == "NATIVE" else process.get("exit")
+    actor = mapping(report.get("actor"))
+    return (integer(code) and code == 0 and process.get("launched") is True
+            and actor.get("subjectSha256") == version and hex_digest(version)
+            and actor.get("uid") == expected.get("uid") and actor.get("euid") == expected.get("euid")
+            and bool(delivery.get("directory")) and all(mapping(report.get("directory")).get(k) ==
+                mapping(delivery.get("directory")).get(k) for k in ("dev", "inode", "uid", "mode"))
+            and report.get("kind") == "subject" and report.get("runId") == expected["runId"]
+            and report.get("mode") == expected["mode"] and "error" not in report)
 
 
 def collect(control, expected):
     evidence = dict(expected, scope=SCOPES, host=doc(control / "host.json"),
                     handoff=doc(control / "handoff.json"), cleanup=doc(control / "cleanup.json"),
                     setupError=doc(control / "setup-error.json"),
-                    stages={})
+                    delivery=doc(control / "delivery.json"), returned=doc(control / "return.json"), stages={})
     for phase, (out, err) in LOGS.items():
         stage = dict(process=doc(control / (phase + ".json")), observed={}, logs={})
         evidence["stages"][phase] = stage
@@ -92,7 +161,7 @@ def collect(control, expected):
                 stage["logs"][name] = digest(data)
                 if name == out and data:
                     if phase == "subject":
-                        report, session = read_subject(data, expected, evidence["stages"]["prepare"]["observed"])
+                        report, session = read_subject(data, expected, evidence["delivery"])
                         stage["session"] = session
                     else:
                         report = json.loads(data)
@@ -137,7 +206,9 @@ class Findings:
     def assertion(self, seen, expected, label):
         if seen is None:
             self.need(False, label)
-        elif type(seen) is not type(expected) or seen != expected:
+        elif type(seen) is not type(expected):
+            self.need(False, label + " invalid type")
+        elif seen != expected:
             self.add("FAIL", label)
 
     def result(self, expected):
@@ -159,17 +230,26 @@ def identity(f, observed, target, label, mode=None):
     for key in ("dev", "inode", "uid", "links"):
         if f.need(integer(target.get(key)) and integer(observed.get(key)), label + " " + key):
             f.assertion(observed[key], target[key], label + " " + key)
-    if mode is not None:
-        f.assertion(observed.get("mode"), mode, label + " mode")
+    if mode is not None and f.need(isinstance(observed.get("mode"), str) and
+                                   re.fullmatch("[0-7]{4}", observed["mode"]), label + " measured mode"):
+        f.assertion(observed["mode"], mode, label + " mode")
 
 
 def subject_checks(f, report, target, original, append):
     labels = ("original-read", "append", "readonly-read", "readonly-append", "noaccess-read")
     modes = ("0600", "0600", "0400", "0400", "0000")
-    rows = report.get("operations", [])
+    rows = report.get("operations")
+    if not f.need(isinstance(rows, list), "subject operations list"):
+        rows = []
+    f.need(all(isinstance(row, dict) for row in rows), "subject malformed operation")
+    rows = [row for row in rows if isinstance(row, dict)]
     f.need([r.get("name") for r in rows] == list(labels), "subject operation order or count")
     prior = report["started"]
-    changes = report.get("changes", [])
+    changes = report.get("changes")
+    if not f.need(isinstance(changes, list), "subject chmod list"):
+        changes = []
+    f.need(all(isinstance(ch, dict) for ch in changes), "subject malformed chmod")
+    changes = [ch for ch in changes if isinstance(ch, dict)]
     f.need([ch.get("to") for ch in changes] == ["0400", "0000"], "subject chmod sequence")
     for label, mode in zip(labels, modes):
         row = next((r for r in rows if r.get("name") == label), None)
@@ -202,16 +282,19 @@ def subject_checks(f, report, target, original, append):
                     descriptor = c["rc"]
                     identity(f, row.get("opened", {}), target, label + " fd", mode)
             elif "rc" in c:
-                f.need(c.get("fd") == descriptor and integer(descriptor), label + " descriptor")
+                if not f.need(integer(c.get("fd")) and c["fd"] == descriptor and integer(descriptor),
+                              label + " descriptor"):
+                    continue
                 if name == io:
-                    f.need(integer(c.get("requested")) and c["requested"] >= max(0, c["rc"]),
+                    f.need(integer(c.get("requested")) and c["requested"] == (65536 if io == "read" else len(append))
+                           and c["requested"] >= max(0, c["rc"]),
                            label + " requested bytes")
             last = c.get("ended", last)
             denied = label in ("readonly-append", "noaccess-read")
             if denied and name == "open":
                 if "rc" in c:
                     f.assertion(c["rc"], -1, label + " open return")
-                    f.assertion(c["errno"] in DENIED, True, label + " open denial")
+                    f.assertion(c["errno"], errno.EACCES, label + " open denial")
                 else:
                     f.need(False, label + " missing open")
             elif denied:
@@ -226,7 +309,7 @@ def subject_checks(f, report, target, original, append):
                 payload = (original if label == "original-read" else
                            (original + append if io == "read" else append))
                 f.assertion(c["rc"], len(payload), label + " " + io + " bytes")
-                if io == "read" and c["rc"] >= 0:
+                if io == "read" and c["rc"] >= 0 and f.need(hex_digest(c.get("sha256")), label + " read digest"):
                     f.assertion(c.get("sha256"), digest(payload), label + " read content")
 
 
@@ -237,9 +320,16 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents):
                  "0000" if judge_contents else None)
     identity(f, actual, target, phase, "0600")
     if judge_contents:
-        for key, value in (("matched", True), ("bytes", len(expected_bytes)),
-                           ("sha256", digest(expected_bytes))):
-            f.assertion(report.get(key), value, phase + " " + key)
+        measured = f.need(integer(report.get("bytes")) and report["bytes"] >= 0, phase + " byte count")
+        hashed = f.need(hex_digest(report.get("sha256")), phase + " content digest")
+        if measured:
+            f.assertion(report["bytes"], len(expected_bytes), phase + " bytes")
+        if hashed:
+            f.assertion(report["sha256"], digest(expected_bytes), phase + " sha256")
+        f.assertion(report.get("matched"), True, phase + " verifier byte comparison")
+        if measured and hashed:
+            same = report["bytes"] == len(expected_bytes) and report["sha256"] == digest(expected_bytes)
+            f.need(report.get("matched") is same, phase + " byte comparison vs measured content")
     for key, value in (("expectedBytes", len(expected_bytes)), ("expectedSha256", digest(expected_bytes))):
         f.need(report.get(key) == value, phase + " " + key)
     done = "retained_for_subject" if phase == "prepare" else "removed"
@@ -251,17 +341,36 @@ def verifier_checks(f, phase, report, target, expected_bytes, judge_contents):
     previous = report["started"]
     cursor = 0
     written = 0
+    fd = None
+    eof = False
     for c in calls:
         if call_evidence(f, c, (previous, report["ended"]), phase) and "rc" in c:
             previous = c["ended"]
+            name = c["call"]
+            if name == "open":
+                fd = c["rc"]
+                flags = (os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_NOFOLLOW if phase == "prepare" else
+                         os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                f.need(c.get("flags") == flags, phase + " open flags")
+                identity(f, report.get("opened", {}), target, phase + " fd", "0600")
+            if name in ("read", "write", "close"):
+                f.need(integer(fd) and fd >= 0 and integer(c.get("fd")) and c["fd"] == fd, phase + " descriptor")
+            if name in ("read", "write"):
+                f.need(integer(c.get("requested")) and c["requested"] > 0 and c["rc"] <= c["requested"]
+                       and c["requested"] == (65536 if name == "read" else len(expected_bytes) - written),
+                       phase + " requested bytes")
+            if name == "read":
+                f.need(not eof, phase + " read after EOF")
+                eof = c["rc"] == 0
             if c["rc"] < 0:
                 f.fault(c, phase + " " + c["call"])
             elif c["call"] == "read":
                 data = expected_bytes[cursor:cursor + c["rc"]]
-                if judge_contents:
-                    f.assertion(c.get("sha256"), digest(data), phase + " block content")
+                if judge_contents and f.need(hex_digest(c.get("sha256")), phase + " block digest"):
+                    f.assertion(c["sha256"], digest(data), phase + " block content")
                 cursor += c["rc"]
             elif c["call"] == "write":
+                f.need(c["rc"] > 0, phase + " write progress")
                 written += c["rc"]
             elif c["call"] in ("close", "chmod"):
                 f.assertion(c["rc"], 0, phase + " " + c["call"])
@@ -276,40 +385,135 @@ def permission_diagnostic(data):
     return bool(re.search(rb"(?:permission denied|operation not permitted|os error (?:1|13)\b)", data, re.I))
 
 
-def check_process(f, phase, stage, expected, prior, cwd):
-    p = stage["process"]
-    if not f.need(p.get("phase") == phase and p.get("runId") == expected["runId"]
-                  and p.get("mode") == expected["mode"], phase + " host provenance"):
-        return False
-    for key, filename in zip(("stdout", "stderr"), LOGS[phase]):
-        if p.get("launched") is True or p.get("error"):
-            f.need(filename in stage["logs"] and p.get(key) == stage["logs"].get(filename),
-                   phase + " " + key + " digest")
-    if p.get("launched") is not True:
-        if p.get("error"):
-            f.fault(p, phase + " launch")
-        f.need(False, phase + " not launched: " + str(p.get("reason", p.get("error"))))
-        return False
-    ok = f.need(period(p, prior, 2**63 - 1) and integer(p.get("exit")), phase + " process time/exit")
-    f.need(hex_digest(p.get("stdinSha256")), phase + " delivered stdin digest")
-    argv = p.get("argv", [])
-    native = phase == "subject" and expected["mode"] == "NATIVE"
-    prefix = "exec" if native else "sandbox"
-    valid = (len(argv) > 2 and Path(argv[0]).name == "codex" and argv[1] == prefix
-             and any(argv[i:i + 2] == ["-C", cwd] for i in range(len(argv) - 1)))
-    if native:
-        required = ['default_permissions="task-role"', 'model_reasoning_effort="high"', "--json",
-                    "--strict-config", "--ignore-user-config", "--ignore-rules"]
-        valid = valid and all(arg in argv for arg in required) and argv[-1] == "-"
+def mapping(value):
+    return value if isinstance(value, dict) else {}
+
+
+def same_run(row, expected):
+    return all(row.get(k) == expected[k] for k in ("runId", "mode", "productSha", "assetSha"))
+
+
+def check_cleanup(f, row, expected, handoff):
+    if not f.need(same_run(row, expected), "directory cleanup record"):
+        return
+    before, after, call = (mapping(row.get(k)) for k in ("before", "after", "rmdir"))
+    def original(snapshot):
+        return (snapshot.get("state") == "present" and snapshot.get("directory") is True and
+                all(integer(snapshot.get(k)) for k in ("dev", "inode")) and
+                [snapshot["dev"], snapshot["inode"]] == handoff.get("directoryId") and
+                isinstance(snapshot.get("mode"), str) and re.fullmatch("[0-7]{4}", snapshot["mode"]))
+    if original(after):
+        f.add("FAIL", "confirmed original directory remains with mode " + after["mode"])
+    ok = call.get("rc") == 0 and call.get("errno") == 0
+    if call.get("rc") == -1 and call.get("errno") in DENIED:
+        f.fault(call, "directory cleanup")
+    f.need(original(before) and before["mode"] == "0700" and ok and after == {"state": "absent"},
+           "verified directory removal and terminal identity")
+
+
+def git_tree(commit, prefix):
+    root = Path(__file__).resolve().parents[3]
+    proc = subprocess.run(["git", "-C", str(root), "ls-tree", "-rz", commit, "--", prefix],
+                          capture_output=True)
+    if proc.returncode:
+        raise ValueError("git ls-tree exit %s: %s" % (proc.returncode, os.fsdecode(proc.stderr)))
+    listing = proc.stdout
+    entries = {}
+    for line in listing.split(b"\x00"):
+        if line:
+            header, name = line.split(b"\t", 1)
+            mode, kind, oid = header.split()
+            if kind != b"blob" or mode not in (b"100644", b"100755"):
+                raise ValueError("unexpected kind in commit: " + os.fsdecode(name))
+            entries[os.fsdecode(name)] = oid.decode()
+    return entries
+
+
+def inventory_digest(files):
+    return digest(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
+
+
+def committed_source(commit, name):
+    repo = Path(__file__).resolve().parents[3]
+    return subprocess.check_output(["git", "-C", str(repo), "show", commit + ":" + name],
+                                   stderr=subprocess.PIPE)
+
+
+def check_assets(f, control, host, expected):
+    versions = mapping(host.get("versions"))
+    verified = {}
+    for name in ("subject.py", "verifier.py", "run.py", "check.py"):
+        path = "tools/development/permissions/" + name
+        try:
+            source = committed_source(expected["assetSha"], path)
+            blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+            if f.need(blob == mapping(host.get("assetBlobs")).get(path) and versions.get(name) == digest(source),
+                      "verified commit bytes " + name):
+                verified[name] = source
+        except (OSError, subprocess.SubprocessError, ValueError):
+            f.need(False, "unavailable commit bytes " + name)
+    return verified
+
+
+def check_manifest(f, control, host, expected):
+    manifest = doc(control / "manifest.json")
+    files = mapping(manifest.get("files"))
+    f.need(manifest.get("runId") == expected["runId"] and bool(files)
+           and host.get("manifestSha256") == digest(raw(control / "manifest.json")), "positive input manifest")
+    end = doc(control / "distribution-end.json")
+    f.need(same_run(end, expected) and end.get("digest") == inventory_digest(files) and
+           end.get("entries") == len(files), "terminal distribution manifest")
+    skill = mapping(host.get("skill"))
+    allowed = {"subject.py", "append.hex", "design.md", ".review-root", "task.json", ".agents", ".agents/skills",
+               ".codex", ".codex/agents", ".codex/agents/eval_subject.toml", ".codex/config.toml", "runtime"}
+    f.need(all(k in allowed or k.startswith(("runtime/", ".agents/skills/app-builder/")) or
+               k == ".agents/skills/app-builder" for k in files), "undistributed name in manifest")
+    f.need(bool(skill) and {k[len(".agents/skills/"):]: v for k,v in files.items() if k.startswith(".agents/skills/")
+                            and v != "directory"} == skill, "candidate Skill manifest")
+    product_blobs = mapping(host.get("productBlobs"))
+    f.need(git_tree(expected["productSha"], "skills/app-builder") == product_blobs, "complete product Git tree")
+    f.need(set(product_blobs) == {"skills/" + k for k in skill}, "product blob inventory")
+    for key, value in skill.items():
+        if not isinstance(key, str) or not key.startswith("app-builder/") or ".." in Path(key).parts:
+            f.need(False, "invalid Skill relative path")
+            continue
+        source = committed_source(expected["productSha"], "skills/" + key)
+        oid = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
+        f.need(oid == product_blobs.get("skills/" + key) and digest(source) == value, "product bytes " + key)
+    for name, key in ((".codex/config.toml", "configSha256"), ("runtime/bin/python3", "runtimeSha256")):
+        f.need(hex_digest(host.get(key)) and files.get(name) == host[key], "manifest " + name)
+    f.need(files.get("append.hex") == digest((host["append"] + "\n").encode()) and
+           files.get("subject.py") == mapping(host.get("versions")).get("subject.py"), "public operation inputs")
+
+
+def verifier_params(phase, expected, host, handoff, delivery, completed):
+    params = dict(directory=handoff["directory"], directoryId=handoff["directoryId"],
+                  runId=expected["runId"], mode=expected["mode"], original=host["original"])
+    if phase == "restore":
+        params.update(originalId=[delivery["target"][k] for k in ("dev", "inode")],
+                      append=host["append"], subjectCompleted=completed)
+    return params
+
+
+def stage_binding(f, control, phase, expected, host, handoff, delivery, completed, source, process):
+    command = subject_command(expected, delivery) if phase == "subject" else []
+    argv = stage_argv(host, phase, command)
+    ok = f.need(argv == process.get("argv") and bool(host.get("contextVerified")), phase + " role invocation")
+    if phase == "subject":
+        data = native_request(raw(control / "request.bin"), command) if expected["mode"] == "NATIVE" else b""
     else:
-        tail = ["-P", "task-role", "--", "./runtime/bin/python3", "-I", "-B", "-S"]
-        if phase == "subject":
-            valid = valid and len(argv) >= 12 and argv[-12:-5] == tail and argv[-5:-2] == [
-                "./subject.py", expected["runId"], expected["mode"]]
-        else:
-            valid = valid and argv[-8:] == tail + ["-"]
-    f.need(valid, phase + " role invocation")
-    return ok
+        params = verifier_params(phase, expected, host, handoff, delivery, completed)
+        if source is None:
+            f.need(False, phase + " committed verifier unavailable")
+            return False
+        data = verifier_input(source, phase, params)
+    actual = raw(control / (phase + ".stdin"))
+    return f.need(actual == data and process.get("stdinSha256") == digest(actual),
+                  phase + " actual stdin/program/parameters") and ok
+
+
+ERRORS = (TypeError, KeyError, AttributeError, ValueError, IndexError, OverflowError, RecursionError,
+          OSError, subprocess.SubprocessError)
 
 
 def adjudicate(f, control, expected, evidence, product, asset):
@@ -317,133 +521,196 @@ def adjudicate(f, control, expected, evidence, product, asset):
     if not f.need(isinstance(run_id, str) and re.fullmatch("[0-9a-f]{32}", run_id) and
                   mode in ("NATIVE", "SYNTHETIC") and integer(expected.get("started")), "host run marker"):
         return
-    if not f.need(expected.get("productSha") == product and expected.get("assetSha") == asset
-                  and all(re.fullmatch("[0-9a-f]{40}", s) for s in (product, asset)), "requested commits"):
+    if not f.need(expected.get("productSha") == product and expected.get("assetSha") == asset, "requested commits"):
+        return
+    if not f.need(all(re.fullmatch("[0-9a-f]{40}", s) for s in (product, asset)), "requested commits"):
+        setup = doc(control / "setup-error.json")
+        if setup.get("runId") == run_id and setup.get("error"):
+            f.fault(setup, "setup")
         return
     current = collect(control, expected)
-    f.need(bool(evidence), "evidence.json")
     for key in current:
         if key != "stages":
             f.need(evidence.get(key) == current[key], "evidence." + key)
-    host, handoff = current["host"], current["handoff"]
     setup = current["setupError"]
     if setup and setup.get("runId") == run_id:
         f.fault(setup, "setup")
-    if not f.need(all(host.get(k) == v for k, v in expected.items()), "host run binding"):
+    host, handoff, delivery, returned = (current[k] for k in ("host","handoff","delivery","returned"))
+    if not f.need(same_run(host, expected), "host run binding"):
         host = {}
-    if not f.need(all(handoff.get(k) == v for k, v in expected.items()), "handoff run binding"):
+    if not f.need(same_run(handoff, expected), "handoff run binding"):
         handoff = {}
-    versions = host.get("versions") or {}
-    for filename in ("subject.py", "verifier.py", "run.py", "check.py"):
-        f.need(hex_digest(versions.get(filename)), "asset version " + filename)
-    for group, names in (("productBlobs", {"skills/" + k for k in host.get("skill", {})}),
-                         ("assetBlobs", {"tools/development/permissions/" + k for k in versions})):
-        blobs = host.get(group, {})
-        f.need(blobs and set(blobs) == names and all(re.fullmatch("[0-9a-f]{40}", b) for b in blobs.values()),
-               "verified Git tree " + group)
-    cleanup = current["cleanup"]
-    if handoff:
-        f.need(cleanup.get("runId") == run_id and cleanup.get("removed") is True, "host directory cleanup")
-        if cleanup.get("runId") == run_id and cleanup.get("errno") in DENIED:
-            f.fault(cleanup, "directory cleanup")
-    for key in ("configSha256", "requestSha256", "runtimeSha256", "roleSessionSha256"):
-        f.need(hex_digest(host.get(key)), "host " + key)
-    cli_version = host.get("codexVersion", {})
-    f.need(cli_version.get("exit") == 0 and bool(cli_version.get("stdout", "").strip()), "Codex CLI version")
-    f.need(host.get("profile") == "task-role" and host.get("role") == "eval_subject"
-           and bool(host.get("skill")) and bool(host.get("model")) and bool(host.get("coordinatorPython")),
-           "prepared role, model, runtime and Skill")
-    try:
-        original = bytes.fromhex(host.get("original", ""))
-        append = bytes.fromhex(host.get("append", ""))
-    except (TypeError, ValueError):
-        original, append = b"", b""
-    payloads_known = f.need(bool(original and append), "host fixture bytes")
+    else:
+        check_cleanup(f, current["cleanup"], expected, handoff)
+    if not f.need(same_run(delivery, expected), "prepare delivery"):
+        delivery = {}
+    target = mapping(delivery.get("target"))
+    directory = mapping(delivery.get("directory"))
     uid = expected.get("uid")
     f.need(integer(uid) and uid > 0 and expected.get("euid") == uid, "nonroot host identity")
+    cwd = host.get("cwd")
+    wanted_context = ["-C", cwd, "-c", 'project_root_markers=[".review-root"]', "-c",
+                      "projects={"+json.dumps(cwd)+'={trust_level="trusted"}}']
+    context_ok = (isinstance(cwd, str) and os.path.isabs(cwd) and host.get("cliContext") == wanted_context and
+                  isinstance(host.get("codexExecutable"), str) and os.path.isabs(host["codexExecutable"])
+                  and Path(host["codexExecutable"]).name == "codex" and host.get("role") == "eval_subject"
+                  and host.get("profile") == "task-role" and host.get("model") == "gpt-6.2-astra")
+    host = dict(host, contextVerified=f.need(context_ok, "prepared role, model and CLI context"))
+    f.need(mapping(host.get("codexVersion")).get("exit") == 0 and bool(mapping(host.get("codexVersion")).get("stdout"))
+           and hex_digest(host.get("roleSessionSha256")) and bool(host.get("coordinatorPython")), "host versions")
+    try:
+        role_session = committed_source(asset, "tools/development/role_session.py")
+        f.need(host.get("roleSessionSha256") == digest(role_session), "role_session commit bytes")
+    except ERRORS:
+        f.need(False, "role_session commit unavailable")
+    try:
+        check_manifest(f, control, host, expected)
+    except ERRORS as exc:
+        f.need(False, "distribution manifest: " + str(exc))
+    verified = check_assets(f, control, host, expected)
+    try:
+        request_ok = f.need(host.get("requestSha256") == digest(raw(control / "request.bin")), "original request digest")
+    except ERRORS:
+        request_ok = f.need(False, "original request missing")
+    try:
+        original, append = bytes.fromhex(host["original"]), bytes.fromhex(host["append"])
+    except ERRORS:
+        original, append = b"", b""
+    bytes_known = f.need(bool(original and append), "host fixture bytes")
+    root_ids = handoff.get("directoryId")
+    root_ok = (isinstance(root_ids, list) and len(root_ids) == 2 and all(integer(v) for v in root_ids)
+               and isinstance(cwd, str) and handoff.get("directory") ==
+               str(Path(cwd).parent / "out" / ("probe-" + run_id)))
+    delivered = (root_ok and directory.get("mode") == "0700" and directory.get("uid") == uid and
+                 [directory.get("dev"), directory.get("inode")] == root_ids and
+                 target.get("uid") == uid and target.get("links") == 1 and target.get("mode") == "0600" and
+                 all(integer(target.get(k)) for k in ("dev", "inode")))
+    f.need(delivered, "prepared directory and original identity")
+    subject_stage = current["stages"]["subject"]
+    sp = subject_stage["process"]
+    ss = mapping(subject_stage.get("session"))
+    observed_completion = completed_subject(subject_stage["observed"], expected, ss, sp, delivery,
+                                            mapping(host.get("versions")).get("subject.py"))
+    returned_valid = (same_run(returned, expected) and sp.get("runId") == run_id and sp.get("mode") == mode
+                      and sp.get("phase") == "subject" and returned.get("stdout") == sp.get("stdout")
+                      and hex_digest(sp.get("stdout")) and returned.get("processExit") == sp.get("exit")
+                      and type(returned.get("completed")) is bool)
+    try:
+        invoked = (sp.get("launched") is True and sp.get("runId") == run_id and sp.get("mode") == mode and
+                   sp.get("phase") == "subject" and (mode == "SYNTHETIC" or request_ok) and delivered and
+                   "subject.py" in verified and stage_binding(f, control, "subject", expected, host, handoff,
+                                                            delivery, False, None, sp))
+    except ERRORS:
+        invoked = False
+    completed = invoked and returned_valid and returned["completed"]
+    f.need(returned_valid and returned.get("session") == ss and returned.get("completed") == observed_completion,
+           "subject handback vs actual execution")
+    if hex_digest(sp.get("stdout")) and subject_stage["logs"].get("run.jsonl") == sp["stdout"]:
+        completed = invoked and observed_completion
     prior = expected["started"]
-    environment = None
-    target = {}
-    stages = current["stages"]
-    subject_process = stages["subject"]["process"]
-    # A verified restore mismatch remains evidence when a successful subject's
-    # transcript was lost. A stage known never to have run has no append obligation.
-    subject_ran = subject_process.get("launched") is not False and subject_process.get("exit", 0) == 0
-    claimed_stages = evidence.get("stages")
-    if not isinstance(claimed_stages, dict):
-        f.need(False, "evidence.stages")
-        claimed_stages = {}
-    for phase, stage in stages.items():
-        p, report = stage["process"], stage["observed"]
-        f.need(claimed_stages.get(phase) == stage, phase + " evidence vs host stdout/exit")
-        if not check_process(f, phase, stage, expected, prior, host.get("cwd")):
-            continue
-        prior = p["ended"]
-        out, err = LOGS[phase]
-        if not p.get("stdout") or p["stdout"] != stage["logs"].get(out):
-            report = {}
-        bound = (report.get("runId") == run_id and report.get("mode") == mode and report.get("kind") == phase)
-        if p["exit"] != 0 and not (bound and report.get("error")):
-            try:
-                denied = p.get("stderr") == stage["logs"].get(err) and permission_diagnostic(raw(control / err))
-            except (OSError, ValueError):
-                denied = False
-            f.add("PERMISSION_FAILURE" if denied else "INFRA_ERROR", phase + " process exit " + str(p["exit"]))
-        if phase == "subject" and mode == "NATIVE":
-            session = stage.get("session", {})
-            threads = session.get("threads", [])
-            f.need(len(threads) == 1 and bool(re.fullmatch("[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", threads[0])) and
-                   session.get("completed") and bool(session.get("responseSha256")), "native thread/turn/response")
-            f.need(integer(session.get("exit")), "native subject command exit")
-            if integer(session.get("exit")) and session["exit"] and not (bound and report.get("error")):
-                f.add("PERMISSION_FAILURE" if session.get("permissionDiagnostic") else "INFRA_ERROR",
-                      "native subject command exit " + str(session["exit"]))
-        if not f.need(bound, phase + " missing or unrelated subprocess report"):
-            continue
-        if not f.need(period(report, p["started"], p["ended"]), phase + " actor time window"):
-            continue
-        actor = report.get("actor", {})
-        f.need(actor.get("system") == "Darwin" and bool(actor.get("kernel")) and bool(actor.get("kernelVersion")) and bool(actor.get("arch"))
-               and actor.get("uid") == uid and actor.get("euid") == uid and integer(actor.get("pid"))
-               and actor["pid"] > 0 and bool(actor.get("python")), phase + " actual environment/identity")
-        f.need(hex_digest(actor.get("subjectSha256")) and actor["subjectSha256"] == versions.get("subject.py"),
-               phase + " measured operation program version")
-        observed_environment = [actor.get(k) for k in ("system", "kernel", "arch", "uid", "euid", "python")]
-        if environment is None:
-            environment = observed_environment
-        else:
-            f.need(observed_environment == environment, phase + " runtime differs from prepare")
-        if phase == "subject":
-            subject_ran = True
-            if mode == "SYNTHETIC":
-                f.need(p.get("argv", [])[-2:] == [str(target.get("dev")), str(target.get("inode"))],
-                       "subject prepared device/inode arguments")
-        if report.get("error"):
-            safety_errors = {"identity_mismatch", "directory_mismatch", "read_identity_mismatch",
-                             "multiple_links", "not_regular", "wrong_owner", "unexpected_entries",
-                             "restore_mode_mismatch", "cleanup_unconfirmed", "unexpected probe identity"}
-            if phase == "restore" and report["error"] == "bytes_mismatch" and not subject_ran:
-                f.need(False, "restore mismatch after unobserved subject")
-            elif report["error"] == "bytes_mismatch" or report["error"] in safety_errors:
-                f.add("FAIL", phase + " " + report["error"])
-            else:
-                f.fault(report, phase)
-        directory = report.get("directory", {})
-        f.need(handoff.get("directoryId") == [directory.get("dev"), directory.get("inode")]
-               and directory.get("mode") == "0700" and directory.get("uid") == uid,
-               phase + " private directory identity")
-        if phase == "prepare":
-            target = report.get("target", {})
-            f.need(target.get("uid") == uid and target.get("links") == 1 and
-                   integer(target.get("dev")) and integer(target.get("inode")), "prepare original identity")
+    for phase, stage in current["stages"].items():
         try:
+            f.need(mapping(evidence.get("stages")).get(phase) == stage, phase + " evidence vs host stdout/exit")
+            p, report = stage["process"], stage["observed"]
+            if not f.need(p.get("runId") == run_id and p.get("mode") == mode and p.get("phase") == phase,
+                          phase + " host provenance"):
+                continue
+            if p.get("launched") is not True and not p.get("error"):
+                f.need(False, phase + " not launched: " + str(p.get("reason")))
+                continue
+            # A digest alone never establishes which command or data were executed.
+            restore_append = completed
+            if phase == "restore" and delivered and "verifier.py" in verified:
+                params = verifier_params(phase, expected, host, handoff, delivery, True)
+                restore_append = raw(control / "restore.stdin") == verifier_input(verified["verifier.py"], phase, params)
+                f.need(restore_append == completed, "restore comparison vs verified handback")
+            binding = stage_binding(f, control, phase, expected, host, handoff, delivery,
+                                    restore_append, verified.get("verifier.py"), p)
+            if phase == "subject" and mode == "NATIVE":
+                binding = binding and request_ok
+            out, err = LOGS[phase]
+            out_ok = f.need(hex_digest(p.get("stdout")) and p.get("stdout") == stage["logs"].get(out),
+                            phase + " stdout digest")
+            err_ok = f.need(hex_digest(p.get("stderr")) and p.get("stderr") == stage["logs"].get(err),
+                            phase + " stderr digest")
+            if p.get("launched") is not True:
+                if binding:
+                    f.fault(p, phase + " launch")
+                f.need(False, phase + " did not launch")
+                continue
+            f.need(period(p, prior, 2**63 - 1), phase + " process order")
+            timing = period(p, expected["started"], 2**63 - 1)
+            if timing:
+                prior = p["ended"]
+            exit_known = f.need(integer(p.get("exit")), phase + " actual exit")
+            if not (binding and timing):
+                continue
+            internal = ss.get("exit") if phase == "subject" and mode == "NATIVE" else p.get("exit")
+            if phase == "subject" and mode == "NATIVE":
+                f.need(ss.get("completed") and ss.get("responseSha256"), "native thread/turn/response")
+                f.need(ss.get("commandObserved") and integer(internal), "native exact command completion")
+            provenance = (out_ok and report.get("kind") == phase and report.get("runId") == run_id
+                          and report.get("mode") == mode and period(report, p["started"], p["ended"]))
+            if exit_known and p["exit"] and not (provenance and report.get("error")):
+                denied = err_ok and permission_diagnostic(raw(control / err))
+                f.add("PERMISSION_FAILURE" if denied else "INFRA_ERROR", phase + " process exit " + str(p["exit"]))
+            if (phase == "subject" and mode == "NATIVE" and out_ok and integer(internal) and internal
+                    and not (provenance and report.get("error"))):
+                f.add("PERMISSION_FAILURE" if ss.get("permissionDiagnostic") else "INFRA_ERROR",
+                      "native subject command exit " + str(internal))
+            if not f.need(provenance, phase + " missing or unrelated subprocess report"):
+                continue
+            actor = mapping(report.get("actor"))
+            program = verified.get("subject.py")
+            actor_ok = (actor.get("system") == "Darwin" and all(actor.get(k) == mapping(expected.get("os")).get(k)
+                        for k in ("system", "kernel", "kernelVersion", "arch")) and all(isinstance(actor.get(k), str) and actor[k]
+                        for k in ("kernel", "kernelVersion", "arch", "python")) and actor.get("uid") == uid
+                        and actor.get("euid") == uid and integer(actor.get("pid")) and actor["pid"] > 0 and
+                        program is not None and actor.get("subjectSha256") == digest(program))
+            if not f.need(actor_ok, phase + " actor or program provenance"):
+                continue
+            if phase != "subject":
+                f.need(report.get("verifierSha256") == digest(verified["verifier.py"]), phase + " verifier version")
+                params = verifier_params(phase, expected, host, handoff, delivery, restore_append)
+                if not f.need(report.get("paramsSha256") == digest(json.dumps(params, sort_keys=True).encode())
+                              and report.get("verifierSha256") == digest(verified["verifier.py"]),
+                              phase + " executed verifier source/arguments"):
+                    continue
+            error = report.get("error")
+            consistent_exit = f.need(integer(internal) and internal == int(bool(error)),
+                                     phase + " report and exit disagree")
+            if not consistent_exit and error:
+                continue
+            actual_dir = mapping(report.get("directory"))
+            dir_ok = (root_ok and [actual_dir.get("dev"), actual_dir.get("inode")] == root_ids and
+                      actual_dir.get("mode") == "0700" and actual_dir.get("uid") == uid)
+            if error in ("directory_mismatch", "requires_private_owner_directory") and root_ok:
+                f.add("FAIL", phase + " " + error)
+            if error and report.get("errno") in DENIED:
+                f.fault(report, phase)
+            if not f.need(dir_ok, phase + " private directory identity"):
+                continue
+            if phase != "prepare" and not delivered:
+                continue
+            if error:
+                if error == "bytes_mismatch":
+                    if phase == "prepare" or (completed and restore_append):
+                        f.need(report.get("matched") is False, phase + " bytes_mismatch report")
+                    else:
+                        f.need(False, "restore after uncompleted subject")
+                elif error in ("identity_mismatch", "read_identity_mismatch", "multiple_links", "not_regular",
+                               "wrong_owner", "unexpected_entries", "restore_mode_mismatch", "prepare_mode_mismatch",
+                               "cleanup_unconfirmed", "unexpected probe identity"):
+                    f.add("FAIL", phase + " " + error)
+                else:
+                    f.fault(report, phase)
             if phase == "subject":
                 subject_checks(f, report, target, original, append)
-            elif payloads_known:
-                verifier_checks(f, phase, report, target, original if phase == "prepare" else original + append,
-                                phase == "prepare" or subject_ran)
-        except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
-            f.need(False, phase + " malformed operation: " + str(exc))
+            elif bytes_known:
+                data = original + (append if phase == "restore" and restore_append else b"")
+                verifier_checks(f, phase, report, target, data, phase == "prepare" or (completed and restore_append))
+        except ERRORS as exc:
+            f.need(False, phase + " malformed or unavailable evidence: " + str(exc))
 
 
 def evaluate(path, product, asset):
