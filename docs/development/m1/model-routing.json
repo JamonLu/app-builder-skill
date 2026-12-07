@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-07",
+  "purpose": "DEV-03 研发角色派单验证；仅使用合成回执",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "source": "codex debug models",
+  "models": {
+    "gpt-6.2-astra": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+    ],
+    "gpt-6.1-terra": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max",
+      "ultra"
+    ],
+    "gpt-6-luna": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ]
+  },
+  "runs": [
+    {
+      "role": "independent_acceptance",
+      "originalReceipt": "DEV03-route-151949-independent_acceptance/collected.json",
+      "parent": "01a24f5f-85e9-7c51-8322-1522fee25e3f",
+      "child": "01a24f5f-d5ee-7500-845e-280aab64dd96",
+      "selected": [
+        "gpt-6.1-terra",
+        "low"
+      ],
+      "observed": {
+        "parent": [
+          "gpt-6.2-astra",
+          "xhigh"
+        ],
+        "child": [
+          "gpt-6.1-terra",
+          "low"
+        ]
+      },
+      "result": "PASS",
+      "eventsSha256": "23153c1cfba87de30488aa4bc70f8e621cac070e92431888e67026f48294e1b3",
+      "receiptSha256": "625638e0603369e3f101de929d55c636f910d96be59f8b09c300505107e462e9"
+    },
+    {
+      "role": "independent_review",
+      "originalReceipt": "DEV03-route-151949-independent_review/collected.json",
+      "parent": "01a24f5f-85e9-74a0-b7a3-65738d099afc",
+      "child": "01a24f5f-d6e1-76a0-a975-de7c4cd30b78",
+      "selected": [
+        "gpt-6.1-terra",
+        "medium"
+      ],
+      "observed": {
+        "parent": [
+          "gpt-6.2-astra",
+          "xhigh"
+        ],
+        "child": [
+          "gpt-6.1-terra",
+          "medium"
+        ]
+      },
+      "result": "PASS",
+      "eventsSha256": "6c5a589b3ce823ac9123df36350cae57298704949c28543d474b2ff72301e5f3",
+      "receiptSha256": "9f4d8d27d8e9d6e2c6e1848c434a9e00723f2aa93d75fd344088d21a5729a1cb"
+    },
+    {
+      "role": "independent_test",
+      "originalReceipt": "DEV03-route-151949-independent_test/collected.json",
+      "parent": "01a24f5f-85e9-7e40-bda9-d75814ba788f",
+      "child": "01a24f5f-d59c-70f3-8eb2-4511d31b0675",
+      "selected": [
+        "gpt-6-luna",
+        "low"
+      ],
+      "observed": {
+        "parent": [
+          "gpt-6.2-astra",
+          "xhigh"
+        ],
+        "child": [
+          "gpt-6-luna",
+          "low"
+        ]
+      },
+      "result": "PASS",
+      "eventsSha256": "facd1e82cf7eeb3b75ab60a0966bb804a8a5c727bc292a7183606ce9f10e64f5",
+      "receiptSha256": "97b0353f75ba0e7e12e0c7c863c658da8db87fdd4b024c274368772bc1c5b24d"
+    }
+  ],
+  "checks": [
+    "11 个角色默认配置和总协调逐项匹配",
+    "旧任务从原快照收件与原回执逐项相同",
+    "当次提档后下一单恢复默认，缺少派单快照拒绝收件",
+    "受限父子线程实际启动与响应事件按各自 ID 比对"
+  ],
+  "evalJudge": "gpt-6.2-astra/high",
+  "terraJudgeCalibration": "PENDING",
+  "firstDevelopmentDispatch": {
+    "job": "M1S-Pointer-T0204-dev-1",
+    "task": "T02.04",
+    "role": "dev_b",
+    "child": "01a24f61-ae0f-7482-b587-2354921ef239",
+    "receiptSha256": "1b73fb7599267aa2787ebed40b4d92da59a47059acee37e4329320ebcde0eddd",
+    "observed": {
+      "parent": [
+        "gpt-6.2-astra",
+        "xhigh"
+      ],
+      "child": [
+        "gpt-6.1-terra",
+        "low"
+      ]
+    }
+  },
+  "existingDispatch": {
+    "job": "M1S-T0406-owner-accept-5",
+    "task": "T04.06",
+    "role": "independent_acceptance",
+    "child": "01a24f5d-89ca-7200-b80c-11effa2b43a0",
+    "receiptSha256": "2fa30910cad2fb108abd459aad405c4ad5e6c079b385d719e281137c6936bf88",
+    "policy": "按策略切换前签发的快照正常收件"
+  }
+}

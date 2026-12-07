@@ -1,5 +1,7 @@
 # 智造 Skill V1.0 · 总协调接续
 
+新研发派单执行负责人调整后的[岗位模型表](docs/development/agent-roles.md)和[派单核验规则](docs/development/workflow.md)。独立 Eval 继续用已校准的 Astra/high。
+
 M1 双线研发已启动。本地分页表格通过原预签十万行逐页浏览器测试和独立验收，动态接口理解分段通过三组正式入口测试。静态语义模型已落盘，应用计划、源码、打包、签收及整卡状态见[分段台账](docs/development/m1/segments.json)。hydro-databank 月雨量接口已在 Chromium 本地文件与服务同源环境直连，四个字段均与独立脚本实查一致；交付 HTML 尚待实际查询。[真实接口记录](docs/development/m1/real-status.json)。
 
 **已授权 TC-080 / F4D 测试工程整改。** DEV-F 与独立测试角色建设确定性资产，保留 e51b62a2fcbc 与功能尝试 5。[本次登记](docs/development/m1/TC-080-test-engineering.md)
@@ -20,7 +22,7 @@ V1.0 接收人工、查数 Skill 或其他查询 Agent 提供的静态数据、�
 
 ## 已确认的决定
 
-- 模型统一为 `gpt-6.2-astra`。总协调、干净父线程、综合评审用 xhigh，R01–R07 专项用 high。角色按需求、技术架构、工程架构、实施、测试与 Eval、安全与可靠性、一致性与追溯分工。[项目配置](.codex/config.toml) · [角色配置](.codex/agents)
+- 历史设计评审的模型统一为 `gpt-6.2-astra`。总协调、干净父线程、综合评审用 xhigh，R01–R07 专项用 high。角色按需求、技术架构、工程架构、实施、测试与 Eval、安全与可靠性、一致性与追溯分工。[项目配置](.codex/config.toml) · [角色配置](.codex/agents)
 - 首轮采用 macOS 受限 CLI。每角色有干净父线程，按角色名以空父历史派生一个专项子 Agent。共同准入后各自独立；总协调回收七份验收回执后 JOIN。负责人无需创建专项聊天。[执行手册](docs/05-review/execution-guide.md)
 - 每次尝试使用独占的 `.workspace/review/round-01/Rxx/attempt-NN/{in,out}`。沙箱实际限制读写。收件及人工验收证据归档在 `docs/05-review/round-01/`。Linux namespace 兼容问题独立跟踪，本轮使用 macOS。
 - 使用长期工程根名 app-builder，旧目录保留历史快照。此项记录首轮时的状态。负责人随后以 DEV-01 批准独立本地 Git，当前 `develop` 承接 M1 集成。

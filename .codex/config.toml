@@ -1,3 +1,3 @@
-# 总协调、干净父线程及综合评审。专项角色使用各自 TOML 中的 high。
+# 总协调、干净父线程及综合评审。新派发的岗位按各自 TOML 选用模型与推理等级。
 model = "gpt-6.2-astra"
 model_reasoning_effort = "xhigh"

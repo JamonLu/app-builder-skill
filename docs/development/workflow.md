@@ -14,3 +14,9 @@
 2. 在独立受控的 attempt 目录准备 ticket.json。字段为 key、task、attempt、role、coordinatorChat、approvalRef、baseline、baseCommit、branch、worktree、read、write、candidates、instruction、expectedOutputs。in/ 放已批准的材料切片；expectedOutputs 包含 receipt.json。对需要 Python 自测的任务可设 pythonRuntime=true，调用 in/runtime/bin/python3 -I -S -B。
 3. 使用 Python 3.11 在项目根按顺序调用 `tools/development/role_session.py prepare <ticket>`、实际 macOS 权限探测、`tools/development/role_session.py run <ticket>`、`tools/development/role_session.py collect <ticket>`。协调者对照工作树变更清单封存候选；用 git diff <baseCommit> <candidate> 准备独立只读审查包，仅分发必要文件。
 4. 原始执行日志及独立样本留在受控库，版本库保存脱敏状态、提交及摘要。回执包含 role、task、attempt、candidates、child、result、summary、evidence；验收人逐项核交付和身份后才更新状态。不同任务并行时，集成目标只有一个写入者。
+
+## 新派单的执行配置
+
+准备任务单时，派单程序向本机 Codex 查询模型及推理等级，封存默认值、当次选择和提档原因。回收时以原派单快照核对父、子实际线程的模型、推理等级和响应记录。配置不支持、实际取值不符或缺少本次运行证据时，记录派发或取证异常，保留原尝试，交总协调决定是否显式改派。已签发的任务沿用其原配置至收件。
+
+文件与摘要校验、确定性测试、构建和结果计数优先运行已有程序。独立岗位核验候选、程序输入输出及异常，开放性判断和 Skill 能力评估沿用已签审的独立路径。
