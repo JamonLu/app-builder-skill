@@ -31,7 +31,7 @@
       "controlledEvidence": "hydro/owner-recheck-01/response.json"
     }
   ],
-  "browser": "待同摘要 HTML 的授权浏览器直连。上游 export_api_spec.py 默认将浏览器访问与认证标为 unverified。",
+  "browser": "已在业务同源 Chromium 页面直连 POST，与原生查询回执的 4 个字段逐值相等；空白页 fetch 失败。实际生成并签收的 HTML 仍待验。",
   "evidenceRequired": "可达的授权浏览器、同摘要 HTML、真实查询及可见值独立核对",
   "catalogProof": {
     "release": 5,
@@ -53,5 +53,25 @@
       "pageSize": 1
     }
   },
-  "realContractRef": "受控库 hydro/hydro-api-spec.json"
+  "realContractRef": "受控库 hydro/hydro-api-spec.json",
+  "browserEnvironmentEvidence": {
+    "blankPage": {
+      "result": "Failed to fetch",
+      "evidenceSha256": "7e7026955eb2c9a72970b9fdc88d8a65227f1cca1dc45c47ad80a4c3d1ab68fa"
+    },
+    "preflight": {
+      "http": 200,
+      "allowOrigin": "null",
+      "evidenceSha256": "b3e32a0633fa20070e6ebdcfb709c1f1453fc954aea5864ba8b6880610ce106d"
+    },
+    "existingServiceOrigin": {
+      "time": "2026-12-07T06:16:52.348Z",
+      "browser": "ego-browser Chromium",
+      "status": 200,
+      "rows": 1,
+      "fourFieldsMatchIndependentCLI": true,
+      "evidenceSha256": "1d6d01a820bbd511378dd52c504c46038a0b8529bddecf64ae1bcf08fed5a361",
+      "controlledEvidence": "hydro/owner-recheck-01/browser-origin-direct.json"
+    }
+  }
 }
