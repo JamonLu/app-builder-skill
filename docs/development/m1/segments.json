@@ -601,6 +601,26 @@
       },
       "evidence": "164c815eddb032083ac4fb45afe1cdfe64b0c7a7a2d6ceff8363339475a575f0",
       "updatedAt": "2026-12-07T16:35:02.242+08:00"
+    },
+    "T06.03": {
+      "parent": "T06.03",
+      "scope": "M1 静态分段",
+      "status": "READY",
+      "signed": "57b05e9f36651df92894706ce368def3cae7175af41340a972d5ffdf51f749ef",
+      "segmentDependencies": {
+        "T06.02-static-instance": "ac2587e3ed13f45b951f0d5e7b29a6190eab9911",
+        "T02.04-pointers": "3f50a099f3a0976dea22be400d863c18f2adc72d"
+      },
+      "base": "ac2587e3ed13f45b951f0d5e7b29a6190eab9911",
+      "branch": "task/T06.03-static",
+      "worktree": "/Users/lujamon/.codex/worktrees/m1-static-t06-03/app-builder",
+      "checks": [
+        "TC-073"
+      ],
+      "verification": "仅冻结用例中静态适用项，完整卡依原 DAG",
+      "conditionalEval": true,
+      "formalParentStatus": "PENDING",
+      "updatedAt": "2026-12-07T16:39:07.160+08:00"
     }
   }
 }
