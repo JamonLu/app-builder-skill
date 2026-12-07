@@ -68,7 +68,7 @@
     "T04.04": {
       "parent": "T04.04",
       "scope": "M1 原序离线表格",
-      "status": "REWORK",
+      "status": "SEGMENT_ACCEPTED",
       "base": "3abaa4675d805908e037159299749ea9914eafa0",
       "role": "DEV-D",
       "checks": [
@@ -81,7 +81,7 @@
       "branch": "task/T04.04-static",
       "signed": "d1a8a036c24958346907f463a251547a8648f7b890734854e0257f4c02eb0646",
       "attempt": 1,
-      "updatedAt": "2026-12-07T13:55:33.286+08:00",
+      "updatedAt": "2026-12-07T14:14:21.417+08:00",
       "gates": {
         "review": {
           "commit": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772",
@@ -94,26 +94,30 @@
         },
         "test": {
           "commit": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772",
-          "actor": "01a24f0c-910e-7d01-b06d-1b87eef30db0",
+          "actor": "01a24f1c-c91e-74c1-9e83-90a5bbfa432c",
           "role": "independent_test",
           "result": "PASS",
-          "digest": "d731dc893455dd3652ad64f7bfd217cd9924afa71519f25a01125b8e483ac5a0",
-          "job": "M1S-T0404-test-1",
-          "logSha256": "3127f2acefbd5906219c7c76f67dd758cb8d04317e9a1b8c1a2d723d51d22694"
+          "digest": "0fae447c1fe360c3ed7b8c04474098ebc07e1425adc7d2fd38a52c3af03f357f",
+          "job": "M1S-T0404-test-origin-1",
+          "logSha256": "6f259fdb0426d684a392c6c3916b3830563c03092a3c6d48f51f65df5a53257a"
         },
         "acceptance": {
           "commit": "dbdfc9dac1e433fe17e81b40ec428ad1f51c3772",
-          "actor": "01a24f0f-cec6-7fd2-8d7f-aff979a1b7a4",
+          "actor": "01a24f20-41a0-78e3-a401-c43f9507d462",
           "role": "independent_acceptance",
-          "result": "FAIL",
-          "digest": "2790503ccabd48272f6c9a73e56278984dbccc2825ade2f02462c87d7f3764d1",
-          "job": "M1S-T0404-accept-1",
-          "logSha256": "9cf944fa20aad3046f922dc03b57eafbb867cf2ce63827bc34eabb0896f11b59"
+          "result": "PASS",
+          "digest": "ccf3b9941c01a5764a5ba9ccb916ee901ba0d7520c9736ee0ef04cf73345ac7e",
+          "job": "M1S-T0404-accept-origin-1",
+          "logSha256": "043e1b42433ae50a76a776ce950216f180b2c58e3ee2bea88c01e4dab678877b"
         }
       },
       "productFiles": [
         "skills/app-builder/assets/components/data-table.js"
-      ]
+      ],
+      "preSignedGenerator": "4988831c87310e8770d09ef61e65723f4c6efc57728ac00a64a3f8dd55166ba6",
+      "sampleFamily": "93ced466b88b0e0a21ca4fd3f6c6ecc9d6179d9f54c4704314faae47fd8474a1",
+      "sourceRowsSha256": "aeff26e5cfbb8dc5f8bbbaaac3331d89a9c7053c31882db6c02aea1644ad1dd4",
+      "previousAcceptance": "见已保留的原验收与补充测试记录；本次重新使用原预签生成器。"
     },
     "T02.03": {
       "parent": "T02.03",
