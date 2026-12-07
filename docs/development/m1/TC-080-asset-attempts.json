@@ -102,7 +102,18 @@
           "detailSha256": "b9c5674915629229db3b09e603c674d7210286d6ee2e27712aef019997f68be1"
         }
       },
-      "actualProductRegression": "NOT_RUN"
+      "actualProductRegression": "NOT_RUN",
+      "independentCliReplay": {
+        "commit": "70d38766c2cf00740dce962ed07cc52a73546811",
+        "actor": "01a24eb8-334d-7990-8cc9-e13c5f4b61c8",
+        "role": "independent_test",
+        "result": "FAIL",
+        "digest": "3e1e3e36b2b121a42ef04525f3aac15153b9e3360c89c6210657b2f44490511a",
+        "job": "T0102-f4d-assets-test-3-git-replay",
+        "logSha256": "f217aa81f687082c390aef3c2895a3ee2c31d8ddea60282217593eb37bd5e6e3",
+        "detailSha256": "2c480bc555eee786bc5152403434f046583b97bcaf196a759e1fe85a545b7f35",
+        "scope": "同一证据包，恢复受限环境的真实 Git 命令后重新执行，保留原失败和本次判定。"
+      }
     }
   }
 }
