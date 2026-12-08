@@ -18,29 +18,34 @@ def main():
     args=parser.parse_args()
     envelope=json.loads((args.attempt/f'reservoir-{args.label}-responses.json').read_text())
     browser=json.loads((args.attempt/f'reservoir-{args.label}.json').read_text())
-    assert browser['result']=='PASS'
+    assert browser.get('checks',{}).get('allExpectedCallsSettled') and envelope.get('live')
     by_topic={topic['purpose']:topic['rows'] for topic in envelope['live']}
-    charts=envelope['view']['chartOptions']
+    charts=envelope['view']['chartOptions'] + (envelope.get('daily') or {}).get('chartOptions',[])
     zone=timezone(timedelta(hours=8))
     clock=lambda ms,tz:datetime.fromtimestamp(ms/1000,tz).date()
 
     def rendered(*keywords):
-        series=[s for chart in charts
-                if any(kw in (chart.get('label') or '') or kw in (chart.get('region') or '') for kw in keywords)
-                   or any(any(kw in (s.get('name') or '') for kw in keywords) for s in chart.get('series',[]))
-                for s in chart.get('series',[])
-                if any(kw in (s.get('name') or '') or kw in (chart.get('label') or '') or kw in (chart.get('region') or '') for kw in keywords)]
-        if len(series)!=1:
+        matched=[]
+        seen_names=set()
+        for chart in charts:
+            for s in chart.get('series',[]):
+                sname=s.get('name') or ''
+                if any(kw in sname or kw in (chart.get('label') or '') or kw in (chart.get('region') or '') for kw in keywords):
+                    key=(sname, chart.get('region') or '')
+                    if key not in seen_names:
+                        seen_names.add(key)
+                        matched.append(s)
+        if len(matched)!=1:
             raise ValueError(f'无法唯一定位图表：{keywords[0]}')
-        return [dict(x=item[0],y=item[1]) for item in series[0]['data']]
+        return [dict(x=item[0],y=item[1]) for item in matched[0]['data']]
 
     real_curve=pairs(by_topic['水库水位与库容的关系'],'stag','cap',lambda x:Decimal(str(x)))
-    curve=pairs(rendered('水位库容关系','库容曲线','水位与库容'),'x','y',lambda x:Decimal(str(x)))
+    curve=pairs(rendered('水位库容关系','水位与库容','库容曲线'),'x','y',lambda x:Decimal(str(x)))
     real_daily=by_topic['水库水雨情监测日统计']
     rainfall=pairs(real_daily,'dt','day_total_rainfall',lambda x:clock(x,zone))
     displayed_rain=pairs(rendered('日总降雨量','日降雨量'),'x','y',lambda x:clock(x,timezone.utc))
     daily_level=pairs(real_daily,'dt','day_avg_level',lambda x:clock(x,zone))
-    displayed_level=pairs(rendered('日均水位'),'x','y',lambda x:clock(x,timezone.utc))
+    displayed_level=pairs(rendered('日平均水位','日均水位'),'x','y',lambda x:clock(x,timezone.utc))
     identity,=by_topic['水库基本信息']
     text=envelope['view']['text']
     checks=dict(
@@ -52,7 +57,10 @@ def main():
         noRawTimestampLeak=browser.get('checks',{}).get('noRawTimestampLeak',False),
         mockBoundaryAndPagination=browser.get('checks',{}).get('mockBoundaryAndPagination',False),
     )
-    result=dict(result='PASS' if all(checks.values()) else 'FAIL',checks=checks,additionalChecks={
+    result=dict(result='PASS' if all(checks.values()) else 'FAIL',
+                browserResult=browser.get('result'),
+                mobileFits=browser.get('checks',{}).get('mobileFits'),
+                checks=checks,additionalChecks={
         'curvePoints':len(real_curve),'rainfallDays':len(rainfall),'dailyLevelDays':len(daily_level),
         'constructionDateReturned':'comp_date' in identity,
         'pagination':browser.get('pagination'),

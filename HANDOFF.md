@@ -8,6 +8,10 @@ REV03 沿独立归档分支及快照保留。M1 暂停前为 9 项 DONE、2 项 
 
 ECharts、MapLibre 和公共 UI 资源在 `codex/api-lite` 通过合成样例浏览器实测。无参考图 A 组由模型选择大眼塘水库，13 个已授权只读请求均返回 HTTP 200，日期兼容补正后的实际交付件已独立验收。参考图 B 组由负责人暂缓。上一可用版本收在 `api-lite-20261208-local-accepted`。 [交付与取证](docs/development/api-lite/visual-validation.md)
 
+## 2026-12-08 二轮水库稳定性测试
+
+固定 `bcecd3a`（移除 `scripts/openapi.py`，增加接口级服务端分页与日期负毫秒格式化约束）与 Sol/high，仅对水库画像 `reservoir-A` 开展单次独立生成与验证（放开 `pageNo=1..3`）。Real 真实 `pageNo=2` 翻页、主档 `comp_date` 负毫秒（`-418204800000`）及 Mock 边界/数值核对均 PASS；暴露出加载宽表后桌面（`1979px`）与 390px 移动端（`1153px`）横向溢出缺陷，综合判 `FAIL` 并完整归档。当前等待负责人确认下一轮是否定向补充防溢出约束。[二轮报告](docs/development/api-lite/stability-round-02.md)
+
 ## 2026-12-08 首轮稳定性测试
 
 固定 `api-lite-stability-baseline-20261208` 和 Sol/high，各独立生成一次的四例均有 HTML，已完成本轮浏览器验证。保留地图测试驱动首次断言失败和同一产物补验记录。当前等待负责人确认下一轮定向优化，运行态 Skill 保持在本轮基线。 [首轮报告](docs/development/api-lite/stability-round-01.md)

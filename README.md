@@ -4,7 +4,7 @@
 
 [公共可视化与水库画像验证](docs/development/api-lite/visual-validation.md) 提供固定版本图表与地图资源、合成演练和真实水库画像交付。
 
-[首轮稳定性报告](docs/development/api-lite/stability-round-01.md)记录现有用例、独立生成、浏览器验证及待确认的下一轮调整。
+[二轮水库稳定性报告](docs/development/api-lite/stability-round-02.md)与[首轮稳定性报告](docs/development/api-lite/stability-round-01.md)分别记录最新水库翻页/日期边界测试、既有基线验证及待确认调整。
 
 ## REV03 完整架构归档
 

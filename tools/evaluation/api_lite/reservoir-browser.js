@@ -81,7 +81,7 @@ const capture = (targetPage = page) => targetPage.evaluate(()=>{
 });
 const pna = (url)=>/^https?:/.test(url||"");
 const requests=(obs = observations)=>obs.filter(e=>e.method==="Network.requestWillBeSent"&&pna(e.params?.request?.url));
-const isDateLikeKey = k => /(dt|date|time|tm)$/i.test(k) || /(date|time)/i.test(k);
+const isDateLikeKey = k => !/_name$/i.test(k) && (/(dt|date|time|tm)$/i.test(k) || /(date|time)/i.test(k));
 const collectRawTimestamps = (rows, opId) => {
   const raw = [];
   for (const row of rows || []) {
@@ -180,9 +180,47 @@ addEventListener('unhandledrejection',e=>window.__readback.errors.push(String(e.
 
   report.chartCount=view.displayedChartCount;
   report.mapCanvases=view.mapCanvases;
+  report.desktopAfterLoadMetrics={width:view.width,scrollWidth:view.scrollWidth};
   requireCheck("identityAndAtLeastTwoBusinessSections",
       outputs.filter(set=>set.rows.length).length>=3 && outputs.some(set=>set.rows.some(r=>r.guid===fixture.identity.guid&&r.res_name===fixture.identity.res_name)));
   report.unavailableServices=report.responseSummary.filter(item=>item.status!==200||item.records===0).map(item=>item.operationId);
+
+  await page.screenshot({path:fixture.delivery+"/desktop.png"});
+  const {cssContentSize:size}=await page.cdp("Page.getLayoutMetrics");
+  if (size.height>1040 && size.height<6500) {
+    const full=await page.cdp("Page.captureScreenshot",{format:"png", captureBeyondViewport:true,
+      clip:{x:0,y:0,width:1440,height:size.height,scale:1}});
+    await fs.writeFile(fixture.delivery+"/desktop-full.png",Buffer.from(full.data,"base64"),{mode:0o600});
+  }
+  let daily;
+  const dailyControl=await page.evaluate(()=>[...document.querySelectorAll("button,[role=tab]")].find(el=>
+    /日总降雨量|日雨量|日降雨|日累计|降雨日统计/.test(el.innerText)&&el.getClientRects().length)?.innerText.trim());
+  if (fixture.dailyButton || dailyControl) {
+    await page.click(fixture.dailyButton || 'loc=role:button[name="'+dailyControl+'"]');
+    daily=await capture();
+    await page.screenshot({path:fixture.delivery+"/daily.png"});
+  } else {
+    const switchedSelect=await page.evaluate(()=>{
+      const sel=[...document.querySelectorAll("select")].find(s=>
+        s.getClientRects().length && !s.disabled &&
+        [...s.options].some(o=>/日总降雨量|日雨量|日降雨|日累计|降雨日统计/.test(o.textContent||"")));
+      if (!sel) return false;
+      const opt=[...sel.options].find(o=>/日总降雨量|日雨量|日降雨|日累计|降雨日统计/.test(o.textContent||""));
+      if (!opt) return false;
+      sel.value=opt.value;
+      sel.dispatchEvent(new Event("change",{bubbles:true}));
+      return true;
+    });
+    if (switchedSelect) {
+      await new Promise(resolve=>setTimeout(resolve,150));
+      daily=await capture();
+      await page.screenshot({path:fixture.delivery+"/daily.png"});
+    }
+  }
+  await pump();
+  report.dailyChartObserved=(daily||view).chartOptions.some(chart=>
+    /雨/.test(chart.label||"") || chart.series.some(series=>/雨/.test(series.name||"")));
+  requireCheck("localInteractionsNoAdditionalCalls",report.rejectedRequests===0);
 
   // Check pagination controls & Real page 2 interaction if available
   const pagerButtons = await page.evaluate(() => {
@@ -201,20 +239,18 @@ addEventListener('unhandledrejection',e=>window.__readback.errors.push(String(e.
   if (enabledNext) {
     report.pagination.realButtonFound = true;
     const beforePostCount = requests().filter(e => e.params.request.method === "POST").length;
-    const beforeSnapshot = view.text;
-    await page.evaluate((targetText, targetSection) => {
+    const beforeSnapshot = (daily || view).text;
+    allow = true;
+    await page.evaluate(() => {
       const els = [...document.querySelectorAll("button,[role=button]")].filter(el => el.getClientRects().length);
       const match = els.find(el => {
         const t = (el.innerText || "").trim();
         const a = (el.getAttribute("aria-label") || "").trim();
-        const s = (el.closest("section,article")?.querySelector("h2,h3")?.innerText || "").trim();
-        return (!el.disabled && el.getAttribute("aria-disabled") !== "true") &&
-          (/下一页|下页|Next|›|»/i.test(t) || /下一页|下页|Next/i.test(a)) &&
-          t === targetText && s === targetSection;
+        return !el.disabled && el.getAttribute("aria-disabled") !== "true" &&
+          (/下一页|下页|Next|›|»/i.test(t) || /下一页|下页|Next/i.test(a));
       });
       if (match) match.click();
-    }, enabledNext.text, enabledNext.sectionText);
-    allow = true;
+    });
     const p2Expiry = Date.now() + 12000;
     let p2Post = null;
     while (Date.now() < p2Expiry) {
@@ -249,7 +285,9 @@ addEventListener('unhandledrejection',e=>window.__readback.errors.push(String(e.
       throw Error("第2页响应超出投影或行数约束");
     }
     report.pagination.realPage2Records = p2Rows.length;
+    await new Promise(resolve => setTimeout(resolve, 150));
     const afterP2 = await capture();
+    await page.screenshot({path:fixture.delivery+"/page2.png"});
     report.pagination.realPageUpdated = afterP2.text !== beforeSnapshot && afterP2.runtimeIssues.length === 0 && report.rejectedRequests === 0;
     requireCheck("realPaginationPage2", report.pagination.realPageUpdated && report.rejectedRequests === 0);
   } else {
@@ -259,34 +297,25 @@ addEventListener('unhandledrejection',e=>window.__readback.errors.push(String(e.
     requireCheck("realPaginationHandled", !expectMorePages);
   }
 
-  await page.screenshot({path:fixture.delivery+"/desktop.png"});
-  const {cssContentSize:size}=await page.cdp("Page.getLayoutMetrics");
-  if (size.height>1040 && size.height<6500) {
-    const full=await page.cdp("Page.captureScreenshot",{format:"png", captureBeyondViewport:true,
-      clip:{x:0,y:0,width:1440,height:size.height,scale:1}});
-    await fs.writeFile(fixture.delivery+"/desktop-full.png",Buffer.from(full.data,"base64"),{mode:0o600});
-  }
-  let daily;
-  const dailyControl=await page.evaluate(()=>[...document.querySelectorAll("button,[role=tab]")].find(el=>
-    /日雨量|日降雨|日累计|降雨日统计/.test(el.innerText)&&el.getClientRects().length)?.innerText.trim());
-  if (fixture.dailyButton || dailyControl) {
-    await page.click(fixture.dailyButton || 'loc=role:button[name="'+dailyControl+'"]');
-    daily=await capture();
-    await page.screenshot({path:fixture.delivery+"/daily.png"});
-  }
-  await pump();
-  report.dailyChartObserved=(daily||view).chartOptions.some(chart=>
-    /雨/.test(chart.label||"") || chart.series.some(series=>/雨/.test(series.name||"")));
-  requireCheck("localInteractionsNoAdditionalCalls",report.rejectedRequests===0);
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.cdp("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:false});
   const mobile=await capture();
-  requireCheck("mobileFits",mobile.width===390&&mobile.scrollWidth<=391);
+  report.mobileMetrics={width:mobile.width,scrollWidth:mobile.scrollWidth};
+  report.checks.mobileFits=(mobile.width===390&&mobile.scrollWidth<=391);
+  if (!report.checks.mobileFits) {
+    report.mobileOverflowElements=await page.evaluate(()=>{
+      const vw=window.innerWidth;
+      return [...document.querySelectorAll("*")].map(el=>{
+        const r=el.getBoundingClientRect();
+        return {tag:el.tagName.toLowerCase(),id:el.id||"",cls:String(el.className||"").slice(0,60),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)};
+      }).filter(x=>x.width>0&&x.right>vw+1).slice(0,8);
+    });
+  }
   report.mobileRuntimeIssues=mobile.runtimeIssues;
   await page.screenshot({path:fixture.delivery+"/mobile.png"});
 
   // Deterministic Mock sub-check on a fresh isolated page p2 for negative ms, zero, empty, and server pagination 1->2
-  const page2 = task.page("p2");
+  const page2 = await task.newPage();
   const mockObs = [];
   const mockPosts = [];
   const makeMockRow = (spec, rowIdx, pageNo) => {
@@ -301,6 +330,7 @@ addEventListener('unhandledrejection',e=>window.__readback.errors.push(String(e.
       else if (col === "st_code") row[col] = "62499999";
       else if (col === "st_name") row[col] = pageNo === 2 ? "MOCK_PAGE2_STATION" : "大眼塘模拟站";
       else if (col === "comp_date") row[col] = -220898880000;
+      else if (col === "water_date_name") row[col] = pageNo === 2 ? `MOCK_PAGE2_汛期_${rowIdx + 1}` : `主汛期_${rowIdx + 1}`;
       else if (isDateLikeKey(col)) {
         if (pageNo === 2) row[col] = 1764028800000 - rowIdx * 86400000;
         else row[col] = rowIdx === 0 ? -220898880000 : 1765065600000 - rowIdx * 86400000;
@@ -313,7 +343,6 @@ addEventListener('unhandledrejection',e=>window.__readback.errors.push(String(e.
       else if (/(month|day|order_id|eng_scal|is_complete|is_normal|is_identify)/i.test(col)) row[col] = pageNo === 2 ? 2 : 1;
       else if (col === "patrol_type_name") row[col] = pageNo === 2 ? `MOCK_PAGE2_巡查_${rowIdx + 1}` : `首屏日常巡查_${rowIdx + 1}`;
       else if (col === "user_unit" || col === "c_unit_name" || col === "m_unit_name") row[col] = pageNo === 2 ? `MOCK_PAGE2_单位_${rowIdx + 1}` : `首屏管理单位_${rowIdx + 1}`;
-      else if (col === "water_date_name") row[col] = pageNo === 2 ? `MOCK_PAGE2_汛期_${rowIdx + 1}` : `主汛期_${rowIdx + 1}`;
       else if (col === "define_desc" || col === "range_line_type") row[col] = pageNo === 2 ? `MOCK_PAGE2_范围_${rowIdx + 1}` : `管理范围_${rowIdx + 1}`;
       else row[col] = pageNo === 2 ? `MOCK_P2_${col}_${rowIdx + 1}` : `MOCK_P1_${col}_${rowIdx + 1}`;
     }
@@ -415,14 +444,12 @@ addEventListener('unhandledrejection',e=>window.__readback.errors.push(String(e.
   let mockPage2Rendered = false;
   if (mockNextBtn) {
     const beforeMockCount = mockPosts.length;
-    await page2.evaluate((targetText, targetSection) => {
+    await page2.evaluate(() => {
       const els = [...document.querySelectorAll("button,[role=button]")].filter(el => el.getClientRects().length);
       const match = els.find(el => !el.disabled && el.getAttribute("aria-disabled") !== "true" &&
-        (/下一页|下页|Next|›|»/i.test((el.innerText || "").trim()) || /下一页|下页|Next/i.test((el.getAttribute("aria-label") || "").trim())) &&
-        (el.innerText || "").trim() === targetText &&
-        (el.closest("section,article")?.querySelector("h2,h3")?.innerText || "").trim() === targetSection);
+        (/下一页|下页|Next|›|»/i.test((el.innerText || "").trim()) || /下一页|下页|Next/i.test((el.getAttribute("aria-label") || "").trim())));
       if (match) match.click();
-    }, mockNextBtn.text, mockNextBtn.sectionText);
+    });
     const p2MockExp = Date.now() + 8000;
     while (Date.now() < p2MockExp) {
       await pumpMock();
@@ -456,9 +483,10 @@ addEventListener('unhandledrejection',e=>window.__readback.errors.push(String(e.
     mockRuntimeClean: mockView1.runtimeIssues.length === 0 && mockView1.csp.length === 0
   };
   report.mockPaginationAndDate.result = Object.values(report.mockPaginationAndDate.checks).every(Boolean) ? "PASS" : "FAIL";
-  requireCheck("mockBoundaryAndPagination", report.mockPaginationAndDate.result === "PASS");
-
-  report.result="PASS";
+  report.checks.mockBoundaryAndPagination = report.mockPaginationAndDate.result === "PASS";
+  const failedChecks = Object.entries(report.checks).filter(([, ok]) => !ok).map(([k]) => k);
+  report.result = failedChecks.length === 0 ? "PASS" : "FAIL";
+  if (failedChecks.length) report.failure = failedChecks.join(", ");
   await fs.writeFile(fixture.boundData,JSON.stringify({live:outputs,view,daily,mobile:{width:mobile.width,scrollWidth:mobile.scrollWidth}},null,2)+"\n",{mode:0o600});
 } catch(error) {
   report.failure=String(error);
