@@ -2,8 +2,10 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 from urllib.parse import urlsplit
 
@@ -99,11 +101,25 @@ def main():
     config=dict(identity=identity,cases=scope,maxPageNo=3,artifactSha256=digest,path=str(page),delivery=str(temp),
                 output=str(output),boundData=str(run/f'reservoir-{args.label}-responses.json'),
                 queryButton=args.query_button,dailyButton=args.daily_button)
-    source=Path(__file__).with_name('reservoir-browser.js').read_text()
-    script=source.replace('const fixture = FIXTURE;','const fixture = '+json.dumps(config,ensure_ascii=False)+';').encode()
-    with (run/f'reservoir-{args.label}.js').open('xb') as audit:
-        audit.write(script)
-    code=subprocess.run(['ego-browser','nodejs'],input=script,timeout=120,umask=0o077).returncode
+    cfg_path=run/f'reservoir-{args.label}-config.json'
+    with cfg_path.open('x') as cfg:
+        cfg.write(json.dumps(config,ensure_ascii=False,indent=2)+'\n')
+    node_bin=shutil.which('node') or '/Users/lujamon/.nvm/versions/node/v22.20.0/bin/node'
+    pw_core=os.environ.get('PLAYWRIGHT_CORE_PATH')
+    if not pw_core:
+        probe=subprocess.run([node_bin,'-e',"console.log(require.resolve('playwright-core'))"],
+                             capture_output=True,text=True)
+        if probe.returncode==0 and probe.stdout.strip():
+            pw_core=probe.stdout.strip()
+        else:
+            fallback=Path('/Users/lujamon/workspace/stjh/river-lake/river-lake-front/node_modules/playwright-core')
+            if not fallback.exists():
+                raise RuntimeError('未找到 playwright-core')
+            pw_core=str(fallback)
+    env=dict(os.environ,PLAYWRIGHT_CORE_PATH=pw_core)
+    env.setdefault('PLAYWRIGHT_BROWSERS_PATH',str(Path.home()/'Library/Caches/ms-playwright'))
+    runner=Path(__file__).with_name('reservoir-playwright.mjs')
+    code=subprocess.run([node_bin,str(runner),str(cfg_path)],env=env,timeout=180,umask=0o077).returncode
     if code or not output.is_file():
         raise SystemExit(code or 1)
     raise SystemExit(json.loads(output.read_text())['result']!='PASS')

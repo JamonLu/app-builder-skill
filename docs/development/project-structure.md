@@ -37,6 +37,7 @@
   - [dynamic-html.md](../../skills/app-builder/references/dynamic-html.md)：如何安全直连业务 API、处理认证/匿名例外与单文件 HTML 交付。
   - [visualization.md](../../skills/app-builder/references/visualization.md)：何时选用 ECharts、MapLibre、表格/查询组件及排版视觉指引。
   - [openapi.md](../../skills/app-builder/references/openapi.md)：面对大型 OpenAPI 文档时如何使用系统命令按需检索操作和字段。
+  - [reservoir-profile.md](../../skills/app-builder/references/designs/reservoir-profile.md)：水库工程画像页面设计规范（Token、三栏布局、SVG 大坝特征水位剖面与响应式防溢出约定）。
 - **早期 REV03 留存参考与 Schema 契约**（精简版不再强制走中间协议，保留供参考）：
   - [requirement-understanding.md](../../skills/app-builder/references/requirement-understanding.md)、[data-understanding.md](../../skills/app-builder/references/data-understanding.md)、[api-integration.md](../../skills/app-builder/references/api-integration.md)、[intake/receipt.md](../../skills/app-builder/references/intake/receipt.md)。
   - `references/contracts/`：[semantic-model.schema.json](../../skills/app-builder/references/contracts/semantic-model.schema.json)、[app-plan.schema.json](../../skills/app-builder/references/contracts/app-plan.schema.json)、[validation-result.schema.json](../../skills/app-builder/references/contracts/validation-result.schema.json)。

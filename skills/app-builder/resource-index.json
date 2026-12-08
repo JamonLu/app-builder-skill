@@ -97,6 +97,20 @@
         "inline": false,
         "redistributable": true
       }
+    },
+    {
+      "id": "design.reservoir-profile",
+      "path": "references/designs/reservoir-profile.md",
+      "type": "guide",
+      "dependencies": [],
+      "version": "1.0",
+      "sha256": "45e28242634db24f171e49fb94c3f9d9f8ec5d4f5a38962a2f837b9f86013b60",
+      "license": "项目授权随智造 Skill 发行并作为运行态页面设计参考",
+      "usage": {
+        "reference": true,
+        "inline": false,
+        "redistributable": true
+      }
     }
   ]
 }

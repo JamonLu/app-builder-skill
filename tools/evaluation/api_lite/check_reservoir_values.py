@@ -20,18 +20,24 @@ def main():
     browser=json.loads((args.attempt/f'reservoir-{args.label}.json').read_text())
     assert browser.get('checks',{}).get('allExpectedCallsSettled') and envelope.get('live')
     by_topic={topic['purpose']:topic['rows'] for topic in envelope['live']}
-    charts=envelope['view']['chartOptions'] + (envelope.get('daily') or {}).get('chartOptions',[])
+    charts=envelope.get('allChartOptions') or (envelope['view']['chartOptions'] + (envelope.get('daily') or {}).get('chartOptions',[]))
     zone=timezone(timedelta(hours=8))
     clock=lambda ms,tz:datetime.fromtimestamp(ms/1000,tz).date()
 
-    def rendered(*keywords):
+    def rendered(*keywords, exclude=()):
         matched=[]
         seen_names=set()
         for chart in charts:
+            reg=chart.get('region') or ''
+            lbl=chart.get('label') or ''
+            if exclude and any(ex in reg or ex in lbl for ex in exclude):
+                continue
             for s in chart.get('series',[]):
                 sname=s.get('name') or ''
-                if any(kw in sname or kw in (chart.get('label') or '') or kw in (chart.get('region') or '') for kw in keywords):
-                    key=(sname, chart.get('region') or '')
+                if exclude and any(ex in sname for ex in exclude):
+                    continue
+                if any(kw in sname or kw in lbl or kw in reg for kw in keywords):
+                    key=(sname, reg)
                     if key not in seen_names:
                         seen_names.add(key)
                         matched.append(s)
@@ -40,12 +46,12 @@ def main():
         return [dict(x=item[0],y=item[1]) for item in matched[0]['data']]
 
     real_curve=pairs(by_topic['水库水位与库容的关系'],'stag','cap',lambda x:Decimal(str(x)))
-    curve=pairs(rendered('水位库容关系','水位与库容','库容曲线'),'x','y',lambda x:Decimal(str(x)))
+    curve=pairs(rendered('水位库容关系','水位与库容','库容曲线','库容',exclude=('水雨情','日平均','日降雨')),'x','y',lambda x:Decimal(str(x)))
     real_daily=by_topic['水库水雨情监测日统计']
     rainfall=pairs(real_daily,'dt','day_total_rainfall',lambda x:clock(x,zone))
-    displayed_rain=pairs(rendered('日总降雨量','日降雨量'),'x','y',lambda x:clock(x,timezone.utc))
+    displayed_rain=pairs(rendered('日总降雨量','日降雨量','日雨量','降雨量',exclude=('库容',)),'x','y',lambda x:clock(x,timezone.utc))
     daily_level=pairs(real_daily,'dt','day_avg_level',lambda x:clock(x,zone))
-    displayed_level=pairs(rendered('日平均水位','日均水位'),'x','y',lambda x:clock(x,timezone.utc))
+    displayed_level=pairs(rendered('日平均水位','日均水位','水情水位',exclude=('库容',)),'x','y',lambda x:clock(x,timezone.utc))
     identity,=by_topic['水库基本信息']
     text=envelope['view']['text']
     checks=dict(
@@ -59,6 +65,7 @@ def main():
     )
     result=dict(result='PASS' if all(checks.values()) else 'FAIL',
                 browserResult=browser.get('result'),
+                desktopFitsAfterLoad=browser.get('checks',{}).get('desktopFitsAfterLoad'),
                 mobileFits=browser.get('checks',{}).get('mobileFits'),
                 checks=checks,additionalChecks={
         'curvePoints':len(real_curve),'rainfallDays':len(rainfall),'dailyLevelDays':len(daily_level),

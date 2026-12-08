@@ -130,6 +130,7 @@
   ],
   "controlledLocator": ".workspace/api-lite/stability-r01-location",
   "round02ControlledLocator": ".workspace/api-lite/stability-r02-location",
+  "round03ControlledLocator": ".workspace/api-lite/stability-r03-location",
   "historicCorpus": {
     "source": "praxis-agent/skills/zhizao/evals/files",
     "entries": [
