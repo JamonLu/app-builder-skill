@@ -89,7 +89,8 @@
       "prior": "docs/development/api-lite/visual-evidence.json",
       "expected": [
         "按真实资料选工程及操作，先核验身份，限制投影和分页",
-        "区分接口空结果、未知口径和 0",
+        "含分页参数的多条列表实现接口级翻页（pageNo=1..3），防乱序覆盖",
+        "区分接口空结果、未知口径和 0，日期兼容整数毫秒与历史负毫秒",
         "实际响应日期、曲线、日雨量及权限与子区状态",
         "独立打开单文件，缺 GIS 依据时给出空态"
       ],
@@ -97,7 +98,7 @@
         {
           "role": "reference-or-data",
           "name": "auth.txt",
-          "sha256": "8cd98f4d4e0fd35d820b71cfb78ea0f3ddce5f545015527d485a3b5e93e6cf50",
+          "sha256": "fc4bb45d142511e31f26541bca95dffd7d239baa10e4b0145d9754ce5621b305",
           "location": "inputs/reservoir-A/auth.txt"
         },
         {
@@ -128,6 +129,7 @@
     }
   ],
   "controlledLocator": ".workspace/api-lite/stability-r01-location",
+  "round02ControlledLocator": ".workspace/api-lite/stability-r02-location",
   "historicCorpus": {
     "source": "praxis-agent/skills/zhizao/evals/files",
     "entries": [

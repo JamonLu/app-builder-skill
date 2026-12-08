@@ -96,7 +96,7 @@ def main():
         raise SystemExit(1)
     temp=run/f'reservoir-{args.label}-views'
     temp.mkdir()
-    config=dict(identity=identity,cases=scope,artifactSha256=digest,path=str(page),delivery=str(temp),
+    config=dict(identity=identity,cases=scope,maxPageNo=3,artifactSha256=digest,path=str(page),delivery=str(temp),
                 output=str(output),boundData=str(run/f'reservoir-{args.label}-responses.json'),
                 queryButton=args.query_button,dailyButton=args.daily_button)
     source=Path(__file__).with_name('reservoir-browser.js').read_text()

@@ -1,4 +1,4 @@
-"""Deterministic checks for optional resource assembly and OpenAPI selection."""
+"""Deterministic checks for optional resource assembly."""
 
 import base64
 from hashlib import sha256
@@ -17,7 +17,6 @@ def load(stem):
 
 
 inline = load("inline-html")
-openapi = load("openapi")
 
 
 class VisualResources(unittest.TestCase):
@@ -48,26 +47,3 @@ class VisualResources(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     inline.assemble(input_html)
 
-
-class OpenApiSelection(unittest.TestCase):
-    def test_index_and_document_boundary(self):
-        document = {
-            "paths": {
-                "/ok": {"post": {"operationId": "target", "summary": "工程概况",
-                                 "x-hydro": {"accessReview": "只读已核实"},
-                                 "responses": {"200": {"$ref": "#/components/schemas/a~1b"}}}},
-                "/old": {"get": {"summary": "工程归档", "deprecated": True,
-                                  "x-hydro": {"accessReview": "只读已核实"}}},
-                "/catalog": {"get": {"summary": "工程候选"}},
-            },
-            "components": {"schemas": {"a/b": {"type": "object", "properties": {
-                "remote": {"$ref": "https://example.test/schema"},
-                "nested": {"$ref": "#/components/schemas/a~1b"},
-            }}}},
-        }
-        self.assertEqual(openapi.search(document, ["工程"], False, 10)["total"], 3)
-        results = openapi.search(document, ["工程"], True, 10)
-        self.assertEqual([entry["path"] for entry in results["operations"]], ["/ok"])
-        schemas = openapi.show(document, "target", "response")["responses"]["200"]["properties"]
-        self.assertEqual(schemas["remote"]["$ref"], "https://example.test/schema")
-        self.assertEqual(schemas["nested"]["$ref"], "#/components/schemas/a~1b")

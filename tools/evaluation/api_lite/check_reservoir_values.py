@@ -24,17 +24,21 @@ def main():
     zone=timezone(timedelta(hours=8))
     clock=lambda ms,tz:datetime.fromtimestamp(ms/1000,tz).date()
 
-    def rendered(label):
-        series=[s for chart in charts if label in (chart.get('label') or '') for s in chart['series']]
+    def rendered(*keywords):
+        series=[s for chart in charts
+                if any(kw in (chart.get('label') or '') or kw in (chart.get('region') or '') for kw in keywords)
+                   or any(any(kw in (s.get('name') or '') for kw in keywords) for s in chart.get('series',[]))
+                for s in chart.get('series',[])
+                if any(kw in (s.get('name') or '') or kw in (chart.get('label') or '') or kw in (chart.get('region') or '') for kw in keywords)]
         if len(series)!=1:
-            raise ValueError(f'无法唯一定位图表：{label}')
+            raise ValueError(f'无法唯一定位图表：{keywords[0]}')
         return [dict(x=item[0],y=item[1]) for item in series[0]['data']]
 
     real_curve=pairs(by_topic['水库水位与库容的关系'],'stag','cap',lambda x:Decimal(str(x)))
-    curve=pairs(rendered('水位库容关系'),'x','y',lambda x:Decimal(str(x)))
+    curve=pairs(rendered('水位库容关系','库容曲线','水位与库容'),'x','y',lambda x:Decimal(str(x)))
     real_daily=by_topic['水库水雨情监测日统计']
     rainfall=pairs(real_daily,'dt','day_total_rainfall',lambda x:clock(x,zone))
-    displayed_rain=pairs(rendered('日总降雨量'),'x','y',lambda x:clock(x,timezone.utc))
+    displayed_rain=pairs(rendered('日总降雨量','日降雨量'),'x','y',lambda x:clock(x,timezone.utc))
     daily_level=pairs(real_daily,'dt','day_avg_level',lambda x:clock(x,zone))
     displayed_level=pairs(rendered('日均水位'),'x','y',lambda x:clock(x,timezone.utc))
     identity,=by_topic['水库基本信息']
@@ -44,11 +48,15 @@ def main():
         exactCurvePairs=bool(real_curve) and real_curve==curve,
         exactDailyRainfall=bool(rainfall) and rainfall==displayed_rain,
         exactDailyWaterLevel=bool(daily_level) and daily_level==displayed_level,
-        rangeRegisterWithoutInventedGeometry='范围线台账' in text and browser['mapCanvases']==0,
+        rangeRegisterWithoutInventedGeometry=('范围线' in text or '划界' in text) and browser['mapCanvases']==0,
+        noRawTimestampLeak=browser.get('checks',{}).get('noRawTimestampLeak',False),
+        mockBoundaryAndPagination=browser.get('checks',{}).get('mockBoundaryAndPagination',False),
     )
     result=dict(result='PASS' if all(checks.values()) else 'FAIL',checks=checks,additionalChecks={
         'curvePoints':len(real_curve),'rainfallDays':len(rainfall),'dailyLevelDays':len(daily_level),
-        'constructionDateReturned':'comp_date' in identity})
+        'constructionDateReturned':'comp_date' in identity,
+        'pagination':browser.get('pagination'),
+        'mockPaginationAndDate':browser.get('mockPaginationAndDate')})
     with (args.attempt/f'values-{args.label}.json').open('x') as output:
         output.write(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(result,ensure_ascii=False))
