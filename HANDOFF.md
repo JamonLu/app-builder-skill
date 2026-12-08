@@ -8,6 +8,10 @@ REV03 沿独立归档分支及快照保留。M1 暂停前为 9 项 DONE、2 项 
 
 ECharts、MapLibre 和公共 UI 资源在 `codex/api-lite` 通过合成样例浏览器实测。无参考图 A 组由模型选择大眼塘水库，13 个已授权只读请求均返回 HTTP 200，日期兼容补正后的实际交付件已独立验收。参考图 B 组由负责人暂缓。上一可用版本收在 `api-lite-20261208-local-accepted`。 [交付与取证](docs/development/api-lite/visual-validation.md)
 
+## 2026-12-08 四轮 MapLibre 6.21 与水库稳定性测试
+
+在 `b3eba15`（内置地图引擎升级至 [maplibre-gl-6.21.0](skills/app-builder/assets/vendor/maplibre-gl-6.21.0/) + [proj4-2.23.0](skills/app-builder/assets/vendor/proj4-2.23.0/)、升级 [inline-html.py](skills/app-builder/scripts/inline-html.py) 与空间/水位规范）与 Sol/high 下，对 `reservoir-A` 完成单次独立生成（耗时 `787.82s`）。产物 `98dcb268...` 成功将 MapLibre 6.21.0 ESM + Worker + `proj4` 内联进严格 CSP 单文件，并在无底图画布上真实绘出大眼塘水库主档中心点与 `low_left~up_right` 外包参考框；Playwright `--label 05` 取得 **19/20 PASS**（桌面 `1440px` / 移动端 `390px` 零溢出、移动端 SVG 留白修复、Real/Mock 真分页与曲线/水雨情数值全一致），唯一未过项为 `basemapRendered: false`——因模型优先执行 [SKILL.md](skills/app-builder/SKILL.md#L14)“凭证不进入 HTML”红线，未将 `auth.txt` 中的测试账密写进静态页面而回退为无底图。后续建议引入本机轻量免密代理或显式运行时注入后再复测影像出图。[四轮报告](docs/development/api-lite/stability-round-04.md)
+
 ## 2026-12-08 三轮水库设计规范与稳定性测试
 
 在 `709603e`（引入水库画像设计规范 [reservoir-profile.md](skills/app-builder/references/designs/reservoir-profile.md)、补充 `SKILL.md` 浏览器自检与防溢出指引、升级水库独立验证为 `playwright-core`）与 Sol/high 下，对 `reservoir-A` 完成单次独立生成（耗时 `792.66s`）。补齐 `verify_reservoir.py` / `reservoir-playwright.mjs` 对两跳站码绑定（`st_guid`）的支持并兼容双 Y 轴图系列匹配后，同一份 HTML（`550b3d50...`）在 Playwright `--label 02` 取得 19/19 **PASS**：桌面（`1440px`）与移动端（`390px`）均零溢出，Real `pageNo=2` 翻页、Mock 负毫秒/翻页及身份/水位库容/水雨情数值全部一致；另记录空白占位地图触发旧口径 `mapCanvases==0`、`防洪高水位 -1` 哨兵值未兜底等 2 项视觉细项。[三轮报告](docs/development/api-lite/stability-round-03.md)

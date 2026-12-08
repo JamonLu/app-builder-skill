@@ -123,11 +123,11 @@ const report = {
 };
 
 const mergeCharts = (target, list) => {
-  const seenCharts = new Set(
-    target.map((c) => `${c.region || ""}::${c.label || ""}::${(c.series || []).map((s) => s.name || "").join(",")}`)
-  );
+  const chartKey = (c) =>
+    `${c.region || ""}::${c.label || ""}::${(c.series || []).map((s) => `${s.type || ""}:${s.name || ""}`).join(",")}`;
+  const seenCharts = new Set(target.map(chartKey));
   for (const c of list || []) {
-    const key = `${c.region || ""}::${c.label || ""}::${(c.series || []).map((s) => s.name || "").join(",")}`;
+    const key = chartKey(c);
     if (!seenCharts.has(key)) {
       seenCharts.add(key);
       target.push(c);
@@ -388,12 +388,16 @@ try {
 
   const expiry = Date.now() + 25000;
   let complete = false;
+  let businessDoneAt = 0;
   while (Date.now() < expiry) {
     const posts = httpRequests.filter((r) => r.method() === "POST" && !isBasemapUrl(r.url()));
     const businessDone = posts.length >= fixture.cases.length && posts.every((r) => settledMap.get(r)?.done);
+    if (businessDone && !businessDoneAt) businessDoneAt = Date.now();
     const bmReqs = httpRequests.filter((r) => isBasemapUrl(r.url()));
     const basemapDone = !basemap || (report.basemap.tileOk > 0 && bmReqs.every((r) => settledMap.get(r)?.done));
-    if (businessDone && basemapDone) {
+    const basemapAbsentTimedOut =
+      basemap && businessDone && bmReqs.length === 0 && Date.now() - businessDoneAt >= 1500;
+    if (businessDone && (basemapDone || basemapAbsentTimedOut)) {
       complete = true;
       break;
     }
@@ -413,7 +417,7 @@ try {
   }
 
   const view = await capture(page, pageErrors);
-  const businessOutbound = view.outbound.filter((r) => !isBasemapUrl(r.url));
+  const businessOutbound = view.outbound.filter((r) => !/^(blob|data):/i.test(r.url) && !isBasemapUrl(r.url));
   report.checks.noUnexpectedRequests = report.rejectedRequests === 0 && businessOutbound.length === fixture.cases.length;
   report.checks.credentialAndRedirectPolicy = businessOutbound.every(
     (r) => r.credentials === "omit" && r.redirect === "error"
@@ -499,11 +503,11 @@ try {
         (s) =>
           s.getClientRects().length &&
           !s.disabled &&
-          [...s.options].some((o) => /日总降雨量|日雨量|日降雨|日累计|降雨日统计/.test(o.textContent || ""))
+          [...s.options].some((o) => /日总降雨量|日总雨量|日雨量|日降雨|日累计|降雨日统计/.test(o.textContent || ""))
       );
       if (!sel) return false;
       const opt = [...sel.options].find((o) =>
-        /日总降雨量|日雨量|日降雨|日累计|降雨日统计/.test(o.textContent || "")
+        /日总降雨量|日总雨量|日雨量|日降雨|日累计|降雨日统计/.test(o.textContent || "")
       );
       if (!opt) return false;
       sel.value = opt.value;
@@ -526,7 +530,7 @@ try {
     const els = [...document.querySelectorAll("[role=tab], button")].filter((el) => el.getClientRects().length && !el.disabled);
     return els
       .map((el) => (el.innerText || "").trim())
-      .filter((t) => t.length > 0 && t.length <= 16 && /雨情|日总降雨量|日雨量|日降雨|库容|水位库容|水情/.test(t));
+      .filter((t) => t.length > 0 && t.length <= 16 && /过程|趋势|雨情|日总降雨量|日雨量|日降雨|库容|水位库容|水情/.test(t));
   });
 
   for (const label of [...new Set(tabLabels)]) {
@@ -538,7 +542,7 @@ try {
     await page.waitForTimeout(300);
     const snap = await capture(page, pageErrors);
     mergeCharts(allChartOptions, snap.chartOptions);
-    if (/雨/.test(label)) {
+    if (/雨|过程|趋势/.test(label)) {
       daily = snap;
       await page.screenshot({ path: fixture.delivery + "/daily.png" });
       await switchMetricSelect();

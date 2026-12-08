@@ -79,29 +79,35 @@ def admit(run):
     for candidate, entry, filters, keys, has_direct in prepared:
         operation_id = entry['id']
         if not has_direct:
-            bindings = candidate.get('bindings') or {}
+            bindings = {}
+            if isinstance(candidate.get('bindings'), dict):
+                bindings.update(candidate['bindings'])
+            if isinstance(candidate.get('requestBodyBindings'), dict):
+                for b in candidate['requestBodyBindings'].values():
+                    if isinstance(b, dict) and isinstance(b.get('placeholder'), str):
+                        bindings[b['placeholder']] = b
             dynamic_binding = None
-            if isinstance(bindings, dict):
-                for rule in filters:
-                    f_name = rule.get('name')
-                    f_vals = rule.get('value')
-                    if (rule.get('operator') == '=' and f_name in keys and
-                            isinstance(f_vals, list) and len(f_vals) == 1 and
-                            isinstance(f_vals[0], str) and f_vals[0] in bindings):
-                        b = bindings[f_vals[0]] or {}
-                        src_id = b.get('sourceOperationId')
-                        m = re.match(r'^\$\.resultList\[(?:\*|\d+)\]\.([A-Za-z0-9_]+)$', b.get('fieldPath', ''))
-                        src_field = m.group(1) if m else None
-                        if (src_id in direct_by_id and src_field and
-                                src_field in direct_by_id[src_id]['projection'] and
-                                (f_name == src_field or f_name in allowed_binding_keys)):
-                            dynamic_binding = {
-                                'placeholder': f_vals[0],
-                                'sourceOperationId': src_id,
-                                'sourceField': src_field,
-                                'filterName': f_name,
-                            }
-                            break
+            for rule in filters:
+                f_name = rule.get('name')
+                f_vals = rule.get('value')
+                if (rule.get('operator') == '=' and f_name in keys and
+                        isinstance(f_vals, list) and len(f_vals) == 1 and
+                        isinstance(f_vals[0], str) and f_vals[0] in bindings):
+                    b = bindings[f_vals[0]] or {}
+                    src_id = b.get('sourceOperationId')
+                    field_path = b.get('fieldPath') or b.get('sourceField') or ''
+                    m = re.match(r'^\$\.resultList\[(?:\*|\d+)\]\.([A-Za-z0-9_]+)$', field_path)
+                    src_field = m.group(1) if m else None
+                    if (src_id in direct_by_id and src_field and
+                            src_field in direct_by_id[src_id]['projection'] and
+                            (f_name == src_field or f_name in allowed_binding_keys)):
+                        dynamic_binding = {
+                            'placeholder': f_vals[0],
+                            'sourceOperationId': src_id,
+                            'sourceField': src_field,
+                            'filterName': f_name,
+                        }
+                        break
             if not dynamic_binding:
                 raise ValueError(f'{operation_id} 缺少工程的精确过滤')
             entry['dynamicBinding'] = dynamic_binding

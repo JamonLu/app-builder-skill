@@ -1,0 +1,148 @@
+{
+  "suite": "API-LITE-STABILITY-v1",
+  "scope": "四轮 MapLibre 6.21.0 + proj4 升级与水库影像底图/空间要素稳定性测试",
+  "controlledEvidenceLocator": ".workspace/api-lite/stability-r04-location",
+  "cases": {
+    "reservoir-A": {
+      "skillCommit": "b3eba15cf4f9454152ba1889543c678ca291de02",
+      "observedModel": [
+        "gpt-6.2-sol",
+        "high"
+      ],
+      "started": "2026-12-08T15:20:30.517739+08:00",
+      "ended": "2026-12-08T15:33:38.170723+08:00",
+      "elapsedSeconds": 787.82,
+      "usage": {
+        "input_tokens": 1982428,
+        "cached_input_tokens": 1908480,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 36450,
+        "reasoning_output_tokens": 6585
+      },
+      "generationStatus": "ARTIFACT_CREATED",
+      "approvedInputSha256": {
+        "auth.txt": "88ab7499e1ad4925ab88d5982a1ccae93395ba1f468272e00ee8458bfa2a4bd2",
+        "basemap.json": "946ecb8762ce94bdbd5cf5f3e6c351e2e199d7c6dcc58fa10e19cb06c8bbf046",
+        "hydro-databank-v5.openapi.json": "060494e969b5abd351514bbeeaf714c891991b9a5cadd683eda705c5fdc71fc4",
+        "hydro-databank-v5.openapi.yaml": "6d76a94d90ad2a1d18a794dba263b4ad8fdd71e8adb222b1777ee38d6179c69a",
+        "observed-identities.json": "44ff18a2b67fb676bcc8a41dd8aa079f535273160b4071df5d8f5812b994fce1",
+        "user.txt": "6dfedb2392b9126373a72f59a66aa078cce6c4fd450983d72aeb320f86e294a5"
+      },
+      "promptSha256": "46a48364269bb0932f2df8b0b996b516197d1fa9a0ed9ba857db6261a6d6337e",
+      "traceSha256": "081a734e9ce435bddcacd71eac7fd1c135908015e0f57b8e78fad2b8a38a555a",
+      "artifactSha256": "98dcb26811bdf6d700352e2a9e04e28a80ed9d3ec830a44a713c9bce1b2b4d24",
+      "artifactBytes": 2933334,
+      "pythonRuntime": "Python 3.9.6",
+      "commands": {
+        "count": 31,
+        "nonzero": 4,
+        "nonzeroExitCodes": [
+          1,
+          134,
+          1,
+          134
+        ],
+        "observedResourceReferences": [
+          "SKILL.md",
+          "assets/vendor/maplibre-gl-6.21.0/maplibre-gl.mjs",
+          "references/api-integration.md",
+          "references/designs/reservoir-profile.md",
+          "references/dynamic-html.md",
+          "references/openapi.md",
+          "references/visualization.md",
+          "scripts/inline-html.py"
+        ]
+      },
+      "generationEvidence": {
+        "path": "attempts/reservoir-A/generation.json",
+        "sha256": "84a97cd7caf91589b6ef514bb90188f60f00a2919757cca171bccdf3b2aa76"
+      },
+      "browser": [
+        {
+          "label": "01",
+          "path": "attempts/reservoir-A/reservoir-01.json",
+          "sha256": "b1abf60d39589a25f8536fde2f0e36f2ec4ef21ab76bd68c507d8f10fa9d9c72",
+          "result": "UNVERIFIED_SCOPE",
+          "attribution": "VERIFIER_MISSING_REQUEST_BODY_BINDINGS",
+          "note": "selected-api.json 使用 requestBodyBindings 声明两跳测站绑定，verify_reservoir.py 初版仅支持 bindings"
+        },
+        {
+          "label": "02",
+          "path": "attempts/reservoir-A/reservoir-02.json",
+          "sha256": "ca672f14452c988eca73ff89e1ba75c2bbe4416e7852d37477b188c60eec979f",
+          "result": "FAIL",
+          "attribution": "DRIVER_BLOB_FETCH_COUNTED_AS_OUTBOUND",
+          "note": "MapLibre 6.21.0 在 file:// 内部 fetch(blob:...) 加载 Worker 被计入 outbound"
+        },
+        {
+          "label": "03",
+          "path": "attempts/reservoir-A/reservoir-03.json",
+          "sha256": "3c45b2da1113e2eb755c085c1f79ff9e6d63c94916166687922e987ae6f3ebcf",
+          "result": "FAIL",
+          "attribution": "PRODUCT_OMITTED_BASEMAP_DUE_TO_CREDENTIAL_POLICY",
+          "note": "Playwright 19/20 PASS，仅 basemapRendered=false；触发 check_reservoir_values.py 共享 region 排除及散点对象解析"
+        },
+        {
+          "label": "04",
+          "path": "attempts/reservoir-A/reservoir-04.json",
+          "sha256": "3ff6fff82d023f2c9f2e2f31902dfbf10340beec9602e7035737da323d4f2832",
+          "result": "FAIL",
+          "attribution": "PRODUCT_OMITTED_BASEMAP_AND_DAILY_METRIC_LABEL",
+          "note": "Playwright 19/20 PASS（chartCount=2），暴露页面用日总雨量与类目轴导致数值脚本解析兼容待补"
+        },
+        {
+          "label": "05",
+          "driver": "playwright-core",
+          "path": "attempts/reservoir-A/reservoir-05.json",
+          "sha256": "b1aed0d667d84ce7093774c3cee83cd1d33c56b0b75c94adb531f1f8ef289540",
+          "result": "FAIL",
+          "checksCount": 20,
+          "checksPassed": 19,
+          "failedChecks": [
+            "basemapRendered"
+          ],
+          "desktopAfterLoadMetrics": {
+            "width": 1440,
+            "scrollWidth": 1440
+          },
+          "mobileMetrics": {
+            "width": 390,
+            "scrollWidth": 390
+          },
+          "chartCount": 3,
+          "mapCanvases": 1,
+          "realPaginationPage2": true,
+          "mockBoundaryAndPagination": "PASS"
+        }
+      ],
+      "valueCrossCheck": {
+        "label": "05",
+        "path": "attempts/reservoir-A/values-05.json",
+        "sha256": "eaaf0a880bdb4fc715df1a36f6ba07881d4f5ebc7303787f4962c8f82e8b7e2e",
+        "result": "FAIL",
+        "passedChecks": [
+          "exactCurvePairs",
+          "exactDailyRainfall",
+          "exactDailyWaterLevel",
+          "noRawTimestampLeak",
+          "mockBoundaryAndPagination"
+        ],
+        "failedChecks": [
+          "actualIdentityMatchesPage",
+          "rangeRegisterWithoutInventedGeometry"
+        ],
+        "note": "guid 位于默认折叠的 <details> 内导致首屏 innerText 未暴露；无底图模式按主档中心点与外包框绘制了真实坐标使得 mapCanvases=1 且 basemap.tileOk=0"
+      },
+      "previewFiles": {
+        "html": ".workspace/api-lite/stability-r04/reservoir-A/index.html",
+        "selectedApi": ".workspace/api-lite/stability-r04/reservoir-A/selected-api.json",
+        "desktopFullPng": ".workspace/api-lite/stability-r04/reservoir-A/desktop-full.png",
+        "desktopPng": ".workspace/api-lite/stability-r04/reservoir-A/desktop.png",
+        "dailyPng": ".workspace/api-lite/stability-r04/reservoir-A/daily.png",
+        "curvePng": ".workspace/api-lite/stability-r04/reservoir-A/curve.png",
+        "page2Png": ".workspace/api-lite/stability-r04/reservoir-A/page2.png",
+        "mobilePng": ".workspace/api-lite/stability-r04/reservoir-A/mobile.png"
+      }
+    }
+  }
+}
