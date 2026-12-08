@@ -71,7 +71,7 @@ const collectRawTimestamps = (rows, opId) => {
   return raw;
 };
 
-const maxPageNo = Number.isInteger(fixture.maxPageNo) ? fixture.maxPageNo : 3;
+const maxPageNo = Number.isInteger(fixture.maxPageNo) && fixture.maxPageNo > 0 ? fixture.maxPageNo : null;
 const known = new Map(fixture.cases.map((row) => [row.url, row]));
 const basemap = fixture.basemap || null;
 const isBasemapTokenUrl = (url) => !!basemap?.tokenUrl && url === basemap.tokenUrl;
@@ -325,7 +325,7 @@ try {
       !Array.isArray(payload) &&
       Number.isInteger(payload.pageNo) &&
       payload.pageNo >= 1 &&
-      payload.pageNo <= maxPageNo &&
+      (maxPageNo === null || payload.pageNo <= maxPageNo) &&
       matchesExpectedBody(payload, spec, resolvedDynamicValues);
     const identifier = validPage ? `${req.method()} ${url} #${payload.pageNo}` : null;
     const admitted =

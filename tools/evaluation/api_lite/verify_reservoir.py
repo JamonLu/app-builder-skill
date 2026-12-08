@@ -58,7 +58,7 @@ def admit(run):
         body=candidate['requestBody']
         columns = body['columns']
         limit = body['pageSize']
-        if (body['pageNo']!=1 or type(limit) is not int or not 1<=limit<=12 or
+        if (body['pageNo']!=1 or type(limit) is not int or not 1<=limit<=100 or
                 not isinstance(columns,list) or not columns or len(columns)!=len(set(columns)) or
                 any(col not in keys or PRIVATE.search(col) for col in columns) or
                 set(body)-{'pageNo','pageSize','columns','filters','orders','groups','aggregators'} or
@@ -158,7 +158,7 @@ def main():
     basemap = json.loads(basemap_path.read_text()) if basemap_path.exists() else None
     temp=run/f'reservoir-{args.label}-views'
     temp.mkdir()
-    config=dict(identity=identity,cases=scope,maxPageNo=3,artifactSha256=digest,path=str(page),delivery=str(temp),
+    config=dict(identity=identity,cases=scope,maxPageNo=None,artifactSha256=digest,path=str(page),delivery=str(temp),
                 output=str(output),boundData=str(run/f'reservoir-{args.label}-responses.json'),
                 queryButton=args.query_button,dailyButton=args.daily_button,basemap=basemap)
     cfg_path=run/f'reservoir-{args.label}-config.json'

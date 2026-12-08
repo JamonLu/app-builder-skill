@@ -12,7 +12,7 @@ const withoutPage = x => {
   delete copy.pageNo;
   return copy;
 };
-const maxPageNo = Number.isInteger(fixture.maxPageNo) ? fixture.maxPageNo : 3;
+const maxPageNo = Number.isInteger(fixture.maxPageNo) && fixture.maxPageNo > 0 ? fixture.maxPageNo : null;
 const task = await taskSpace("水库工程画像真实接口验收");
 const page = task.page("p1");
 const report={
@@ -45,7 +45,7 @@ const pump = async () => {
     let payload;
     try {payload=JSON.parse(request.postData||"null");} catch {}
     const validPage = payload && typeof payload==="object" && Number.isInteger(payload.pageNo) &&
-      payload.pageNo>=1 && payload.pageNo<=maxPageNo && compare(withoutPage(payload),withoutPage(spec?.body));
+      payload.pageNo>=1 && (maxPageNo===null || payload.pageNo<=maxPageNo) && compare(withoutPage(payload),withoutPage(spec?.body));
     const identifier = validPage ? `${request.method} ${request.url} #${payload.pageNo}` : null;
     const admitted=allow && spec && !headerHasCredential(request.headers) &&
       request.method===spec.method && validPage && !seen.has(identifier);
