@@ -1,0 +1,34 @@
+/* Optional surface and interaction styles. Keep application layout in the page. */
+.ab-ui {
+  --ab-ink: #152d43;
+  --ab-muted: #52677b;
+  --ab-surface: #fff;
+  --ab-background: #f1f5f9;
+  --ab-line: #d2dde8;
+  --ab-accent: #0b5d79;
+  --ab-focus: #075985;
+  --ab-radius: 0.75rem;
+  color: var(--ab-ink);
+  background: var(--ab-background);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.ab-card, .ab-metric {
+  min-width: 0;
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-radius);
+  background: var(--ab-surface);
+  padding: clamp(0.875rem, 2vw, 1.25rem);
+}
+.ab-metric dt, .ab-muted { color: var(--ab-muted); }
+.ab-metric dd { margin: 0.35rem 0 0; font-size: 1.65rem; font-weight: 680; font-variant-numeric: tabular-nums; }
+.ab-ui :is(button, select, input) { min-height: 2.75rem; font: inherit; }
+.ab-ui :is(button, select, input):focus-visible { outline: 2px solid var(--ab-focus); outline-offset: 3px; }
+.ab-ui button:not(.maplibregl-ctrl button) { border: 1px solid var(--ab-line); border-radius: 0.45rem; padding-inline: 0.75rem; cursor: pointer; }
+.ab-ui button:disabled { opacity: 0.55; cursor: default; }
+.ab-ui .ab-primary { color: white; background: var(--ab-accent); border-color: var(--ab-accent); }
+.ab-ui .app-builder-query-panel, .ab-ui form.ab-query { display: flex; gap: 0.75rem; align-items: end; flex-wrap: wrap; }
+.ab-ui .app-builder-query-panel label, .ab-query label { display: grid; gap: 0.25rem; min-width: 0; color: var(--ab-muted); }
+.ab-ui .app-builder-data-table table { border-collapse: collapse; }
+.ab-ui .app-builder-data-table :is(th, td) { padding: 0.5rem; border-bottom: 1px solid var(--ab-line); }
+.ab-table-wrap { overflow-x: auto; }
+.ab-table-wrap :is(th, td) { text-align: start; white-space: normal; }

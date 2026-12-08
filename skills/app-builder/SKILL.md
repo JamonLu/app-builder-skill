@@ -2,7 +2,7 @@
 name: app-builder
 description: 根据用户需求和业务 API 文档，自主设计、生成和验证可独立打开的交互式单文件 HTML。适用于动态查询页、业务看板、表格图表及已有 API 应用的修改。
 metadata:
-  version: "1.0-api-lite"
+  version: "1.1-api-lite"
 ---
 
 # 智造 API 应用
@@ -16,3 +16,5 @@ metadata:
 - **以成品验证。** 打开实际交付件核对界面、浏览器查询、真实请求参数、页面可见值和授权边界。实际执行能运行的检查，按发现的问题做必要修复再复验。Mock 与 Real 分开记录，证据不足的项目保留未验证。向用户交付实际文件并说明已验证的打开方式、运行证据和剩余限制。
 
 可参考现有[企业浅色主题](assets/themes/enterprise-light.css)、[布局样式](assets/foundations/layout.css)及[公共请求工具](assets/common/request.js)。使用请求工具前核对它支持的认证、协议和请求形状。用户授权的合法请求形状超出工具能力时，可按连接说明直接用浏览器 Fetch 实现。
+
+遇到多数据区、图表或 GIS，按需读[可视化与 UI 指引](references/visualization.md)。选择适合业务的图表、地图、组件或自定义 SVG/Canvas。大份 OpenAPI 文档可选用[接口检索指引](references/openapi.md)按业务找操作和字段，查阅目录时仍须单独核实实际调用权限。
