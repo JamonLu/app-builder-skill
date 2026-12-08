@@ -1,0 +1,126 @@
+{
+  "suite": "API-LITE-STABILITY-v1",
+  "scope": "六轮去冗余文案规范验证、真实 EPSG:4547 卫星影像复用与水库画像接口数据缺口梳理",
+  "controlledEvidenceLocator": ".workspace/api-lite/stability-r06-location",
+  "apiGapAnalysis": "docs/reservoir-profile-api-gap-analysis.md",
+  "cases": {
+    "reservoir-A": {
+      "skillCommit": "92a790b7db77cba9fc721b12c266c7501f7804e5",
+      "observedModel": [
+        "gpt-6.2-sol",
+        "high"
+      ],
+      "started": "2026-12-08T18:15:42.184445+08:00",
+      "ended": "2026-12-08T18:28:57.626277+08:00",
+      "elapsedSeconds": 795.32,
+      "usage": {
+        "input_tokens": 1923174,
+        "cached_input_tokens": 1827712,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 36279,
+        "reasoning_output_tokens": 7222
+      },
+      "generationStatus": "ARTIFACT_CREATED",
+      "approvedInputSha256": {
+        "auth.txt": "64f6d9e7b51ffb0b7a77f940988c9b47f825b8c3bf0ec2434366e506552ae4f5",
+        "basemap.json": "946ecb8762ce94bdbd5cf5f3e6c351e2e199d7c6dcc58fa10e19cb06c8bbf046",
+        "hydro-databank-v5.openapi.json": "060494e969b5abd351514bbeeaf714c891991b9a5cadd683eda705c5fdc71fc4",
+        "hydro-databank-v5.openapi.yaml": "6d76a94d90ad2a1d18a794dba263b4ad8fdd71e8adb222b1777ee38d6179c69a",
+        "observed-identities.json": "44ff18a2b67fb676bcc8a41dd8aa079f535273160b4071df5d8f5812b994fce1",
+        "user.txt": "2f0a9165c4ce0ada8544bd4414054d01bc2b1e3e36d8ddd2172b49814a4c6977"
+      },
+      "promptSha256": "d63a056978b5dd32f0ee7e3f23847d26c000f0aa3e1ead5a44c9b21f2d07c536",
+      "traceSha256": "8b5164cae5e052e94f0e4d2d671ec790ed86af7b0ab2861a264a8302d39b6464",
+      "artifactSha256": "f731da6ed1a95801cdeb473b85080fddda6a5ac6f1935510d21c39340ee6821e",
+      "artifactBytes": 1931100,
+      "selectedApiSha256": "82080ffcd625f5c52589a6b30d25e4a2df2d1c534af4e64a1576921dc1e0390f",
+      "pythonRuntime": "Python 3.9.6",
+      "commands": {
+        "count": 30,
+        "nonzero": 5,
+        "nonzeroExitCodes": [
+          134,
+          1,
+          1,
+          1,
+          134
+        ],
+        "observedResourceReferences": [
+          "SKILL.md",
+          "assets/vendor/maplibre-gl-6.21.0/maplibre-gl-worker.mjs",
+          "assets/vendor/maplibre-gl-6.21.0/maplibre-gl.mjs",
+          "references/designs/reservoir-profile.md",
+          "references/dynamic-html.md",
+          "references/openapi.md",
+          "references/visualization.md",
+          "scripts/inline-html.py"
+        ]
+      },
+      "generationEvidence": {
+        "path": "attempts/reservoir-A/generation.json",
+        "sha256": "f03712f4266481743b22c6b70b904441744516e7b24ac8e5370056a2e53eddc0"
+      },
+      "browser": [
+        {
+          "label": "01",
+          "driver": "playwright-core",
+          "path": "attempts/reservoir-A/reservoir-01.json",
+          "sha256": "3d19ded7abb535c5631461d9dcf9185eb6fea4d1d63b4585f7aa093acf400263",
+          "result": "FAIL",
+          "checksCount": 20,
+          "checksPassed": 18,
+          "failedChecks": [
+            "chartRendered",
+            "mockBoundaryAndPagination"
+          ],
+          "attribution": "ARTIFACT_SKIPPED_ECHARTS_AND_TAB_HIDDEN_MOCK_ZERO",
+          "note": "模型手写原生 Canvas 2D 图表未内联 vendor/echarts-6.1.0/echarts.min.js；另外日雨量 0 值位于默认未激活的「雨量」Tab 内，导致切换 Tab 前 mockView1.text 未匹配到 0",
+          "basemap": {
+            "tokenCalls": 1,
+            "tileOk": 6,
+            "tileFail": 0,
+            "maxTileBytes": 151088,
+            "avgTileBytes": 144277
+          },
+          "desktopAfterLoadMetrics": {
+            "width": 1440,
+            "scrollWidth": 1440
+          },
+          "mobileMetrics": {
+            "width": 390,
+            "scrollWidth": 390
+          },
+          "chartCount": 0,
+          "mapCanvases": 1,
+          "dailyChartObserved": false,
+          "realPaginationPage2": true,
+          "mockPaginationAndDate": "FAIL"
+        }
+      ],
+      "valueCrossCheck": {
+        "label": "01",
+        "result": "FAIL",
+        "attribution": "ECHARTS_INSTANCE_NOT_PRESENT",
+        "note": "因产物未使用 ECharts，allChartOptions 为空，check_reservoir_values.py 报错：无法唯一定位图表：水位库容关系"
+      },
+      "visualInspection": {
+        "cleanUiCopy": "PASS",
+        "findings": [
+          "卡片正文已彻底去除接口来源、页条数提示、时区/时效待核实与 GUID 关联说明",
+          "真实 JX_ImageMap_4547 卫星影像与大眼塘水库工程点框正常渲染",
+          "特征水位卡片与 SVG 仍渲染了源接口哨兵值 防洪高水位 -1 m",
+          "监测与库容默认水位 Tab 仅绘出实时水位单点，未绘多日过程线"
+        ]
+      },
+      "previewFiles": {
+        "html": ".workspace/api-lite/stability-r06/reservoir-A/index.html",
+        "selectedApi": ".workspace/api-lite/stability-r06/reservoir-A/selected-api.json",
+        "desktopFullPng": ".workspace/api-lite/stability-r06/reservoir-A/desktop-full.png",
+        "desktopPng": ".workspace/api-lite/stability-r06/reservoir-A/desktop.png",
+        "curvePng": ".workspace/api-lite/stability-r06/reservoir-A/curve.png",
+        "page2Png": ".workspace/api-lite/stability-r06/reservoir-A/page2.png",
+        "mobilePng": ".workspace/api-lite/stability-r06/reservoir-A/mobile.png"
+      }
+    }
+  }
+}

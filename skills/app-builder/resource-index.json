@@ -1,69 +1,14 @@
 {
   "resources": [
     {
-      "id": "guide.requirement-understanding",
-      "path": "references/requirement-understanding.md",
+      "id": "guide.dynamic-html",
+      "path": "references/dynamic-html.md",
       "type": "guide",
-      "dependencies": [],
-      "version": "1.0",
-      "sha256": "8c357058d4ec29293c98a7d7c4c92abfea1cf6bdd878ea24e0e39aee49a55eeb",
-      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
-      "usage": {
-        "reference": true,
-        "inline": false,
-        "redistributable": true
-      }
-    },
-    {
-      "id": "guide.data-understanding",
-      "path": "references/data-understanding.md",
-      "type": "guide",
-      "dependencies": [],
-      "version": "1.0",
-      "sha256": "f94135db9f0fbb006b1d1be16e2b212f60128c24236061f1eb3a8a79c90bfdc3",
-      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
-      "usage": {
-        "reference": true,
-        "inline": false,
-        "redistributable": true
-      }
-    },
-    {
-      "id": "guide.api-integration",
-      "path": "references/api-integration.md",
-      "type": "guide",
-      "dependencies": [],
-      "version": "1.0",
-      "sha256": "b14959609a48dbf317ef00e829666a08af791918bb5d730b05fdc6f2ec241350",
-      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
-      "usage": {
-        "reference": true,
-        "inline": false,
-        "redistributable": true
-      }
-    },
-    {
-      "id": "guide.intake",
-      "path": "references/intake/receipt.md",
-      "type": "guide",
-      "dependencies": [],
-      "version": "1.0",
-      "sha256": "30de3f95b54140d14618f0b46c5d1f1114689c77930ef2e027f43e7e06e1cb0d",
-      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
-      "usage": {
-        "reference": true,
-        "inline": false,
-        "redistributable": true
-      }
-    },
-    {
-      "id": "contract.semantic-model",
-      "path": "references/contracts/semantic-model.schema.json",
-      "type": "json-schema",
+      "description": "动态 HTML 接口直连与单文件交付指南",
       "dependencies": [],
       "version": "1.1",
-      "sha256": "6f0aae35b2a5c539667bc50f5303f243b8963ff6f817ec1d073dade3ee64d41b",
-      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
+      "sha256": "e63a80d9fef3df0fa5576e20841d07642d418ad17cefedb5e1237cd0e9273f82",
+      "license": "项目授权随智造 Skill 核心发行并作为运行参考",
       "usage": {
         "reference": true,
         "inline": false,
@@ -71,13 +16,14 @@
       }
     },
     {
-      "id": "contract.app-plan",
-      "path": "references/contracts/app-plan.schema.json",
-      "type": "json-schema",
+      "id": "guide.visualization",
+      "path": "references/visualization.md",
+      "type": "guide",
+      "description": "可视化、地图与公共 UI 组件指南",
       "dependencies": [],
       "version": "1.1",
-      "sha256": "577fce9bef7d073358aa4a110dacaeb1c5f76fe3812832bc3dfd35f41f4a178d",
-      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
+      "sha256": "36d1c97677c14fe8992d431d54e0fd52a34d0c27bff5f11dfce3501d544cebf8",
+      "license": "项目授权随智造 Skill 核心发行并作为运行参考",
       "usage": {
         "reference": true,
         "inline": false,
@@ -85,13 +31,14 @@
       }
     },
     {
-      "id": "contract.validation-result",
-      "path": "references/contracts/validation-result.schema.json",
-      "type": "json-schema",
+      "id": "guide.openapi",
+      "path": "references/openapi.md",
+      "type": "guide",
+      "description": "大型 OpenAPI 按需检索指南",
       "dependencies": [],
       "version": "1.1",
-      "sha256": "3310a34a62a746c5737d51990b03968ead16bff7a3257ac154c2933354d71f06",
-      "license": "项目授权随智造 Skill 核心发行并作为运行参考（DOC-02 §13.2、§15）",
+      "sha256": "187d08ce936cd50c4f5959d2e307e68769c18bf57a6d54ab9ed21ac093195cf6",
+      "license": "项目授权随智造 Skill 核心发行并作为运行参考",
       "usage": {
         "reference": true,
         "inline": false,
@@ -102,10 +49,11 @@
       "id": "design.reservoir-profile",
       "path": "references/designs/reservoir-profile.md",
       "type": "guide",
+      "description": "水库工程画像页面设计参考",
       "dependencies": [],
-      "version": "1.0",
+      "version": "1.1",
       "sha256": "b957bd662a7dd26b720d2eed83e20cb43975eb58779a5ab366be1d6119860070",
-      "license": "项目授权随智造 Skill 发行并作为运行态页面设计参考",
+      "license": "项目授权随智造 Skill 核心发行并作为运行参考",
       "usage": {
         "reference": true,
         "inline": false,
