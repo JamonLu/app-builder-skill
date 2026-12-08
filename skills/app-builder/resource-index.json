@@ -104,7 +104,7 @@
       "type": "guide",
       "dependencies": [],
       "version": "1.0",
-      "sha256": "89342103564301d572721084c1ee598db7fb3cb04c4a61f07154d3b3bf0621c7",
+      "sha256": "b957bd662a7dd26b720d2eed83e20cb43975eb58779a5ab366be1d6119860070",
       "license": "项目授权随智造 Skill 发行并作为运行态页面设计参考",
       "usage": {
         "reference": true,

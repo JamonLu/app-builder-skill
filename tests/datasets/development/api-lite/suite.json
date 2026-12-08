@@ -128,7 +128,7 @@
         {
           "role": "user-requirements",
           "name": "user.txt",
-          "sha256": "22941229d11d1e9aa1f01d26f6364429e30265966e7e1fcf80b4369e575bb38e",
+          "sha256": "2f0a9165c4ce0ada8544bd4414054d01bc2b1e3e36d8ddd2172b49814a4c6977",
           "location": "inputs/reservoir-A/user.txt"
         }
       ]
@@ -139,6 +139,7 @@
   "round03ControlledLocator": ".workspace/api-lite/stability-r03-location",
   "round04ControlledLocator": ".workspace/api-lite/stability-r04-location",
   "round05ControlledLocator": ".workspace/api-lite/stability-r05-location",
+  "round06ControlledLocator": ".workspace/api-lite/stability-r06-location",
   "historicCorpus": {
     "source": "praxis-agent/skills/zhizao/evals/files",
     "entries": [
