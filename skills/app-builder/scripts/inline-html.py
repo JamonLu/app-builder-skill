@@ -99,7 +99,8 @@ def main():
         if args.input.resolve() == args.output.resolve():
             raise ValueError("请选择独立产物路径")
         result = assemble(args.input.read_text(encoding="utf-8"))
-        args.output.write_text(result, encoding="utf-8", newline="\n")
+        with args.output.open("w", encoding="utf-8", newline="\n") as output:
+            output.write(result)
     except (OSError, KeyError, ValueError) as error:
         parser.exit(2, f"{error}\n")
 
