@@ -23,5 +23,14 @@
   },
   "acceptanceEvidence": "docs/development/api-lite/acceptance.json",
   "localDeliveryAvailable": true,
-  "userReceipt": "AWAITING_CONFIRMATION"
+  "userReceipt": "AWAITING_CONFIRMATION",
+  "visualValidation": {
+    "completedOn": "2026-12-08",
+    "status": "LOCAL_ACCEPTANCE_PASSED",
+    "baselineSnapshot": "api-lite-20261208-local-accepted",
+    "reservoirA": "大眼塘水库",
+    "referenceB": "DEFERRED_BY_OWNER",
+    "report": "docs/development/api-lite/visual-validation.md",
+    "evidence": "docs/development/api-lite/visual-evidence.json"
+  }
 }

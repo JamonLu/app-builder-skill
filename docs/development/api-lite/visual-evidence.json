@@ -1,0 +1,236 @@
+{
+  "scope": "公共图表、GIS 及无参考图测试 A",
+  "priorSnapshot": "api-lite-20261208-local-accepted",
+  "catalog": {
+    "sha256": "6d76a94d90ad2a1d18a794dba263b4ad8fdd71e8adb222b1777ee38d6179c69a",
+    "operations": 422,
+    "verifiedReadOnly": 303,
+    "catalogOnly": 117,
+    "disabled": 2
+  },
+  "protectedEvidencePointer": ".workspace/api-lite/visual-location",
+  "basic": {
+    "skillCommit": "6a8a4438d324314f6d038afd787db15318de5dfd",
+    "model": [
+      "gpt-6.2-sol",
+      "high"
+    ],
+    "delivery": ".workspace/api-lite/deliveries/visual-basic/index.html",
+    "artifactSha256": "53d25f86a3e49739a8e63962bdfa9a1ca13836d65dbbcb57f91ed037ca5ef3d8",
+    "generatorExited": "2026-12-08T09:22:47.772009+08:00",
+    "generationEvidence": {
+      "file": "basic-01/generation.json",
+      "sha256": "4fc8a8db7a129a389b64c61a2bcdddc54eafc0b0600cabcd6dd85fbba31b1c71"
+    },
+    "mode": "合成公开测试用例",
+    "browser": {
+      "file": "basic-01/browser-02.json",
+      "sha256": "7d8b2d2e5bc224251a8659974f730d0ac549377ca15b40106c1ae5506929f378"
+    },
+    "checks": {
+      "sameArtifact": true,
+      "selfContained": true,
+      "desktopFits": true,
+      "syntheticStamp": true,
+      "echartsComboSeries": true,
+      "mapCssWorkerWebGL": true,
+      "cspAllowsOnlyNeededResources": true,
+      "noExternalRequestsOffline": true,
+      "optionalQueryPanelAndMapLink": true,
+      "pointToChartAndTable": true,
+      "boundaryToggle": true,
+      "approvedTestBasemap": true,
+      "onlineLayerOverlay": true,
+      "realVectorBasemapDrawn": true,
+      "returnToOfflineBasemap": true,
+      "mobileFits": true,
+      "chartsResize": true
+    },
+    "testBasemap": {
+      "requests": 2,
+      "successfulResponses": 2,
+      "renderedFeatures": 1
+    }
+  },
+  "reservoirA": {
+    "skillCommit": "6a8a4438d324314f6d038afd787db15318de5dfd",
+    "model": [
+      "gpt-6.2-sol",
+      "high"
+    ],
+    "delivery": ".workspace/api-lite/deliveries/reservoir-A-final/index.html",
+    "artifactSha256": "16874213e2d359cf1627f5e677bbc4e52589358e7ea655d920bee08322af521f",
+    "generatorExited": "2026-12-08T09:37:40.734874+08:00",
+    "generationEvidence": {
+      "file": "reservoir-A-02/generation.json",
+      "sha256": "d659b4724fcf8166384fc43eafb1bc52a9db8c66d035e3b25bd89dff233368af"
+    },
+    "reservoir": "大眼塘水库",
+    "firstGeneration": {
+      "file": "reservoir-A-01/generation.json",
+      "sha256": "fcd8803336b8dedbe6ee8acc7dc2df8c0cce3cd09922503c2ae0b355de7a281c"
+    },
+    "firstRealBrowser": {
+      "file": "reservoir-A-01/real-browser.json",
+      "sha256": "cff1ab517dcfeb5a6792db1277707940e8e1819907f8fb576101d30451de6b5d"
+    },
+    "firstObservedDefects": [
+      "建成时间原样显示整数毫秒",
+      "日雨量日期真实返回整数毫秒，原解析仅接受字符串"
+    ],
+    "realBrowser": {
+      "file": "reservoir-A-02/real-browser.json",
+      "sha256": "91b1946c0a6705c5650109a8eb0f5971fb6128bdd7b11c5508c7e4ab34f431f3"
+    },
+    "browserChecks": {
+      "sameArtifact": true,
+      "selfContained": true,
+      "noAutomaticNetwork": true,
+      "chosenReservoirVisible": true,
+      "desktopFits": true,
+      "allExpectedCallsSettled": true,
+      "noUnexpectedRequests": true,
+      "credentialAndRedirectPolicy": true,
+      "cspClean": true,
+      "chartRendered": true,
+      "identityAndAtLeastTwoBusinessSections": true,
+      "dailyRainSeries": true,
+      "curveDetailsAvailable": true,
+      "curveTableLink": true,
+      "localInteractionsNoAdditionalCalls": true,
+      "mobileFits": true
+    },
+    "valueChecks": {
+      "file": "reservoir-A-02/value-checks.json",
+      "sha256": "47a8a7e921b659c109cfd09bda9c4f7048c0dbad12cbbd75d8cc45b960567ba7"
+    },
+    "checkedLevelFields": 6,
+    "checkedCurvePoints": 12,
+    "checkedDailyRainPoints": 12,
+    "identityMismatchControl": {
+      "file": "reservoir-A-02/negative-identity.json",
+      "sha256": "fe2993be100728c1489b58b6ab86195808eb4a076fb2cb43f7b081a2edced2cb"
+    },
+    "usedApiManifest": ".workspace/api-lite/deliveries/reservoir-A-final/used-apis.json",
+    "actualOperations": [
+      {
+        "operationId": "hydro_1895007585102536706",
+        "purpose": "水库基本信息",
+        "status": 200,
+        "records": 1,
+        "projectionMatches": true,
+        "responseSha256": "c1971f93da008705616c0a137f8412a6ee44eccb235c1f2d986ce21e1e4d53d7"
+      },
+      {
+        "operationId": "hydro_1895007382161137665",
+        "purpose": "水库特征水位",
+        "status": 200,
+        "records": 1,
+        "projectionMatches": true,
+        "responseSha256": "74d29af406c6c0014689b9a2994eaa02b7d54cc5f2c31dd7a827038c7e548918"
+      },
+      {
+        "operationId": "hydro_1895007973331509249",
+        "purpose": "水库汛期限制信息",
+        "status": 200,
+        "records": 2,
+        "projectionMatches": true,
+        "responseSha256": "1b839981bfcd39128361778056893854e6a954a284fd02771f113b58db6017ea"
+      },
+      {
+        "operationId": "hydro_1895022490979475458",
+        "purpose": "水库水文站实时水位",
+        "status": 200,
+        "records": 1,
+        "projectionMatches": true,
+        "responseSha256": "2f5c29d6a9e59810ebd7d75244b80a5d4430ed95f01c7a53e7cdd2c14d5133bf"
+      },
+      {
+        "operationId": "hydro_1895019025729396737",
+        "purpose": "孪生大屏雨量测站降雨详情小时统计",
+        "status": 200,
+        "records": 0,
+        "projectionMatches": true,
+        "responseSha256": "757c36034c52c87c71d0bef6398b1dcae7fb240f845e8c9f8922ad937a7de0b1"
+      },
+      {
+        "operationId": "hydro_1895022998867746817",
+        "purpose": "水库水雨情监测日统计",
+        "status": 200,
+        "records": 12,
+        "projectionMatches": true,
+        "responseSha256": "a7cf59aa1b672851d73f1aa2c4f015ea442e65326fd2473f384f573045923cd4"
+      },
+      {
+        "operationId": "hydro_1895005457369866241",
+        "purpose": "水库水位与库容的关系",
+        "status": 200,
+        "records": 12,
+        "projectionMatches": true,
+        "responseSha256": "861462319158fb46d03dbd68e7728edea0db4251083a70c7246b1b7551b4dbdb"
+      },
+      {
+        "operationId": "hydro_1895007850568425473",
+        "purpose": "水库划界确权",
+        "status": 200,
+        "records": 0,
+        "projectionMatches": true,
+        "responseSha256": "6b19258f0b4900fe02741a2c09b13cf7ffa7aba5c2472ab966d51bc3c4f0e00f"
+      },
+      {
+        "operationId": "hydro_1895009004765388801",
+        "purpose": "水库防汛责任人",
+        "status": 200,
+        "records": 6,
+        "projectionMatches": true,
+        "responseSha256": "723e497918786a64ab87c9d26ab5240e51bc540b09955f30c6723c295cc22209"
+      },
+      {
+        "operationId": "hydro_2014506823841017858",
+        "purpose": "水库巡查任务信息",
+        "status": 200,
+        "records": 8,
+        "projectionMatches": true,
+        "responseSha256": "be1bb5ce5c09005f111e57970c2a3d6aa913db71dce01c0da5210ab73e25ffd1"
+      },
+      {
+        "operationId": "hydro_1895010244991721474",
+        "purpose": "水库巡查频率",
+        "status": 200,
+        "records": 0,
+        "projectionMatches": true,
+        "responseSha256": "872208cb6a83076d74e3e75da5f5440928311b0f93bdd3abcb63259189937a62"
+      },
+      {
+        "operationId": "hydro_1895007520619307010",
+        "purpose": "水库安全鉴定",
+        "status": 200,
+        "records": 1,
+        "projectionMatches": true,
+        "responseSha256": "0267be9f994b44f856542a4f048f882e05cbab2b19890357c98c1ae11e424b87"
+      },
+      {
+        "operationId": "hydro_1895007645445988354",
+        "purpose": "水库管理体制",
+        "status": 200,
+        "records": 1,
+        "projectionMatches": true,
+        "responseSha256": "575cce0c434d42351a5b1343f38c58242739d7a6d0f7a0af9217c9671bed1e42"
+      }
+    ],
+    "noDataOperations": [
+      "hydro_1895019025729396737",
+      "hydro_1895007850568425473",
+      "hydro_1895010244991721474"
+    ],
+    "independentAcceptance": {
+      "file": "reservoir-A-02-review/collected.json",
+      "sha256": "51ab502effc057ed957d1668e55679c2c8583545d19d6e043fb61dbc6acbed11"
+    },
+    "signedReceipt": {
+      "file": "reservoir-A-02-review/out/receipt.json",
+      "sha256": "66a135e053ecf03fd656f7698e2526b67713041be82037fe3693e6f8cc7b5a3d"
+    }
+  },
+  "testB": "DEFERRED_BY_OWNER"
+}

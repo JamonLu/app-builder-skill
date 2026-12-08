@@ -4,6 +4,10 @@
 
 REV03 沿独立归档分支及快照保留。M1 暂停前为 9 项 DONE、2 项 VALIDATING、9 项 PENDING，静态和混合应用暂缓纳入新版首阶段验收。
 
+## 2026-12-08 公共可视化与真实画像
+
+ECharts、MapLibre 和公共 UI 资源在 `codex/api-lite` 通过合成样例浏览器实测。无参考图 A 组由模型选择大眼塘水库，13 个已授权只读请求均返回 HTTP 200，日期兼容补正后的实际交付件已独立验收。参考图 B 组由负责人暂缓。上一可用版本收在 `api-lite-20261208-local-accepted`。 [交付与取证](docs/development/api-lite/visual-validation.md)
+
 ## REV03 暂停前研发记录
 
 负责人已批准所有研发岗位、总协调、独立派单父线程、被测执行及独立 Eval 统一使用 `gpt-6.2-sol/high`。本机模型目录已核验，后续新派单执行统一策略，原派单按封存配置收尾。历史 Eval 保留原模型标记，Sol 校准及评估单独登记。[岗位配置](docs/development/agent-roles.md) · [派单核验](docs/development/workflow.md) · [Eval 规则](docs/development/evaluation.md)
