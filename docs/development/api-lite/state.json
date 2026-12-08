@@ -34,15 +34,20 @@
     "evidence": "docs/development/api-lite/visual-evidence.json"
   },
   "stabilityIteration": {
-    "round": "05",
-    "status": "LOCAL_DEMO_PASSED_AWAITING_OWNER_CONFIRMATION",
+    "round": "06",
+    "status": "CLEAN_COPY_VERIFIED_ECHARTS_DRIFT_RECORDED",
     "tag": "api-lite-stability-baseline-20261208",
-    "frozenSkillCommit": "b21fc37f500caf0549e1dbfe65529c1fa1189df5",
+    "frozenSkillCommit": "92a790b7db77cba9fc721b12c266c7501f7804e5",
     "generationAttemptsPerCase": 1,
     "testedCases": 1,
     "browserVerifiedCases": 1,
-    "report": "docs/development/api-lite/stability-round-05.md",
-    "evidence": "docs/development/api-lite/stability-round-05.json",
+    "report": "docs/development/api-lite/stability-round-06.md",
+    "evidence": "docs/development/api-lite/stability-round-06.json",
+    "apiGapAnalysis": "docs/development/api-lite/reservoir-profile-api-gap-analysis.md",
+    "priorRound05": {
+      "report": "docs/development/api-lite/stability-round-05.md",
+      "evidence": "docs/development/api-lite/stability-round-05.json"
+    },
     "priorRound04": {
       "report": "docs/development/api-lite/stability-round-04.md",
       "evidence": "docs/development/api-lite/stability-round-04.json"

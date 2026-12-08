@@ -8,6 +8,10 @@ REV03 沿独立归档分支及快照保留。M1 暂停前为 9 项 DONE、2 项 
 
 ECharts、MapLibre 和公共 UI 资源在 `codex/api-lite` 通过合成样例浏览器实测。无参考图 A 组由模型选择大眼塘水库，13 个已授权只读请求均返回 HTTP 200，日期兼容补正后的实际交付件已独立验收。参考图 B 组由负责人暂缓。上一可用版本收在 `api-lite-20261208-local-accepted`。 [交付与取证](docs/development/api-lite/visual-validation.md)
 
+## 2026-12-08 六轮去冗余文案验收与水库画像接口缺口分析
+
+在 `92a790b`（于 [visualization.md](skills/app-builder/references/visualization.md)、[dynamic-html.md](skills/app-builder/references/dynamic-html.md) 与 [reservoir-profile.md](skills/app-builder/references/designs/reservoir-profile.md) 落地界面去开发说明/审计口径规则，暂不改整体布局模板）与 Sol/high 下，对 `reservoir-A` 完成单次独立生成（耗时 `795.32s`，产物 `f731da6e...`）。视觉检查确认业务卡片已彻底去除 `来源 · xxx`、`已加载本页 N 条`、`时效待核实`、`源时区未知`、`高程基准待核实`、`GUID 用于关联业务表` 等冗余说明（技术口径外置至 `selected-api.json` 的 `displayNotes`），首开保持零网络，查询后成功加载 6 张 `JX_ImageMap_4547` 真实高清卫星影像瓦片（HTTP 200、0 失败），1440px/390px 零溢出且支持真实第 2 页翻页。诚实记录 `--label 01` 自动化检验 `18/20 PASS`（因本轮产物手写原生 `<canvas>` 未内联 `echarts.min.js`，导致 `chartRendered` 与 `check_reservoir_values.py` 失败，且日雨量 `0` 位于默认未激活的 `雨量` Tab），另残留 `防洪高水位 -1 m` 与默认实时单点曲线待下轮联动布局调整时一并修正。同步全量排查 OpenAPI `422` 路径与实测响应，沉淀 [水库画像接口与数据缺口梳理](docs/development/api-lite/reservoir-profile-api-gap-analysis.md) 与 [六轮报告](docs/development/api-lite/stability-round-06.md)。
+
 ## 2026-12-08 五轮水库实时卫星影像底图与稳定性测试
 
 在 `b21fc37`（补充本地演示特批底图令牌规则、特征水位 `< 0` 哨兵值剔除与四项身份直显规范）与 Sol/high 下，对 `reservoir-A` 完成单次独立生成（耗时 `851.01s`，产物 `e671ce9a...`）。页面首次打开保持零网络；点击查询后成功申请 1 次短期令牌并加载 6 张 `JX_ImageMap_4547`（`EPSG:4547`）真实高清卫星影像瓦片（HTTP 200、0 失败），红色工程中心点精准落在大眼塘水库大坝闸口、虚线外包框完整覆盖主库区。补齐 `verify_reservoir.py` 对 `runtimeBindings` 的支持后，Playwright `--label 02`（**20/20 PASS**）与 `check_reservoir_values.py --label 02`（**7/7 PASS**）双双通过，桌面（`1440px`）与 390px 移动端（`390px`）均零溢出。后续上线前需切换为后端/网关免密瓦片转发或宿主动态令牌，另记录 SVG 仍残留 `防洪高水位 -1 m` 哨兵值待按需清理。[五轮报告](docs/development/api-lite/stability-round-05.md)
