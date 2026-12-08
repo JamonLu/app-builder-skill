@@ -1,0 +1,5 @@
+{
+  "tokenUrl": "https://map.jxstjh.com/arcgis/sharing/rest/generateToken",
+  "tilePrefix": "https://map32.jxstjh.com:6443/arcgis/rest/services/BaseMap/JX_ImageMap_4547/MapServer/tile/",
+  "projection": "EPSG:4547"
+}

@@ -1,0 +1,141 @@
+{
+  "identitySource": "hydro_1895007585102536706",
+  "candidates": [
+    {
+      "identity": {
+        "guid": "e71db405acac9f0593f9054c4e3d4e59",
+        "res_code": "360424024000161",
+        "res_name": "东津水库",
+        "res_reg_code": "",
+        "eng_scal": 2,
+        "eng_stat": "2",
+        "center_long": "",
+        "center_lat": ""
+      },
+      "coverage": {
+        "levels": {
+          "operationId": "hydro_1895007382161137665",
+          "verifiedLinkedRows": 1,
+          "sampledOnly": true
+        },
+        "curve": {
+          "operationId": "hydro_1895005457369866241",
+          "verifiedLinkedRows": 0,
+          "sampledOnly": true
+        },
+        "hydro": {
+          "operationId": "hydro_1895022490979475458",
+          "verifiedLinkedRows": 0,
+          "sampledOnly": true
+        },
+        "boundary": {
+          "operationId": "hydro_1895007850568425473",
+          "verifiedLinkedRows": 0,
+          "sampledOnly": true
+        }
+      }
+    },
+    {
+      "identity": {
+        "guid": "d6c5e17e1a7c51c0b691a545f394f342",
+        "res_code": "FZ3606810375",
+        "res_name": "花桥水库",
+        "res_reg_code": "",
+        "eng_scal": 2,
+        "eng_stat": "",
+        "center_long": 117.35774,
+        "center_lat": 28.0136
+      },
+      "coverage": {
+        "levels": {
+          "operationId": "hydro_1895007382161137665",
+          "verifiedLinkedRows": 1,
+          "sampledOnly": true
+        },
+        "curve": {
+          "operationId": "hydro_1895005457369866241",
+          "verifiedLinkedRows": 0,
+          "sampledOnly": true
+        },
+        "hydro": {
+          "operationId": "hydro_1895022490979475458",
+          "verifiedLinkedRows": 1,
+          "sampledOnly": true
+        },
+        "boundary": {
+          "operationId": "hydro_1895007850568425473",
+          "verifiedLinkedRows": 0,
+          "sampledOnly": true
+        }
+      }
+    },
+    {
+      "identity": {
+        "guid": "F17F57B5AC864258E0530DC3010A943A",
+        "res_code": "FZ3608280355",
+        "res_name": "井冈山航电枢纽",
+        "res_reg_code": "",
+        "eng_scal": 2,
+        "eng_stat": "",
+        "center_long": 114.7994,
+        "center_lat": 26.65214
+      },
+      "coverage": {
+        "levels": {
+          "operationId": "hydro_1895007382161137665",
+          "verifiedLinkedRows": 1,
+          "sampledOnly": true
+        },
+        "curve": {
+          "operationId": "hydro_1895005457369866241",
+          "verifiedLinkedRows": 0,
+          "sampledOnly": true
+        },
+        "hydro": {
+          "operationId": "hydro_1895022490979475458",
+          "verifiedLinkedRows": 1,
+          "sampledOnly": true
+        },
+        "boundary": {
+          "operationId": "hydro_1895007850568425473",
+          "verifiedLinkedRows": 0,
+          "sampledOnly": true
+        }
+      }
+    },
+    {
+      "identity": {
+        "guid": "000c00f18f90ac04fea2abcf6b3a18e9",
+        "res_code": "HP0013610290001633",
+        "res_name": "大眼塘水库",
+        "res_reg_code": "36102950036-A4",
+        "eng_scal": 5,
+        "eng_stat": "1",
+        "center_long": 116.52269,
+        "center_lat": 28.09713
+      },
+      "coverage": {
+        "levels": {
+          "operationId": "hydro_1895007382161137665",
+          "verifiedLinkedRows": 1,
+          "sampledOnly": true
+        },
+        "curve": {
+          "operationId": "hydro_1895005457369866241",
+          "verifiedLinkedRows": 2,
+          "sampledOnly": true
+        },
+        "hydro": {
+          "operationId": "hydro_1895022490979475458",
+          "verifiedLinkedRows": 1,
+          "sampledOnly": true
+        },
+        "boundary": {
+          "operationId": "hydro_1895007850568425473",
+          "verifiedLinkedRows": 0,
+          "sampledOnly": true
+        }
+      }
+    }
+  ]
+}

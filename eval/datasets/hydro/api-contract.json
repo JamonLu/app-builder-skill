@@ -1,0 +1,48 @@
+{
+  "service": {
+    "name": "行政区划面雨量监测月统计",
+    "method": "POST",
+    "url": "http://dmp.jxstjh.com:22229/servers/monitor01/dws_area_rainfall_monitor_month/api",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    }
+  },
+  "body": {
+    "pageNo": 1,
+    "pageSize": 1,
+    "columns": [
+      "ad_code",
+      "ad_name",
+      "year_month",
+      "month_rainfall_sum"
+    ],
+    "filters": [],
+    "orders": [],
+    "groups": [],
+    "aggregators": []
+  },
+  "response": {
+    "rowsPath": "$.resultList",
+    "fields": {
+      "ad_code": {
+        "type": "STRING",
+        "label": "行政区划编码"
+      },
+      "ad_name": {
+        "type": "STRING",
+        "label": "行政区划名称"
+      },
+      "year_month": {
+        "type": "STRING",
+        "label": "统计年月"
+      },
+      "month_rainfall_sum": {
+        "type": "DECIMAL",
+        "label": "月总降雨量"
+      }
+    },
+    "rowLimit": 1
+  },
+  "authorization": "已授权只读匿名固定四列请求；仅此 URL / POST / 固定请求体、首页 1 条、仅点击交互时调用。file:// Chromium 预检可达；credentials omit；redirect error；禁止其它网络请求。生成时不联网。"
+}

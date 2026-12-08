@@ -1,6 +1,7 @@
 # 临时产物、发布包、系统杂项与受控外部数据不入库
 .workspace/
 dist/
+eval/datasets/*/auth.txt
 .DS_Store
 __pycache__/
 *.py[cod]

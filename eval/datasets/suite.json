@@ -22,13 +22,13 @@
           "role": "api-document",
           "name": "api-contract.json",
           "sha256": "437d19727f166278739e71c31e18e0f4ab3a0310665f832783bada27546f6b0f",
-          "location": "inputs/hydro/api-contract.json"
+          "location": "eval/datasets/hydro/api-contract.json"
         },
         {
           "role": "user-requirements",
           "name": "user.txt",
           "sha256": "964e3b365eda6f0c0d60ea00c560c06bf51436194e66071d3aaae80602cbf181",
-          "location": "inputs/hydro/user.txt"
+          "location": "eval/datasets/hydro/user.txt"
         }
       ]
     },
@@ -99,37 +99,37 @@
           "role": "reference-or-data",
           "name": "auth.txt",
           "sha256": "64f6d9e7b51ffb0b7a77f940988c9b47f825b8c3bf0ec2434366e506552ae4f5",
-          "location": "inputs/reservoir-A/auth.txt"
+          "location": "eval/datasets/reservoir-A/auth.txt"
         },
         {
           "role": "reference-or-data",
           "name": "basemap.json",
           "sha256": "946ecb8762ce94bdbd5cf5f3e6c351e2e199d7c6dcc58fa10e19cb06c8bbf046",
-          "location": "inputs/reservoir-A/basemap.json"
+          "location": "eval/datasets/reservoir-A/basemap.json"
         },
         {
           "role": "api-document",
           "name": "hydro-databank-v5.openapi.json",
           "sha256": "060494e969b5abd351514bbeeaf714c891991b9a5cadd683eda705c5fdc71fc4",
-          "location": "inputs/reservoir-A/hydro-databank-v5.openapi.json"
+          "location": "eval/datasets/reservoir-A/hydro-databank-v5.openapi.json"
         },
         {
           "role": "api-document",
           "name": "hydro-databank-v5.openapi.yaml",
           "sha256": "6d76a94d90ad2a1d18a794dba263b4ad8fdd71e8adb222b1777ee38d6179c69a",
-          "location": "inputs/reservoir-A/hydro-databank-v5.openapi.yaml"
+          "location": "eval/datasets/reservoir-A/hydro-databank-v5.openapi.yaml"
         },
         {
           "role": "reference-or-data",
           "name": "observed-identities.json",
           "sha256": "44ff18a2b67fb676bcc8a41dd8aa079f535273160b4071df5d8f5812b994fce1",
-          "location": "inputs/reservoir-A/observed-identities.json"
+          "location": "eval/datasets/reservoir-A/observed-identities.json"
         },
         {
           "role": "user-requirements",
           "name": "user.txt",
           "sha256": "2f0a9165c4ce0ada8544bd4414054d01bc2b1e3e36d8ddd2172b49814a4c6977",
-          "location": "inputs/reservoir-A/user.txt"
+          "location": "eval/datasets/reservoir-A/user.txt"
         }
       ]
     }
