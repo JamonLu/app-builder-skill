@@ -98,7 +98,7 @@
         {
           "role": "reference-or-data",
           "name": "auth.txt",
-          "sha256": "88ab7499e1ad4925ab88d5982a1ccae93395ba1f468272e00ee8458bfa2a4bd2",
+          "sha256": "64f6d9e7b51ffb0b7a77f940988c9b47f825b8c3bf0ec2434366e506552ae4f5",
           "location": "inputs/reservoir-A/auth.txt"
         },
         {
@@ -128,7 +128,7 @@
         {
           "role": "user-requirements",
           "name": "user.txt",
-          "sha256": "6dfedb2392b9126373a72f59a66aa078cce6c4fd450983d72aeb320f86e294a5",
+          "sha256": "22941229d11d1e9aa1f01d26f6364429e30265966e7e1fcf80b4369e575bb38e",
           "location": "inputs/reservoir-A/user.txt"
         }
       ]
@@ -138,6 +138,7 @@
   "round02ControlledLocator": ".workspace/api-lite/stability-r02-location",
   "round03ControlledLocator": ".workspace/api-lite/stability-r03-location",
   "round04ControlledLocator": ".workspace/api-lite/stability-r04-location",
+  "round05ControlledLocator": ".workspace/api-lite/stability-r05-location",
   "historicCorpus": {
     "source": "praxis-agent/skills/zhizao/evals/files",
     "entries": [
