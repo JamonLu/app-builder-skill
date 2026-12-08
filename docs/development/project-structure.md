@@ -49,7 +49,7 @@
 - **公共请求与 UI 组件**：[request.js](../../skills/app-builder/assets/common/request.js)（HTTP 请求工具）、[data-table.js](../../skills/app-builder/assets/components/data-table.js)（表格）、[query-panel.js](../../skills/app-builder/assets/components/query-panel.js)（筛选查询面板）、[enterprise.css](../../skills/app-builder/assets/components/enterprise.css)（组件样式）。
 - **固定版本第三方可视化库**（`assets/vendor/`）：
   - [echarts-6.1.0/](../../skills/app-builder/assets/vendor/echarts-6.1.0/)（Apache ECharts 6.1.0 压缩包与许可证）。
-  - [maplibre-gl-5.24.1/](../../skills/app-builder/assets/vendor/maplibre-gl-5.24.1/)（MapLibre GL JS 5.24.1 UMD、CSS 与许可证，支持单文件内联与 Blob Worker）。
+  - [maplibre-gl-6.21.0/](../../skills/app-builder/assets/vendor/maplibre-gl-6.21.0/)（MapLibre GL JS 6.21.0 ESM、Worker、CSS 与许可证，支持单文件内联与自定义平面投影）与 [proj4-2.23.0/](../../skills/app-builder/assets/vendor/proj4-2.23.0/)（proj4js 2.23.0 坐标系换算库）。
   - [versions.json](../../skills/app-builder/assets/vendor/versions.json)：登记第三方库版本、来源、许可证与校验摘要。
 
 ### 4. 辅助脚本（`scripts/`）

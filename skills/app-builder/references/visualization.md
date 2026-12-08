@@ -13,10 +13,11 @@
 ## 图表和地图
 
 - ECharts 6.1.0 提供 `echarts.init(element)`、`setOption`、`on`、`dispatchAction`、`resize`、`dispose`。时间序列校验时区和排序，混合单位用清楚的轴/图例。用 ResizeObserver 或视口事件触发 resize，隐藏容器展示后也应重测尺寸。联动以稳定业务键定位行、图或点位。来自响应的文案使用 richText 或安全文本输出。
-- MapLibre GL JS 5.24.1 提供 `new maplibregl.Map`。本地 GeoJSON 用 `addSource(id, {type:"geojson", data:featureCollection})`，点、线、面分别用 circle、line、fill 图层。支持图层开关、适当缩放、`fitBounds` 和点击查看详情。弹窗使用 `setDOMContent`，业务文字用 `textContent`。
+- MapLibre GL JS 6.21.0 提供 `new maplibregl.Map`。本地 GeoJSON 用 `addSource(id, {type:"geojson", data:featureCollection})`，点、线、面分别用 circle、line、fill 图层。支持图层开关、适当缩放、`fitBounds` 和点击查看详情。弹窗使用 `setDOMContent`，业务文字用 `textContent`。
+- 当授权瓦片底图为非 Web Mercator 预切网格（如 `EPSG:4547` 严格四叉树切片）时，配合 `proj4 2.23.0` 与 MapLibre 6.21.0 `maplibregl.addProjection({ name, definition, projection: proj4("EPSG:4326", def), tileMatrixSet: { origin, extentAtZoom0 } })` 注册自定义平面投影，并在 style 中设置 `projection: { type: name }` 与栅格源 `tiles: [".../tile/{z}/{y}/{x}?token=..."]`；ArcGIS 令牌获取与瓦片加载**必须在点击查询后再触发**（保持首开零自动请求），不可用时降级为无底图。
 - 无底图用内联 style 对象（version 8、空 sources、纯色 background layer），并明确标记。仅在坐标系、经纬顺序、点线面类型和关联键有依据时叠加业务几何。GeoJSON 使用经度、纬度顺序，地图显示缺资料时交代原因，保留其它读数。无底图也能独立显示已获准的 GeoJSON。
 - 公开测试底图仅在明确的测试场景选择，例如 MapLibre 官方 Demo。标明数据归属与测试性质，CSP 仅放行确认的测试资源主机。测试底图与业务图层独立，服务不可用时保留无底图与本地叠加。正式业务底图沿企业提供的服务与访问规则。
-- 库 JS/CSS 均内联。当前 MapLibre 浏览器分发的 Worker 由内联 UMD 构建创建，需要 `worker-src blob:`。地图 UI 内置图片需要时用 `img-src data: blob:`，保留其余 CSP 的最小范围。验证 WebGL、Worker、实际图层渲染、查询交互和无网络复开，避免仅检查容器存在。
+- 库 JS/CSS 均内联。内联 `vendor/maplibre-gl-6.21.0/maplibre-gl.mjs` 会生成 `<script type="module">` 挂载 `window.maplibregl` 并自动为 Worker 注入 `proj4`（业务脚本须写为 `<script type="module">` 或在 `DOMContentLoaded` 后访问 `window.maplibregl`）。在 `file://` 独立打开时 MapLibre v6 内部会拉取 Worker `blob:`/`data:`，因此 CSP 需配置 `worker-src blob: data:`、`connect-src` 放行 `blob: data:`（连同获准业务/底图接口）与 `img-src 'self' data: blob:`（有授权在线底图时追加获准底图主机），保留其余 CSP 的最小范围。验证 WebGL、Worker、实际图层渲染、查询交互和无网络复开，避免仅检查容器存在。
 
 ## 可选内联工具
 
@@ -24,9 +25,10 @@
 
 ```html
 <!-- app-builder:inline components/enterprise.css -->
-<!-- app-builder:inline vendor/maplibre-gl-5.24.1/maplibre-gl.css -->
+<!-- app-builder:inline vendor/maplibre-gl-6.21.0/maplibre-gl.css -->
 <!-- app-builder:inline vendor/echarts-6.1.0/echarts.min.js -->
-<!-- app-builder:inline vendor/maplibre-gl-5.24.1/maplibre-gl.js -->
+<!-- app-builder:inline vendor/proj4-2.23.0/proj4.js -->
+<!-- app-builder:inline vendor/maplibre-gl-6.21.0/maplibre-gl.mjs -->
 ```
 
 应用脚本放在所使用库的标记之后。需要为普通内联脚本自动计算 CSP 摘要时，在 `script-src` 里使用 `%APP_BUILDER_SCRIPT_HASHES%`，由 `python3 <Skill根>/scripts/inline-html.py source.html index.html` 替换。生成后打开实际 index.html 验证。工具按所选文件内联，保留第三方许可，核对版本与摘要。资源原始发布包、许可及字节摘要见 [versions.json](../assets/vendor/versions.json)。

@@ -24,19 +24,24 @@ class VisualResources(unittest.TestCase):
         source = (
             '<meta content="script-src %APP_BUILDER_SCRIPT_HASHES%">'
             '<!-- app-builder:inline vendor/echarts-6.1.0/echarts.min.js -->'
-            '<!-- app-builder:inline vendor/maplibre-gl-5.24.1/maplibre-gl.js -->'
-            '<!-- app-builder:inline vendor/maplibre-gl-5.24.1/maplibre-gl.css -->'
-            '<script>document.title="图表";</script>'
+            '<!-- app-builder:inline vendor/proj4-2.23.0/proj4.js -->'
+            '<!-- app-builder:inline vendor/maplibre-gl-6.21.0/maplibre-gl.mjs -->'
+            '<!-- app-builder:inline vendor/maplibre-gl-6.21.0/maplibre-gl.css -->'
+            '<script type="module">document.title="图表";</script>'
         )
         html = inline.assemble(source)
         parser = inline.ScriptBodies()
         parser.feed(html)
-        self.assertEqual(len(parser.code), 3)
+        self.assertEqual(len(parser.code), 4)
         for code in parser.code:
             digest = base64.b64encode(sha256(code.encode()).digest()).decode()
             self.assertIn(f"'sha256-{digest}'", html)
+        self.assertIn("globalThis.maplibregl=", html)
+        self.assertIn("app-builder-maplibre-worker", html)
+        self.assertIn("app-builder-proj4-src", html)
         self.assertIn("echarts-6.1.0/NOTICE", html)
-        self.assertIn("maplibre-gl-5.24.1/LICENSE.txt", html)
+        self.assertIn("maplibre-gl-6.21.0/LICENSE.txt", html)
+        self.assertIn("proj4-2.23.0/LICENSE.md", html)
         self.assertNotIn("app-builder:inline", html)
 
     def test_out_of_scope_or_repeated_assets_are_rejected(self):

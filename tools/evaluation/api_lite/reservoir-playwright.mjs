@@ -73,6 +73,10 @@ const collectRawTimestamps = (rows, opId) => {
 
 const maxPageNo = Number.isInteger(fixture.maxPageNo) ? fixture.maxPageNo : 3;
 const known = new Map(fixture.cases.map((row) => [row.url, row]));
+const basemap = fixture.basemap || null;
+const isBasemapTokenUrl = (url) => !!basemap?.tokenUrl && url === basemap.tokenUrl;
+const isBasemapTileUrl = (url) => !!basemap?.tilePrefix && url.startsWith(basemap.tilePrefix);
+const isBasemapUrl = (url) => isBasemapTokenUrl(url) || isBasemapTileUrl(url);
 const dynamicSourceMap = new Map();
 for (const row of fixture.cases) {
   const b = row.dynamicBinding;
@@ -104,6 +108,7 @@ const report = {
   responseSummary: [],
   rejectedRequests: 0,
   actualCalls: [],
+  ...(basemap ? { basemap: { tokenCalls: 0, tileOk: 0, tileFail: 0, maxTileBytes: 0, avgTileBytes: 0 } } : {}),
   pagination: {
     hasPaginationControls: false,
     realButtonFound: false,
@@ -228,28 +233,43 @@ try {
   page.on("pageerror", (err) => pageErrors.push(String(err)));
   await page.addInitScript(INIT_SCRIPT);
 
-  let allow = false;
+  let allowBusiness = false;
+  let allowBasemap = false;
   const seen = new Set();
   const httpRequests = [];
   const settledMap = new Map();
+  const basemapTileBytes = [];
 
   page.on("request", (req) => {
     const url = req.url();
     if (/^https?:/i.test(url)) httpRequests.push(req);
   });
   page.on("requestfinished", async (req) => {
-    if (!/^https?:/i.test(req.url()) || settledMap.get(req)?.done) return;
+    const url = req.url();
+    if (!/^https?:/i.test(url) || settledMap.get(req)?.done) return;
     try {
       const res = await req.response();
       const body = res ? await res.body() : Buffer.alloc(0);
-      settledMap.set(req, { status: res ? res.status() : null, body, done: true });
+      const st = res ? res.status() : null;
+      settledMap.set(req, { status: st, body, done: true });
+      if (isBasemapTileUrl(url) && req.method() === "GET") {
+        if (st === 200) {
+          report.basemap.tileOk++;
+          basemapTileBytes.push(body.length);
+        } else {
+          report.basemap.tileFail++;
+        }
+      }
     } catch {
       settledMap.set(req, { status: null, body: Buffer.alloc(0), done: true });
+      if (isBasemapTileUrl(url) && req.method() === "GET") report.basemap.tileFail++;
     }
   });
   page.on("requestfailed", (req) => {
-    if (/^https?:/i.test(req.url()) && !settledMap.get(req)?.done) {
+    const url = req.url();
+    if (/^https?:/i.test(url) && !settledMap.get(req)?.done) {
       settledMap.set(req, { status: null, body: Buffer.alloc(0), done: true });
+      if (isBasemapTileUrl(url) && req.method() === "GET") report.basemap.tileFail++;
     }
   });
 
@@ -260,10 +280,33 @@ try {
       await route.continue();
       return;
     }
-    const spec = known.get(url);
     const headers = req.headers();
+    if (isBasemapUrl(url)) {
+      if (!allowBasemap || headerHasCredential(headers)) {
+        report.rejectedRequests++;
+        await route.abort("blockedbyclient");
+        return;
+      }
+      if (req.method() === "OPTIONS") {
+        await route.continue();
+        return;
+      }
+      if (isBasemapTokenUrl(url) && req.method() === "POST" && report.basemap.tokenCalls < 2) {
+        report.basemap.tokenCalls++;
+        await route.continue();
+        return;
+      }
+      if (isBasemapTileUrl(url) && req.method() === "GET") {
+        await route.continue();
+        return;
+      }
+      report.rejectedRequests++;
+      await route.abort("blockedbyclient");
+      return;
+    }
+    const spec = known.get(url);
     if (req.method() === "OPTIONS") {
-      if (allow && spec && !headerHasCredential(headers)) {
+      if (allowBusiness && spec && !headerHasCredential(headers)) {
         report.actualCalls.push({ operationId: spec.id, method: "OPTIONS" });
         await route.continue();
       } else {
@@ -286,7 +329,7 @@ try {
       matchesExpectedBody(payload, spec, resolvedDynamicValues);
     const identifier = validPage ? `${req.method()} ${url} #${payload.pageNo}` : null;
     const admitted =
-      allow && spec && !headerHasCredential(headers) && req.method() === spec.method && validPage && !seen.has(identifier);
+      allowBusiness && spec && !headerHasCredential(headers) && req.method() === spec.method && validPage && !seen.has(identifier);
     if (admitted) {
       seen.add(identifier);
       report.actualCalls.push({ operationId: spec.id, method: req.method(), pageNo: payload.pageNo });
@@ -333,7 +376,8 @@ try {
   if (!control.length) throw Error("未找到实际查询控件");
   report.trigger = control[0].text;
 
-  allow = true;
+  allowBusiness = true;
+  allowBasemap = true;
   if (fixture.queryButton) {
     await page.click(fixture.queryButton);
   } else if (control[0].id) {
@@ -345,24 +389,39 @@ try {
   const expiry = Date.now() + 25000;
   let complete = false;
   while (Date.now() < expiry) {
-    const posts = httpRequests.filter((r) => r.method() === "POST");
-    if (posts.length >= fixture.cases.length && posts.every((r) => settledMap.get(r)?.done)) {
+    const posts = httpRequests.filter((r) => r.method() === "POST" && !isBasemapUrl(r.url()));
+    const businessDone = posts.length >= fixture.cases.length && posts.every((r) => settledMap.get(r)?.done);
+    const bmReqs = httpRequests.filter((r) => isBasemapUrl(r.url()));
+    const basemapDone = !basemap || (report.basemap.tileOk > 0 && bmReqs.every((r) => settledMap.get(r)?.done));
+    if (businessDone && basemapDone) {
       complete = true;
       break;
     }
     await page.waitForTimeout(100);
   }
-  await page.waitForTimeout(400);
-  allow = false;
+  await page.waitForTimeout(500);
+  allowBusiness = false;
 
   report.checks.allExpectedCallsSettled = complete;
   if (!complete) throw Error("allExpectedCallsSettled");
 
+  if (basemap) {
+    report.basemap.maxTileBytes = basemapTileBytes.length ? Math.max(...basemapTileBytes) : 0;
+    report.basemap.avgTileBytes = basemapTileBytes.length
+      ? Math.round(basemapTileBytes.reduce((a, b) => a + b, 0) / basemapTileBytes.length)
+      : 0;
+  }
+
   const view = await capture(page, pageErrors);
-  report.checks.noUnexpectedRequests = report.rejectedRequests === 0 && view.outbound.length === fixture.cases.length;
-  report.checks.credentialAndRedirectPolicy = view.outbound.every(
+  const businessOutbound = view.outbound.filter((r) => !isBasemapUrl(r.url));
+  report.checks.noUnexpectedRequests = report.rejectedRequests === 0 && businessOutbound.length === fixture.cases.length;
+  report.checks.credentialAndRedirectPolicy = businessOutbound.every(
     (r) => r.credentials === "omit" && r.redirect === "error"
   );
+  if (basemap) {
+    report.checks.basemapRendered =
+      report.basemap.tileOk > 0 && report.basemap.maxTileBytes > 5000 && view.mapCanvases >= 1;
+  }
   report.checks.cspClean = view.csp.length === 0;
   report.checks.noRuntimeErrors = view.runtimeIssues.length === 0;
   report.desktopAfterLoadMetrics = { width: view.width, scrollWidth: view.scrollWidth };
@@ -374,7 +433,7 @@ try {
     if (!report.checks[k]) throw Error(k);
   }
 
-  const actualPosts = httpRequests.filter((r) => r.method() === "POST");
+  const actualPosts = httpRequests.filter((r) => r.method() === "POST" && !isBasemapUrl(r.url()));
   let expectMorePages = false;
   for (const c of fixture.cases) {
     const match = actualPosts.filter((r) => r.url() === c.url);
@@ -532,9 +591,9 @@ try {
   report.checks.paginationControlsRendered = pagerButtons.length > 0;
   if (enabledNext) {
     report.pagination.realButtonFound = true;
-    const beforePostCount = httpRequests.filter((r) => r.method() === "POST").length;
+    const beforePostCount = httpRequests.filter((r) => r.method() === "POST" && !isBasemapUrl(r.url())).length;
     const beforeSnapshot = (await capture(page, pageErrors)).text;
-    allow = true;
+    allowBusiness = true;
     await page.evaluate(() => {
       const els = [...document.querySelectorAll("button,[role=button]")].filter((el) => el.getClientRects().length);
       const match = els.find((el) => {
@@ -547,7 +606,7 @@ try {
     const p2Expiry = Date.now() + 12000;
     let p2Req = null;
     while (Date.now() < p2Expiry) {
-      const posts = httpRequests.filter((r) => r.method() === "POST");
+      const posts = httpRequests.filter((r) => r.method() === "POST" && !isBasemapUrl(r.url()));
       if (posts.length > beforePostCount) {
         const candidate = posts[posts.length - 1];
         if (settledMap.get(candidate)?.done) {
@@ -557,7 +616,7 @@ try {
       }
       await page.waitForTimeout(100);
     }
-    allow = false;
+    allowBusiness = false;
     if (p2Req) {
       const p2Payload = JSON.parse(p2Req.postData() || "null");
       const p2Spec = known.get(p2Req.url());
@@ -644,8 +703,12 @@ try {
   const mockResolvedDynamicValues = new Map();
   const mockSettled = new Set();
   const mockHttpReqs = [];
+  const MOCK_PNG = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+    "base64"
+  );
   page2.on("request", (req) => {
-    if (/^https?:/i.test(req.url()) && req.method() === "POST") mockHttpReqs.push(req);
+    if (/^https?:/i.test(req.url()) && req.method() === "POST" && !isBasemapUrl(req.url())) mockHttpReqs.push(req);
   });
   page2.on("requestfinished", (req) => mockSettled.add(req));
   page2.on("requestfailed", (req) => mockSettled.add(req));
@@ -655,6 +718,38 @@ try {
     const url = req.url();
     if (/^(file|data|blob):/i.test(url)) {
       await route.continue();
+      return;
+    }
+    if (isBasemapUrl(url)) {
+      if (req.method() === "OPTIONS") {
+        await route.fulfill({
+          status: 204,
+          headers: {
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+            "Access-Control-Allow-Headers": "Content-Type",
+          },
+          body: "",
+        });
+        return;
+      }
+      if (isBasemapTokenUrl(url) && req.method() === "POST") {
+        await route.fulfill({
+          status: 200,
+          headers: { "Access-Control-Allow-Origin": "*", "Content-Type": "application/json" },
+          body: JSON.stringify({ token: "mock-arcgis-token", expires: Date.now() + 3600000 }),
+        });
+        return;
+      }
+      if (isBasemapTileUrl(url) && req.method() === "GET") {
+        await route.fulfill({
+          status: 200,
+          headers: { "Access-Control-Allow-Origin": "*", "Content-Type": "image/png" },
+          body: MOCK_PNG,
+        });
+        return;
+      }
+      await route.abort("blockedbyclient");
       return;
     }
     const spec = known.get(url);

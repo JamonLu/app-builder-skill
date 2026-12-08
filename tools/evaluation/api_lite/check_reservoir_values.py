@@ -60,12 +60,16 @@ def main():
     displayed_level=pairs(rendered('日平均水位','日均水位','水情水位',exclude=('库容',)),'x','y',lambda x:clock(x,timezone.utc))
     identity,=by_topic['水库基本信息']
     text=envelope['view']['text']
+    has_basemap = bool((browser.get('basemap') or {}).get('tileOk', 0) > 0)
+    range_ok = (('范围线' in text or '划界' in text) and
+                ((browser['mapCanvases'] >= 1 and browser['basemap']['tileOk'] > 0)
+                 if has_basemap else browser['mapCanvases'] == 0))
     checks=dict(
         actualIdentityMatchesPage=all(str(identity[k]) in text for k in ('res_name','guid','res_code','res_reg_code')),
         exactCurvePairs=bool(real_curve) and real_curve==curve,
         exactDailyRainfall=bool(rainfall) and rainfall==displayed_rain,
         exactDailyWaterLevel=bool(daily_level) and daily_level==displayed_level,
-        rangeRegisterWithoutInventedGeometry=('范围线' in text or '划界' in text) and browser['mapCanvases']==0,
+        rangeRegisterWithoutInventedGeometry=range_ok,
         noRawTimestampLeak=browser.get('checks',{}).get('noRawTimestampLeak',False),
         mockBoundaryAndPagination=browser.get('checks',{}).get('mockBoundaryAndPagination',False),
     )

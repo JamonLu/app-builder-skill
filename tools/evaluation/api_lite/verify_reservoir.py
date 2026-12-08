@@ -132,11 +132,13 @@ def main():
         output.write_text(json.dumps(dict(result='UNVERIFIED_SCOPE',failure=str(error),artifactSha256=digest),
                                      ensure_ascii=False,indent=2)+'\n')
         raise SystemExit(1)
+    basemap_path = run / 'in/basemap.json'
+    basemap = json.loads(basemap_path.read_text()) if basemap_path.exists() else None
     temp=run/f'reservoir-{args.label}-views'
     temp.mkdir()
     config=dict(identity=identity,cases=scope,maxPageNo=3,artifactSha256=digest,path=str(page),delivery=str(temp),
                 output=str(output),boundData=str(run/f'reservoir-{args.label}-responses.json'),
-                queryButton=args.query_button,dailyButton=args.daily_button)
+                queryButton=args.query_button,dailyButton=args.daily_button,basemap=basemap)
     cfg_path=run/f'reservoir-{args.label}-config.json'
     with cfg_path.open('x') as cfg:
         cfg.write(json.dumps(config,ensure_ascii=False,indent=2)+'\n')

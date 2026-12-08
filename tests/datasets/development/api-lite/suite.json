@@ -98,8 +98,14 @@
         {
           "role": "reference-or-data",
           "name": "auth.txt",
-          "sha256": "fc4bb45d142511e31f26541bca95dffd7d239baa10e4b0145d9754ce5621b305",
+          "sha256": "88ab7499e1ad4925ab88d5982a1ccae93395ba1f468272e00ee8458bfa2a4bd2",
           "location": "inputs/reservoir-A/auth.txt"
+        },
+        {
+          "role": "reference-or-data",
+          "name": "basemap.json",
+          "sha256": "946ecb8762ce94bdbd5cf5f3e6c351e2e199d7c6dcc58fa10e19cb06c8bbf046",
+          "location": "inputs/reservoir-A/basemap.json"
         },
         {
           "role": "api-document",
@@ -131,6 +137,7 @@
   "controlledLocator": ".workspace/api-lite/stability-r01-location",
   "round02ControlledLocator": ".workspace/api-lite/stability-r02-location",
   "round03ControlledLocator": ".workspace/api-lite/stability-r03-location",
+  "round04ControlledLocator": ".workspace/api-lite/stability-r04-location",
   "historicCorpus": {
     "source": "praxis-agent/skills/zhizao/evals/files",
     "entries": [
