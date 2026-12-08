@@ -1,0 +1,31 @@
+{
+  "service": {
+    "name": "USGS Earthquake Catalog",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+    "method": "GET",
+    "documentation": [
+      "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php"
+    ]
+  },
+  "query": {
+    "format": "geojson",
+    "starttime": "2024-04-05",
+    "endtime": "2024-04-06",
+    "minmagnitude": "4",
+    "orderby": "time-asc",
+    "limit": "8",
+    "eventtype": "earthquake"
+  },
+  "response": {
+    "type": "FeatureCollection",
+    "rowsPath": "$.features",
+    "fields": {
+      "$.features[*].properties.place": "地点原文，可能缺失",
+      "$.features[*].properties.mag": "震级，可能为空",
+      "$.features[*].properties.time": "Unix 时间戳毫秒，展示采用 UTC",
+      "$.features[*].geometry.coordinates[2]": "深度 km，按 [经度, 纬度, 深度] 读取"
+    }
+  },
+  "authorization": "USGS 公开只读测试接口；只用上述固定查询，按用户点击从浏览器 HTTPS 直连，无凭证、不跟随重定向。不访问其他地址，生成时不联网。"
+}

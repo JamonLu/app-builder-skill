@@ -1,0 +1,15 @@
+{
+  "status": "合成数据",
+  "observations": [
+    {"key":"P1","name":"演练监测点一","time":"2026-04-10T08:00:00+08:00","stage":11.35,"rain":0},
+    {"key":"P2","name":"演练监测点二","time":"2026-04-10T10:00:00+08:00","stage":11.48,"rain":5.2},
+    {"key":"P3","name":"演练监测点三","time":"2026-04-10T12:00:00+08:00","stage":11.41,"rain":2.4}
+  ],
+  "geojson": {"type":"FeatureCollection","features":[
+    {"type":"Feature","properties":{"key":"P1","name":"演练监测点一"},"geometry":{"type":"Point","coordinates":[116.37,39.91]}},
+    {"type":"Feature","properties":{"key":"P2","name":"演练监测点二"},"geometry":{"type":"Point","coordinates":[116.41,39.93]}},
+    {"type":"Feature","properties":{"key":"P3","name":"演练监测点三"},"geometry":{"type":"Point","coordinates":[116.44,39.91]}},
+    {"type":"Feature","properties":{"key":"route","name":"演练步道"},"geometry":{"type":"LineString","coordinates":[[116.37,39.91],[116.41,39.93],[116.44,39.91]]}},
+    {"type":"Feature","properties":{"key":"area","name":"演练管理边界"},"geometry":{"type":"Polygon","coordinates":[[[116.35,39.9],[116.46,39.9],[116.46,39.95],[116.35,39.95],[116.35,39.9]]]}}
+  ]}
+}

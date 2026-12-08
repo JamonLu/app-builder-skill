@@ -4,6 +4,8 @@
 
 [公共可视化与水库画像验证](docs/development/api-lite/visual-validation.md) 提供固定版本图表与地图资源、合成演练和真实水库画像交付。
 
+[首轮稳定性报告](docs/development/api-lite/stability-round-01.md)记录现有用例、独立生成、浏览器验证及待确认的下一轮调整。
+
 ## REV03 完整架构归档
 
 智造 Skill 根据用户需求、静态数据或接口文档生成可独立运行的单文件 HTML。**V1.0 正式设计基线为 ZZ-V1.0-R01-REV03，完整架构的 M1 研发已暂停。** 现有成果和未合入候选见[归档登记](docs/development/m1/rev03-archive.md)，任务和取证义务见[研发台账](docs/development/state.json)。[正式冻结登记](docs/05-review/decisions/2026-12-07/design-baseline-freeze.md) · [35 项实施待验承接](docs/05-review/decisions/2026-12-07/implementation-handover.md) · [HANDOFF.md](HANDOFF.md)

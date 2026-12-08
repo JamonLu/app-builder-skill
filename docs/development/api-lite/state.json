@@ -32,5 +32,16 @@
     "referenceB": "DEFERRED_BY_OWNER",
     "report": "docs/development/api-lite/visual-validation.md",
     "evidence": "docs/development/api-lite/visual-evidence.json"
+  },
+  "stabilityIteration": {
+    "round": "01",
+    "status": "AWAITING_OWNER_CONFIRMATION",
+    "tag": "api-lite-stability-baseline-20261208",
+    "frozenSkillCommit": "3ebd435459545fcf75d21a90991f1cea39854cc7",
+    "generationAttemptsPerCase": 1,
+    "testedCases": 4,
+    "browserVerifiedCases": 4,
+    "report": "docs/development/api-lite/stability-round-01.md",
+    "evidence": "docs/development/api-lite/stability-round-01.json"
   }
 }
