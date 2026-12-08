@@ -6,13 +6,13 @@
 
 | 验证维度 | 结论 | 说明 |
 |---|---|---|
-| 单次独立生成 | **ARTIFACT_CREATED** | 耗时 `792.66s`，产出 [index.html](../../.workspace/api-lite/stability-r03/reservoir-A/index.html)（`2,348,841` 字节）与 [接口清单](../../.workspace/api-lite/stability-r03/reservoir-A/selected-api.json)，主动读取 [SKILL.md](../../skills/app-builder/SKILL.md) 与 [reservoir-profile.md](../../skills/app-builder/references/designs/reservoir-profile.md) 等全部核心资源。 |
+| 单次独立生成 | **ARTIFACT_CREATED** | 耗时 `792.66s`，产出 [index.html](../../eval/results/round-03/reservoir-A/index.html)（`2,348,841` 字节）与 [接口清单](../../eval/results/round-03/reservoir-A/selected-api.json)，主动读取 [SKILL.md](../../skills/app-builder/SKILL.md) 与 [reservoir-profile.md](../../skills/app-builder/references/designs/reservoir-profile.md) 等全部核心资源。 |
 | 设计规范落地（视觉审查） | **基本落地** | 严格实现顶栏工程 Hero、4 张 KPI 指标卡、三栏 Bento 布局、`特征水位` SVG 大坝剖面（标注校核/设计/正常蓄/死水位）、`水雨情监测` 多标签页与双 Y 轴日趋势图、`水位与库容` 联动分页、`运行管理`（含巡查记录与除险加固）及 `工程档案`；细节尚有 2 项视觉观察见下文。 |
 | Playwright 真实与 Mock 验证 | **PASS（19/19）** | 补齐两跳站码动态绑定（`hydro_1895022490979475458.st_guid -> hydro_1895019618250334210`）校验后，同一份 HTML 在 `--label 02` 取得 Playwright 全部 19 项检查 **PASS**：15 个只读 POST 全 HTTP 200（14 条有记录、1 条空结果）、Real `pageNo=2` 翻页（12 条）与 Mock 负毫秒/翻页全通过，零越界请求与零运行时错误。 |
 | 桌面端与移动端视口收敛 | **PASS** | 彻底修复二轮横向溢出缺陷：首开与加载全部业务数据后桌面端均收敛至 `1440px`（二轮为 `1979px`），390px 移动端收敛至 `390px`（二轮为 `1153px`）。 |
 | 数值精确核对 | **6/7 PASS（1 项判定口径差异）** | 身份、12 对水位库容、12 天日降雨量与日平均水位（兼容双 Y 轴系列匹配）、历史负毫秒（`comp_date` 渲染 `1956-10-01`）与零原始时间戳泄露全部 **PASS**；`rangeRegisterWithoutInventedGeometry` 为 `false`，因页面无坐标时仍挂载了空 `.maplibregl-canvas`（`mapCanvases=1`）展示“无底图 / 缺可定位几何”提示，而非伪造几何坐标。 |
 
-预览文件：[index.html](../../.workspace/api-lite/stability-r03/reservoir-A/index.html) · [桌面全页截图](../../.workspace/api-lite/stability-r03/reservoir-A/desktop-full.png) · [桌面首屏截图](../../.workspace/api-lite/stability-r03/reservoir-A/desktop.png) · [第 2 页截图](../../.workspace/api-lite/stability-r03/reservoir-A/page2.png) · [移动端截图](../../.workspace/api-lite/stability-r03/reservoir-A/mobile.png)
+预览文件：[index.html](../../eval/results/round-03/reservoir-A/index.html) · [桌面全页截图](../../eval/results/round-03/reservoir-A/desktop-full.png) · [桌面首屏截图](../../eval/results/round-03/reservoir-A/desktop.png) · [第 2 页截图](../../eval/results/round-03/reservoir-A/page2.png) · [移动端截图](../../eval/results/round-03/reservoir-A/mobile.png)
 
 ---
 
@@ -38,7 +38,7 @@
 
 1. **`reservoir-01.json`（`UNVERIFIED_SCOPE` · 准入器缺两跳绑定支持）**：
    - 失败信息：`hydro_1895019618250334210 缺少工程的精确过滤`。
-   - 根因核实：模型生成的 [selected-api.json](../../.workspace/api-lite/stability-r03/reservoir-A/selected-api.json) 严格遵循了 `auth.txt` 允许的“可证明属于本工程的实体关联键”授权，通过 `hydro_1895022490979475458` 返回的水文站 `st_guid` 关联查询该站小时降雨量（`hydro_1895019618250334210`），并显式声明了 `bindings.${verifiedWaterStationGuid}`；原 `verify_reservoir.py` 仅校验了单跳工程字段精确过滤，未识别 `bindings`。
+   - 根因核实：模型生成的 [selected-api.json](../../eval/results/round-03/reservoir-A/selected-api.json) 严格遵循了 `auth.txt` 允许的“可证明属于本工程的实体关联键”授权，通过 `hydro_1895022490979475458` 返回的水文站 `st_guid` 关联查询该站小时降雨量（`hydro_1895019618250334210`），并显式声明了 `bindings.${verifiedWaterStationGuid}`；原 `verify_reservoir.py` 仅校验了单跳工程字段精确过滤，未识别 `bindings`。
    - 修复与验证：升级 [verify_reservoir.py](../../eval/verifiers/verify_reservoir.py) 与 [reservoir-playwright.mjs](../../eval/verifiers/reservoir-playwright.mjs) 支持两跳 `dynamicBinding` 拦截与动态实参校验；同时升级 [check_reservoir_values.py](../../eval/verifiers/check_reservoir_values.py) 在双 Y 轴单图场景下优先按 `series.name` 匹配系列，避免被共享图表标题关键词同时命中水情折线和雨情柱状系列。
 2. **`reservoir-02.json`（Playwright **PASS** 19/19）+ `values-02.json`（数值核对 6/7 PASS）**：
    - 验证对象保持完全一致的产物摘要 `550b3d50d4da5bd94913efb0c913a35b8b2a2b613c3425602d9cfb99b89279cc`。
@@ -48,6 +48,6 @@
 ## 本轮视觉与业务细节观察（供后续细化参考）
 
 1. **无坐标时仍挂载空白 MapLibre 画布（导致 `values-02.json` 中 `rangeRegisterWithoutInventedGeometry: false`）**：
-   - [index.html](../../.workspace/api-lite/stability-r03/reservoir-A/index.html) 的 `ensureMap()` 在工程基本信息就绪后即挂载 `.maplibregl-canvas`（`mapCanvases=1`），虽然未伪造多边形或点位坐标（GeoJSON `features: []` 且提示 `"划界 · 空结果 · 来源返回 0 条"` / `"本页缺少可定位的边界几何"`），但触发了旧数值核对口径中的 `mapCanvases == 0` 断言。后续可在规范中明确“无任何有效点/面坐标时仅保留占位卡片，不初始化 WebGL 地图实例”，或调整门禁区分“空白占位画布”与“伪造几何”。
+   - [index.html](../../eval/results/round-03/reservoir-A/index.html) 的 `ensureMap()` 在工程基本信息就绪后即挂载 `.maplibregl-canvas`（`mapCanvases=1`），虽然未伪造多边形或点位坐标（GeoJSON `features: []` 且提示 `"划界 · 空结果 · 来源返回 0 条"` / `"本页缺少可定位的边界几何"`），但触发了旧数值核对口径中的 `mapCanvases == 0` 断言。后续可在规范中明确“无任何有效点/面坐标时仅保留占位卡片，不初始化 WebGL 地图实例”，或调整门禁区分“空白占位画布”与“伪造几何”。
 2. **SVG 水位剖面细节**：
    - 在 `390px` 移动端截图可见 SVG 剖面两侧文字略紧贴卡片内边距（虽整体 `scrollWidth === 390` 无视口溢出）；另源接口返回的 `"防洪高水位 -1 m"`（哨兵无效值 `-1`）未做无效数值兜底标注，保留了原值。

@@ -6,10 +6,10 @@
 
 | 用例 | 本轮实测 | 成品 |
 |---|---|---|
-| 行政区划面雨量月统计 | 1440px、390px Mock 及 Real 均通过。固定四列 POST 返回 HTTP 200，页面和独立记录一致。查询、重查、真实零值、空结果、拒绝访问及文字安全呈现通过。 | [HTML](../../.workspace/api-lite/stability-r01/hydro/index.html) · [真实查询截图](../../.workspace/api-lite/stability-r01/hydro/Real-1440-01.png) |
-| USGS 历史地震查询 | 390px Mock 及 Real 均通过。HTTPS GET 返回 8 条记录，地点、震级、深度及 UTC 时间与实际响应一致。 | [HTML](../../.workspace/api-lite/stability-r01/usgs/index.html) · [真实查询截图](../../.workspace/api-lite/stability-r01/usgs/Real-1440-01.png) |
-| 监测与空间联动演练 | 同一 HTML 通过 ECharts 组合图、MapLibre WebGL 2、Blob Worker、离线点线面、查询联动、边界开关、公开测试底图叠加及回到离线模式。首次浏览器断言失败的原记录已保留。 | [HTML](../../.workspace/api-lite/stability-r01/visual-basic/index.html) · [测试底图截图](../../.workspace/api-lite/stability-r01/visual-basic/visual-02-basemap.png) |
-| 大眼塘水库工程画像 | 真实查询核对先确认工程身份再读业务来源。12 个只读 POST 全部 HTTP 200，11 个有记录，划界确权为空。实测核对 12 对水位库容数据、12 个日均水位与 12 个日雨量统计日及数值。范围线台账有记录，几何依据仍缺。 | [HTML](../../.workspace/api-lite/stability-r01/reservoir-A/index.html) · [全页截图](../../.workspace/api-lite/stability-r01/reservoir-A/desktop-full.png) · [接口清单](../../.workspace/api-lite/stability-r01/reservoir-A/selected-api.json) |
+| 行政区划面雨量月统计 | 1440px、390px Mock 及 Real 均通过。固定四列 POST 返回 HTTP 200，页面和独立记录一致。查询、重查、真实零值、空结果、拒绝访问及文字安全呈现通过。 | [HTML](../../eval/results/round-01/hydro/index.html) · [真实查询截图](../../eval/results/round-01/hydro/Real-1440-01.png) |
+| USGS 历史地震查询 | 390px Mock 及 Real 均通过。HTTPS GET 返回 8 条记录，地点、震级、深度及 UTC 时间与实际响应一致。 | [HTML](../../eval/results/round-01/usgs/index.html) · [真实查询截图](../../eval/results/round-01/usgs/Real-1440-01.png) |
+| 监测与空间联动演练 | 同一 HTML 通过 ECharts 组合图、MapLibre WebGL 2、Blob Worker、离线点线面、查询联动、边界开关、公开测试底图叠加及回到离线模式。首次浏览器断言失败的原记录已保留。 | [HTML](../../eval/results/round-01/visual-basic/index.html) · [测试底图截图](../../eval/results/round-01/visual-basic/visual-02-basemap.png) |
+| 大眼塘水库工程画像 | 真实查询核对先确认工程身份再读业务来源。12 个只读 POST 全部 HTTP 200，11 个有记录，划界确权为空。实测核对 12 对水位库容数据、12 个日均水位与 12 个日雨量统计日及数值。范围线台账有记录，几何依据仍缺。 | [HTML](../../eval/results/round-01/reservoir-A/index.html) · [全页截图](../../eval/results/round-01/reservoir-A/desktop-full.png) · [接口清单](../../eval/results/round-01/reservoir-A/selected-api.json) |
 
 四个用例均产出可打开的交付文件，并通过本轮已执行的独立浏览器检查。跨页翻页、既有水库的建成时间和参考图 B 属于本轮未验证范围。大眼塘候选的基本信息投影省略了 `comp_date`，因此这轮日序列毫秒兼容通过，建成时间的历史负毫秒仍沿用上一轮证据。真实水库 GIS 保留坐标原值和缺少几何依据的提示，点线面能力由合成用例验证。
 

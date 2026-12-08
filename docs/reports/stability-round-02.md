@@ -6,12 +6,12 @@
 
 | 验证维度 | 结论 | 说明 |
 |---|---|---|
-| 单次独立生成 | **ARTIFACT_CREATED** | 耗时 `788.98s`，产出 [index.html](../../.workspace/api-lite/stability-r02/reservoir-A/index.html)（`2,343,117` 字节）与 [接口清单](../../.workspace/api-lite/stability-r02/reservoir-A/selected-api.json)，主动读取全部核心手册与 `inline-html.py`。 |
+| 单次独立生成 | **ARTIFACT_CREATED** | 耗时 `788.98s`，产出 [index.html](../../eval/results/round-02/reservoir-A/index.html)（`2,343,117` 字节）与 [接口清单](../../eval/results/round-02/reservoir-A/selected-api.json)，主动读取全部核心手册与 `inline-html.py`。 |
 | 真实接口与翻页 | **PASS** | 12 个只读 POST 全部 HTTP 200（10 个有记录、2 个空结果）；点击「下一页」真实发出 `hydro_1895022998867746817` 的 `pageNo=2` 请求（HTTP 200 返回 12 条，页面数据与页码更新），无越界请求或运行时错误。 |
 | 数值与日期边界 | **PASS** | 身份、12 对水位库容、12 天日雨量与日平均水位全部精确一致；主档包含 `comp_date`（`-418204800000` 格式化为 `1956-10-01 00:00:00 (UTC+8)`），`update_time` 负毫秒（`-2207249580000`）正确格式化，Mock 负毫秒/正毫秒/零值/空态与 `pageNo=2` 翻页全部 PASS。 |
 | 响应式与视口收敛 | **FAIL** | **生成 HTML 自身存在横向溢出缺陷**：首开 1440px 正常，但加载业务数据后桌面端 `scrollWidth` 增至 `1979px`，390px 移动端 `scrollWidth` 增至 `1153px`（`mobileFits: false`），导致浏览器综合判定为 `FAIL`。 |
 
-预览文件：[index.html](../../.workspace/api-lite/stability-r02/reservoir-A/index.html) · [桌面截图](../../.workspace/api-lite/stability-r02/reservoir-A/desktop.png) · [第 2 页截图](../../.workspace/api-lite/stability-r02/reservoir-A/page2.png) · [移动端截图](../../.workspace/api-lite/stability-r02/reservoir-A/mobile.png)
+预览文件：[index.html](../../eval/results/round-02/reservoir-A/index.html) · [桌面截图](../../eval/results/round-02/reservoir-A/desktop.png) · [第 2 页截图](../../eval/results/round-02/reservoir-A/page2.png) · [移动端截图](../../eval/results/round-02/reservoir-A/mobile.png)
 
 ---
 
@@ -45,7 +45,7 @@
 ## 本轮新暴露的缺陷根因与下一轮建议
 
 - **缺陷定位（产物 CSS 布局溢出）**：
-  1. 加载真实数据后，部分表格列较多且单元格设置 `white-space: nowrap`，而 [index.html](../../.workspace/api-lite/stability-r02/reservoir-A/index.html) 中 `.grid-overview` / `.grid-map` 使用了未包裹 `minmax(0, ...)` 的 `1.04fr .96fr`，致使桌面端（1440px）轨道被内部表格撑宽至 `1979px`。
+  1. 加载真实数据后，部分表格列较多且单元格设置 `white-space: nowrap`，而 [index.html](../../eval/results/round-02/reservoir-A/index.html) 中 `.grid-overview` / `.grid-map` 使用了未包裹 `minmax(0, ...)` 的 `1.04fr .96fr`，致使桌面端（1440px）轨道被内部表格撑宽至 `1979px`。
   2. 移动端（390px）下 `table / thead / tr` 实际宽度达到 `1018px`，把页面整体 `scrollWidth` 撑宽到 `1153px`（同时顶部导航 `a` 在横向滚动容器内右边界超出视口，但不影响外框的主要原因仍是外层容器未限制 `min-width: 0` / `overflow-x: hidden` 对表格块的约束）。
 - **待负责人确认的下一轮最小优化范围**：
   - 在 [visualization.md](../../skills/app-builder/references/visualization.md) / [SKILL.md](../../skills/app-builder/SKILL.md) 中补充一条简洁前端防溢出规则（多栏 Grid 轨道使用 `minmax(0, ...)`、卡片/表格外层设置 `min-width: 0` 与独立 `overflow-x: auto`，以及生成自检时在**填充模拟宽表数据后**再校验 `scrollWidth <= innerWidth`）。

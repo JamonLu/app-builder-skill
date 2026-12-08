@@ -104,12 +104,12 @@
         "note": "前端在无多边形坐标时仍初始化了空 features=[] 的 .maplibregl-canvas（mapCanvases=1），未伪造几何但触发旧数值脚本 mapCanvases==0 断言"
       },
       "previewFiles": {
-        "html": ".workspace/api-lite/stability-r03/reservoir-A/index.html",
-        "selectedApi": ".workspace/api-lite/stability-r03/reservoir-A/selected-api.json",
-        "desktopFullPng": ".workspace/api-lite/stability-r03/reservoir-A/desktop-full.png",
-        "desktopPng": ".workspace/api-lite/stability-r03/reservoir-A/desktop.png",
-        "page2Png": ".workspace/api-lite/stability-r03/reservoir-A/page2.png",
-        "mobilePng": ".workspace/api-lite/stability-r03/reservoir-A/mobile.png"
+        "html": "eval/results/round-03/reservoir-A/index.html",
+        "selectedApi": "eval/results/round-03/reservoir-A/selected-api.json",
+        "desktopFullPng": "eval/results/round-03/reservoir-A/desktop-full.png",
+        "desktopPng": "eval/results/round-03/reservoir-A/desktop.png",
+        "page2Png": "eval/results/round-03/reservoir-A/page2.png",
+        "mobilePng": "eval/results/round-03/reservoir-A/mobile.png"
       }
     }
   }

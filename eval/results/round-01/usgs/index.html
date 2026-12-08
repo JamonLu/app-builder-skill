@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://earthquake.usgs.gov/fdsnws/event/1/query; style-src 'sha256-ag0Xv+ISHH7ZEE/2jrRdwGUZ1kVaMpCzYX2JHkiwP8k='; script-src 'sha256-wACbZFCb4uCE6UW8PlCx03WUcMUrbC+17ioEXNPOCoM='; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>USGS 历史地震查询</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #12283b;
+      --muted: #4b6172;
+      --line: #dce6eb;
+      --teal: #006b62;
+      --paper: #fff;
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-synthesis: none;
+      color: var(--ink);
+      background: #f0f5f7;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body { margin: 0; }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+
+    .frame {
+      width: min(1120px, calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    .masthead {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .masthead .frame {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 750;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #0e3040;
+    }
+
+    .brand-mark::before {
+      content: "";
+      width: 21px;
+      height: 16px;
+      background: #81dfce;
+      clip-path: polygon(0 49%,27% 49%,37% 34%,46% 63%,56% 6%,66% 84%,76% 49%,100% 49%,100% 60%,82% 60%,65% 100%,55% 37%,47% 85%,36% 53%,30% 60%,0 60%);
+    }
+
+    .source {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .source strong {
+      margin-inline-start: 5px;
+      font-weight: 750;
+      letter-spacing: .06em;
+      color: var(--teal);
+    }
+
+    main.frame { padding-block: 28px 36px; }
+
+    .hero {
+      min-height: 208px;
+      display: grid;
+      align-items: center;
+      isolation: isolate;
+      position: relative;
+      overflow: hidden;
+      padding: 34px 40px;
+      background: linear-gradient(105deg, #102738 25%, #12364a 100%);
+      border: 1px solid #1a4053;
+      border-radius: 18px;
+      color: #f3fbfc;
+    }
+
+    .hero canvas {
+      position: absolute;
+      z-index: -1;
+      width: 64%;
+      height: 100%;
+      inset: 0 0 0 auto;
+    }
+
+    .hero h1 {
+      max-width: 100%;
+      font-size: clamp(30px, 4.4vw, 49px);
+      line-height: 1.18;
+      font-weight: 770;
+      letter-spacing: -.035em;
+    }
+
+    .hero p {
+      margin-top: 14px;
+      color: #c0d8e2;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .filters, .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 18px 26px;
+      margin-top: 16px;
+      padding: 20px 24px;
+    }
+
+    .filters h2 {
+      margin-bottom: 12px;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .range {
+      display: grid;
+      grid-template-columns: minmax(max-content, 1.6fr) repeat(3, minmax(max-content, 1fr));
+      gap: 12px 18px;
+    }
+
+    .range dt {
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .range dd {
+      font-size: 14px;
+      font-weight: 680;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+    }
+
+    .date-separator { padding-inline: 4px; color: var(--muted); }
+
+    button {
+      min-height: 46px;
+      min-width: 112px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 10px 19px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: #00675e;
+      color: white;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #07534e; }
+    button:active { background: #073e3b; }
+
+    :focus-visible {
+      outline: 3px solid #258475;
+      outline-offset: 3px;
+    }
+
+    .search-icon {
+      width: 13px;
+      height: 13px;
+      border: 1.7px solid currentColor;
+      border-radius: 50%;
+      position: relative;
+      margin-right: 3px;
+    }
+
+    .search-icon::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 1.7px;
+      left: 8px;
+      top: 10px;
+      border-radius: 2px;
+      background: currentColor;
+      transform: rotate(46deg);
+    }
+
+    .results { margin-top: 27px; }
+
+    .results-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 5px 20px;
+      margin-bottom: 11px;
+    }
+
+    .results-heading h2 { font-size: 22px; letter-spacing: -.025em; }
+
+    .status {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .status[data-kind="ready"] { color: var(--teal); }
+    .status[data-kind="error"] { color: #953b21; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 16px;
+    }
+
+    .panel { min-width: 0; overflow: hidden; }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 10px;
+      padding: 16px 19px;
+    }
+
+    .panel-heading h3 { font-size: 16px; }
+    .panel-heading p { font-size: 12px; color: var(--muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    col.place { width: 40%; }
+    col.time { width: 34%; }
+    col.mag { width: 11%; }
+    col.depth { width: 15%; }
+
+    thead {
+      background: #eaf2f5;
+      color: #314d5d;
+      border-block: 1px solid var(--line);
+    }
+
+    th, td {
+      padding: 10px 8px;
+      line-height: 1.45;
+      vertical-align: middle;
+    }
+
+    th { font-weight: 680; }
+    th:first-child, td:first-child { padding-left: 19px; }
+    th:last-child, td:last-child { padding-right: 19px; }
+
+    .place-value {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .numeric {
+      text-align: right;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .event td { border-bottom: 1px solid #e7eef1; }
+    .event:nth-child(even) { background: #f8fbfc; }
+    .event:last-child td { border-bottom: 0; }
+    .event .magnitude { color: var(--teal); font-weight: 720; }
+    .event time { font-variant-numeric: tabular-nums; }
+    .event time span { display: inline-block; white-space: nowrap; }
+    .event time span + span { color: var(--muted); }
+
+    .placeholder {
+      padding: 30px 16px;
+      min-height: 160px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    td.placeholder { height: 160px; padding-inline: 16px; }
+
+    .placeholder-mark {
+      display: block;
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 10px;
+      border-radius: 9px;
+      border: 1px solid #dce7eb;
+      background-color: #f3f8fa;
+      background-repeat: no-repeat;
+    }
+
+    .table-mark {
+      background-image: linear-gradient(#7895a0, #7895a0), linear-gradient(#9ab0b9, #9ab0b9), linear-gradient(#9ab0b9, #9ab0b9);
+      background-size: 16px 2px, 16px 2px, 12px 2px;
+      background-position: left 8px top 10px, left 8px top 15px, left 8px top 20px;
+    }
+
+    .chart-mark {
+      background-image: linear-gradient(#9ab0b9, #9ab0b9), linear-gradient(#7895a0, #7895a0), linear-gradient(#9ab0b9, #9ab0b9);
+      background-size: 3px 9px, 3px 15px, 3px 12px;
+      background-position: left 8px bottom 8px, left 14px bottom 8px, left 20px bottom 8px;
+    }
+
+    .table-note, .chart-note {
+      padding: 9px 19px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .table-note { border-top: 1px solid #e7eef1; }
+
+    #chart-empty {
+      display: grid;
+      place-content: center;
+      min-height: 201px;
+      border-top: 1px solid var(--line);
+    }
+
+    #chart {
+      padding: 13px 19px 15px;
+      border-top: 1px solid var(--line);
+    }
+
+    .plot-area { display: grid; gap: 11px; }
+
+    .bar-label {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 3px;
+    }
+
+    .bar-place {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: pre;
+    }
+
+    .bar-value {
+      color: var(--teal);
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      height: 11px;
+      position: relative;
+      background: #eaf2f4;
+      border-radius: 3px;
+    }
+
+    .bar-track::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 var(--zero);
+      border-left: 1px solid #a4bbc3;
+    }
+
+    .bar-fill {
+      height: 100%;
+      position: absolute;
+      top: 0;
+      border-radius: 3px;
+      background: #187e73;
+    }
+
+    .bar-fill.zero {
+      background: #187e73;
+      width: 2px;
+    }
+
+    .axis {
+      display: flex;
+      position: relative;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #cddbe1;
+      color: var(--muted);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-note { padding: 8px 0 0; }
+
+    @media (max-width: 800px) {
+      .frame { width: calc(100% - 40px); }
+      .hero { padding-inline: 29px; }
+      .result-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 690px) {
+      .range { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .range .period { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 540px) {
+      .frame { width: calc(100% - 28px); }
+      .masthead .frame { min-height: 52px; }
+      main.frame { padding-top: 14px; }
+      .hero { min-height: 159px; padding: 24px 18px; }
+      .hero canvas { width: 100%; opacity: .32; }
+      .hero p { max-width: 26em; font-size: 13px; margin-top: 9px; }
+      .filters { grid-template-columns: minmax(0, 1fr); margin-top: 12px; padding: 15px; gap: 14px; }
+      .results { margin-top: 21px; }
+      .results-heading h2 { font-size: 20px; }
+      .result-grid { gap: 12px; }
+      .panel-heading { padding: 13px 12px; }
+      .table-note, #chart { padding-inline: 12px; }
+      table { font-size: 12px; }
+      col.place { width: 39%; }
+      col.time { width: 29%; }
+      col.mag { width: 12%; }
+      col.depth { width: 20%; }
+      th, td { padding-inline: 4px; }
+      th:first-child, td:first-child { padding-left: 10px; }
+      th:last-child, td:last-child { padding-right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>地震目录</div>
+      <p class="source">数据来源 <strong>USGS</strong></p>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="hero" aria-labelledby="page-title">
+      <canvas id="hero-art" width="720" height="220" aria-hidden="true"></canvas>
+      <div>
+        <h1 id="page-title">USGS 历史地震查询</h1>
+        <p>按发生时间升序检索，保留 USGS 地点原文。</p>
+      </div>
+    </section>
+
+    <section class="filters" aria-labelledby="filter-title">
+      <div>
+        <h2 id="filter-title">固定查询范围</h2>
+        <dl class="range">
+          <div class="period">
+            <dt>时段（UTC）</dt>
+            <dd><time datetime="2024-04-05">2024-04-05</time><span class="date-separator">至</span><time datetime="2024-04-06">2024-04-06</time></dd>
+          </div>
+          <div>
+            <dt>地震范围</dt>
+            <dd>全球</dd>
+          </div>
+          <div>
+            <dt>震级门槛</dt>
+            <dd>M4.0 及以上</dd>
+          </div>
+          <div>
+            <dt>记录上限</dt>
+            <dd>8 条</dd>
+          </div>
+        </dl>
+      </div>
+      <button id="query-button" type="button" aria-controls="result-grid">
+        <span class="search-icon" aria-hidden="true"></span><span>查询</span>
+      </button>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading">
+        <h2 id="results-title">查询结果</h2>
+        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">尚未查询</p>
+      </div>
+      <div id="result-grid" class="result-grid">
+        <section class="panel" aria-labelledby="table-title">
+          <header class="panel-heading"><h3 id="table-title">地震明细</h3></header>
+          <table aria-labelledby="table-title">
+            <colgroup><col class="place"><col class="time"><col class="mag"><col class="depth"></colgroup>
+            <thead>
+              <tr><th scope="col">地点原文</th><th scope="col">时间（UTC）</th><th scope="col" class="numeric">震级</th><th scope="col" class="numeric">深度 (km)</th></tr>
+            </thead>
+            <tbody id="records"></tbody>
+            <tbody id="table-empty">
+              <tr><td colspan="4" class="placeholder">
+                <span class="placeholder-mark table-mark" aria-hidden="true"></span>
+                <span id="table-message">点击「查询」获取记录。</span>
+              </td></tr>
+            </tbody>
+          </table>
+          <p id="table-note" class="table-note" hidden>— 表示该字段缺失或为空。</p>
+        </section>
+
+        <figure class="panel" aria-labelledby="chart-title">
+          <figcaption class="panel-heading">
+            <h3 id="chart-title">震级比较</h3>
+            <p>震级（M）</p>
+          </figcaption>
+          <div id="chart-empty" class="placeholder">
+            <span class="placeholder-mark chart-mark" aria-hidden="true"></span>
+            <span id="chart-message">查询后按记录顺序显示震级。</span>
+          </div>
+          <div id="chart" hidden>
+            <div id="plot-area" class="plot-area" role="list" aria-label="各条记录的震级"></div>
+            <div id="axis" class="axis" aria-hidden="true"></div>
+            <p id="chart-note" class="chart-note" hidden></p>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <script>
+    "use strict";
+
+    const endpoint = "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2024-04-05&endtime=2024-04-06&minmagnitude=4&orderby=time-asc&limit=8&eventtype=earthquake";
+    const recordLimit = 8;
+    const byId = (id) => document.getElementById(id);
+    const records = byId("records");
+    const tableNote = byId("table-note");
+    const chart = byId("chart");
+    const plotArea = byId("plot-area");
+    const axis = byId("axis");
+    const chartNote = byId("chart-note");
+    let activeQuery;
+
+    function setStatus(kind, message) {
+      const status = byId("status");
+      status.dataset.kind = kind;
+      status.textContent = message;
+      byId("result-grid").setAttribute("aria-busy", String(kind === "loading"));
+    }
+
+    function clearResults(tableMessage, chartMessage) {
+      records.replaceChildren();
+      tableNote.hidden = true;
+      byId("table-empty").hidden = false;
+      byId("table-message").textContent = tableMessage;
+      chart.hidden = true;
+      plotArea.replaceChildren();
+      axis.replaceChildren();
+      chartNote.hidden = true;
+      byId("chart-empty").hidden = false;
+      byId("chart-message").textContent = chartMessage;
+    }
+
+    function missingLabel(value) {
+      if (value === undefined) return "字段缺失";
+      if (value === null) return "值为空";
+      if (typeof value === "string" && value.trim() === "") return "地点原文为空白";
+      return "";
+    }
+
+    function readNumber(value) {
+      if (value == null || Number.isFinite(value)) return value;
+      throw new Error("USGS 返回的数值字段格式异常。");
+    }
+
+    function readRow(feature) {
+      if (!feature || typeof feature !== "object" || Array.isArray(feature)) {
+        throw new Error("USGS 返回的地震记录格式异常。");
+      }
+      const { properties, geometry } = feature;
+      if ((properties != null && (typeof properties !== "object" || Array.isArray(properties))) ||
+          (geometry != null && (typeof geometry !== "object" || Array.isArray(geometry))) ||
+          (geometry?.coordinates != null && !Array.isArray(geometry.coordinates))) {
+        throw new Error("USGS 返回的地震记录格式异常。");
+      }
+
+      const place = properties?.place;
+      if (place != null && typeof place !== "string") {
+        throw new Error("USGS 返回的地点字段格式异常。");
+      }
+
+      const timestamp = readNumber(properties?.time);
+      let time = timestamp;
+      if (timestamp != null) {
+        const date = new Date(timestamp);
+        if (!Number.isSafeInteger(timestamp) || !Number.isFinite(date.getTime())) {
+          throw new Error("USGS 返回的时间字段格式异常。");
+        }
+        time = date.toISOString();
+      }
+      return {
+        place,
+        time,
+        magnitude: readNumber(properties?.mag),
+        depth: readNumber(geometry?.coordinates?.[2])
+      };
+    }
+
+    function appendCell(row, value, className, isTime = false) {
+      const cell = row.insertCell();
+      cell.className = className;
+      const missing = missingLabel(value);
+      if (missing) {
+        cell.textContent = "—";
+        cell.title = missing;
+        cell.setAttribute("aria-label", missing);
+      } else if (isTime) {
+        const time = document.createElement("time");
+        time.dateTime = value;
+        const datePart = document.createElement("span");
+        const clockPart = document.createElement("span");
+        [datePart.textContent, clockPart.textContent] = value.slice(0, -1).split("T");
+        time.append(datePart, " ", clockPart);
+        cell.append(time);
+      } else {
+        if (className === "place-value") cell.dir = "auto";
+        cell.textContent = String(value);
+      }
+      return Boolean(missing);
+    }
+
+    function renderTable(rows) {
+      const contents = document.createDocumentFragment();
+      let hasMissing = false;
+      for (const record of rows) {
+        const row = document.createElement("tr");
+        row.className = "event";
+        const missing = [
+          appendCell(row, record.place, "place-value"),
+          appendCell(row, record.time, "event-time", true),
+          appendCell(row, record.magnitude, "numeric magnitude"),
+          appendCell(row, record.depth, "numeric")
+        ];
+        if (missing.includes(true)) hasMissing = true;
+        contents.append(row);
+      }
+      records.replaceChildren(contents);
+      byId("table-empty").hidden = true;
+      tableNote.hidden = !hasMissing;
+    }
+
+    function renderChart(rows) {
+      const values = rows.filter((record) => record.magnitude != null);
+      if (!values.length) {
+        byId("chart-message").textContent = "这批记录没有可比较的震级。";
+        return;
+      }
+
+      const magnitudes = values.map((record) => record.magnitude);
+      const low = Math.min(0, ...magnitudes);
+      const high = Math.max(0, ...magnitudes);
+      const step = Math.max(1, Math.ceil((high / 4) - (low / 4)));
+      const start = Math.floor(low / step) * step;
+      const end = Math.max(step, Math.ceil(high / step) * step);
+      const span = end - start;
+      if (!Number.isFinite(span)) throw new Error("USGS 返回的震级超出图表范围。");
+      const position = (value) => ((value - start) / span) * 100;
+      const zero = position(0);
+
+      for (const [index, record] of rows.entries()) {
+        if (record.magnitude == null) continue;
+        const item = document.createElement("div");
+        item.setAttribute("role", "listitem");
+        const label = document.createElement("div");
+        label.className = "bar-label";
+
+        const place = document.createElement("span");
+        place.className = "bar-place";
+        place.dir = "auto";
+        place.textContent = missingLabel(record.place) ? "第 " + (index + 1) + " 条（地点缺失）" : record.place;
+        place.title = place.textContent;
+
+        const value = document.createElement("span");
+        value.className = "bar-value";
+        value.textContent = String(record.magnitude);
+        label.append(place, value);
+
+        const track = document.createElement("div");
+        track.className = "bar-track";
+        track.setAttribute("aria-hidden", "true");
+        track.style.setProperty("--zero", zero + "%");
+        const fill = document.createElement("div");
+        fill.className = "bar-fill";
+        const point = position(record.magnitude);
+        fill.style.left = Math.min(zero, point) + "%";
+        if (record.magnitude === 0) {
+          fill.classList.add("zero");
+        } else {
+          fill.style.width = Math.abs(point - zero) + "%";
+        }
+        track.append(fill);
+        item.append(label, track);
+        plotArea.append(item);
+      }
+
+      const intervals = Math.round(span / step);
+      for (let index = 0; index <= intervals; index += 1) {
+        const tick = document.createElement("span");
+        tick.textContent = String(start + step * index);
+        axis.append(tick);
+      }
+
+      const missing = rows.length - values.length;
+      chartNote.hidden = missing === 0;
+      chartNote.textContent = missing ? missing + " 条记录的震级缺失或为空。" : "";
+      byId("chart-empty").hidden = true;
+      chart.hidden = false;
+    }
+
+    function renderEmpty() {
+      clearResults("该范围内没有返回地震记录。", "没有可比较的震级。");
+      setStatus("empty", "查询完成 · 0 条记录");
+    }
+
+    async function query() {
+      activeQuery?.abort();
+      const controller = new AbortController();
+      activeQuery = controller;
+      const timeout = setTimeout(() => controller.abort(), 20000);
+
+      setStatus("loading", "正在向 USGS 查询…");
+      clearResults("正在获取地震明细。", "正在等待震级数据。");
+
+      try {
+        let response;
+        try {
+          response = await fetch(endpoint, {
+            method: "GET",
+            mode: "cors",
+            credentials: "omit",
+            redirect: "error",
+            referrerPolicy: "no-referrer",
+            cache: "no-store",
+            signal: controller.signal
+          });
+        } catch {
+          throw new Error("无法连接 USGS，请检查网络后重查。");
+        }
+
+        if (activeQuery !== controller) return;
+        if (controller.signal.aborted) throw new Error("查询超时。");
+        if (response.status === 401 || response.status === 403) {
+          throw new Error("USGS 拒绝访问（HTTP " + response.status + "）。");
+        }
+        if (!response.ok) {
+          throw new Error("USGS 查询失败（HTTP " + response.status + "），请重查。");
+        }
+        if (response.status === 204) {
+          renderEmpty();
+          return;
+        }
+
+        let collection;
+        try {
+          collection = await response.json();
+        } catch {
+          throw new Error("USGS 返回的内容无法解析，请重查。");
+        }
+        if (activeQuery !== controller) return;
+        if (controller.signal.aborted) throw new Error("查询超时。");
+        if (collection?.type !== "FeatureCollection" || !Array.isArray(collection.features)) {
+          throw new Error("USGS 返回的数据结构异常，请重查。");
+        }
+
+        const rows = collection.features.slice(0, recordLimit).map(readRow);
+        if (rows.length === 0) {
+          renderEmpty();
+          return;
+        }
+        renderTable(rows);
+        renderChart(rows);
+        setStatus("ready", "查询完成 · " + rows.length + " 条记录");
+      } catch (error) {
+        if (activeQuery !== controller) return;
+        clearResults("本次查询未取得记录。", "本次查询未取得震级数据。");
+        setStatus("error", controller.signal.aborted ? "查询超时，请重查。" : error.message);
+      } finally {
+        clearTimeout(timeout);
+        if (activeQuery === controller) activeQuery = undefined;
+      }
+    }
+
+    function drawHeaderArt() {
+      const canvas = byId("hero-art");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const { width, height } = canvas;
+      const fade = ctx.createLinearGradient(0, 0, width, 0);
+      fade.addColorStop(0, "rgba(119, 196, 197, 0)");
+      fade.addColorStop(.65, "rgba(119, 196, 197, .20)");
+      fade.addColorStop(1, "rgba(119, 196, 197, .12)");
+      ctx.strokeStyle = fade;
+      ctx.beginPath();
+      for (let x = 18; x < width; x += 24) {
+        ctx.moveTo(x + .5, 0);
+        ctx.lineTo(x + .5, height);
+      }
+      for (let y = 13; y < height; y += 24) {
+        ctx.moveTo(0, y + .5);
+        ctx.lineTo(width, y + .5);
+      }
+      ctx.stroke();
+
+      const waveColor = ctx.createLinearGradient(0, 0, width, 0);
+      waveColor.addColorStop(0, "rgba(102, 227, 206, 0)");
+      waveColor.addColorStop(.26, "rgba(102, 227, 206, .10)");
+      waveColor.addColorStop(.72, "rgba(102, 227, 206, .92)");
+      waveColor.addColorStop(1, "rgba(102, 227, 206, .35)");
+      ctx.strokeStyle = waveColor;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let x = 0; x <= width; x += 2) {
+        const distance = (x - 485) / 63;
+        const echo = (x - 600) / 54;
+        const amplitude = 1.6 + 62 * Math.exp(-(distance ** 2)) + 20 * Math.exp(-(echo ** 2));
+        const oscillation = .56 * Math.sin(x * .22) + .27 * Math.sin(x * .62) + .17 * Math.cos(x * .94);
+        const y = 109 + amplitude * oscillation;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    byId("query-button").addEventListener("click", query);
+    drawHeaderArt();
+  </script>
+</body>
+</html>

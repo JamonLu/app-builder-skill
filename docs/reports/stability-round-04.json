@@ -134,14 +134,14 @@
         "note": "guid 位于默认折叠的 <details> 内导致首屏 innerText 未暴露；无底图模式按主档中心点与外包框绘制了真实坐标使得 mapCanvases=1 且 basemap.tileOk=0"
       },
       "previewFiles": {
-        "html": ".workspace/api-lite/stability-r04/reservoir-A/index.html",
-        "selectedApi": ".workspace/api-lite/stability-r04/reservoir-A/selected-api.json",
-        "desktopFullPng": ".workspace/api-lite/stability-r04/reservoir-A/desktop-full.png",
-        "desktopPng": ".workspace/api-lite/stability-r04/reservoir-A/desktop.png",
-        "dailyPng": ".workspace/api-lite/stability-r04/reservoir-A/daily.png",
-        "curvePng": ".workspace/api-lite/stability-r04/reservoir-A/curve.png",
-        "page2Png": ".workspace/api-lite/stability-r04/reservoir-A/page2.png",
-        "mobilePng": ".workspace/api-lite/stability-r04/reservoir-A/mobile.png"
+        "html": "eval/results/round-04/reservoir-A/index.html",
+        "selectedApi": "eval/results/round-04/reservoir-A/selected-api.json",
+        "desktopFullPng": "eval/results/round-04/reservoir-A/desktop-full.png",
+        "desktopPng": "eval/results/round-04/reservoir-A/desktop.png",
+        "dailyPng": "eval/results/round-04/reservoir-A/daily.png",
+        "curvePng": "eval/results/round-04/reservoir-A/curve.png",
+        "page2Png": "eval/results/round-04/reservoir-A/page2.png",
+        "mobilePng": "eval/results/round-04/reservoir-A/mobile.png"
       }
     }
   }

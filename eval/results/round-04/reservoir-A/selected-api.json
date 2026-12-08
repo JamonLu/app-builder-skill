@@ -1,0 +1,722 @@
+{
+  "selectedReservoir": {
+    "res_name": "大眼塘水库",
+    "guid": "000c00f18f90ac04fea2abcf6b3a18e9",
+    "res_code": "HP0013610290001633",
+    "res_reg_code": "36102950036-A4"
+  },
+  "baseUrl": "http://dmp.jxstjh.com:22229",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "requestOptions": {
+    "credentials": "omit",
+    "redirect": "error",
+    "mode": "cors",
+    "cache": "no-store"
+  },
+  "requestBodyConvention": "requestBody 为首页请求体。翻页只将 pageNo 改为所列允许值。雨情首页及翻页按 requestBodyBindings 将唯一占位值替换为验证后的测站 GUID；其它参数保持原样。",
+  "calls": [
+    {
+      "operationId": "hydro_1895007585102536706",
+      "path": "/servers/base01/att_res_base/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 2,
+        "columns": [
+          "guid",
+          "res_code",
+          "res_name",
+          "res_reg_code",
+          "res_type",
+          "res_func",
+          "eng_grad",
+          "eng_scal",
+          "eng_stat",
+          "comp_date",
+          "rv_name",
+          "bas_name",
+          "res_loc",
+          "center_long",
+          "center_lat",
+          "low_left_long",
+          "low_left_lat",
+          "up_right_long",
+          "up_right_lat",
+          "height_base_std_tp"
+        ],
+        "filters": [
+          {
+            "name": "guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          },
+          {
+            "name": "res_code",
+            "operator": "=",
+            "value": [
+              "HP0013610290001633"
+            ]
+          }
+        ]
+      },
+      "purpose": "按 GUID 和工程编码查唯一主档，核对名称及登记码后开放关联查询。显示工程概况和位置。",
+      "recordsPath": "$.resultList"
+    },
+    {
+      "operationId": "hydro_1895007382161137665",
+      "path": "/servers/base01/att_res_stag_char/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "res_guid",
+          "chec_fl_stag",
+          "des_fl_stag",
+          "flpr_high_stag",
+          "norm_pool_stag",
+          "dead_stag",
+          "norm_pool_cap",
+          "tot_cap"
+        ],
+        "filters": [
+          {
+            "name": "res_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "特征水位剖面和库容指标。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_1895007973331509249",
+      "path": "/servers/base01/att_res_flse_lim/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "res_guid",
+          "water_date_name",
+          "start_month",
+          "start_day",
+          "end_month",
+          "end_day",
+          "flse_lim_stag"
+        ],
+        "filters": [
+          {
+            "name": "res_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "start_month",
+            "direction": "asc"
+          },
+          {
+            "column": "start_day",
+            "direction": "asc"
+          },
+          {
+            "column": "guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "核对不同汛期时段的限制水位，保留有效时段。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_1895005457369866241",
+      "path": "/servers/base01/att_res_stag_cap_disc/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 12,
+        "columns": [
+          "guid",
+          "res_guid",
+          "stag",
+          "cap",
+          "order_id",
+          "point_type",
+          "bgfrym"
+        ],
+        "filters": [
+          {
+            "name": "res_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "stag",
+            "direction": "asc"
+          },
+          {
+            "column": "order_id",
+            "direction": "asc"
+          },
+          {
+            "column": "guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "水位与库容的离散点、关系图及逐页明细。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_1895022490979475458",
+      "path": "/servers/monitor01/dws_res_st_water_monitor_real_hour/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "res_guid",
+          "st_guid",
+          "st_code",
+          "st_name",
+          "tm",
+          "res_level",
+          "res_storage",
+          "dayrz",
+          "yestrz"
+        ],
+        "filters": [
+          {
+            "name": "res_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "tm",
+            "direction": "desc"
+          },
+          {
+            "column": "st_guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "最近水文观测、实测库水位与蓄水量，以及水库至水文测站的关联。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_1895022998867746817",
+      "path": "/servers/monitor01/dws_res_water_rainfull_monitor_day/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 12,
+        "columns": [
+          "res_guid",
+          "st_guid",
+          "st_code",
+          "device_guid",
+          "dt",
+          "day_avg_level",
+          "day_total_rainfall"
+        ],
+        "filters": [
+          {
+            "name": "res_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "dt",
+            "direction": "desc"
+          },
+          {
+            "column": "st_guid",
+            "direction": "asc"
+          },
+          {
+            "column": "device_guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "水雨情日统计，按测站及设备显示实取日均水位和日总雨量。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_1895019618250334210",
+      "path": "/servers/monitor01/dws_rainfall_monitor_real_hour/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "st_guid",
+          "st_code",
+          "st_name",
+          "tm",
+          "metric_drp",
+          "metric_hour24"
+        ],
+        "filters": [
+          {
+            "name": "st_guid",
+            "operator": "=",
+            "value": [
+              "{hydro:page1:selected.st_guid}"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "tm",
+            "direction": "desc"
+          }
+        ]
+      },
+      "purpose": "查询经水情数据关联本水库的水文站小时雨量。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ],
+      "requestBodyBindings": {
+        "filters[0].value[0]": {
+          "placeholder": "{hydro:page1:selected.st_guid}",
+          "sourceOperationId": "hydro_1895022490979475458",
+          "sourceField": "$.resultList[*].st_guid",
+          "resolution": "取水情第一页按 tm 降序、st_guid 升序返回的首条有效关联测站 GUID。整页先核对 res_guid；本字段缺失则不发送。"
+        }
+      }
+    },
+    {
+      "operationId": "hydro_1895007850568425473",
+      "path": "/servers/base01/att_res_demarcation/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "res_guid",
+          "demarcation_type",
+          "demarcation_polygon",
+          "update_time"
+        ],
+        "filters": [
+          {
+            "name": "res_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "查划界确权记录，校验 GeoJSON、坐标和类型依据。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_1895009004765388801",
+      "path": "/servers/biz01/dwd_res_manage_person/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "res_guid",
+          "type",
+          "type_name",
+          "user_unit",
+          "position"
+        ],
+        "filters": [
+          {
+            "name": "res_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "type",
+            "direction": "asc"
+          },
+          {
+            "column": "guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "查防汛责任类型、岗位与单位。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_1895007645445988354",
+      "path": "/servers/base01/att_res_mgr_sys_b/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "res_guid",
+          "c_unit_name",
+          "m_unit_name",
+          "m_unit_nature",
+          "r_unit_name"
+        ],
+        "filters": [
+          {
+            "name": "res_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "查主管部门、管理单位、管理单位性质及登记机构。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_2014506823841017858",
+      "path": "/servers/biz01/res_patrol_task",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "project_guid",
+          "task_start_date",
+          "task_stop_date",
+          "task_number",
+          "over_number",
+          "is_complete"
+        ],
+        "filters": [
+          {
+            "name": "project_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "task_start_date",
+            "direction": "desc"
+          },
+          {
+            "column": "guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "查巡查任务时间、计划与完成次数及任务完成状态。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_1895009377219584001",
+      "path": "/servers/base01/res_patrol_record/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "project_guid",
+          "patrol_type_name",
+          "start_time",
+          "end_time",
+          "is_complete"
+        ],
+        "filters": [
+          {
+            "name": "project_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "start_time",
+            "direction": "desc"
+          },
+          {
+            "column": "guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "查实际巡查记录的巡查类型、起止时间和完成状态。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_1895007520619307010",
+      "path": "/servers/base01/att_res_safety_monitor/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "res_guid",
+          "is_identify",
+          "safety_appraisal_time",
+          "safety_appraisal_type",
+          "safety_appraisal_result",
+          "appraisal_unit_name",
+          "inatt_time"
+        ],
+        "filters": [
+          {
+            "name": "res_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "safety_appraisal_time",
+            "direction": "desc"
+          },
+          {
+            "column": "guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "查鉴定日期、类别、结论和鉴定单位。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_1895006907697274882",
+      "path": "/servers/base01/att_res_danger_reinforce/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "res_guid",
+          "batch",
+          "reinforce_tm",
+          "reinforce_comp_tm",
+          "completion_datetime",
+          "have_safe_build_pros"
+        ],
+        "filters": [
+          {
+            "name": "res_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "reinforce_tm",
+            "direction": "desc"
+          },
+          {
+            "column": "guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "查除险加固批次、实施经历和关键日期。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "operationId": "hydro_1895008557266706433",
+      "path": "/servers/biz01/res_emer_sch/api",
+      "method": "POST",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "res_guid",
+          "emer_type",
+          "is_compose",
+          "compose_date",
+          "compose_unit_name",
+          "is_approve",
+          "approve_date",
+          "approve_dept_name"
+        ],
+        "filters": [
+          {
+            "name": "res_guid",
+            "operator": "=",
+            "value": [
+              "000c00f18f90ac04fea2abcf6b3a18e9"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "compose_date",
+            "direction": "desc"
+          },
+          {
+            "column": "guid",
+            "direction": "asc"
+          }
+        ]
+      },
+      "purpose": "查应急预案编制与批复元数据。",
+      "recordsPath": "$.resultList",
+      "pageNoValues": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "unavailable": [
+    {
+      "area": "正式底图",
+      "reason": "本次交付采用独立无底图视图，正式影像底图接入未部署。"
+    },
+    {
+      "area": "划界类型对应的管理与保护分类",
+      "reason": "att_res_demarcation.demarcation_type 无类型字典，与范围线目录无同一条几何记录的连接键。只能按原码列示。"
+    },
+    {
+      "area": "划界几何与点位的条件限制",
+      "reason": "主档点和外包框受本次坐标口径支持。划界仅接纳能够验证为 WGS84 或 CGCS2000 经纬度的 GeoJSON 多边形；缺几何、坐标系不明或坐标无效时仅显示记录及限制。测站坐标无本次确认的坐标系依据。"
+    },
+    {
+      "area": "实时雨情的测站条件",
+      "reason": "小时雨情仅查询实时水情第一页中已验证关联的水文站 GUID。没有可用测站 GUID 时不发起请求，水雨情日统计仍独立查询。"
+    },
+    {
+      "area": "实时库水位与特征水位安全判定",
+      "reason": "监测模型未注明计量单位及高程基准，不与特征水位剖面叠加或据此推断超限。"
+    },
+    {
+      "area": "标准化评价、鉴定是否超期、隐患计数及电子档案下载",
+      "reason": "资料未确认本工程的评价得分、正式鉴定时效规则或同口径隐患数据。应急预案仅查询编制及批复元数据，文件路径不在授权范围。"
+    },
+    {
+      "area": "调度规程、度汛方案分类及实时视频、渗压、位移和白蚁",
+      "reason": "应急预案的方案类型缺字典。其余未确认同时满足工程关联、只读标注和本次前端查询范围的接口。"
+    }
+  ]
+}

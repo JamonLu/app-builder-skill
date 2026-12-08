@@ -114,14 +114,14 @@
         }
       },
       "previewFiles": {
-        "html": ".workspace/api-lite/stability-r05/reservoir-A/index.html",
-        "selectedApi": ".workspace/api-lite/stability-r05/reservoir-A/selected-api.json",
-        "desktopFullPng": ".workspace/api-lite/stability-r05/reservoir-A/desktop-full.png",
-        "desktopPng": ".workspace/api-lite/stability-r05/reservoir-A/desktop.png",
-        "dailyPng": ".workspace/api-lite/stability-r05/reservoir-A/daily.png",
-        "curvePng": ".workspace/api-lite/stability-r05/reservoir-A/curve.png",
-        "page2Png": ".workspace/api-lite/stability-r05/reservoir-A/page2.png",
-        "mobilePng": ".workspace/api-lite/stability-r05/reservoir-A/mobile.png"
+        "html": "eval/results/round-05/reservoir-A/index.html",
+        "selectedApi": "eval/results/round-05/reservoir-A/selected-api.json",
+        "desktopFullPng": "eval/results/round-05/reservoir-A/desktop-full.png",
+        "desktopPng": "eval/results/round-05/reservoir-A/desktop.png",
+        "dailyPng": "eval/results/round-05/reservoir-A/daily.png",
+        "curvePng": "eval/results/round-05/reservoir-A/curve.png",
+        "page2Png": "eval/results/round-05/reservoir-A/page2.png",
+        "mobilePng": "eval/results/round-05/reservoir-A/mobile.png"
       }
     }
   }

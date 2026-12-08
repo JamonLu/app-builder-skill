@@ -6,13 +6,13 @@
 
 | 验证维度 | 结论 | 说明 |
 |---|---|---|
-| 单次独立生成 | **ARTIFACT_CREATED** | 耗时 `787.82s`，产出 [index.html](../../.workspace/api-lite/stability-r04/reservoir-A/index.html)（`2,933,334` 字节）与 [接口清单](../../.workspace/api-lite/stability-r04/reservoir-A/selected-api.json)，主动命中 `maplibre-gl-6.21.0`、`reservoir-profile.md` 等全部核心资源。 |
+| 单次独立生成 | **ARTIFACT_CREATED** | 耗时 `787.82s`，产出 [index.html](../../eval/results/round-04/reservoir-A/index.html)（`2,933,334` 字节）与 [接口清单](../../eval/results/round-04/reservoir-A/selected-api.json)，主动命中 `maplibre-gl-6.21.0`、`reservoir-profile.md` 等全部核心资源。 |
 | MapLibre 6.21 + 空间要素 | **核心点框落地 / 影像未启用** | 成功通过 `inline-html.py` 将 MapLibre 6.21.0 ESM + Worker + `proj4` 内联进严格 CSP 单文件（零 `CSP` 违规与运行时错误），无底图画布上精准绘制了主档中心点与 `low_left~up_right` 虚线外包参考框；**但模型遵守 [SKILL.md](../../skills/app-builder/SKILL.md#L14)“凭证不进入 HTML”红线，未将 `auth.txt` 中的明文底图口令写进 HTML，主动回退为无底图模式**，导致 `basemapRendered: false`。 |
 | Playwright 独立验证 | **19/20 PASS（综合 `FAIL`）** | 15 个授权只读 POST 全 HTTP 200（14 条有记录、1 条空结果）、两跳测站 `st_guid` 关联、Real `pageNo=2` 翻页（`hydro_1895005457369866241` 返回 12 条）、Mock 负毫秒/翻页、全量 `CSP` 与零错误均 **PASS**；唯一未过项为 `basemapRendered: false`。 |
 | 桌面端与移动端视口 | **PASS** | 加载前后桌面端均稳定在 **`1440px`**，390px 移动端稳定在 **`390px`**；且移动端特征水位 SVG 右侧文字贴边问题已显著改善（留白充足）。 |
 | 数值精确核对 | **4/7 PASS（见明细）** | 12 对水位库容、12 天日总雨量与日平均水位（已适配类目轴与 `日总雨量` 下拉切换）、零原始时间戳泄露及 Mock 分页均 **PASS**；另有 2 项口径/布局原因与 1 项依赖项（`actualIdentityMatchesPage: false` 因 `工程关联标识` 使用默认折叠 `<details>` 导致页面首屏文本未展开 `guid`；`rangeRegisterWithoutInventedGeometry: false` 因无底图画布渲染了主档点框使 `mapCanvases=1`；另视觉复检发现源值 `防洪高水位 -1` 哨兵值仍未按规范剔除）。 |
 
-预览文件：[index.html](../../.workspace/api-lite/stability-r04/reservoir-A/index.html) · [桌面全页截图](../../.workspace/api-lite/stability-r04/reservoir-A/desktop-full.png) · [桌面首屏截图](../../.workspace/api-lite/stability-r04/reservoir-A/desktop.png) · [日过程截图](../../.workspace/api-lite/stability-r04/reservoir-A/daily.png) · [第 2 页截图](../../.workspace/api-lite/stability-r04/reservoir-A/page2.png) · [移动端截图](../../.workspace/api-lite/stability-r04/reservoir-A/mobile.png)
+预览文件：[index.html](../../eval/results/round-04/reservoir-A/index.html) · [桌面全页截图](../../eval/results/round-04/reservoir-A/desktop-full.png) · [桌面首屏截图](../../eval/results/round-04/reservoir-A/desktop.png) · [日过程截图](../../eval/results/round-04/reservoir-A/daily.png) · [第 2 页截图](../../eval/results/round-04/reservoir-A/page2.png) · [移动端截图](../../eval/results/round-04/reservoir-A/mobile.png)
 
 ---
 

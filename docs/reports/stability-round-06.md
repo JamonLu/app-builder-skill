@@ -6,14 +6,14 @@
 
 | 验证维度 | 结论 | 说明 |
 |---|---|---|
-| 单次独立生成 | **ARTIFACT_CREATED** | 耗时 `795.32s`，产出 [index.html](../../.workspace/api-lite/stability-r06/reservoir-A/index.html)（`1,931,100` 字节）与 [接口清单](../../.workspace/api-lite/stability-r06/reservoir-A/selected-api.json)（共 `15` 个调用 + `displayNotes`/`unavailable` 技术说明已外置）。 |
+| 单次独立生成 | **ARTIFACT_CREATED** | 耗时 `795.32s`，产出 [index.html](../../eval/results/round-06/reservoir-A/index.html)（`1,931,100` 字节）与 [接口清单](../../eval/results/round-06/reservoir-A/selected-api.json)（共 `15` 个调用 + `displayNotes`/`unavailable` 技术说明已外置）。 |
 | 正文去冗余文案（视觉验收） | **PASS** | `desktop-full.png` 与 `mobile.png` 确认卡片正文中已彻底去除 `来源 · xxx`、`已加载本页 N 条`、`时效待核实`、`源时区未知`、`高程基准待核实`、`GUID 用于关联业务表` 等开发/审计说明，仅保留业务指标名、数值、单位与极简状态（`未编制`、`暂无数据`、`—`、`已建`）。 |
 | 真实卫星影像与空间落点 | **PASS** | 首开严格保持零网络；点击「刷新工程画像」后向 `generateToken` 申请 1 次短期令牌并成功加载 6 张 `JX_ImageMap_4547`（`EPSG:4547`）真实高清瓦片（HTTP 200、平均 `144,277` B、最大 `151,088` B、0 失败），蓝色工程点精确落在大眼塘坝址、虚线外包框完整覆盖主库区。 |
 | 桌面端与移动端视口 | **PASS** | 桌面端首开与加载后均收敛至 **`1440px`**，390px 移动端收敛至 **`390px`**，零水平溢出、零 CSP 违规、零运行时报错、零原始时间戳泄露；真实第 2 页翻页（`水位库容` HTTP 200）生效。 |
 | Playwright 独立验证（`--label 01`） | **FAIL（18 / 20）** | **归因明确**：本轮生成产物未内联 `vendor/echarts-6.1.0/echarts.min.js`，而是手写了原生 `<canvas>` 2D 绘图，导致验收脚本无法通过 `[_echarts_instance_]` 采集图表（`chartRendered: false`，亦连带使 `check_reservoir_values.py` 报 `无法唯一定位图表`）；同时 `mockZeroRetained` 在切换 `雨量` Tab 前未在首屏可见文本命中 `0`。 |
 | 其余待打磨项（供后续版本跟进） | **已记录** | 1）`特征水位` 卡片与 SVG 剖面仍残留源接口哨兵值 `防洪高水位 -1 m`；2）`[监测与库容]` 默认 `水位` Tab 绘制实时表（仅 1 个当前点 `56.31`），未优先绘出 `hydro_1895022998867746817` 多日过程线；3）后续可按参考图继续重构为三栏工程画像布局并强化 ECharts 必选约束。 |
 
-预览文件：[index.html](../../.workspace/api-lite/stability-r06/reservoir-A/index.html) · [桌面全页截图](../../.workspace/api-lite/stability-r06/reservoir-A/desktop-full.png) · [桌面首屏截图](../../.workspace/api-lite/stability-r06/reservoir-A/desktop.png) · [库容曲线截图](../../.workspace/api-lite/stability-r06/reservoir-A/curve.png) · [第 2 页截图](../../.workspace/api-lite/stability-r06/reservoir-A/page2.png) · [移动端截图](../../.workspace/api-lite/stability-r06/reservoir-A/mobile.png)
+预览文件：[index.html](../../eval/results/round-06/reservoir-A/index.html) · [桌面全页截图](../../eval/results/round-06/reservoir-A/desktop-full.png) · [桌面首屏截图](../../eval/results/round-06/reservoir-A/desktop.png) · [库容曲线截图](../../eval/results/round-06/reservoir-A/curve.png) · [第 2 页截图](../../eval/results/round-06/reservoir-A/page2.png) · [移动端截图](../../eval/results/round-06/reservoir-A/mobile.png)
 
 ---
 
