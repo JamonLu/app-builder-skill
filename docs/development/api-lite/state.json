@@ -34,15 +34,19 @@
     "evidence": "docs/development/api-lite/visual-evidence.json"
   },
   "stabilityIteration": {
-    "round": "02",
+    "round": "03",
     "status": "AWAITING_OWNER_CONFIRMATION",
     "tag": "api-lite-stability-baseline-20261208",
-    "frozenSkillCommit": "bcecd3a840b8c4983d51bb8f1d17876cd4790d11",
+    "frozenSkillCommit": "709603e6b4a6e383160d14c1c0c5f395c1f0412b",
     "generationAttemptsPerCase": 1,
     "testedCases": 1,
     "browserVerifiedCases": 1,
-    "report": "docs/development/api-lite/stability-round-02.md",
-    "evidence": "docs/development/api-lite/stability-round-02.json",
+    "report": "docs/development/api-lite/stability-round-03.md",
+    "evidence": "docs/development/api-lite/stability-round-03.json",
+    "priorRound02": {
+      "report": "docs/development/api-lite/stability-round-02.md",
+      "evidence": "docs/development/api-lite/stability-round-02.json"
+    },
     "priorRound01": {
       "report": "docs/development/api-lite/stability-round-01.md",
       "evidence": "docs/development/api-lite/stability-round-01.json"

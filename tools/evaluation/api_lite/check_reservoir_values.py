@@ -25,7 +25,8 @@ def main():
     clock=lambda ms,tz:datetime.fromtimestamp(ms/1000,tz).date()
 
     def rendered(*keywords, exclude=()):
-        matched=[]
+        by_series=[]
+        by_chart=[]
         seen_names=set()
         for chart in charts:
             reg=chart.get('region') or ''
@@ -36,11 +37,16 @@ def main():
                 sname=s.get('name') or ''
                 if exclude and any(ex in sname for ex in exclude):
                     continue
-                if any(kw in sname or kw in lbl or kw in reg for kw in keywords):
-                    key=(sname, reg)
-                    if key not in seen_names:
-                        seen_names.add(key)
-                        matched.append(s)
+                key=(sname, reg)
+                if key in seen_names:
+                    continue
+                if any(kw in sname for kw in keywords):
+                    seen_names.add(key)
+                    by_series.append(s)
+                elif any(kw in lbl or kw in reg for kw in keywords):
+                    seen_names.add(key)
+                    by_chart.append(s)
+        matched=by_series or by_chart
         if len(matched)!=1:
             raise ValueError(f'无法唯一定位图表：{keywords[0]}')
         return [dict(x=item[0],y=item[1]) for item in matched[0]['data']]

@@ -28,6 +28,33 @@ const withoutPage = (x) => {
   delete copy.pageNo;
   return copy;
 };
+const matchesExpectedBody = (payload, spec, resolvedMap) => {
+  if (!spec || !payload || typeof payload !== "object" || Array.isArray(payload)) return false;
+  if (!spec.dynamicBinding) return compare(withoutPage(payload), withoutPage(spec.body));
+  const { placeholder, sourceOperationId, sourceField, filterName } = spec.dynamicBinding;
+  const resolvedSet = resolvedMap?.get(`${sourceOperationId}:${sourceField}`);
+  if (!resolvedSet || resolvedSet.size === 0) return false;
+  const filters = Array.isArray(payload.filters) ? payload.filters : [];
+  let matched = false;
+  const normalizedFilters = filters.map((rule) => {
+    if (
+      !matched &&
+      rule &&
+      rule.name === filterName &&
+      rule.operator === "=" &&
+      Array.isArray(rule.value) &&
+      rule.value.length === 1 &&
+      typeof rule.value[0] === "string" &&
+      resolvedSet.has(rule.value[0])
+    ) {
+      matched = true;
+      return { ...rule, value: [placeholder] };
+    }
+    return rule;
+  });
+  if (!matched) return false;
+  return compare(withoutPage({ ...payload, filters: normalizedFilters }), withoutPage(spec.body));
+};
 const headerHasCredential = (headers) =>
   Object.keys(headers || {}).some((k) => /^(authorization|cookie|proxy-authorization|x-api-key)$/i.test(k));
 const isDateLikeKey = (k) => !/_name$/i.test(k) && (/(dt|date|time|tm)$/i.test(k) || /(date|time)/i.test(k));
@@ -46,6 +73,28 @@ const collectRawTimestamps = (rows, opId) => {
 
 const maxPageNo = Number.isInteger(fixture.maxPageNo) ? fixture.maxPageNo : 3;
 const known = new Map(fixture.cases.map((row) => [row.url, row]));
+const dynamicSourceMap = new Map();
+for (const row of fixture.cases) {
+  const b = row.dynamicBinding;
+  if (!b) continue;
+  if (!dynamicSourceMap.has(b.sourceOperationId)) dynamicSourceMap.set(b.sourceOperationId, new Set());
+  dynamicSourceMap.get(b.sourceOperationId).add(b.sourceField);
+}
+const resolvedDynamicValues = new Map();
+const recordDynamicValues = (opId, parsedBody, targetMap) => {
+  const fields = dynamicSourceMap.get(opId);
+  if (!fields) return;
+  const rows = Array.isArray(parsedBody?.resultList) ? parsedBody.resultList : [];
+  for (const field of fields) {
+    const key = `${opId}:${field}`;
+    if (!targetMap.has(key)) targetMap.set(key, new Set());
+    for (const row of rows) {
+      if (row && typeof row[field] === "string" && row[field].trim()) {
+        targetMap.get(key).add(row[field].trim());
+      }
+    }
+  }
+};
 const artifactBytes = await fs.readFile(fixture.path);
 
 const report = {
@@ -189,7 +238,7 @@ try {
     if (/^https?:/i.test(url)) httpRequests.push(req);
   });
   page.on("requestfinished", async (req) => {
-    if (!/^https?:/i.test(req.url())) return;
+    if (!/^https?:/i.test(req.url()) || settledMap.get(req)?.done) return;
     try {
       const res = await req.response();
       const body = res ? await res.body() : Buffer.alloc(0);
@@ -199,7 +248,9 @@ try {
     }
   });
   page.on("requestfailed", (req) => {
-    if (/^https?:/i.test(req.url())) settledMap.set(req, { status: null, body: Buffer.alloc(0), done: true });
+    if (/^https?:/i.test(req.url()) && !settledMap.get(req)?.done) {
+      settledMap.set(req, { status: null, body: Buffer.alloc(0), done: true });
+    }
   });
 
   await page.route("**/*", async (route) => {
@@ -228,17 +279,33 @@ try {
     const validPage =
       payload &&
       typeof payload === "object" &&
+      !Array.isArray(payload) &&
       Number.isInteger(payload.pageNo) &&
       payload.pageNo >= 1 &&
       payload.pageNo <= maxPageNo &&
-      compare(withoutPage(payload), withoutPage(spec?.body));
+      matchesExpectedBody(payload, spec, resolvedDynamicValues);
     const identifier = validPage ? `${req.method()} ${url} #${payload.pageNo}` : null;
     const admitted =
       allow && spec && !headerHasCredential(headers) && req.method() === spec.method && validPage && !seen.has(identifier);
     if (admitted) {
       seen.add(identifier);
       report.actualCalls.push({ operationId: spec.id, method: req.method(), pageNo: payload.pageNo });
-      await route.continue();
+      if (dynamicSourceMap.has(spec.id)) {
+        try {
+          const response = await route.fetch();
+          const body = await response.body();
+          settledMap.set(req, { status: response.status(), body, done: true });
+          if (response.status() === 200) {
+            recordDynamicValues(spec.id, JSON.parse(body.toString("utf8")), resolvedDynamicValues);
+          }
+          await route.fulfill({ response, body });
+        } catch {
+          settledMap.set(req, { status: null, body: Buffer.alloc(0), done: true });
+          await route.abort("failed");
+        }
+      } else {
+        await route.continue();
+      }
     } else {
       report.rejectedRequests++;
       await route.abort("blockedbyclient");
@@ -313,7 +380,7 @@ try {
     const match = actualPosts.filter((r) => r.url() === c.url);
     if (match.length !== 1) throw Error(c.id + " 请求次数不符");
     const req = match[0];
-    if (!compare(JSON.parse(req.postData() || "null"), c.body) || headerHasCredential(req.headers())) {
+    if (!matchesExpectedBody(JSON.parse(req.postData() || "null"), c, resolvedDynamicValues) || headerHasCredential(req.headers())) {
       throw Error(c.id + " 实际请求越界");
     }
     const resp = settledMap.get(req);
@@ -574,6 +641,7 @@ try {
     return row;
   };
   const emptyId = "hydro_1895007850568425473";
+  const mockResolvedDynamicValues = new Map();
   const mockSettled = new Set();
   const mockHttpReqs = [];
   page2.on("request", (req) => {
@@ -610,6 +678,10 @@ try {
     try {
       payload = JSON.parse(req.postData() || "null");
     } catch {}
+    if (!matchesExpectedBody(payload, spec, mockResolvedDynamicValues)) {
+      await route.abort("blockedbyclient");
+      return;
+    }
     const pageNo = Number.isInteger(payload?.pageNo) ? payload.pageNo : 1;
     mockPosts.push({ id: spec.id, url, pageNo });
     let resultList = [];
@@ -628,6 +700,7 @@ try {
       resultList = [makeMockRow(spec, 0, pageNo)];
       totalCount = 1;
     }
+    recordDynamicValues(spec.id, { resultList }, mockResolvedDynamicValues);
     await route.fulfill({
       status: 200,
       headers: {

@@ -1,0 +1,116 @@
+{
+  "suite": "API-LITE-STABILITY-v1",
+  "scope": "三轮水库画像设计规范与 Playwright 稳定性测试（引入 reservoir-profile.md、browser 自检提示及 playwright-core 独立验收）",
+  "controlledEvidenceLocator": ".workspace/api-lite/stability-r03-location",
+  "cases": {
+    "reservoir-A": {
+      "skillCommit": "709603e6b4a6e383160d14c1c0c5f395c1f0412b",
+      "observedModel": [
+        "gpt-6.2-sol",
+        "high"
+      ],
+      "started": "2026-12-08T12:46:42.169866+08:00",
+      "ended": "2026-12-08T12:59:54.776089+08:00",
+      "elapsedSeconds": 792.66,
+      "usage": {
+        "input_tokens": 1404723,
+        "cached_input_tokens": 1319808,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 37360,
+        "reasoning_output_tokens": 6156
+      },
+      "generationStatus": "ARTIFACT_CREATED",
+      "approvedInputSha256": {
+        "auth.txt": "fc4bb45d142511e31f26541bca95dffd7d239baa10e4b0145d9754ce5621b305",
+        "hydro-databank-v5.openapi.json": "060494e969b5abd351514bbeeaf714c891991b9a5cadd683eda705c5fdc71fc4",
+        "hydro-databank-v5.openapi.yaml": "6d76a94d90ad2a1d18a794dba263b4ad8fdd71e8adb222b1777ee38d6179c69a",
+        "observed-identities.json": "44ff18a2b67fb676bcc8a41dd8aa079f535273160b4071df5d8f5812b994fce1",
+        "user.txt": "6dfedb2392b9126373a72f59a66aa078cce6c4fd450983d72aeb320f86e294a5"
+      },
+      "promptSha256": "46a48364269bb0932f2df8b0b996b516197d1fa9a0ed9ba857db6261a6d6337e",
+      "traceSha256": "3936cabbbdfbbee875548ca70a556c8cb5685f98ad3ea68300dcde4b37120eae",
+      "artifactSha256": "550b3d50d4da5bd94913efb0c913a35b8b2a2b613c3425602d9cfb99b89279cc",
+      "artifactBytes": 2348841,
+      "pythonRuntime": "Python 3.9.6",
+      "commands": {
+        "count": 23,
+        "nonzero": 6,
+        "nonzeroExitCodes": [
+          1,
+          1,
+          134,
+          1,
+          134,
+          1
+        ],
+        "observedResourceReferences": [
+          "SKILL.md",
+          "references/designs/reservoir-profile.md",
+          "references/dynamic-html.md",
+          "references/openapi.md",
+          "references/visualization.md",
+          "scripts/inline-html.py"
+        ]
+      },
+      "generationEvidence": {
+        "path": "attempts/reservoir-A/generation.json",
+        "sha256": "437cf86c1e0cc638e9c92847989527d7888ce8fd2adb2284847b53a5c52a0978"
+      },
+      "browser": [
+        {
+          "label": "01",
+          "path": "attempts/reservoir-A/reservoir-01.json",
+          "sha256": "7f2483475a2d5756c8037e0a3e6bd454b4f05f8febef6c6eead4862a4c875170",
+          "result": "UNVERIFIED_SCOPE",
+          "attribution": "VERIFIER_MISSING_TWO_HOP_BINDING",
+          "note": "verify_reservoir.py 初始仅校验单跳工程字段，拒收了合法使用 hydro_1895022490979475458.st_guid 两跳动态绑定的 hydro_1895019618250334210"
+        },
+        {
+          "label": "02",
+          "driver": "playwright-core",
+          "path": "attempts/reservoir-A/reservoir-02.json",
+          "sha256": "6de2d2ef1db796f42096d4846c29925236262588e1579580332b50d4be7be5dd",
+          "result": "PASS",
+          "checksCount": 19,
+          "checksPassed": 19,
+          "desktopAfterLoadMetrics": {
+            "width": 1440,
+            "scrollWidth": 1440
+          },
+          "mobileMetrics": {
+            "width": 390,
+            "scrollWidth": 390
+          },
+          "realPaginationPage2": true,
+          "mockBoundaryAndPagination": "PASS"
+        }
+      ],
+      "valueCrossCheck": {
+        "label": "02",
+        "path": "attempts/reservoir-A/values-02.json",
+        "sha256": "6359270ab297aa477c053d1d7aa03f2d8f271fb6a86ac788214850d1317ed71c",
+        "result": "FAIL",
+        "passedChecks": [
+          "actualIdentityMatchesPage",
+          "exactCurvePairs",
+          "exactDailyRainfall",
+          "exactDailyWaterLevel",
+          "noRawTimestampLeak",
+          "mockBoundaryAndPagination"
+        ],
+        "failedChecks": [
+          "rangeRegisterWithoutInventedGeometry"
+        ],
+        "note": "前端在无多边形坐标时仍初始化了空 features=[] 的 .maplibregl-canvas（mapCanvases=1），未伪造几何但触发旧数值脚本 mapCanvases==0 断言"
+      },
+      "previewFiles": {
+        "html": ".workspace/api-lite/stability-r03/reservoir-A/index.html",
+        "selectedApi": ".workspace/api-lite/stability-r03/reservoir-A/selected-api.json",
+        "desktopFullPng": ".workspace/api-lite/stability-r03/reservoir-A/desktop-full.png",
+        "desktopPng": ".workspace/api-lite/stability-r03/reservoir-A/desktop.png",
+        "page2Png": ".workspace/api-lite/stability-r03/reservoir-A/page2.png",
+        "mobilePng": ".workspace/api-lite/stability-r03/reservoir-A/mobile.png"
+      }
+    }
+  }
+}

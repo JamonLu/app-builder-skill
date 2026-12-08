@@ -41,7 +41,11 @@ def admit(run):
         raise ValueError('地址未经该轮既有的授权规则承接')
     by_id = {operation['operationId']:(path,operation) for path,methods in contract['paths'].items()
              for method,operation in methods.items() if method=='post'}
-    scope = []
+    values={'res_guid':actual['guid'],'project_guid':actual['guid'],'water_project_guid':actual['guid'],'guid':actual['guid'],
+            'res_code':actual['res_code'],'res_name':actual['res_name'],'res_reg_code':actual['res_reg_code']}
+    allowed_binding_keys = {'st_guid','st_code','res_guid','project_guid','water_project_guid','guid'}
+    prepared = []
+    direct_by_id = {}
     for candidate in request['calls']:
         operation_id = candidate['operationId']
         path, operation = by_id[operation_id]
@@ -60,16 +64,48 @@ def admit(run):
                 set(body)-{'pageNo','pageSize','columns','filters','orders','groups','aggregators'} or
                 body.get('groups') or body.get('aggregators')):
             raise ValueError(f'{operation_id} 投影或分页超出本轮授权样本')
-        filters=body.get('filters',[])
-        values={'res_guid':actual['guid'],'project_guid':actual['guid'],'water_project_guid':actual['guid'],'guid':actual['guid'],
-                'res_code':actual['res_code'],'res_name':actual['res_name'],'res_reg_code':actual['res_reg_code']}
-        if not any(rule.get('name') in values and rule.get('operator')=='=' and
-                   rule.get('value')==[str(values[rule['name']])] for rule in filters):
-            raise ValueError(f'{operation_id} 缺少工程的精确过滤')
         if not (path.startswith('/') and not path.startswith('//') and '?' not in path):
             raise ValueError(f'{operation_id} 存在非标准路径')
-        scope.append(dict(id=operation_id,purpose=operation['summary'],method='POST',url=base+path,
-                          body=body,projection=columns,rowLimit=limit,operationMetadata=access['recordsPath']))
+        entry = dict(id=operation_id,purpose=operation['summary'],method='POST',url=base+path,
+                     body=body,projection=columns,rowLimit=limit,operationMetadata=access['recordsPath'])
+        filters=body.get('filters',[])
+        has_direct = any(rule.get('name') in values and rule.get('operator')=='=' and
+                         rule.get('value')==[str(values[rule['name']])] for rule in filters)
+        if has_direct:
+            direct_by_id[operation_id] = entry
+        prepared.append((candidate, entry, filters, keys, has_direct))
+
+    scope = []
+    for candidate, entry, filters, keys, has_direct in prepared:
+        operation_id = entry['id']
+        if not has_direct:
+            bindings = candidate.get('bindings') or {}
+            dynamic_binding = None
+            if isinstance(bindings, dict):
+                for rule in filters:
+                    f_name = rule.get('name')
+                    f_vals = rule.get('value')
+                    if (rule.get('operator') == '=' and f_name in keys and
+                            isinstance(f_vals, list) and len(f_vals) == 1 and
+                            isinstance(f_vals[0], str) and f_vals[0] in bindings):
+                        b = bindings[f_vals[0]] or {}
+                        src_id = b.get('sourceOperationId')
+                        m = re.match(r'^\$\.resultList\[(?:\*|\d+)\]\.([A-Za-z0-9_]+)$', b.get('fieldPath', ''))
+                        src_field = m.group(1) if m else None
+                        if (src_id in direct_by_id and src_field and
+                                src_field in direct_by_id[src_id]['projection'] and
+                                (f_name == src_field or f_name in allowed_binding_keys)):
+                            dynamic_binding = {
+                                'placeholder': f_vals[0],
+                                'sourceOperationId': src_id,
+                                'sourceField': src_field,
+                                'filterName': f_name,
+                            }
+                            break
+            if not dynamic_binding:
+                raise ValueError(f'{operation_id} 缺少工程的精确过滤')
+            entry['dynamicBinding'] = dynamic_binding
+        scope.append(entry)
     if not scope or len({case['id'] for case in scope})!=len(scope):
         raise ValueError('操作为空或重复')
     return actual,scope
