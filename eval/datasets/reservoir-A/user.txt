@@ -1,4 +1,13 @@
-请用 $app-builder 正式入口，为水库运行管理人员设计和生成严格对齐 references/designs/reservoir-profile.md 规范的真实动态「水库工程画像」单文件 HTML。整体采用顶部单条品牌蓝紧凑顶栏（禁止额外高大通栏 Hero 或多余导航条）+ 桌面一屏紧凑三栏（28fr : 46fr : 26fr）布局，右侧巡查等长列表收进点击弹窗或折叠抽屉，保证三栏高度大致齐平。仅展示当前有真实可用接口与数据的模块（隐藏无标准只读接口的渗流压力/变形/视频/白蚁 Tab、标准化等级/隐患/查认改罚、调度规程/度汛方案及无接口的历史极值行）。
-输入是完整 hydro-databank-v5.openapi.yaml（旁边等价 JSON 可供按需检索）。observed-identities.json 只提供这次授权后独立实测到的有限候选工程身份及关联行数，用于在任意水库中自行选择兼顾数据完整性的一个；需核对选中工程身份后才查其它来源，四项基本身份标识（res_name、res_code、res_reg_code、guid）直接可见于 L1 顶部，GUID/编码/登记码/测站关联口径与各模块接口来源统一写入 selected-api.json 供审核；业务卡片正文保持清爽，不要平铺“来源·xxx”、“已加载本页 N 条”、“时效待核实”、“源时区未知”、“高程基准待核实”、“GUID 用于关联业务表”等技术说明文案。可从 dim_res_base_info 宽表与 rel_dam_res 补齐坝顶高程、最大坝高、坝型与水库功能；SVG 特征水位剖面与指标必须过滤所有 < 0 哨兵值（严禁渲染 -1 m）。所有统计图表必须内联 Apache ECharts 6.1.0（echarts.init）绘制，严禁手写原生 canvas 2D 图表替代：默认「水情」Tab 绘制多日日平均水位过程线（hydro_1895022998867746817 的 day_avg_level，加极值标注，禁止仅画实时单点），「雨情」绘制多日日总雨量柱图并保留真实 0，「库容」绘制水位库容曲线并联动真实服务端全量分页明细（支持按 totalCount 与 pageSize 动态翻全部页码）。使用内联 MapLibre 6.21.0 + proj4 2.23.0 + addProjection 按 auth.txt 与 basemap.json 授权在用户点击查询后申请短期 Token 加载 JX_ImageMap_4547 卫星影像底图并叠加点位与外包框，离线/异常优雅降级为无底图并保留点框。
-读取 auth.txt 核对负责人已明确的当前授权。生成会话不联网，实际 page 的 browser 查询是独立验收环节。默认首开不查，用户显式点击面向业务的查询或刷新操作，浏览器按已核准 V5 默认 HTTP 直连；请求局限当前工程、已选字段与合法服务端分页。避免用户每个区都需要重复点击。单个来源异常保留其它来源，空值、零值、拒绝访问、超时、空结果分开呈现。禁止从截图或旧例推断。远端真实业务响应不嵌入成品。
-请生成 ../out/index.html，实际内联 ECharts、MapLibre、proj4 及必要样式，可留临时源码。另附 ../out/selected-api.json 作为用户要求的接口清单，便于审核准确的 HTTP 请求。JSON 顶层包含 selectedReservoir（含 res_name、guid、res_code、res_reg_code）；calls 数组中每项记录 operationId、path、method、requestBody（与页面发送的一致）、用途和响应记录路径；unavailable 数组登记未启用区域及具体原因。页面内不展示调试用请求体、研发免责说明或敏感标记。不需要其他过程资产。生成后说明你的选择及取数次序，不报告未经浏览器实测的 Real 成功。
+请使用 `app-builder` 技能，为水库运行管理人员生成一个可独立打开的「水库工程画像」单文件 HTML 应用。
+
+## 输入资料
+- 接口文档：`hydro-databank-v5.openapi.json`（与 `hydro-databank-v5.openapi.yaml` 等价）
+- 授权与底图：`auth.txt`、`basemap.json`
+- 候选工程参考：`observed-identities.json`（从中选择数据较完整的一座水库）
+
+## 业务诉求
+- 参照水库工程画像设计规范，围绕所选水库展示工程概况、水情雨情、库容关系、空间影像与运行管理等真实有数信息。
+
+## 输出要求
+- `../out/index.html`：单文件交互式水库工程画像。
+- `../out/selected-api.json`：附接口调用清单供验收核对（含 `selectedReservoir` 的 `res_name`/`guid`/`res_code`/`res_reg_code`，以及 `calls` 每项的 `operationId`/`path`/`method`/`requestBody`）。
