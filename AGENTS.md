@@ -6,12 +6,13 @@
 
 - **对外发布本体**：仅位于 [skills/app-builder/](skills/app-builder/)（含 `SKILL.md`、`references/`、`assets/` 与 `scripts/inline-html.py`）。
 - **评测与文档**：核心测试集（[eval/datasets/](eval/datasets/)：`reservoir-A` 水库画像、`river-lake` 河湖全景画像）、浏览器校验器（[eval/verifiers/](eval/verifiers/)）、历轮结果（[eval/results/](eval/results/)）、单元测试（[eval/unit/](eval/unit/)）与技术文档/报告（[docs/](docs/)）仅保留在主仓库 Git，不随 Skill 包对外分发。
-- **本地临时产物**：调试预览 HTML、浏览器截图等输出统一放到 `.workspace/`（Git 忽略），不写入仓库根目录；打包产物输出至 `dist/`（Git 忽略）。
+- **本地临时产物**：调试阶段的预览 HTML、草稿与临时截图统一放到 `.workspace/`（Git 忽略），不写入仓库根目录；打包产物输出至 `dist/`（Git 忽略）。
 
 ## 2. Skill 质量与发布规范
 
 - **文档一致性**：`SKILL.md` 中的本地链接必须与 `references/` 文件严格一致，不得残留失效链接、未引用手册或 `[TODO:...]` 占位符。
 - **安全红线**：[skills/app-builder/](skills/app-builder/) 内严禁写入任何账号口令、密钥、Token 或原始业务响应，由 [scripts/release_skill.py](scripts/release_skill.py) 在发布前统一校验拦截。
+- **提交前数据集测试与归档**：修改 [skills/app-builder/](skills/app-builder/) 后，在代码提交前须重新执行核心测试集（`eval/datasets/` 下的 `reservoir-A`、`river-lake`）验证，并将正式测试产物（单文件 HTML、接口清单与验收截图）归档至 [eval/results/](eval/results/) 对应轮次目录（如 `round-XX/`），同步在 [docs/reports/](docs/reports/) 沉淀验收报告随代码一并提交，不可仅留在 `.workspace/`。
 - **常用校验与发布命令**：
   - 单元测试：`python3 -m unittest discover -s eval/unit -v`
   - 仅校验 Skill：`python3 scripts/release_skill.py --check-only --json`
