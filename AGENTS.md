@@ -12,7 +12,7 @@
 
 - **文档一致性**：`SKILL.md` 中的本地链接必须与 `references/` 文件严格一致，不得残留失效链接、未引用手册或 `[TODO:...]` 占位符。
 - **安全红线**：[skills/app-builder/](skills/app-builder/) 内严禁写入任何账号口令、密钥、Token 或原始业务响应，由 [scripts/release_skill.py](scripts/release_skill.py) 在发布前统一校验拦截。
-- **提交前数据集测试与归档**：修改 [skills/app-builder/](skills/app-builder/) 后，在代码提交前须重新执行核心测试集（`eval/datasets/` 下的 `reservoir-A`、`river-lake`）验证，并将正式测试产物（单文件 HTML、接口清单与验收截图）按 Skill 版本号归档至 [eval/results/](eval/results/) 对应版本目录（如 `eval/results/v1.1.1-api-lite/`，含 `meta.json` 与各用例目录），同步在 [docs/reports/](docs/reports/) 沉淀版本验收报告（如 `docs/reports/v1.1.1-api-lite.md`）随代码一并提交，不可仅留在 `.workspace/`。
+- **提交前数据集测试与归档**：修改 [skills/app-builder/](skills/app-builder/) 后，在代码提交前须重新执行核心测试集（`eval/datasets/` 下的 `reservoir-A`、`river-lake`）验证，并将正式测试产物（实测提示词快照 `prompt.txt`、单文件 HTML、接口清单与验收截图）按 Skill 版本号归档至 [eval/results/](eval/results/) 对应版本目录（如 `eval/results/v1.1.1-api-lite/`，并在 `meta.json` 登记所用 `dataset` 输入文件路径与 SHA-256 绑定），同步在 [docs/reports/](docs/reports/) 沉淀版本验收报告（如 `docs/reports/v1.1.1-api-lite.md`）随代码一并提交，不可仅留在 `.workspace/`。
 - **常用校验与发布命令**：
   - 单元测试：`python3 -m unittest discover -s eval/unit -v`
   - 仅校验 Skill：`python3 scripts/release_skill.py --check-only --json`

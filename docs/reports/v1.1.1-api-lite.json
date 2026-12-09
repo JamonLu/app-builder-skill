@@ -55,6 +55,60 @@
         "overflow390px": 0,
         "consoleErrors": 0,
         "pageErrors": 0
+      },
+      "dataset": {
+        "suiteId": "API-LITE-STABILITY-v1",
+        "datasetDir": "eval/datasets/reservoir-A",
+        "promptSource": "eval/datasets/reservoir-A/user.txt",
+        "promptSnapshot": {
+          "path": "eval/results/v1.1.1-api-lite/reservoir-A/prompt.txt",
+          "bytes": 880,
+          "sha256": "860013b2ec9a1801ac840c41acd3ae9d367dbcf67876b04c68469ece11132a74"
+        },
+        "inputs": [
+          {
+            "name": "auth.txt",
+            "role": "reference-or-data",
+            "path": "eval/datasets/reservoir-A/auth.txt",
+            "bytes": 3233,
+            "sha256": "f0f49be6ac8ac12e00aeb044dd36a1c93e239ce4bdcf2da56e6de0e27e263b6a"
+          },
+          {
+            "name": "basemap.json",
+            "role": "reference-or-data",
+            "path": "eval/datasets/reservoir-A/basemap.json",
+            "bytes": 217,
+            "sha256": "946ecb8762ce94bdbd5cf5f3e6c351e2e199d7c6dcc58fa10e19cb06c8bbf046"
+          },
+          {
+            "name": "hydro-databank-v5.openapi.json",
+            "role": "api-document",
+            "path": "eval/datasets/reservoir-A/hydro-databank-v5.openapi.json",
+            "bytes": 2856035,
+            "sha256": "060494e969b5abd351514bbeeaf714c891991b9a5cadd683eda705c5fdc71fc4"
+          },
+          {
+            "name": "hydro-databank-v5.openapi.yaml",
+            "role": "api-document",
+            "path": "eval/datasets/reservoir-A/hydro-databank-v5.openapi.yaml",
+            "bytes": 2121539,
+            "sha256": "6d76a94d90ad2a1d18a794dba263b4ad8fdd71e8adb222b1777ee38d6179c69a"
+          },
+          {
+            "name": "observed-identities.json",
+            "role": "reference-or-data",
+            "path": "eval/datasets/reservoir-A/observed-identities.json",
+            "bytes": 3828,
+            "sha256": "44ff18a2b67fb676bcc8a41dd8aa079f535273160b4071df5d8f5812b994fce1"
+          },
+          {
+            "name": "user.txt",
+            "role": "user-requirements",
+            "path": "eval/datasets/reservoir-A/user.txt",
+            "bytes": 880,
+            "sha256": "860013b2ec9a1801ac840c41acd3ae9d367dbcf67876b04c68469ece11132a74"
+          }
+        ]
       }
     },
     "river-lake": {
@@ -111,6 +165,46 @@
         "overflow390px": 0,
         "consoleErrors": 0,
         "pageErrors": 0
+      },
+      "dataset": {
+        "suiteId": "API-LITE-STABILITY-v1",
+        "datasetDir": "eval/datasets/river-lake",
+        "promptSource": "eval/datasets/river-lake/user.txt",
+        "promptSnapshot": {
+          "path": "eval/results/v1.1.1-api-lite/river-lake/prompt.txt",
+          "bytes": 593,
+          "sha256": "3c5a1992457ac56879df2114756e062291fa8fcd572aa4145dc13df3dc416735"
+        },
+        "inputs": [
+          {
+            "name": "auth.txt",
+            "role": "reference-or-data",
+            "path": "eval/datasets/river-lake/auth.txt",
+            "bytes": 3293,
+            "sha256": "2b41b1ce8985d665a55f898f563e75b00efbf1583ba97dea237f25938192e427"
+          },
+          {
+            "name": "basemap.json",
+            "role": "reference-or-data",
+            "path": "eval/datasets/river-lake/basemap.json",
+            "bytes": 217,
+            "sha256": "946ecb8762ce94bdbd5cf5f3e6c351e2e199d7c6dcc58fa10e19cb06c8bbf046"
+          },
+          {
+            "name": "river-lake-profile.openapi.json",
+            "role": "api-document",
+            "path": "eval/datasets/river-lake/river-lake-profile.openapi.json",
+            "bytes": 161359,
+            "sha256": "cc400c52ce20e820905e7bdf43d30c9451d11f697f854a5b14a67c3fdf113be6"
+          },
+          {
+            "name": "user.txt",
+            "role": "user-requirements",
+            "path": "eval/datasets/river-lake/user.txt",
+            "bytes": 593,
+            "sha256": "3c5a1992457ac56879df2114756e062291fa8fcd572aa4145dc13df3dc416735"
+          }
+        ]
       }
     }
   }
