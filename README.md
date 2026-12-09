@@ -17,7 +17,7 @@
 
 - [首阶段交付](docs/reports/delivery.md)（[成品证据](docs/reports/acceptance.json)）· [公共可视化与水库画像验证](docs/reports/visual-validation.md)（[取证索引](docs/reports/visual-evidence.json)）
 - [水库画像接口与数据缺口梳理](docs/reservoir-profile-api-gap-analysis.md)
-- 稳定性迭代报告：[六轮去冗余文案验收与接口缺口](docs/reports/stability-round-06.md) · [五轮真实 EPSG:4547 卫星影像](docs/reports/stability-round-05.md) · [四轮 MapLibre 6.21 升级](docs/reports/stability-round-04.md) · [三轮水库设计规范](docs/reports/stability-round-03.md) · [二轮分页与溢出治理](docs/reports/stability-round-02.md) · [首轮基线测试](docs/reports/stability-round-01.md)
+- 稳定性迭代报告：[七轮对齐参考图三栏验收](docs/reports/stability-round-07.md) · [六轮去冗余文案验收与接口缺口](docs/reports/stability-round-06.md) · [五轮真实 EPSG:4547 卫星影像](docs/reports/stability-round-05.md) · [四轮 MapLibre 6.21 升级](docs/reports/stability-round-04.md) · [三轮水库设计规范](docs/reports/stability-round-03.md) · [二轮分页与溢出治理](docs/reports/stability-round-02.md) · [首轮基线测试](docs/reports/stability-round-01.md)
 
 ## 常用命令
 

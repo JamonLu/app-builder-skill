@@ -34,16 +34,20 @@
     "evidence": "docs/reports/visual-evidence.json"
   },
   "stabilityIteration": {
-    "round": "06",
-    "status": "CLEAN_COPY_VERIFIED_ECHARTS_DRIFT_RECORDED",
+    "round": "07",
+    "status": "LAYOUT_ALIGNED_PLAYWRIGHT_PASSED_VALUE_TZ_NOTED",
     "tag": "api-lite-stability-baseline-20261208",
-    "frozenSkillCommit": "92a790b7db77cba9fc721b12c266c7501f7804e5",
+    "frozenSkillCommit": "fe16b6768e1353669273fcbd24ab0ce50d5f88bf",
     "generationAttemptsPerCase": 1,
     "testedCases": 1,
     "browserVerifiedCases": 1,
-    "report": "docs/reports/stability-round-06.md",
-    "evidence": "docs/reports/stability-round-06.json",
+    "report": "docs/reports/stability-round-07.md",
+    "evidence": "docs/reports/stability-round-07.json",
     "apiGapAnalysis": "docs/reservoir-profile-api-gap-analysis.md",
+    "priorRound06": {
+      "report": "docs/reports/stability-round-06.md",
+      "evidence": "docs/reports/stability-round-06.json"
+    },
     "priorRound05": {
       "report": "docs/reports/stability-round-05.md",
       "evidence": "docs/reports/stability-round-05.json"

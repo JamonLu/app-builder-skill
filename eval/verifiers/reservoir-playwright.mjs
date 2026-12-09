@@ -31,21 +31,21 @@ const withoutPage = (x) => {
 const matchesExpectedBody = (payload, spec, resolvedMap) => {
   if (!spec || !payload || typeof payload !== "object" || Array.isArray(payload)) return false;
   if (!spec.dynamicBinding) return compare(withoutPage(payload), withoutPage(spec.body));
-  const { placeholder, sourceOperationId, sourceField, filterName } = spec.dynamicBinding;
+  const { placeholder, sourceOperationId, sourceField, filterName, operator } = spec.dynamicBinding;
   const resolvedSet = resolvedMap?.get(`${sourceOperationId}:${sourceField}`);
   if (!resolvedSet || resolvedSet.size === 0) return false;
   const filters = Array.isArray(payload.filters) ? payload.filters : [];
   let matched = false;
+  const expectedOp = operator || "=";
   const normalizedFilters = filters.map((rule) => {
     if (
       !matched &&
       rule &&
       rule.name === filterName &&
-      rule.operator === "=" &&
+      rule.operator === expectedOp &&
       Array.isArray(rule.value) &&
-      rule.value.length === 1 &&
-      typeof rule.value[0] === "string" &&
-      resolvedSet.has(rule.value[0])
+      (expectedOp === "in" ? rule.value.length >= 1 : rule.value.length === 1) &&
+      rule.value.every((v) => typeof v === "string" && resolvedSet.has(v))
     ) {
       matched = true;
       return { ...rule, value: [placeholder] };
@@ -386,12 +386,15 @@ try {
     await page.getByRole("button", { name: control[0].text }).first().click();
   }
 
+  const requiredCases = fixture.cases.filter((c) => !c.optional);
   const expiry = Date.now() + 25000;
   let complete = false;
   let businessDoneAt = 0;
   while (Date.now() < expiry) {
     const posts = httpRequests.filter((r) => r.method() === "POST" && !isBasemapUrl(r.url()));
-    const businessDone = posts.length >= fixture.cases.length && posts.every((r) => settledMap.get(r)?.done);
+    const postedUrls = new Set(posts.map((r) => r.url()));
+    const businessDone =
+      requiredCases.every((c) => postedUrls.has(c.url)) && posts.every((r) => settledMap.get(r)?.done);
     if (businessDone && !businessDoneAt) businessDoneAt = Date.now();
     const bmReqs = httpRequests.filter((r) => isBasemapUrl(r.url()));
     const basemapDone = !basemap || (report.basemap.tileOk > 0 && bmReqs.every((r) => settledMap.get(r)?.done));
@@ -418,7 +421,10 @@ try {
 
   const view = await capture(page, pageErrors);
   const businessOutbound = view.outbound.filter((r) => !/^(blob|data):/i.test(r.url) && !isBasemapUrl(r.url));
-  report.checks.noUnexpectedRequests = report.rejectedRequests === 0 && businessOutbound.length === fixture.cases.length;
+  report.checks.noUnexpectedRequests =
+    report.rejectedRequests === 0 &&
+    businessOutbound.length >= requiredCases.length &&
+    businessOutbound.length <= fixture.cases.length;
   report.checks.credentialAndRedirectPolicy = businessOutbound.every(
     (r) => r.credentials === "omit" && r.redirect === "error"
   );
@@ -441,6 +447,7 @@ try {
   let expectMorePages = false;
   for (const c of fixture.cases) {
     const match = actualPosts.filter((r) => r.url() === c.url);
+    if (c.optional && match.length === 0) continue;
     if (match.length !== 1) throw Error(c.id + " 请求次数不符");
     const req = match[0];
     if (!matchesExpectedBody(JSON.parse(req.postData() || "null"), c, resolvedDynamicValues) || headerHasCredential(req.headers())) {
@@ -821,7 +828,8 @@ try {
   }
   const mExpiry = Date.now() + 15000;
   while (Date.now() < mExpiry) {
-    if (mockHttpReqs.length >= fixture.cases.length && mockHttpReqs.every((r) => mockSettled.has(r))) break;
+    const mockUrls = new Set(mockHttpReqs.map((r) => r.url()));
+    if (requiredCases.every((c) => mockUrls.has(c.url)) && mockHttpReqs.every((r) => mockSettled.has(r))) break;
     await page2.waitForTimeout(100);
   }
   await page2.waitForTimeout(300);

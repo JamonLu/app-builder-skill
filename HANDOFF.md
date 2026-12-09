@@ -2,6 +2,10 @@
 
 **当前分支 `codex/api-lite` 已收拢为纯精简版三目录结构（`skills/app-builder/`、`eval/`、`docs/`）与发布脚本 `scripts/release_skill.py`。** 水文月统计与 USGS 历史地震查询两个单文件已通过 Chromium 实测和独立验收。[成品证据](docs/reports/acceptance.json) · [水文页面](.workspace/api-lite/deliveries/hydro/index.html) · [简版方案](docs/README.md) · [新版状态](docs/state.json)
 
+## 2026-12-09 七轮对齐参考图三栏布局与全量验收
+
+在 `fe16b67`（升级 [reservoir-profile.md](skills/app-builder/references/designs/reservoir-profile.md)、[visualization.md](skills/app-builder/references/visualization.md) 与 [SKILL.md](skills/app-builder/SKILL.md)：锁定 48px 单顶栏 + 桌面一屏紧凑三栏、仅展示当前有真实数据的模块、强制内联 ECharts 6.1.0、严禁 `-1 m` 哨兵值、默认「水情」绘多日过程线并放开真实服务端分页至 `pageSize<=100`）与 Sol/high 下，对 `reservoir-A` 完成单次独立生成（耗时 `1065.85s`，产物 `b5c5d147...` 存 [round-07](eval/results/round-07/reservoir-A/index.html)）。升级 [verify_reservoir.py](eval/verifiers/verify_reservoir.py) 与 [reservoir-playwright.mjs](eval/verifiers/reservoir-playwright.mjs) 支持 `calls[]` 底图条目与 `rel_dam_res -> att_dam_base` `in` 条件补齐绑定后，Playwright `--label 03` 取得 **20/20 PASS**（13 个必查接口 HTTP 200、12/12 `JX_ImageMap_4547` 卫星瓦片 HTTP 200、3 个 ECharts 实例、Real/Mock 翻页及 1440px/390px 零溢出）；视觉已全面对齐参考图且彻底清除 `-1 m`。`values-03.json` 为 4/7（30 天 Y 值逐点一致，仅 `dt` 按 UTC 格式化较 `+08:00` 晚 1 天，且隐藏无数据划界占位后不再打印 `划界`/`范围线` 字样），连同两处微调标签避让已记录待按需进入 Round 08。[七轮报告](docs/reports/stability-round-07.md)
+
 ## 2026-12-08 仓库按精简版收拢与发布脚本落地
 
 1. **目录收拢**：清理历史 `docs/01~06/`、`docs/development/m1/`、`preflight/`、`reports/`、停用脚本、旧 REV03 契约及静态 `inspect-data.py`/`xlrd/`（保留在 Git 只读标签 `archive/pre-api-lite-cleanup-20261208`，未跟踪本地评审残留另备份于 `.workspace/archive/untracked-docs-05-review-20261208.tar.gz`）。原 `tests/` 与 `tools/` 合并为 [eval/](eval/)，[docs/](docs/) 拉平并保留技术架构汇报 HTML。

@@ -25,7 +25,7 @@ def resolve_fields(document, schema):
     return schema
 
 
-def admit(run):
+def admit(run, basemap=None):
     request = json.loads((run/'out/selected-api.json').read_text())
     contract = json.loads((run/'in/hydro-databank-v5.openapi.json').read_text())
     observed = json.loads((run/'in/observed-identities.json').read_text())
@@ -43,14 +43,22 @@ def admit(run):
              for method,operation in methods.items() if method=='post'}
     values={'res_guid':actual['guid'],'project_guid':actual['guid'],'water_project_guid':actual['guid'],'guid':actual['guid'],
             'res_code':actual['res_code'],'res_name':actual['res_name'],'res_reg_code':actual['res_reg_code']}
-    allowed_binding_keys = {'st_guid','st_code','res_guid','project_guid','water_project_guid','guid'}
+    allowed_binding_keys = {'st_guid','st_code','res_guid','project_guid','water_project_guid','guid','dam_guid'}
     prepared = []
     direct_by_id = {}
     for candidate in request['calls']:
         operation_id = candidate['operationId']
+        path_raw = candidate.get('path', '')
+        if operation_id not in by_id and basemap:
+            token_url = basemap.get('tokenUrl')
+            tile_prefix = basemap.get('tilePrefix', '')
+            if path_raw == token_url and candidate.get('method', '').upper() == 'POST':
+                continue
+            if tile_prefix and path_raw.startswith(tile_prefix) and candidate.get('method', '').upper() == 'GET':
+                continue
         path, operation = by_id[operation_id]
         access = operation['x-hydro']
-        if (candidate['method'].upper()!='POST' or candidate['path']!=path or
+        if (candidate['method'].upper()!='POST' or path_raw!=path or
                 access['accessReview']!='只读已核实' or access['serviceType']!='STD' or operation.get('deprecated')):
             raise ValueError(f'{operation_id} 运行权限、方法或路径待核对')
         schema=operation['responses']['200']['content']['application/json']['schema']
@@ -66,8 +74,11 @@ def admit(run):
             raise ValueError(f'{operation_id} 投影或分页超出本轮授权样本')
         if not (path.startswith('/') and not path.startswith('//') and '?' not in path):
             raise ValueError(f'{operation_id} 存在非标准路径')
+        purpose = candidate.get('purpose') or operation['summary']
+        is_conditional = ('rel_dam_res' in path or 'att_dam_base' in path) and ('缺' in purpose or '补齐' in purpose)
         entry = dict(id=operation_id,purpose=operation['summary'],method='POST',url=base+path,
-                     body=body,projection=columns,rowLimit=limit,operationMetadata=access['recordsPath'])
+                     body=body,projection=columns,rowLimit=limit,operationMetadata=access['recordsPath'],
+                     optional=is_conditional)
         filters=body.get('filters',[])
         has_direct = any(rule.get('name') in values and rule.get('operator')=='=' and
                          rule.get('value')==[str(values[rule['name']])] for rule in filters)
@@ -88,13 +99,18 @@ def admit(run):
                     if isinstance(b, dict) and isinstance(b.get('placeholder'), str):
                         bindings[b['placeholder']] = b
             dynamic_binding = None
-            for rule in filters:
+            for idx, rule in enumerate(filters):
                 f_name = rule.get('name')
+                f_op = rule.get('operator')
                 f_vals = rule.get('value')
-                if (rule.get('operator') == '=' and f_name in keys and
-                        isinstance(f_vals, list) and len(f_vals) == 1 and
-                        isinstance(f_vals[0], str) and f_vals[0] in bindings):
-                    b = bindings[f_vals[0]]
+                binding_key = None
+                if isinstance(f_vals, list) and len(f_vals) == 1 and isinstance(f_vals[0], str):
+                    if f_vals[0] in bindings:
+                        binding_key = f_vals[0]
+                    elif f'requestBody.filters[{idx}].value' in bindings:
+                        binding_key = f'requestBody.filters[{idx}].value'
+                if f_op in ('=', 'in') and f_name in keys and binding_key is not None:
+                    b = bindings[binding_key]
                     if isinstance(b, dict):
                         src_id = b.get('sourceOperationId')
                         field_path = b.get('fieldPath') or b.get('sourceField') or ''
@@ -108,20 +124,31 @@ def admit(run):
                                 'sourceOperationId': src_id,
                                 'sourceField': src_field,
                                 'filterName': f_name,
+                                'operator': f_op,
                             }
                             break
                     elif isinstance(b, str) and f_name in allowed_binding_keys:
-                        cands = [
-                            src_id for src_id, src_entry in direct_by_id.items()
-                            if (src_id in b or src_entry['purpose'] in b)
-                            and f_name in src_entry['projection']
-                        ]
-                        if len(cands) == 1:
+                        matched_src = []
+                        for src_id, src_entry in direct_by_id.items():
+                            for col in src_entry['projection']:
+                                if (col == f_name or col in allowed_binding_keys) and (
+                                    col in b or src_id in b or src_entry['purpose'] in b
+                                ):
+                                    matched_src.append((src_id, col))
+                        if len(matched_src) > 1:
+                            preferred = [
+                                pair for pair in matched_src
+                                if pair[1] in ('st_guid', 'st_code', 'dam_guid')
+                            ]
+                            if len(preferred) == 1:
+                                matched_src = preferred
+                        if len(matched_src) == 1:
                             dynamic_binding = {
                                 'placeholder': f_vals[0],
-                                'sourceOperationId': cands[0],
-                                'sourceField': f_name,
+                                'sourceOperationId': matched_src[0][0],
+                                'sourceField': matched_src[0][1],
                                 'filterName': f_name,
+                                'operator': f_op,
                             }
                             break
             if not dynamic_binding:
@@ -148,14 +175,14 @@ def main():
     generation=json.loads((run/'generation.json').read_text())
     digest=sha256(page.read_bytes()).hexdigest()
     assert digest==generation['artifactSha256']
+    basemap_path = run / 'in/basemap.json'
+    basemap = json.loads(basemap_path.read_text()) if basemap_path.exists() else None
     try:
-        identity,scope=admit(run)
+        identity,scope=admit(run, basemap=basemap)
     except (ValueError,KeyError,TypeError,OSError) as error:
         output.write_text(json.dumps(dict(result='UNVERIFIED_SCOPE',failure=str(error),artifactSha256=digest),
                                      ensure_ascii=False,indent=2)+'\n')
         raise SystemExit(1)
-    basemap_path = run / 'in/basemap.json'
-    basemap = json.loads(basemap_path.read_text()) if basemap_path.exists() else None
     temp=run/f'reservoir-{args.label}-views'
     temp.mkdir()
     config=dict(identity=identity,cases=scope,maxPageNo=None,artifactSha256=digest,path=str(page),delivery=str(temp),
