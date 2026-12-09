@@ -1,6 +1,6 @@
 # 智造 API 精简版稳定性测试
 
-从仓库根执行。版本化用例、输入分类和断言见 [suite.json](../datasets/suite.json)。现有验收对照见[水库七轮验收](../../docs/reports/stability-round-07.json)及[河湖首轮验收](../../docs/reports/river-lake-round-01.json)。
+从仓库根执行。版本化用例、输入分类和断言见 [suite.json](../datasets/suite.json)。现有验收对照见[v1.1.1-api-lite 验收索引](../../docs/reports/v1.1.1-api-lite.json)。
 
 1. 固定 Git 提交、模型配置与本轮用例。公开合成资源随工程管理。业务 API 文件、授权说明、独立断言和原始响应放入受控目录，按登记核对摘要。独立预期不放到生成输入包。
 2. 每个入选用例开始一次独立生成。将该用例的完整获准资料和 `user.txt` 放入输入包。生成脚本按提交分发正式 Skill，通过 Codex 受限上下文执行，允许模型自主选择步骤。会话退出后保留最终 HTML 及摘要、耗时、路由、Token、原始执行轨迹和所有非零退出记录。

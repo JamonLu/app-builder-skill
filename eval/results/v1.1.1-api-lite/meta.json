@@ -1,0 +1,117 @@
+{
+  "skillName": "app-builder",
+  "skillVersion": "1.1.1-api-lite",
+  "baseCommit": "c6c81fc08e9d268f11ec4b7068108db9eebc3b03",
+  "testedAt": "2026-12-09T22:11:51+08:00",
+  "promptType": "user.txt",
+  "browserEngine": "ego-browser Chromium",
+  "status": "PASSED",
+  "cases": {
+    "reservoir-A": {
+      "title": "大眼塘水库工程画像",
+      "status": "PASSED",
+      "selectedReservoir": {
+        "res_name": "大眼塘水库",
+        "guid": "000c00f18f90ac04fea2abcf6b3a18e9",
+        "res_code": "HP0013610290001633",
+        "res_reg_code": "36102950036-A4"
+      },
+      "endpointCount": 21,
+      "admitVerified": true,
+      "artifact": {
+        "path": "eval/results/v1.1.1-api-lite/reservoir-A/index.html",
+        "bytes": 3144876,
+        "sha256": "c44639f225b4668cea66a299388920cade82baaf6f222760b450437ee87754d8"
+      },
+      "selectedApi": {
+        "path": "eval/results/v1.1.1-api-lite/reservoir-A/selected-api.json",
+        "bytes": 22571,
+        "sha256": "36a0012037db0e4225c4343d16e35cb5f8db52298f9c36235a94dc77b8868576"
+      },
+      "screenshots": [
+        {
+          "path": "eval/results/v1.1.1-api-lite/reservoir-A/desktop.png",
+          "bytes": 656193,
+          "sha256": "edfcd977dd0c0153236ab2e83b959d89a98d346be363d9b531b5c69ca154cc85"
+        },
+        {
+          "path": "eval/results/v1.1.1-api-lite/reservoir-A/mobile.png",
+          "bytes": 73519,
+          "sha256": "3f28f873d5e631a5d6b69893d1727715eeb242d588e70abf54ccaa005d969216"
+        }
+      ],
+      "browserChecks": {
+        "initHttpRequests": 0,
+        "initErrors": 0,
+        "postApiHttp200": 40,
+        "postApiErrors": 0,
+        "basemapTokenHttp200": 1,
+        "basemapTileHttp200": 8,
+        "basemapTileErrors": 0,
+        "echartsCanvases": 1,
+        "maplibreCanvases": 1,
+        "sentinelMinus1Found": false,
+        "overflow1440px": 0,
+        "overflow390px": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      }
+    },
+    "river-lake": {
+      "title": "河湖全景画像（河流与湖泊双模）",
+      "status": "PASSED",
+      "verifiedTargets": [
+        "赣江",
+        "鄱阳湖"
+      ],
+      "endpointCount": 20,
+      "contractVerified": true,
+      "artifact": {
+        "path": "eval/results/v1.1.1-api-lite/river-lake/index.html",
+        "bytes": 3137192,
+        "sha256": "2dbfe0b994c8df840470bd3434fc3c25cec8b03f82b77e465db750b581e9e3e7"
+      },
+      "selectedApi": {
+        "path": "eval/results/v1.1.1-api-lite/river-lake/selected-api.json",
+        "bytes": 24925,
+        "sha256": "960a7f4732e35d2dcd472a4fca4f4ff30fa58bc551c0562c9356e5a663f17b8a"
+      },
+      "screenshots": [
+        {
+          "path": "eval/results/v1.1.1-api-lite/river-lake/desktop-river.png",
+          "bytes": 406030,
+          "sha256": "3e3b04f468ee1e42f0ef5c78464f834807f56babe2172d8feac2db13784c8203"
+        },
+        {
+          "path": "eval/results/v1.1.1-api-lite/river-lake/desktop-lake.png",
+          "bytes": 648366,
+          "sha256": "bccf0de68812b87dc768464ad2d58630dd3ce4f33c9f473768f4c6aafde7f084"
+        },
+        {
+          "path": "eval/results/v1.1.1-api-lite/river-lake/mobile.png",
+          "bytes": 71324,
+          "sha256": "ff49f67f87ca5db8361d4ee7642f88f2f2a7792520907417c61f3f76e2a9b37d"
+        }
+      ],
+      "browserChecks": {
+        "initHttpRequests": 0,
+        "initErrors": 0,
+        "postApiHttp200": 107,
+        "postApiErrors": 0,
+        "basemapTokenHttp200": 1,
+        "basemapTileHttp200": 28,
+        "basemapTileOtherErrors": 0,
+        "basemapStatus": "JX_ImageMap_4547 (EPSG:4547)",
+        "realServerPaginationPage2": "第 2 / 91 页 · 每页 30 条 · 共 2715 条",
+        "echartsCanvases": 1,
+        "maplibreCanvases": 1,
+        "phoneLeaksFound": 0,
+        "sentinelMinus1Found": false,
+        "overflow1440px": 0,
+        "overflow390px": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0
+      }
+    }
+  }
+}

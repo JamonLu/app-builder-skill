@@ -47,5 +47,5 @@
 | [eval/datasets/](../eval/datasets/) | 核心测试集（`reservoir-A/` 水库画像、`river-lake/` 河湖全景画像） | [suite.json](../eval/datasets/suite.json) |
 | [eval/runner/](../eval/runner/) | 隔离分发 Skill、跑单次生成、记录日志/Skill 调用轨迹及汇总报告 | [generate.py](../eval/runner/generate.py)、[role_session.py](../eval/runner/role_session.py)、[summarize.py](../eval/runner/summarize.py)、[README.md](../eval/runner/README.md) |
 | [eval/verifiers/](../eval/verifiers/) | 无头浏览器实测页面请求、投影、CSP、翻页与真实数值对照 | [verify_reservoir.py](../eval/verifiers/verify_reservoir.py)、[reservoir-playwright.mjs](../eval/verifiers/reservoir-playwright.mjs)、[check_reservoir_values.py](../eval/verifiers/check_reservoir_values.py) |
-| [eval/results/](../eval/results/) | `round-01` ~ `round-08` 历轮生成的单文件 HTML、`selected-api.json` 与浏览器验收截图 | [round-07/](../eval/results/round-07/reservoir-A/index.html)、[round-08/](../eval/results/round-08/river-lake/index.html) |
+| [eval/results/](../eval/results/) | 按 Skill 版本隔离的评测产物目录（`v<version>/`，含 `meta.json`、单文件 HTML、`selected-api.json` 与验收截图） | [v1.1.1-api-lite/](../eval/results/v1.1.1-api-lite/meta.json) |
 | [eval/unit/](../eval/unit/) | 快速确定性单元测试 | [test_visual_resources.py](../eval/unit/test_visual_resources.py)、[test_role_routing.py](../eval/unit/test_role_routing.py)、[test_release_skill.py](../eval/unit/test_release_skill.py) |

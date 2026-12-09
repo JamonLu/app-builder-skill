@@ -1,60 +1,28 @@
 {
   "workstream": "API_LITE",
   "branch": "develop",
-  "status": "ROUND_08_RIVER_LAKE_PASSED",
+  "skillVersion": "1.1.1-api-lite",
+  "status": "V1_1_1_EVAL_PASSED",
   "proposal": "docs/README.md",
   "developmentAuthorized": true,
   "nextDecision": null,
   "authorization": "负责人于 2026-12-07 确认阶段方案并正式授权新版研发",
   "representativeCase": "水库工程画像（reservoir-A）与河湖全景画像（river-lake）",
-  "model": {
-    "id": "gpt-6.2-sol",
-    "reasoningEffort": "high"
-  },
   "activeDatasets": [
     "reservoir-A",
     "river-lake"
   ],
-  "riverLakeValidation": {
-    "round": "08",
+  "latestEvaluation": {
+    "version": "v1.1.1-api-lite",
     "status": "PASSED",
-    "report": "docs/reports/river-lake-round-01.md",
-    "evidence": "docs/reports/river-lake-round-01.json",
-    "artifact": "eval/results/round-08/river-lake/index.html"
-  },
-  "stabilityIteration": {
-    "round": "07",
-    "status": "LAYOUT_ALIGNED_PLAYWRIGHT_PASSED_VALUE_TZ_NOTED",
-    "frozenSkillCommit": "fe16b6768e1353669273fcbd24ab0ce50d5f88bf",
-    "generationAttemptsPerCase": 1,
-    "testedCases": 1,
-    "browserVerifiedCases": 1,
-    "report": "docs/reports/stability-round-07.md",
-    "evidence": "docs/reports/stability-round-07.json",
-    "apiGapAnalysis": "docs/reservoir-profile-api-gap-analysis.md",
-    "priorRound06": {
-      "report": "docs/reports/stability-round-06.md",
-      "evidence": "docs/reports/stability-round-06.json"
-    },
-    "priorRound05": {
-      "report": "docs/reports/stability-round-05.md",
-      "evidence": "docs/reports/stability-round-05.json"
-    },
-    "priorRound04": {
-      "report": "docs/reports/stability-round-04.md",
-      "evidence": "docs/reports/stability-round-04.json"
-    },
-    "priorRound03": {
-      "report": "docs/reports/stability-round-03.md",
-      "evidence": "docs/reports/stability-round-03.json"
-    },
-    "priorRound02": {
-      "report": "docs/reports/stability-round-02.md",
-      "evidence": "docs/reports/stability-round-02.json"
-    },
-    "priorRound01": {
-      "report": "docs/reports/stability-round-01.md",
-      "evidence": "docs/reports/stability-round-01.json"
+    "resultsDir": "eval/results/v1.1.1-api-lite",
+    "meta": "eval/results/v1.1.1-api-lite/meta.json",
+    "report": "docs/reports/v1.1.1-api-lite.md",
+    "evidence": "docs/reports/v1.1.1-api-lite.json",
+    "artifacts": {
+      "reservoir-A": "eval/results/v1.1.1-api-lite/reservoir-A/index.html",
+      "river-lake": "eval/results/v1.1.1-api-lite/river-lake/index.html"
     }
-  }
+  },
+  "apiGapAnalysis": "docs/reservoir-profile-api-gap-analysis.md"
 }

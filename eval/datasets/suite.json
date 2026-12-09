@@ -10,7 +10,7 @@
       "id": "reservoir-A",
       "title": "无参考图水库工程画像",
       "storage": "controlled",
-      "prior": "docs/reports/stability-round-07.json",
+      "prior": "docs/reports/v1.1.1-api-lite.json",
       "expected": [
         "按真实资料选工程及操作，先核验身份，限制投影和分页",
         "含分页参数的多条列表实现不限页码的真实接口级翻页（按 totalCount 与 pageSize 动态翻页，单页不超过 100 条），防乱序覆盖",
@@ -66,7 +66,7 @@
       "id": "river-lake",
       "title": "河湖全景画像（河流与湖泊双模）",
       "storage": "controlled",
-      "prior": "docs/reports/river-lake-round-01.json",
+      "prior": "docs/reports/v1.1.1-api-lite.json",
       "expected": [
         "河流与湖泊双模切换及关键词检索/候选分页，首开零网络请求",
         "严格遵循 20 个只读 STD 接口契约与脱敏投影边界（屏蔽姓名/电话/附件等敏感字段）",
@@ -106,12 +106,5 @@
         "location": "eval/datasets/river-lake/user-casual.txt"
       }
     }
-  ],
-  "controlledLocator": ".workspace/api-lite/stability-r01-location",
-  "round02ControlledLocator": ".workspace/api-lite/stability-r02-location",
-  "round03ControlledLocator": ".workspace/api-lite/stability-r03-location",
-  "round04ControlledLocator": ".workspace/api-lite/stability-r04-location",
-  "round05ControlledLocator": ".workspace/api-lite/stability-r05-location",
-  "round06ControlledLocator": ".workspace/api-lite/stability-r06-location",
-  "round07ControlledLocator": ".workspace/api-lite/stability-r07-location"
+  ]
 }

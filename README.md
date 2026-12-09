@@ -7,7 +7,7 @@
 | 目录 / 文件 | 职责 |
 |---|---|
 | [skills/app-builder/](skills/app-builder/) | **唯一对外发布的运行态 Skill 本体**（[SKILL.md](skills/app-builder/SKILL.md)、3 份现役手册、`assets/` 与 `inline-html.py`） |
-| [eval/](eval/) | **统一评测闭环**（[suite.json](eval/datasets/suite.json) 测试集、[generate.py](eval/runner/generate.py) 隔离跑测、[verify_reservoir.py](eval/verifiers/verify_reservoir.py) 浏览器核验、[eval/results/](eval/results/) 历轮生成成品与截图及 [eval/unit/](eval/unit/) 单测） |
+| [eval/](eval/) | **统一评测闭环**（[suite.json](eval/datasets/suite.json) 测试集、[generate.py](eval/runner/generate.py) 隔离跑测、[verify_reservoir.py](eval/verifiers/verify_reservoir.py) 浏览器核验、[eval/results/](eval/results/) 按版本隔离的生成成品与截图及 [eval/unit/](eval/unit/) 单测） |
 | [docs/](docs/) | **精简版方案、状态与测试报告**（[简版方案](docs/README.md)、[状态机](docs/state.json)、[目录说明](docs/project-structure.md)、[技术架构汇报](docs/智造-Skill-V1.1-API精简版-技术架构-汇报精简版.html)） |
 | [scripts/release_skill.py](scripts/release_skill.py) | Skill 完整性校验与确定性发布打包脚本（输出到 git 忽略的 `dist/`） |
 | `.codex/` · `.workspace/` | 本机评测运行配置（默认 `.codex/`，支持 `--model`/`--effort` 覆盖）；本地预览产物与受控定位文件留在 `.workspace/`（不入库） |
@@ -15,8 +15,8 @@
 
 ## 验收与稳定性报告
 
-- [河湖全景画像首轮验收](docs/reports/river-lake-round-01.md) · [水库画像接口与数据缺口梳理](docs/reservoir-profile-api-gap-analysis.md)
-- 稳定性迭代报告：[七轮对齐参考图三栏验收](docs/reports/stability-round-07.md) · [六轮去冗余文案验收与接口缺口](docs/reports/stability-round-06.md) · [五轮真实 EPSG:4547 卫星影像](docs/reports/stability-round-05.md) · [四轮 MapLibre 6.21 升级](docs/reports/stability-round-04.md) · [三轮水库设计规范](docs/reports/stability-round-03.md) · [二轮分页与溢出治理](docs/reports/stability-round-02.md) · [首轮基线测试](docs/reports/stability-round-01.md)
+- [v1.1.1-api-lite 全量验收报告](docs/reports/v1.1.1-api-lite.md)（[机读索引](docs/reports/v1.1.1-api-lite.json) · [版本归档](eval/results/v1.1.1-api-lite/meta.json)）
+- [水库画像接口与数据缺口梳理](docs/reservoir-profile-api-gap-analysis.md)
 
 ## 常用命令
 

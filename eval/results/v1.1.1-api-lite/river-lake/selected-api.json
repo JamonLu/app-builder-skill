@@ -1,0 +1,968 @@
+{
+  "title": "河湖全景画像接口选用与脱敏清单",
+  "baseUrl": "http://dmp.jxstjh.com:22229",
+  "basemap": {
+    "tokenEndpoint": "https://map.jxstjh.com/arcgis/sharing/rest/generateToken",
+    "tileService": "https://map32.jxstjh.com:6443/arcgis/rest/services/BaseMap/JX_ImageMap_4547/MapServer/tile/{z}/{y}/{x}",
+    "projection": "EPSG:4547",
+    "triggerPolicy": "首开零外联；用户点击查询并选定河湖后按需申请短期Token并加载影像底图，404/204越界瓦片返回新拷贝空白ArrayBuffer不降级，仅Token/401/403/5xx/网络错误时优雅降级纯色底板。"
+  },
+  "desensitizationPolicy": {
+    "excludedSensitiveFields": {
+      "att_board_reach": [
+        "compliant_tel",
+        "image",
+        "qr_code"
+      ],
+      "att_river_chief_post_base": [
+        "users"
+      ],
+      "att_river_chief_user_rel": [
+        "user_guid",
+        "user_name"
+      ],
+      "rea_patrol_record_info": [
+        "media_ids",
+        "tid"
+      ],
+      "rea_four_turmoil": [
+        "repo_name"
+      ]
+    },
+    "notes": [
+      "所有接口均为只读已核实 STD 接口，严格采用具名 columns 投影且 pageSize <= 100。",
+      "河长制岗位与履职仅展示责任岗位、职务、岗位级别、履职类型、行政区划与考核状态，屏蔽人员姓名/GUID、投诉电话、图片、二维码、附件与设备编号。",
+      "所有业务 HTTP 请求与底图请求均配置 credentials: 'omit' 与 redirect: 'error'。"
+    ]
+  },
+  "totalOperationsInSpec": 20,
+  "selectedCallsCount": 20,
+  "unusedOperations": [],
+  "calls": [
+    {
+      "key": "dim_rv_base_info",
+      "operationId": "hydro_1895015170648121346",
+      "summary": "河流全表基础信息",
+      "path": "/servers/base01/dim_rv_base_info/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "rv_code",
+          "rv_name",
+          "river_system",
+          "bas_name",
+          "up_rv_guid",
+          "bas_guid",
+          "up_rv_code",
+          "up_rv_name",
+          "rv_route_name",
+          "rv_type",
+          "rv_grad",
+          "bank",
+          "cr_over_type",
+          "rv_len",
+          "rv_bas_area",
+          "rv_sour_long",
+          "rv_sour_lat",
+          "rv_mou_long",
+          "rv_mou_lat",
+          "rv_center_long",
+          "rv_center_lat",
+          "rv_sour_loc",
+          "rv_mou_loc",
+          "aver_slop",
+          "aver_precip",
+          "aver_runoff",
+          "lon_aver_ann_flow",
+          "ad_code",
+          "ad_name",
+          "flow_area",
+          "split_len",
+          "is_survey",
+          "basin",
+          "is_deleted",
+          "note"
+        ],
+        "filters": [
+          {
+            "name": "rv_name",
+            "operator": "like",
+            "value": [
+              "<keyword>"
+            ]
+          }
+        ]
+      },
+      "purpose": "河流候选关键词分页检索与河流全表主档基础/水文/区划信息展示"
+    },
+    {
+      "key": "att_rv_base",
+      "operationId": "hydro_1895015375653117954",
+      "summary": "河流基础信息",
+      "path": "/servers/base01/att_rv_base/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 1,
+        "columns": [
+          "guid",
+          "rv_code",
+          "rv_name",
+          "up_rv_guid",
+          "ad_guid",
+          "ad_code",
+          "rv_type",
+          "rv_grad",
+          "bank",
+          "basin",
+          "is_survey",
+          "rv_len",
+          "rv_bas_area",
+          "rv_sour_long",
+          "rv_sour_lat",
+          "rv_mou_long",
+          "rv_mou_lat",
+          "rv_sour_loc",
+          "rv_mou_loc",
+          "cr_over_type",
+          "bas_guid",
+          "bas_code",
+          "is_deleted",
+          "update_time",
+          "note"
+        ],
+        "filters": [
+          {
+            "name": "guid",
+            "operator": "=",
+            "value": [
+              "<rv_guid>"
+            ]
+          }
+        ]
+      },
+      "purpose": "补充核验选定河流基础档案、水普标志、归口流域编码与起止坐标"
+    },
+    {
+      "key": "att_rv_hydr",
+      "operationId": "hydro_1895015313803911169",
+      "summary": "河流水文特征",
+      "path": "/servers/base01/att_rv_hydr/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 1,
+        "columns": [
+          "guid",
+          "rv_guid",
+          "aver_slop",
+          "aver_precip",
+          "aver_runoff",
+          "lon_aver_ann_flow",
+          "update_time",
+          "collect_time"
+        ],
+        "filters": [
+          {
+            "name": "rv_guid",
+            "operator": "=",
+            "value": [
+              "<rv_guid>"
+            ]
+          }
+        ]
+      },
+      "purpose": "展示选定河流平均比降、多年平均降水/径流深与多年平均流量"
+    },
+    {
+      "key": "att_rea_base",
+      "operationId": "hydro_1894993938330492930",
+      "summary": "河段基础信息",
+      "path": "/servers/base01/att_rea_base/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 10,
+        "columns": [
+          "guid",
+          "rea_code",
+          "rea_name",
+          "ad_guid",
+          "ad_code",
+          "full_name",
+          "alias_name",
+          "up_rea_code",
+          "bank",
+          "left_rea_count",
+          "right_rea_count",
+          "rv_guid",
+          "start_loc",
+          "start_long",
+          "start_lat",
+          "end_loc",
+          "end_long",
+          "end_lat",
+          "rea_len",
+          "rea_avg_width",
+          "rea_level",
+          "ad_rv_rel",
+          "flow_area",
+          "main_dept_name",
+          "has_hzz",
+          "st_num",
+          "note"
+        ],
+        "filters": [
+          {
+            "name": "rv_guid",
+            "operator": "=",
+            "value": [
+              "<rv_guid>"
+            ]
+          }
+        ]
+      },
+      "purpose": "按所属河流分页查询下属河段基础信息并叠加河段起止线段"
+    },
+    {
+      "key": "att_lk_base",
+      "operationId": "hydro_1895014704006635521",
+      "summary": "湖泊基础信息",
+      "path": "/servers/base01/att_lk_base/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 8,
+        "columns": [
+          "guid",
+          "lk_code",
+          "lk_name",
+          "is_survey",
+          "ad_guid",
+          "ad_code",
+          "lk_level",
+          "low_left_long",
+          "low_left_lat",
+          "up_right_long",
+          "up_right_lat",
+          "lk_center_long",
+          "lk_center_lat",
+          "cr_over_type",
+          "lk_loc",
+          "is_ind_outflow_sea",
+          "flow_ad",
+          "mea_ann_wat_area",
+          "mea_ann_lk_vol",
+          "sal_fre_wat",
+          "mea_ann_wat_dept",
+          "max_dept",
+          "note",
+          "eff_date",
+          "expr_date",
+          "river_system",
+          "basin"
+        ],
+        "filters": [
+          {
+            "name": "lk_name",
+            "operator": "like",
+            "value": [
+              "<keyword>"
+            ]
+          }
+        ]
+      },
+      "purpose": "湖泊候选关键词分页检索与湖泊基础概况、外包框及规模特征展示"
+    },
+    {
+      "key": "att_lk_piece_base",
+      "operationId": "hydro_1894994228752490497",
+      "summary": "湖片基础信息",
+      "path": "/servers/base01/att_lk_piece_base/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 10,
+        "columns": [
+          "guid",
+          "piece_code",
+          "piece_name",
+          "alias_name",
+          "up_piece_code",
+          "lk_guid",
+          "ad_guid",
+          "ad_code",
+          "piece_loc",
+          "piece_level",
+          "low_left_long",
+          "low_left_lat",
+          "up_right_long",
+          "up_right_lat",
+          "center_long",
+          "center_lat",
+          "has_boundary",
+          "cr_over_type",
+          "mea_ann_len",
+          "main_dept_name",
+          "mea_ann_wat_area",
+          "sal_fre_wat",
+          "mea_ann_wat_dept",
+          "max_dept",
+          "in_rv_guid",
+          "out_rv_guid",
+          "note"
+        ],
+        "filters": [
+          {
+            "name": "lk_guid",
+            "operator": "=",
+            "value": [
+              "<lk_guid>"
+            ]
+          }
+        ]
+      },
+      "purpose": "按所属湖泊分页查询下属湖片基础信息"
+    },
+    {
+      "key": "rel_river_lake_ad_map",
+      "operationId": "hydro_1943580799834066946",
+      "summary": "河湖行政区划映射",
+      "path": "/servers/biz01/rel_river_lake_ad_map/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 10,
+        "columns": [
+          "river_code",
+          "ad_code",
+          "river_name",
+          "ad_name"
+        ],
+        "filters": [
+          {
+            "name": "ad_code",
+            "operator": "=",
+            "value": [
+              "<ad_code>"
+            ]
+          }
+        ]
+      },
+      "purpose": "分页查询选定河湖关联的河湖行政区划与中台行政区划映射"
+    },
+    {
+      "key": "att_rlmd_base",
+      "operationId": "hydro_1894994541471408130",
+      "summary": "河湖管理范围基础信息",
+      "path": "/servers/base01/att_rlmd_base/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 10,
+        "columns": [
+          "guid",
+          "rlmd_code",
+          "rlmd_name",
+          "low_left_long",
+          "low_left_lat",
+          "up_right_long",
+          "up_right_lat",
+          "rlmd_rang",
+          "rlmd_clas",
+          "rlmd_area",
+          "note"
+        ],
+        "filters": [
+          {
+            "name": "rlmd_name",
+            "operator": "like",
+            "value": [
+              "<obj_name>"
+            ]
+          },
+          {
+            "name": "rlmd_clas",
+            "operator": "=",
+            "value": [
+              "1|2"
+            ]
+          }
+        ]
+      },
+      "purpose": "按对象名称与类别分页查询河湖管理范围并叠加空间边界"
+    },
+    {
+      "key": "water_project_rvlkres_rel",
+      "operationId": "hydro_2067053464834871297",
+      "summary": "水利工程与河湖库关联关系",
+      "path": "/server01/water_project_rvlkres_rel",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 10,
+        "columns": [
+          "water_project_code",
+          "rel_obj_code",
+          "water_project_type",
+          "water_project_name",
+          "rel_obj_name",
+          "rel_obj_type",
+          "update_time"
+        ],
+        "filters": [
+          {
+            "name": "rel_obj_code",
+            "operator": "=",
+            "value": [
+              "<obj_code>"
+            ]
+          }
+        ]
+      },
+      "purpose": "按河湖编码或名称分页查询关联水利工程关系清单"
+    },
+    {
+      "key": "att_rv_section",
+      "operationId": "hydro_1894945121770082305",
+      "summary": "河道断面基础信息",
+      "path": "/servers/base01/att_rv_section/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 15,
+        "columns": [
+          "guid",
+          "st_code",
+          "st_name",
+          "st_type",
+          "st_class",
+          "st_long",
+          "st_lat",
+          "st_loc",
+          "bas_name",
+          "hydr_net_name",
+          "rv_lk_name",
+          "rv_lk_area",
+          "drainage_area",
+          "adm_auth",
+          "moni_team",
+          "establish_station",
+          "moni_items",
+          "auto_moni_items",
+          "note"
+        ],
+        "filters": [
+          {
+            "name": "rv_lk_name",
+            "operator": "like",
+            "value": [
+              "<obj_name>"
+            ]
+          }
+        ]
+      },
+      "purpose": "按河湖名称分页检索关联河道断面/水文测站并在地图标绘测站"
+    },
+    {
+      "key": "dws_rv_st_water_monitor_real_hour",
+      "operationId": "hydro_1895017121834147841",
+      "summary": "河道测站水情监测小时统计",
+      "path": "/servers/monitor01/dws_rv_st_water_monitor_real_hour/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 20,
+        "columns": [
+          "st_guid",
+          "st_name",
+          "st_code",
+          "st_type",
+          "ad_name",
+          "city_name",
+          "county_name",
+          "station_longitude",
+          "station_latitude",
+          "station_location",
+          "rv_name",
+          "bas_name",
+          "level",
+          "level_pre",
+          "level_eight",
+          "level_eight_yesterday",
+          "flow",
+          "tm",
+          "section_water_area",
+          "section_flow_avg",
+          "metric_rise_fall",
+          "warn_level",
+          "gntee_level",
+          "low_warn_level",
+          "min_warn_flow",
+          "his_avg_level",
+          "his_max_level",
+          "his_max_level_time",
+          "his_min_level",
+          "his_min_level_time",
+          "over_warn_level",
+          "is_over_warn_level",
+          "over_gntee_level",
+          "is_over_gntee_level"
+        ],
+        "filters": [
+          {
+            "name": "st_code",
+            "operator": "=",
+            "value": [
+              "<st_code>"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "tm",
+            "direction": "desc"
+          }
+        ]
+      },
+      "purpose": "按选定测站或河流分页查询小时水情监测，驱动KPI、过程线与明细表"
+    },
+    {
+      "key": "dws_rv_st_water_monitor_day",
+      "operationId": "hydro_1895016577342185473",
+      "summary": "河道水情监测日统计",
+      "path": "/servers/monitor01/dws_rv_st_water_monitor_day/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 30,
+        "columns": [
+          "st_guid",
+          "st_code",
+          "st_name",
+          "st_longitude",
+          "st_latitude",
+          "ad_name",
+          "city_name",
+          "county_name",
+          "rv_name",
+          "year",
+          "month",
+          "day",
+          "avg_level_day",
+          "avg_flow_day",
+          "eight_level_day",
+          "eight_rise_fall",
+          "eight_flow_day",
+          "max_level_day",
+          "max_level_time_day",
+          "min_level_day",
+          "min_level_time_day",
+          "max_flow_day",
+          "min_flow_day",
+          "gntee_level",
+          "warn_level",
+          "his_level_max",
+          "his_level_min"
+        ],
+        "filters": [
+          {
+            "name": "st_code",
+            "operator": "=",
+            "value": [
+              "<st_code>"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "day",
+            "direction": "desc"
+          }
+        ]
+      },
+      "purpose": "按选定测站或河流分页查询日统计水情，驱动日值趋势图与明细表"
+    },
+    {
+      "key": "st_rvfcch_b",
+      "operationId": "hydro_2005461329300099073",
+      "summary": "河道防洪指标表",
+      "path": "/servers/base01/st_rvfcch_b/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 20,
+        "columns": [
+          "stcd",
+          "ldkel",
+          "rdkel",
+          "wrz",
+          "wrq",
+          "grz",
+          "grq",
+          "flpq",
+          "obhtz",
+          "obhtztm",
+          "obmxq",
+          "obmxqtm",
+          "hlz",
+          "hlztm",
+          "hmnq",
+          "taz",
+          "taq",
+          "laz",
+          "laq",
+          "sfz",
+          "sfq",
+          "moditime"
+        ],
+        "filters": [
+          {
+            "name": "stcd",
+            "operator": "in",
+            "value": [
+              "<st_code>"
+            ]
+          }
+        ]
+      },
+      "purpose": "按小写 stcd 过滤分页查询河道防洪指标，驱动特征水位标尺与对比表"
+    },
+    {
+      "key": "st_rsvrfcch_b",
+      "operationId": "hydro_1989157298164023297",
+      "summary": "库湖防洪指标",
+      "path": "/servers/base01/st_rsvrfcch_b/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 20,
+        "columns": [
+          "STCD",
+          "RSVRTP",
+          "DAMEL",
+          "CKFLZ",
+          "DSFLZ",
+          "NORMZ",
+          "DDZ",
+          "ACTZ",
+          "TTCP",
+          "FLDCP",
+          "ACTCP",
+          "DDCP",
+          "HHRZ",
+          "HMXW",
+          "HHRZTM",
+          "HMXINQ",
+          "HMXOTQ",
+          "HLRZ",
+          "HLRZTM",
+          "LAZ",
+          "SFQ",
+          "MODITIME"
+        ],
+        "filters": [
+          {
+            "name": "STCD",
+            "operator": "in",
+            "value": [
+              "<st_code>"
+            ]
+          }
+        ]
+      },
+      "purpose": "按大写 STCD 过滤分页查询库湖防洪指标，驱动湖泊防洪标尺与对比表"
+    },
+    {
+      "key": "att_river_chief_post_base",
+      "operationId": "hydro_1894994367432957954",
+      "summary": "河长制岗位基础信息",
+      "path": "/servers/base01/att_river_chief_post_base/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 10,
+        "columns": [
+          "guid",
+          "post_code",
+          "post_name",
+          "is_on_duty",
+          "types",
+          "user_type",
+          "post_level",
+          "position_name",
+          "ad_guid",
+          "ad_code",
+          "is_concurrent_post",
+          "focus_province_basin",
+          "focus_city_basin",
+          "focus_country_basin",
+          "river_lake_code",
+          "river_lake_name",
+          "reach_lake_piece_code",
+          "reach_lake_piece_name"
+        ],
+        "filters": [
+          {
+            "name": "river_lake_code",
+            "operator": "like",
+            "value": [
+              "<obj_code>"
+            ]
+          }
+        ]
+      },
+      "purpose": "按河湖编码/名称分页查询河长制责任岗位、职务级别与行政区划"
+    },
+    {
+      "key": "att_river_chief_user_rel",
+      "operationId": "hydro_1894993858068291585",
+      "summary": "河长制人员与河段湖片关联信息",
+      "path": "/servers/base01/att_river_chief_user_rel/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 10,
+        "columns": [
+          "guid",
+          "bind_type",
+          "bind_guid",
+          "level",
+          "type",
+          "ad_guid",
+          "ad_code",
+          "is_assess",
+          "update_time"
+        ],
+        "filters": [
+          {
+            "name": "bind_guid",
+            "operator": "in",
+            "value": [
+              "<bind_guid>"
+            ]
+          }
+        ]
+      },
+      "purpose": "按河湖/河段/湖片GUID分页查询河长制履职绑定级别、类型与考核状态"
+    },
+    {
+      "key": "att_board_reach",
+      "operationId": "hydro_1894994304493232129",
+      "summary": "河长制公示牌",
+      "path": "/servers/base01/att_board_reach/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 10,
+        "columns": [
+          "guid",
+          "board_code",
+          "board_name",
+          "code_number",
+          "rea_guid",
+          "rv_guid",
+          "board_level",
+          "ad_guid",
+          "ad_code",
+          "board_loc",
+          "board_lat",
+          "board_long",
+          "duty_p",
+          "duty_ci",
+          "duty_co",
+          "duty_t",
+          "duty_v",
+          "measure",
+          "target",
+          "manage_level",
+          "update_time"
+        ],
+        "filters": [
+          {
+            "name": "rv_guid",
+            "operator": "=",
+            "value": [
+              "<rv_guid>"
+            ]
+          }
+        ]
+      },
+      "purpose": "按河流GUID或湖泊区划分页查询河长制公示牌并在地图标绘点位"
+    },
+    {
+      "key": "rea_lake_health_assessment",
+      "operationId": "hydro_1894988848865550337",
+      "summary": "河长制河流湖泊健康评价",
+      "path": "/servers/biz01/rea_lake_health_assessment/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 10,
+        "columns": [
+          "guid",
+          "ad_guid",
+          "ad_code",
+          "ad_name",
+          "year",
+          "river_lake_name",
+          "river_lake_type",
+          "report_time",
+          "river_lake_code",
+          "water_system",
+          "area",
+          "depth_length",
+          "flow_regions",
+          "evaluate_score",
+          "evaluate_status",
+          "evaluate_year",
+          "basic_attributes",
+          "in_out_river",
+          "state"
+        ],
+        "filters": [
+          {
+            "name": "river_lake_code",
+            "operator": "=",
+            "value": [
+              "<obj_code>"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "year",
+            "direction": "desc"
+          }
+        ]
+      },
+      "purpose": "按河湖编码/名称分页查询河湖健康评价得分、等级与历年记录"
+    },
+    {
+      "key": "rea_patrol_record_info",
+      "operationId": "hydro_1894988927131262977",
+      "summary": "河长制河湖巡查信息",
+      "path": "/servers/biz01/rea_patrol_record_info/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 10,
+        "columns": [
+          "guid",
+          "region_code",
+          "basin_guid",
+          "rv_lake_guid",
+          "rv_lake_name",
+          "duty_type",
+          "patrol_type",
+          "object_type",
+          "area_obj_code",
+          "start_loc",
+          "end_loc",
+          "start_time",
+          "end_time",
+          "start_lng",
+          "start_lat",
+          "end_lng",
+          "end_lat",
+          "tour_duration",
+          "tour_len",
+          "content",
+          "draft",
+          "reach_adcode",
+          "trid",
+          "create_time"
+        ],
+        "filters": [
+          {
+            "name": "rv_lake_guid",
+            "operator": "=",
+            "value": [
+              "<obj_guid>"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "start_time",
+            "direction": "desc"
+          }
+        ]
+      },
+      "purpose": "按河湖GUID分页查询河长制巡查记录KPI、起止点位与日志明细"
+    },
+    {
+      "key": "rea_four_turmoil",
+      "operationId": "hydro_1894988415489089537",
+      "summary": "河长制清四乱",
+      "path": "/servers/biz01/rea_four_turmoil/api",
+      "method": "POST",
+      "accessReview": "只读已核实",
+      "requestBody": {
+        "pageNo": 1,
+        "pageSize": 10,
+        "columns": [
+          "guid",
+          "ev_code",
+          "obj_name",
+          "obj_code",
+          "obj_type",
+          "ad_guid",
+          "ad_code",
+          "ev_type",
+          "ev_category",
+          "ev_level",
+          "find_time",
+          "ev_desc",
+          "ev_status",
+          "loc",
+          "brand_info",
+          "beget_time",
+          "plan_time",
+          "ev_lat",
+          "ev_long",
+          "is_deleted",
+          "update_time"
+        ],
+        "filters": [
+          {
+            "name": "obj_code",
+            "operator": "=",
+            "value": [
+              "<obj_code>"
+            ]
+          }
+        ],
+        "orders": [
+          {
+            "column": "find_time",
+            "direction": "desc"
+          }
+        ]
+      },
+      "purpose": "按水利对象编码/名称分页查询清四乱问题台账KPI与空间点位"
+    }
+  ]
+}
