@@ -16,33 +16,39 @@ spec.loader.exec_module(roles)
 
 class RoleRouting(unittest.TestCase):
     def test_role_defaults(self):
-        expected = ("gpt-6.2-sol", "high")
-        self.assertEqual(roles.PARENT, expected)
-        self.assertEqual(roles.model_pair(tomllib.loads((ROOT / ".codex/config.toml").read_text())), expected)
+        root_pair = roles.model_pair(tomllib.loads((ROOT / ".codex/config.toml").read_text()))
+        self.assertTrue(all(root_pair))
         for path in (ROOT / ".codex/agents").glob("*.toml"):
             cfg = tomllib.loads(path.read_text())
-            self.assertEqual((cfg["name"], roles.model_pair(cfg)), (path.stem, expected))
+            pair = roles.model_pair(cfg)
+            self.assertEqual(cfg["name"], path.stem)
+            self.assertTrue(all(pair))
 
-    def test_dispatch_requires_exact_catalog_entry_and_rejects_overrides(self):
-        model, effort = roles.RESEARCH_MODEL
+    def test_dispatch_allows_configured_and_overridden_models(self):
+        model, effort = roles.DEFAULT_MODEL
         cfg = {"name": "dev_f", "model": model, "model_reasoning_effort": effort}
         ticket = {"role": "dev_f"}
-        with patch.object(roles.subprocess, "run") as cli:
+        with patch.object(roles, "_resolve_codex_bin", return_value="codex"), patch.object(roles.subprocess, "run") as cli:
             cli.return_value.stdout = json.dumps({"models": [
-                {"slug": model, "supported_reasoning_levels": [{"effort": effort}]}
+                {"slug": model, "supported_reasoning_levels": [{"effort": effort}]},
+                {"slug": "gpt-6.2-astra", "supported_reasoning_levels": [{"effort": "medium"}, {"effort": "xhigh"}]},
             ]})
             self.assertEqual(roles.select_model(ticket, cfg)["selected"], (model, effort))
-            for override in ({"model": "gpt-6.2-astra"}, {"effort": "xhigh"}, {"model": model, "effort": effort}):
-                with self.subTest(override=override), self.assertRaises(ValueError):
-                    roles.select_model(dict(ticket, modelOverride=override), cfg)
-            for change in ({"model": "gpt-6.2-astra"}, {"model_reasoning_effort": "low"}):
-                with self.subTest(change=change), self.assertRaises(ValueError):
-                    roles.select_model(ticket, cfg | change)
+            overridden = roles.select_model(dict(ticket, modelOverride={"model": "gpt-6.2-astra", "effort": "medium"}), cfg)
+            self.assertEqual(overridden["selected"], ("gpt-6.2-astra", "medium"))
+            self.assertEqual(overridden["parent"], ("gpt-6.2-astra", "medium"))
+            self.assertEqual(overridden["reason"], "model_override")
+            with self.assertRaises(ValueError):
+                roles.select_model(dict(ticket, modelOverride="bad"), cfg)
+            with self.assertRaises(ValueError):
+                roles.select_model(dict(ticket, modelOverride={"model": "unknown-model"}), cfg)
             cli.return_value.stdout = json.dumps({"models": [
                 {"slug": model, "supported_reasoning_levels": [{"effort": "low"}]}
             ]})
             with self.assertRaises(ValueError):
                 roles.select_model(ticket, cfg)
+            skipped = roles.select_model(dict(ticket, modelOverride={"model": "custom-model", "effort": "low"}, skipCatalogCheck=True), cfg)
+            self.assertEqual(skipped["selected"], ("custom-model", "low"))
 
     def test_observed_route_is_bound_to_both_threads(self):
         selection = {"parent": ["gpt-6.2-astra", "xhigh"], "selected": ["gpt-6-luna", "low"]}

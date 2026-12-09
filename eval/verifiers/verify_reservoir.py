@@ -46,6 +46,7 @@ def admit(run, basemap=None):
     allowed_binding_keys = {'st_guid','st_code','res_guid','project_guid','water_project_guid','guid','dam_guid'}
     prepared = []
     direct_by_id = {}
+    direct_by_key = {}
     for candidate in request['calls']:
         operation_id = candidate['operationId']
         path_raw = candidate.get('path', '')
@@ -84,6 +85,8 @@ def admit(run, basemap=None):
                          rule.get('value')==[str(values[rule['name']])] for rule in filters)
         if has_direct:
             direct_by_id[operation_id] = entry
+            if isinstance(candidate.get('key'), str) and candidate['key']:
+                direct_by_key[candidate['key']] = entry
         prepared.append((candidate, entry, filters, keys, has_direct))
 
     scope = []
@@ -151,8 +154,29 @@ def admit(run, basemap=None):
                                 'operator': f_op,
                             }
                             break
+                if (not dynamic_binding and f_op in ('=', 'in') and f_name in keys and
+                        isinstance(f_vals, list) and len(f_vals) == 1 and isinstance(f_vals[0], str)):
+                    inline_match = re.match(
+                        r'^\$\{([A-Za-z0-9_]+)\.resultList\[(?:\*|\d*)\]\.([A-Za-z0-9_]+)\}$',
+                        f_vals[0],
+                    )
+                    if inline_match:
+                        ref, src_field = inline_match.group(1), inline_match.group(2)
+                        src_entry = direct_by_id.get(ref) or direct_by_key.get(ref)
+                        if (src_entry is not None and src_field in src_entry['projection'] and
+                                (f_name == src_field or f_name in allowed_binding_keys)):
+                            dynamic_binding = {
+                                'placeholder': f_vals[0],
+                                'sourceOperationId': src_entry['id'],
+                                'sourceField': src_field,
+                                'filterName': f_name,
+                                'operator': f_op,
+                            }
+                            break
             if not dynamic_binding:
                 raise ValueError(f'{operation_id} 缺少工程的精确过滤')
+            if direct_by_id.get(dynamic_binding['sourceOperationId'], {}).get('optional'):
+                entry['optional'] = True
             entry['dynamicBinding'] = dynamic_binding
         scope.append(entry)
     if not scope or len({case['id'] for case in scope})!=len(scope):

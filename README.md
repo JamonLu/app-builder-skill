@@ -10,7 +10,7 @@
 | [eval/](eval/) | **统一评测闭环**（[suite.json](eval/datasets/suite.json) 测试集、[generate.py](eval/runner/generate.py) 隔离跑测、[verify_reservoir.py](eval/verifiers/verify_reservoir.py) 浏览器核验、[eval/results/](eval/results/) 历轮生成成品与截图及 [eval/unit/](eval/unit/) 单测） |
 | [docs/](docs/) | **精简版方案、状态与测试报告**（[简版方案](docs/README.md)、[状态机](docs/state.json)、[目录说明](docs/project-structure.md)、[技术架构汇报](docs/智造-Skill-V1.0-技术架构-汇报精简版.html)） |
 | [scripts/release_skill.py](scripts/release_skill.py) | Skill 完整性校验与确定性发布打包脚本（输出到 git 忽略的 `dist/`） |
-| `.codex/` · `.workspace/` | 本机统一模型运行配置（`gpt-6.2-sol/high`）；本地预览产物与受控定位文件留在 `.workspace/`（不入库） |
+| `.codex/` · `.workspace/` | 本机评测运行配置（默认 `.codex/`，支持 `--model`/`--effort` 覆盖）；本地预览产物与受控定位文件留在 `.workspace/`（不入库） |
 | [AGENTS.md](AGENTS.md) · [HANDOFF.md](HANDOFF.md) · [CHANGELOG.md](CHANGELOG.md) | 工程协作纪律、接续记录与变更历史 |
 
 ## 验收与稳定性报告

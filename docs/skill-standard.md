@@ -8,7 +8,7 @@
 ## 2. 资源与索引完整性要求
 
 1. `SKILL.md` 必须包含合法 YAML frontmatter（`name`、`description`、`metadata.version`）。
-2. `references/` 下的所有 Markdown 参考文档必须登记在 [resource-index.json](../skills/app-builder/resource-index.json) 中，且 SHA-256 必须与磁盘文件一致；已淘汰协议文档及时清理，避免干扰模型检索。
+2. `references/` 下的所有 Markdown 参考文档必须由 `SKILL.md` 显式链接引用，且 `SKILL.md` 内本地相对链接不得出现断链或越界；已淘汰协议文档及时清理，避免干扰模型检索。
 3. `assets/vendor/` 中的第三方前端库必须与 [versions.json](../skills/app-builder/assets/vendor/versions.json) 的版本、许可和 SHA-256 严格一致。
 4. 禁止在运行态 Skill 目录内出现符号链接、`.DS_Store`、`__pycache__`、`*.pyc` 或任何测试凭据/账号口令。
 
@@ -22,9 +22,17 @@ python3 scripts/release_skill.py --check-only --json
 
 # 校验并构建干净目录、确定性 ZIP 与文件清单到 dist/
 python3 scripts/release_skill.py --json
+
+# 校验、构建并发布纯净 Skill 至 GitLab（默认分组 https://gitlab.jxstjh.com/teams/research/skill，目标仓库 app-builder.git）
+python3 scripts/release_skill.py --publish-gitlab --json
+
+# 可选参数：预演变更（--publish-dry-run）、指定目标分支或自定义目标仓库/分组
+python3 scripts/release_skill.py --publish-gitlab https://gitlab.jxstjh.com/teams/research/skill --publish-branch main --publish-dry-run --json
 ```
 
 每次打包在 `dist/` 下产出：
 - `dist/app-builder/`：纯净可挂载 Skill 目录；
 - `dist/app-builder-<version>.zip`：固定时间戳与文件权限的确定性压缩包；
 - `dist/app-builder-<version>.manifest.json`：含 `gitCommit`、ZIP 摘要与逐文件 SHA-256 的签发清单。
+
+若指定 `--publish-gitlab`：脚本会在临时目录中将经校验的 `dist/app-builder/` 镜像推送至独立 Skill 仓库根目录（`SKILL.md` 位于仓库根），并清理已移除的旧文件；若分组下尚未创建同名仓库，可在环境变量设置 `GITLAB_TOKEN` 自动创建（`visibility=internal`）或先在 GitLab 页面新建空仓库后执行。

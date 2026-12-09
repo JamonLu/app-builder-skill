@@ -25,6 +25,7 @@
   background: var(--ab-background);
   font: 0.875rem/1.5 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
+.ab-ui [hidden] { display: none !important; }
 .ab-layout { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ab-space); max-inline-size: 80rem; margin-inline: auto; padding: var(--ab-space); overflow-wrap: anywhere; }
 .ab-card, .ab-metric { min-width: 0; border: 1px solid var(--ab-line); border-radius: var(--ab-radius); background: var(--ab-surface); box-shadow: var(--ab-shadow); padding: clamp(0.875rem, 2vw, 1.25rem); }
 .ab-muted { color: var(--ab-muted); font-size: max(0.75rem, 12px); }

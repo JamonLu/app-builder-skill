@@ -17,7 +17,7 @@
 | [eval/](../eval/) | **统一评测工程**（合并原 `tests/` 与 `tools/`）：按题集版本跑一次生成、留存执行日志与 Skill 资源调用轨迹、拉起浏览器核对请求和数值，并汇总报告。 |
 | [docs/](.) | **精简版文档与报告区**：含方案总纲 `README.md`、唯一状态机 `state.json`、接口缺口报告、`智造-Skill-V1.0-技术架构-汇报精简版.html` 与 `reports/` 历轮验收报告。 |
 | [scripts/release_skill.py](../scripts/release_skill.py) | 发布前校验 `skills/app-builder/` 摘要、许可与安全边界，并输出纯净目录、确定性 ZIP 与清单至 git 忽略的 `dist/`。 |
-| [.codex/](../.codex/) | 本机 Codex 隔离运行配置与统一模型策略（`gpt-6.2-sol/high`）。 |
+| [.codex/](../.codex/) | 本机 Codex 隔离运行默认配置（支持通过 `generate.py --model/--effort` 覆盖模型与推理强度）。 |
 | `.workspace/`（Git 忽略） | 本地生成的测试 HTML 预览、浏览器截图、历史清理备份包及外部受控路径指针。 |
 | `dist/`（Git 忽略） | `scripts/release_skill.py` 默认产出的发布包与清单位置。 |
 | [README.md](../README.md) · [AGENTS.md](../AGENTS.md) · [HANDOFF.md](../HANDOFF.md) · [CHANGELOG.md](../CHANGELOG.md) | 工程入口索引、协作规范、交接账本与变更历史。 |
@@ -28,8 +28,8 @@
 
 按 Agent Skills 标准划分为 4 个组成部分：
 
-- **主入口**：[SKILL.md](../skills/app-builder/SKILL.md)（`1.1-api-lite`）——AI 触发 `app-builder` 时首先读取的总指令。
-- **现役参考手册（`references/`）**与索引 [resource-index.json](../skills/app-builder/resource-index.json)：
+- **主入口**：[SKILL.md](../skills/app-builder/SKILL.md)（`1.1.1-api-lite`）——AI 触发 `app-builder` 时首先读取的总指令。
+- **现役参考手册（`references/`）**（由 `SKILL.md` 显式链接路由）：
   - [dynamic-html.md](../skills/app-builder/references/dynamic-html.md)：API 直连认证边界、大型 OpenAPI 按需检索、日期/分页规范与单文件交付。
   - [visualization.md](../skills/app-builder/references/visualization.md)：ECharts、MapLibre 6.21 + proj4 2.23、基础样式复用与正文去冗余准则。
   - [designs/reservoir-profile.md](../skills/app-builder/references/designs/reservoir-profile.md)：水库工程画像页面设计规范。

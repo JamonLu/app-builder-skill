@@ -12,9 +12,22 @@ import tomllib
 from urllib.request import getproxies
 
 PROJECT = Path(__file__).resolve().parents[2]
-RESEARCH_MODEL = ("gpt-6.2-sol", "high")
+DEFAULT_MODEL = ("gpt-6.2-sol", "high")
+RESEARCH_MODEL = DEFAULT_MODEL
 PARENT = EVAL = RESEARCH_MODEL
 LEGACY_UNROUTED = ("gpt-6.2-astra", "high")
+
+
+def _resolve_codex_bin():
+    found = shutil.which("codex")
+    if found:
+        return found
+    ext_root = Path.home() / ".vscode" / "extensions"
+    if ext_root.is_dir():
+        for candidate in sorted(ext_root.glob("openai.chatgpt-*/bin/*/codex"), reverse=True):
+            if candidate.is_file() and os.access(candidate, os.X_OK):
+                return str(candidate)
+    raise FileNotFoundError("未找到可用的 codex 可执行文件")
 
 
 def read(path):
@@ -28,19 +41,33 @@ def model_pair(config):
 def select_model(ticket, config):
     name = ticket["role"]
     default = model_pair(config)
-    if config["name"] != name or default != RESEARCH_MODEL:
-        raise ValueError("岗位须使用统一研发模型 gpt-6.2-sol/high")
-    if ticket.get("modelOverride") is not None:
-        raise ValueError("新派单不允许覆盖统一研发模型")
-    cli = subprocess.run(["codex", "debug", "models"], capture_output=True, text=True,
-                         check=True, timeout=30)
-    catalog = {item["slug"]: {level["effort"] for level in item["supported_reasoning_levels"]}
-               for item in json.loads(cli.stdout)["models"]}
-    model, effort = RESEARCH_MODEL
-    if effort not in catalog.get(model, set()):
-        raise ValueError(f"本机 Codex 未列出 {model}/{effort}")
-    return {"role": name, "default": default, "selected": default, "parent": PARENT,
-            "reason": None}
+    if config["name"] != name or not default[0] or not default[1]:
+        raise ValueError("岗位配置缺少有效角色名或默认模型")
+    override = ticket.get("modelOverride")
+    if override is not None:
+        if not isinstance(override, dict):
+            raise ValueError("modelOverride 必须为对象")
+        selected = (
+            str(override.get("model") or default[0]).strip(),
+            str(override.get("effort") or default[1]).strip(),
+        )
+    else:
+        selected = default
+    if not selected[0] or not selected[1]:
+        raise ValueError("模型名称与推理强度不能为空")
+    if not ticket.get("skipCatalogCheck"):
+        cli = subprocess.run([_resolve_codex_bin(), "debug", "models"], capture_output=True, text=True,
+                             check=True, timeout=30)
+        catalog = {item["slug"]: {level["effort"] for level in item["supported_reasoning_levels"]}
+                   for item in json.loads(cli.stdout)["models"]}
+        if selected[1] not in catalog.get(selected[0], set()):
+            raise ValueError(f"本机 Codex 未列出 {selected[0]}/{selected[1]}")
+    root_cfg_path = PROJECT / ".codex" / "config.toml"
+    parent_default = model_pair(tomllib.loads(root_cfg_path.read_text())) if root_cfg_path.is_file() else default
+    parent = selected if override else parent_default
+    reason = ticket.get("overrideReason") or ("model_override" if override else None)
+    return {"role": name, "default": default, "selected": selected, "parent": parent,
+            "reason": reason}
 
 
 def prepare(ticket_file):
@@ -56,8 +83,10 @@ def prepare(ticket_file):
     source = role.read_text()
     selection = select_model(ticket, tomllib.loads(source))
     model, effort = selection["selected"]
+    parent_model, parent_effort = selection["parent"]
     if model_pair(tomllib.loads(source)) != (model, effort):
-        raise ValueError("角色配置与派单选择不符")
+        source = re.sub(r'(?m)^model\s*=\s*"[^"]*"', f'model = "{model}"', source, count=1)
+        source = re.sub(r'(?m)^model_reasoning_effort\s*=\s*"[^"]*"', f'model_reasoning_effort = "{effort}"', source, count=1)
     outputs.mkdir(exist_ok=False)
     inputs.mkdir(exist_ok=True)
     roles = inputs / ".codex" / "agents"
@@ -82,7 +111,7 @@ def prepare(ticket_file):
                 if not name.startswith("dev_") or not path.is_relative_to(wt) or path == wt or ".git" in path.parts:
                     raise ValueError("写入须限定在本开发 Worktree 的任务子路径")
             permissions[str(path)] = mode
-    lines = [f'model = "{PARENT[0]}"', f'model_reasoning_effort = "{PARENT[1]}"',
+    lines = [f'model = "{parent_model}"', f'model_reasoning_effort = "{parent_effort}"',
              'approval_policy = "never"', 'default_permissions = "task-role"',
              'web_search = "disabled"', 'project_doc_max_bytes = 0',
              '[permissions.task-role.filesystem]', '":minimal" = "read"']
@@ -129,7 +158,7 @@ def run(ticket_file):
     ticket = read(ticket_file)
     attempt = ticket_file.parent.resolve()
     inputs = attempt/"in"
-    cmd = [shutil.which("codex"),"exec","--ignore-user-config","--ignore-rules","--strict-config",
+    cmd = [_resolve_codex_bin(),"exec","--ignore-user-config","--ignore-rules","--strict-config",
            "--ephemeral","--json","--skip-git-repo-check",*cli_context(inputs),"-c",'default_permissions="task-role"',"-"]
     role = tomllib.loads((inputs / ".codex/agents" / (ticket["role"] + ".toml")).read_text())
     model, effort = model_pair(role)

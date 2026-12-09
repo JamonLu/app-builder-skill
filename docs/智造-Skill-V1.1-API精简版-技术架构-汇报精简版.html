@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>智造 Skill v1.1.1-api-lite · 技术架构汇报版</title>
+<style>
+:root{
+  --ink:#193f35;
+  --green:#14664e;
+  --muted:#50695e;
+  --paper:#f8f7f0;
+  --rule:#cbd6cb;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --mono:"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:65px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{width:min(95%,1440px);margin:auto}
+header.mast{border-top:4px solid var(--green);border-bottom:1px solid var(--rule)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;min-height:57px;gap:16px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:730}
+.brand svg{width:28px;height:28px}
+.brand .ver-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:#e7efdf;border:1px solid #b6c7b5;color:var(--green);font:600 12px/1.3 var(--mono)}
+.brand small{color:var(--muted);font:12px var(--mono);margin-left:4px}
+.actions{display:flex;gap:12px;align-items:center}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:1px solid #9eb3a1;border-radius:6px;padding:5px 12px;font-size:13px}
+button:hover{background:#e7efdf}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible,.draw:focus-visible{outline:3px solid #b47c42;outline-offset:3px}
+.hero{padding:26px 0 25px;display:flex;justify-content:space-between;align-items:end;gap:18px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.09em;color:var(--green)}
+h1{font-size:clamp(34px,4vw,58px);letter-spacing:-.045em;line-height:1.13;margin:9px 0 12px}
+.hero p{margin:0;color:var(--muted);font-size:clamp(15px,1.4vw,19px)}
+.hero .version{font:13px/1.6 var(--mono);text-align:right;color:var(--muted);flex:none}
+nav{position:sticky;top:0;z-index:4;background:#f8f7f0fa;border-block:1px solid var(--rule)}
+nav .wrap{display:flex;gap:32px;align-items:center;overflow-x:auto}
+nav a{display:block;padding:12px 0;border-bottom:2px solid transparent;white-space:nowrap;font-size:15px;font-weight:650}
+nav a.active{border-color:var(--green);color:var(--green)}
+nav small{font:12px var(--mono);margin-right:8px;color:var(--muted)}
+.chapter{padding:27px 0 12px}
+.chapter-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.idx{font:600 20px var(--mono);padding-right:14px;border-right:1px solid var(--rule);color:var(--green)}
+h2{margin:0;font-size:clamp(24px,2.5vw,35px);font-weight:750;letter-spacing:-.02em}
+.chapter-head p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.chapter-head button{margin-left:auto;flex:none}
+figure{margin:0;border:1px solid #b6c7b5;border-radius:12px;overflow:hidden;background:#fcfaf3}
+.draw{overflow:auto}
+.plate{display:block;width:100%;height:auto;font-family:var(--sans)}
+.plate .mono{font-family:var(--mono),var(--sans)}
+.edge-label{paint-order:stroke;stroke:#fcfaf3;stroke-width:5px;stroke-linejoin:round}
+.draw.zoom .plate{min-width:1560px}
+figcaption{border-top:1px solid var(--rule);padding:10px 19px;font-size:14px;color:var(--muted)}
+figcaption b{color:var(--ink);margin-right:12px}
+.mobile-note{display:none}
+footer{display:flex;justify-content:space-between;gap:15px;margin:20px auto 30px;padding-top:12px;border-top:1px solid var(--rule);color:var(--muted);font-size:12px}
+@media(max-width:900px){
+  .wrap{width:94%}
+  .plate{min-width:1040px}
+  .draw.zoom .plate{min-width:0}
+  .mobile-note{display:block;font-size:12px;color:var(--muted);padding:5px 14px;margin:0;border-bottom:1px solid var(--rule)}
+  .hero .version{display:none}
+  .chapter-head button{font-size:12px}
+  nav .wrap{gap:23px}
+}
+@media(max-width:540px){
+  .brand small{display:none}
+  .hero{padding:21px 0}
+  .chapter-head{gap:8px;flex-wrap:wrap}
+  .idx{font-size:15px;padding-right:8px}
+  .chapter-head>div{flex:1}
+  .chapter-head p{font-size:13px}
+  .chapter-head button{margin-left:0}
+  nav a{font-size:13px}
+  footer{display:block}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body{background:white}
+  .wrap{width:100%}
+  nav,.actions,.mobile-note,.chapter-head button,footer,.hero .version{display:none!important}
+  .mast .wrap{min-height:24px}
+  .brand svg{width:18px;height:18px}
+  .hero{padding:4px 0 5px}
+  .hero h1{font-size:24px;margin:0 0 2px}
+  .hero p{font-size:11px}
+  .eyebrow{display:none}
+  .chapter{padding:0;break-inside:avoid}
+  .chapter+.chapter{break-before:page}
+  .chapter-head{margin:5px 0 6px}
+  h2{font-size:20px}
+  .chapter-head p{font-size:10px}
+  .idx{font-size:14px}
+  .draw{overflow:visible}
+  .plate,.draw.zoom .plate{width:100%;min-width:0;max-height:135mm}
+  figure{break-inside:avoid}
+  figcaption{font-size:10px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="7" fill="#14664e"/>
+        <g stroke="#fffdf1" fill="none" stroke-width="1.6" stroke-linejoin="round">
+          <path d="m6 10 10-5 10 5-10 5zM6 16l10 5 10-5M6 22l10 5 10-5"/>
+        </g>
+      </svg>
+      智造 Skill <span class="ver-tag">v1.1.1-api-lite</span> <small>APP BUILDER</small>
+    </div>
+    <div class="actions">
+      <button id="download">下载 HTML</button>
+      <button onclick="window.print()">打印</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow">SYSTEM ARCHITECTURE · 技术汇报</div>
+    <h1>智造 Skill 整体技术架构</h1>
+    <p>面向 API 驱动场景，将业务需求与接口契约转化为独立可运行的单文件 HTML。</p>
+  </div>
+  <div class="version">v1.1.1-api-lite<br>当前实现架构</div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#architecture" class="active"><small>01</small>智造总体架构</a>
+    <a href="#flow"><small>02</small>生成打包与运行</a>
+    <a href="#engineering"><small>03</small>工程与评测发布</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- 章节 01：总体架构 -->
+  <section id="architecture" class="chapter">
+    <div class="chapter-head">
+      <span class="idx">01</span>
+      <div>
+        <h2>智造 Skill 总体架构</h2>
+        <p>业务输入 → 轻量直驱 Skill 本体 → 单文件应用（index.html）。Harness 与评测体系各自解耦。</p>
+      </div>
+      <button class="zoom" data-target="d1">放大图示</button>
+    </div>
+    <figure>
+      <p class="mobile-note">左右滑动查看大图，或切换全图预览。</p>
+      <div class="draw" id="d1" tabindex="0">
+        <svg class="plate" viewBox="0 0 1320 720" role="img" aria-label="智造 Skill 总体架构（v1.1.1-api-lite）" xmlns="http://www.w3.org/2000/svg">
+          <title>智造 Skill 总体架构（v1.1.1-api-lite）</title>
+          <desc>展示 API 驱动的业务输入、v1.1.1-api-lite 智造 Skill 核心能力与资产支撑、通用 Agent Harness，以及独立单文件 index.html 和已授权只读业务接口。</desc>
+          <defs>
+            <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1 1L9 5L1 9" stroke="#14664e" stroke-width="1.5" fill="none"/>
+            </marker>
+            <marker id="af" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1 1L9 5L1 9" stroke="#9a643b" stroke-width="1.5" fill="none"/>
+            </marker>
+          </defs>
+          <rect width="1320" height="720" fill="#fcfaf3"/>
+
+          <!-- 左栏：业务输入 -->
+          <text x="26" y="40" font-size="19" font-weight="720" fill="#14664e">业务输入（API 驱动）</text>
+          <rect x="24" y="62" width="211" height="444" rx="16" fill="#f3f0e4" stroke="#c3c7b5" stroke-width="1.3"/>
+          <circle cx="129" cy="108" r="28" fill="#f7ead5"/>
+          <g transform="translate(111 89) scale(1.5)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <circle cx="12" cy="7" r="4"/>
+            <path d="M3 22v-3a9 9 0 0 1 18 0v3"/>
+          </g>
+          <text x="129" y="156" font-size="22" font-weight="740" fill="#193f35" text-anchor="middle">业务用户</text>
+          <text x="129" y="181" font-size="13" font-weight="450" fill="#50695e" text-anchor="middle">业务目标 · 可选 DESIGN.md</text>
+          <path d="M42 200H216" fill="none" stroke="#9db39d" stroke-width="1.8" stroke-linecap="round"/>
+
+          <g transform="translate(42 217) scale(1.0)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/>
+          </g>
+          <text x="72" y="235" font-size="16.5" font-weight="700" fill="#193f35">OpenAPI 与资料</text>
+          <text x="42" y="259" font-size="13.5" font-weight="500" fill="#50695e">路径 · 方法 · 参数 · Schema</text>
+          <text x="42" y="280" font-size="13.5" font-weight="450" fill="#50695e">大文档离线检索与按需解析</text>
+          <path d="M42 301H216" fill="none" stroke="#9db39d" stroke-width="1.8" stroke-linecap="round"/>
+
+          <g transform="translate(42 318) scale(1.0)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m12 2 9 4v6q-1 6-9 10-8-4-9-10V6zM8 12l3 3 5-5"/>
+          </g>
+          <text x="72" y="336" font-size="16.5" font-weight="700" fill="#193f35">授权与底图边界</text>
+          <text x="42" y="360" font-size="13.5" font-weight="500" fill="#50695e">只读范围 · 既有浏览器态</text>
+          <text x="42" y="381" font-size="13.5" font-weight="450" fill="#50695e">特批 EPSG:4547 底图参数</text>
+          <text x="42" y="402" font-size="13.5" font-weight="450" fill="#50695e">脱敏展示 · 严禁凭据入库</text>
+          <text x="42" y="476" font-size="13.5" font-weight="650" fill="#14664e">动态 API 为主，不强绑定</text>
+
+          <!-- 中栏：Skill 本体 -->
+          <rect x="267" y="24" width="754" height="506" rx="18" fill="#f0f4e9" stroke="#90ad98" stroke-width="1.6"/>
+          <text x="290" y="51" font-size="14.5" font-weight="650" fill="#14664e">通用 Agent Skills · 唯一对外发布本体（skills/app-builder/）</text>
+
+          <rect x="290" y="66" width="708" height="86" rx="12" fill="#14664e" stroke="#14664e" stroke-width="1.3"/>
+          <g transform="translate(310 86) scale(1.45)" fill="none" stroke="#fffdf1" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+          </g>
+          <text x="360" y="105" font-size="30" font-weight="760" fill="#fffdf1">智造 Skill</text>
+          <rect x="512" y="81" width="124" height="28" rx="6" fill="#207a5f" stroke="#7fb79f" stroke-width="1"/>
+          <text x="574" y="100" font-size="13" font-weight="650" fill="#fffdf1" text-anchor="middle" class="mono">v1.1.1-api-lite</text>
+          <text x="361" y="133" font-size="15" font-weight="550" fill="#e1eee4" class="mono">App Builder · SKILL.md 正式入口</text>
+          <text x="976" y="105" font-size="17" font-weight="650" fill="#fffdf1" text-anchor="end">契约核对 · 自主设计</text>
+          <text x="976" y="132" font-size="15" font-weight="500" fill="#e1eee4" text-anchor="end">轻量编码 · 打包 · 实测</text>
+
+          <text x="290" y="182" font-size="16.5" font-weight="700" fill="#14664e">核心生成能力</text>
+          <rect x="290" y="196" width="168" height="116" rx="12" fill="#e7efdf" stroke="#9db39d" stroke-width="1.3"/>
+          <g transform="translate(303 211)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h5"/>
+          </g>
+          <text x="303" y="263" font-size="19" font-weight="720" fill="#193f35">契约核对</text>
+          <text x="303" y="286" font-size="13.5" font-weight="450" fill="#50695e">路径 · 参数 · 字段</text>
+          <text x="303" y="303" font-size="13" font-weight="450" fill="#50695e">敏感列与脱敏边界</text>
+
+          <rect x="470" y="196" width="168" height="116" rx="12" fill="#e7efdf" stroke="#9db39d" stroke-width="1.3"/>
+          <g transform="translate(483 211)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="2" y="3" width="20" height="18" rx="2"/>
+            <path d="M2 9h20M10 9v12"/>
+          </g>
+          <text x="483" y="263" font-size="19" font-weight="720" fill="#193f35">交互与排版</text>
+          <text x="483" y="286" font-size="13.5" font-weight="450" fill="#50695e">数据可见性原则</text>
+          <text x="483" y="303" font-size="13" font-weight="450" fill="#50695e">服务端分页与哨兵</text>
+
+          <rect x="650" y="196" width="168" height="116" rx="12" fill="#f7ead5" stroke="#9db39d" stroke-width="1.3"/>
+          <g transform="translate(663 211)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/>
+          </g>
+          <text x="663" y="263" font-size="19" font-weight="720" fill="#193f35">可视化生成</text>
+          <text x="663" y="286" font-size="13.5" font-weight="450" fill="#50695e">HTML + CSS + JS</text>
+          <text x="663" y="303" font-size="13" font-weight="450" fill="#50695e">ECharts · MapLibre</text>
+
+          <rect x="830" y="196" width="168" height="116" rx="12" fill="#e4eef2" stroke="#9db39d" stroke-width="1.3"/>
+          <g transform="translate(843 211)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m12 2 9 4v6q-1 6-9 10-8-4-9-10V6zM8 12l3 3 5-5"/>
+          </g>
+          <text x="843" y="263" font-size="19" font-weight="720" fill="#193f35">打包与实测</text>
+          <text x="843" y="286" font-size="13.5" font-weight="450" fill="#50695e" class="mono">inline-html.py</text>
+          <text x="843" y="303" font-size="13" font-weight="450" fill="#50695e">CSP · 1440 &amp; 390px</text>
+
+          <text x="290" y="346" font-size="16.5" font-weight="700" fill="#14664e">现役规范、资产与工具支撑</text>
+          <rect x="290" y="360" width="344" height="122" rx="12" fill="#f8ecd9" stroke="#cbb899" stroke-width="1.3"/>
+          <g transform="translate(305 375)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+          </g>
+          <text x="339" y="395" font-size="19" font-weight="700" fill="#193f35">现役规范与前端资产</text>
+          <text x="305" y="426" font-size="14.5" font-weight="500" fill="#193f35">3 份手册（由 SKILL.md 路由）</text>
+          <text x="305" y="451" font-size="13.5" font-weight="450" fill="#50695e">enterprise.css · 固定版 Vendor 与校验摘要</text>
+
+          <rect x="650" y="360" width="348" height="122" rx="12" fill="#e4eef2" stroke="#a4bac0" stroke-width="1.3"/>
+          <g transform="translate(665 375)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M8 2v5m8-5v5M5 7h14v3a7 7 0 0 1-14 0zM12 17v5"/>
+          </g>
+          <text x="699" y="395" font-size="19" font-weight="700" fill="#193f35">单文件打包与安全边界</text>
+          <text x="665" y="426" font-size="14.5" font-weight="500" fill="#193f35">inline-html.py 内联与 Worker 注入</text>
+          <text x="665" y="451" font-size="13.5" font-weight="450" fill="#50695e">自动算 SHA-256 CSP 哈希 · 保留第三方许可</text>
+
+          <path d="M462 358V316" fill="none" stroke="#14664e" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" marker-end="url(#ag)"/>
+          <path d="M824 358V316" fill="none" stroke="#14664e" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" marker-end="url(#ag)"/>
+          <text x="644" y="510" font-size="14" font-weight="600" fill="#50695e" text-anchor="middle">渐进式披露：SKILL.md 统一路由规范，按业务场景按需加载参考手册与资产</text>
+
+          <!-- 中下方：通用 Agent Harness -->
+          <rect x="267" y="569" width="754" height="68" rx="12" fill="#eee6f1" stroke="#bbaac5" stroke-width="1.3"/>
+          <g transform="translate(287 589) scale(1.08)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M12 2q1.5 8.5 8 10-7.5 1.5-8 10Q10 13.5 4 12q6.5-2 8-10zM20 2v4m-2-2h4"/>
+          </g>
+          <text x="325" y="601" font-size="20" font-weight="700" fill="#193f35">通用 Agent Harness</text>
+          <text x="325" y="623" font-size="13" font-weight="450" fill="#50695e">Codex（.codex/ 默认配置）首验 · Antigravity / 兼容环境按需挂载</text>
+          <text x="996" y="602" font-size="15" font-weight="600" fill="#193f35" text-anchor="end">模型推理 · 文件 / Shell · Chromium</text>
+          <path d="M644 568V532" fill="none" stroke="#14664e" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+          <text x="658" y="555" font-size="14" font-weight="600" fill="#14664e">加载 / 执行支持</text>
+
+          <!-- 右栏：单文件交付 -->
+          <text x="1175" y="40" font-size="19" font-weight="720" fill="#14664e" text-anchor="middle">应用交付</text>
+          <rect x="1053" y="62" width="243" height="444" rx="16" fill="#f6efdf" stroke="#c3b89e" stroke-width="1.3"/>
+          <text x="1175" y="96" font-size="21" font-weight="740" fill="#193f35" text-anchor="middle">交互式单文件 HTML</text>
+
+          <rect x="1068" y="112" width="213" height="106" rx="7" fill="#fffdf7" stroke="#8ca798" stroke-width="1.3"/>
+          <rect x="1068" y="112" width="213" height="20" rx="7" fill="#dce8d9"/>
+          <circle cx="1079" cy="122" r="2.4" fill="#67917e"/>
+          <circle cx="1089" cy="122" r="2.4" fill="#67917e"/>
+          <circle cx="1099" cy="122" r="2.4" fill="#67917e"/>
+          <rect x="1079" y="141" width="191" height="14" rx="3" fill="#eaf0e5"/>
+          <text x="1086" y="151" font-size="9.5" font-weight="600" fill="#50695e">查询条件</text>
+          <rect x="1228" y="142" width="36" height="12" rx="2" fill="#14664e"/>
+          <text x="1246" y="151" font-size="8" font-weight="600" fill="white" text-anchor="middle">查询</text>
+          <rect x="1079" y="163" width="91" height="44" rx="4" fill="#eef2e9"/>
+          <path d="M1087 195c14-18 28-6 42-21 10-10 20 8 32 4" fill="none" stroke="#14664e" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="1180" y="163" width="90" height="44" rx="4" fill="#eef2e9"/>
+          <path d="M1188 174h73M1188 183h73M1188 192h73M1188 201h52" stroke="#9bb3a4" stroke-width="1.4"/>
+
+          <text x="1175" y="246" font-size="20" font-weight="680" fill="#193f35" text-anchor="middle" class="mono">index.html</text>
+          <text x="1175" y="269" font-size="14" font-weight="550" fill="#50695e" text-anchor="middle">查询 · 地图 · ECharts · 分页</text>
+
+          <rect x="1068" y="288" width="213" height="48" rx="7" fill="#e7efdf" stroke="#b7c7b7" stroke-width="1.3"/>
+          <text x="1080" y="317" font-size="15.5" font-weight="700" fill="#193f35">首开静默</text>
+          <text x="1153" y="317" font-size="13" font-weight="450" fill="#50695e">零外联 · 严格 CSP</text>
+
+          <rect x="1068" y="344" width="213" height="48" rx="7" fill="#e4eef2" stroke="#b7c7b7" stroke-width="1.3"/>
+          <text x="1080" y="373" font-size="15.5" font-weight="700" fill="#193f35">动态直连</text>
+          <text x="1153" y="373" font-size="13" font-weight="450" fill="#50695e">Fetch API · 真分页</text>
+
+          <rect x="1068" y="400" width="213" height="48" rx="7" fill="#eee6f1" stroke="#b7c7b7" stroke-width="1.3"/>
+          <text x="1080" y="429" font-size="15.5" font-weight="700" fill="#193f35">单文件化</text>
+          <text x="1153" y="429" font-size="13" font-weight="450" fill="#50695e">资源全内联 · 可携带</text>
+
+          <text x="1175" y="481" font-size="14" font-weight="700" fill="#14664e" text-anchor="middle">独立于生成环境运行</text>
+
+          <!-- 右下方：授权 API 与底图 -->
+          <rect x="1053" y="569" width="243" height="68" rx="12" fill="#e4eef2" stroke="#a4bac0" stroke-width="1.3"/>
+          <g transform="translate(1068 587)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/>
+          </g>
+          <text x="1102" y="598" font-size="17" font-weight="700" fill="#193f35">已授权 API 与底图</text>
+          <text x="1068" y="620" font-size="12.5" font-weight="450" fill="#50695e" class="mono">credentials: omit · 凭证不固化</text>
+          <path d="M1175 508V566" fill="none" stroke="#14664e" stroke-width="2" stroke-linecap="round" marker-end="url(#ag)" marker-start="url(#ag)"/>
+          <text x="1188" y="543" font-size="13" font-weight="600" fill="#14664e">查询 / 返回</text>
+
+          <!-- 横向连接箭头 -->
+          <path d="M236 245H265" fill="none" stroke="#14664e" stroke-width="2" stroke-linecap="round" marker-end="url(#ag)"/>
+          <path d="M1023 245H1051" fill="none" stroke="#14664e" stroke-width="2" stroke-linecap="round" marker-end="url(#ag)"/>
+          <text x="250" y="232" font-size="12" font-weight="650" fill="#14664e" text-anchor="middle" class="edge-label">输入</text>
+          <text x="1037" y="232" font-size="12" font-weight="650" fill="#14664e" text-anchor="middle" class="edge-label">交付</text>
+
+          <path d="M24 667H1296" fill="none" stroke="#9db39d" stroke-width="2" stroke-linecap="round"/>
+          <text x="25" y="695" font-size="16" font-weight="700" fill="#14664e">读图提示</text>
+          <text x="115" y="695" font-size="15.5" font-weight="500" fill="#50695e">智造 Skill 是面向 API 场景的轻量化应用生成能力包；交付后的单文件 HTML 在用户浏览器直接运行，不依赖 Agent。</text>
+        </svg>
+      </div>
+      <figcaption><b>架构定位</b>通用 Skill 仅包含 <code>SKILL.md</code>、3 份现役手册、基础样式与固定版 Vendor 库及 <code>inline-html.py</code>；评测与发布工具保留在工程外围。</figcaption>
+    </figure>
+  </section>
+
+  <!-- 章节 02：生成、打包与运行流程 -->
+  <section id="flow" class="chapter">
+    <div class="chapter-head">
+      <span class="idx">02</span>
+      <div>
+        <h2>生成、打包与独立运行流程</h2>
+        <p>轻量化源码编写 + 后处理内联打包（inline-html.py）+ 浏览器成品核验，兼顾开发效率与运行安全。</p>
+      </div>
+      <button class="zoom" data-target="d2">放大图示</button>
+    </div>
+    <figure>
+      <p class="mobile-note">左右滑动查看大图，或切换全图预览。</p>
+      <div class="draw" id="d2" tabindex="0">
+        <svg class="plate" viewBox="0 0 1320 730" role="img" aria-label="生成、打包与独立运行流程" xmlns="http://www.w3.org/2000/svg">
+          <title>生成、打包与独立运行流程</title>
+          <desc>从业务输入、契约核对、轻量编码 source.html、inline-html.py 单文件打包、浏览器实测到正式交付，以及用户浏览器端独立运行与外部授权接口交互。</desc>
+          <defs>
+            <marker id="ag2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1 1L9 5L1 9" stroke="#14664e" stroke-width="1.5" fill="none"/>
+            </marker>
+            <marker id="af2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1 1L9 5L1 9" stroke="#9a643b" stroke-width="1.5" fill="none"/>
+            </marker>
+          </defs>
+          <rect width="1320" height="730" fill="#fcfaf3"/>
+
+          <!-- 上半区：生成与验收阶段 -->
+          <rect x="22" y="22" width="1275" height="356" rx="18" fill="#f0f4e9" stroke="#94af9b" stroke-width="1.5"/>
+          <text x="42" y="53" font-size="20" font-weight="740" fill="#14664e">智造 Skill v1.1.1-api-lite · 应用生成、打包与实测阶段</text>
+          <text x="1275" y="53" font-size="14.5" font-weight="500" fill="#50695e" text-anchor="end">由兼容 Agent Harness 执行</text>
+
+          <!-- 6 步主流程 -->
+          <rect x="42" y="124" width="185" height="116" rx="11" fill="#f7ead5" stroke="#92ac99" stroke-width="1.3"/>
+          <g transform="translate(55 138)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/>
+          </g>
+          <text x="89" y="158" font-size="20" font-weight="740" fill="#193f35">业务输入</text>
+          <text x="55" y="188" font-size="15.5" font-weight="650" fill="#193f35">需求与契约</text>
+          <text x="55" y="213" font-size="13.5" font-weight="450" fill="#50695e">OpenAPI · 授权边界</text>
+
+          <rect x="252" y="124" width="185" height="116" rx="11" fill="#e7efdf" stroke="#92ac99" stroke-width="1.3"/>
+          <g transform="translate(265 138)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4.3-4.3"/>
+          </g>
+          <text x="299" y="158" font-size="20" font-weight="740" fill="#193f35">契约核对</text>
+          <text x="265" y="188" font-size="15.5" font-weight="650" fill="#193f35">离线检索确认</text>
+          <text x="265" y="213" font-size="13.5" font-weight="450" fill="#50695e">字段 · 分页 · 脱敏列</text>
+
+          <rect x="462" y="124" width="185" height="116" rx="11" fill="#f7ead5" stroke="#92ac99" stroke-width="1.3"/>
+          <g transform="translate(475 138)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/>
+          </g>
+          <text x="509" y="158" font-size="20" font-weight="740" fill="#193f35">轻量编码</text>
+          <text x="475" y="188" font-size="15.5" font-weight="650" fill="#193f35" class="mono">source.html</text>
+          <text x="475" y="213" font-size="13.5" font-weight="450" fill="#50695e">内联占位 · 安全渲染</text>
+
+          <rect x="672" y="124" width="185" height="116" rx="11" fill="#e4eef2" stroke="#92ac99" stroke-width="1.3"/>
+          <g transform="translate(685 138)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+          </g>
+          <text x="719" y="158" font-size="20" font-weight="740" fill="#193f35">单文件打包</text>
+          <text x="685" y="188" font-size="15.5" font-weight="650" fill="#193f35" class="mono">inline-html.py</text>
+          <text x="685" y="213" font-size="13.5" font-weight="450" fill="#50695e">内联库 · 算 CSP 哈希</text>
+
+          <rect x="882" y="124" width="185" height="116" rx="11" fill="#e7efdf" stroke="#92ac99" stroke-width="1.3"/>
+          <g transform="translate(895 138)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m12 2 9 4v6q-1 6-9 10-8-4-9-10V6zM7 12l3 3 7-7"/>
+          </g>
+          <text x="929" y="158" font-size="20" font-weight="740" fill="#193f35">浏览器实测</text>
+          <text x="895" y="188" font-size="15.5" font-weight="650" fill="#193f35" class="mono">1440px &amp; 390px</text>
+          <text x="895" y="213" font-size="13.5" font-weight="450" fill="#50695e">首开零请求 · 翻页 · 零错</text>
+
+          <rect x="1092" y="124" width="185" height="116" rx="11" fill="#f7ead5" stroke="#92ac99" stroke-width="1.3"/>
+          <g transform="translate(1105 138)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/>
+          </g>
+          <text x="1139" y="158" font-size="20" font-weight="740" fill="#193f35">正式交付</text>
+          <text x="1105" y="188" font-size="15.5" font-weight="650" fill="#193f35" class="mono">index.html</text>
+          <text x="1105" y="213" font-size="13.5" font-weight="450" fill="#50695e">同 SHA-256 正式交付</text>
+
+          <path d="M228 182H250" fill="none" stroke="#14664e" stroke-width="2" marker-end="url(#ag2)"/>
+          <path d="M438 182H460" fill="none" stroke="#14664e" stroke-width="2" marker-end="url(#ag2)"/>
+          <path d="M648 182H670" fill="none" stroke="#14664e" stroke-width="2" marker-end="url(#ag2)"/>
+          <path d="M858 182H880" fill="none" stroke="#14664e" stroke-width="2" marker-end="url(#ag2)"/>
+          <path d="M1068 182H1090" fill="none" stroke="#14664e" stroke-width="2" marker-end="url(#ag2)"/>
+          <text x="1079" y="170" font-size="11" font-weight="650" fill="#14664e" text-anchor="middle" class="edge-label">通过</text>
+
+          <!-- 修复回环 -->
+          <path d="M974 123V86H554V122" fill="none" stroke="#9a643b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#af2)"/>
+          <text x="764" y="77" font-size="14.5" font-weight="650" fill="#9a643b" text-anchor="middle" class="edge-label">发现问题 → 修改轻量源码并重新打包复验</text>
+
+          <!-- 过程产物 -->
+          <path d="M344 241V274" fill="none" stroke="#14664e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ag2)"/>
+          <rect x="252" y="278" width="185" height="64" rx="7" fill="#eee6f1" stroke="#c4b4ca" stroke-width="1.3"/>
+          <text x="344" y="302" font-size="14" font-weight="680" fill="#193f35" text-anchor="middle">接口核对记录</text>
+          <text x="344" y="325" font-size="12.5" font-weight="450" fill="#50695e" text-anchor="middle">可选 selected-api.json</text>
+
+          <path d="M554 241V274" fill="none" stroke="#14664e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ag2)"/>
+          <rect x="462" y="278" width="185" height="64" rx="7" fill="#eee6f1" stroke="#c4b4ca" stroke-width="1.3"/>
+          <text x="554" y="302" font-size="14" font-weight="680" fill="#193f35" text-anchor="middle" class="mono">source.html</text>
+          <text x="554" y="325" font-size="12.5" font-weight="450" fill="#50695e" text-anchor="middle">轻量源码（~30–50 KB）</text>
+
+          <path d="M764 241V274" fill="none" stroke="#14664e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ag2)"/>
+          <rect x="672" y="278" width="185" height="64" rx="7" fill="#e4eef2" stroke="#a6bcc3" stroke-width="1.3"/>
+          <text x="764" y="302" font-size="14.5" font-weight="700" fill="#193f35" text-anchor="middle">候选 index.html</text>
+          <text x="764" y="325" font-size="12.5" font-weight="450" fill="#50695e" text-anchor="middle">含脚本哈希与许可注释</text>
+
+          <path d="M974 241V274" fill="none" stroke="#14664e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ag2)"/>
+          <rect x="882" y="278" width="185" height="64" rx="7" fill="#eee6f1" stroke="#c4b4ca" stroke-width="1.3"/>
+          <text x="974" y="302" font-size="14" font-weight="680" fill="#193f35" text-anchor="middle">实测验证证据</text>
+          <text x="974" y="325" font-size="12.5" font-weight="450" fill="#50695e" text-anchor="middle">Mock / Real 分账记录</text>
+
+          <rect x="1092" y="278" width="185" height="64" rx="7" fill="#f4ead9" stroke="#c7b293" stroke-width="1.3"/>
+          <text x="1184" y="302" font-size="14.5" font-weight="690" fill="#9a643b" text-anchor="middle">未通过 / 待验证</text>
+          <text x="1184" y="325" font-size="12.5" font-weight="450" fill="#50695e" text-anchor="middle">不以 Mock 冒充 Real</text>
+          <path d="M1068 232H1079V310H1090" fill="none" stroke="#9a643b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#af2)"/>
+
+          <!-- 下行交付连接 -->
+          <path d="M1184 241V257H1286V403H550V430" fill="none" stroke="#14664e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ag2)"/>
+          <text x="855" y="395" font-size="15" font-weight="650" fill="#14664e" text-anchor="middle" class="edge-label">交付已验证的同一份单文件 HTML → 用户浏览器打开</text>
+
+          <!-- 下半区：浏览器独立运行 -->
+          <rect x="22" y="432" width="1040" height="224" rx="15" fill="#f3f5ec" stroke="#9db39d" stroke-width="1.5"/>
+          <g transform="translate(42 449) scale(1.2)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="2" y="3" width="20" height="18" rx="2"/>
+            <path d="M2 9h20M10 9v12"/>
+          </g>
+          <text x="82" y="471" font-size="21" font-weight="740" fill="#193f35">用户浏览器 · 独立运行（file:// / HTTP）</text>
+          <text x="1042" y="471" font-size="14.5" font-weight="550" fill="#50695e" text-anchor="end">无需 Agent 持续在线</text>
+
+          <rect x="42" y="497" width="320" height="134" rx="12" fill="#e7efdf" stroke="#9db39d" stroke-width="1.3"/>
+          <g transform="translate(57 513)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m12 2 9 4v6q-1 6-9 10-8-4-9-10V6zM8 12l3 3 5-5"/>
+          </g>
+          <text x="90" y="532" font-size="18.5" font-weight="700" fill="#193f35">首开静默态</text>
+          <text x="57" y="563" font-size="14.5" font-weight="450" fill="#50695e">零网络请求、零业务外联</text>
+          <text x="57" y="586" font-size="14.5" font-weight="450" fill="#50695e">严格 CSP 脚本哈希校验放行</text>
+          <text x="57" y="609" font-size="13.5" font-weight="500" fill="#14664e">保留内联库与完整运行界面</text>
+
+          <rect x="380" y="497" width="322" height="134" rx="12" fill="#e4eef2" stroke="#9db39d" stroke-width="1.3"/>
+          <g transform="translate(395 513)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M8 2v5m8-5v5M5 7h14v3a7 7 0 0 1-14 0zM12 17v5"/>
+          </g>
+          <text x="428" y="532" font-size="18.5" font-weight="700" fill="#193f35">主动查询与联动</text>
+          <text x="395" y="563" font-size="14.5" font-weight="450" fill="#50695e">点击查询后并发 Fetch 业务区</text>
+          <text x="395" y="586" font-size="14.5" font-weight="450" fill="#50695e">不限页码真实服务端动态分页</text>
+          <text x="395" y="609" font-size="13.5" font-weight="500" fill="#14664e">AbortController 防竞态覆盖</text>
+
+          <rect x="720" y="497" width="322" height="134" rx="12" fill="#eee6f1" stroke="#9db39d" stroke-width="1.3"/>
+          <g transform="translate(735 513)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M12 3v18M3 12h18M6 6l12 12"/>
+          </g>
+          <text x="768" y="532" font-size="18.5" font-weight="700" fill="#193f35">容错与降级守护</text>
+          <text x="735" y="563" font-size="14.5" font-weight="450" fill="#50695e">单源异常就地报错与局部重试</text>
+          <text x="735" y="586" font-size="14.5" font-weight="450" fill="#50695e">离线 / 越界瓦片平滑降级底板</text>
+          <text x="735" y="609" font-size="13.5" font-weight="500" fill="#14664e">textContent 安全渲染防注入</text>
+
+          <!-- 右下：业务 API & 影像底图 -->
+          <rect x="1090" y="432" width="207" height="104" rx="11" fill="#f7ead5" stroke="#c5b597" stroke-width="1.3"/>
+          <g transform="translate(1105 449)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/>
+          </g>
+          <text x="1138" y="468" font-size="17.5" font-weight="720" fill="#193f35">已授权业务 API</text>
+          <text x="1105" y="495" font-size="13.5" font-weight="500" fill="#193f35">只读查询 · 具名投影</text>
+          <text x="1105" y="517" font-size="11.5" font-weight="450" fill="#50695e" class="mono">pageSize &lt;= 100 · 无重定向</text>
+
+          <rect x="1090" y="552" width="207" height="104" rx="11" fill="#e4eef2" stroke="#a4bac0" stroke-width="1.3"/>
+          <g transform="translate(1105 569)" fill="none" stroke="#14664e" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 15l5-5 4 4 3-3 6 6"/>
+          </g>
+          <text x="1138" y="588" font-size="17.5" font-weight="720" fill="#193f35">获准影像底图</text>
+          <text x="1105" y="615" font-size="13.5" font-weight="500" fill="#193f35">查询后申请短期 Token</text>
+          <text x="1105" y="637" font-size="13" font-weight="450" fill="#50695e" class="mono">EPSG:4547 · 透明越界占位</text>
+
+          <path d="M1063 484H1088" fill="none" stroke="#14664e" stroke-width="2" marker-end="url(#ag2)" marker-start="url(#ag2)"/>
+          <path d="M1063 604H1088" fill="none" stroke="#14664e" stroke-width="2" marker-end="url(#ag2)" marker-start="url(#ag2)"/>
+
+          <path d="M24 679H1296" fill="none" stroke="#9db39d" stroke-width="2" stroke-linecap="round"/>
+          <text x="24" y="707" font-size="16" font-weight="700" fill="#14664e">读图提示</text>
+          <text x="114" y="707" font-size="15.5" font-weight="500" fill="#50695e">编码阶段只维护轻量 source.html，改 bug 后再跑一次 inline-html.py 覆盖产出最终 index.html 即可。</text>
+        </svg>
+      </div>
+      <figcaption><b>交付原则</b>先编写轻量源码再内联打包，严格分离授权查询与静默首开；真实接口尚无调用证据时单列未验证。</figcaption>
+    </figure>
+  </section>
+
+  <!-- 章节 03：工程分层、评测与确定性发布 -->
+  <section id="engineering" class="chapter">
+    <div class="chapter-head">
+      <span class="idx">03</span>
+      <div>
+        <h2>工程分层、评测闭环与确定性发布</h2>
+        <p>三目录（skills/、eval/、docs/）+ 发布校验脚本（release_skill.py），确保运行态本体纯净可控。</p>
+      </div>
+      <button class="zoom" data-target="d3">放大图示</button>
+    </div>
+    <figure>
+      <p class="mobile-note">左右滑动查看大图，或切换全图预览。</p>
+      <div class="draw" id="d3" tabindex="0">
+        <svg class="plate" viewBox="0 0 1320 560" role="img" aria-label="工程分层、评测闭环与确定性发布" xmlns="http://www.w3.org/2000/svg">
+          <title>工程分层、评测闭环与确定性发布</title>
+          <desc>展示仓库三目录划分：唯一对外发布的 skills/app-builder/ 本体、eval/ 隔离评测闭环，以及 scripts/release_skill.py 确定性发布管线。</desc>
+          <defs>
+            <marker id="ag3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1 1L9 5L1 9" stroke="#14664e" stroke-width="1.5" fill="none"/>
+            </marker>
+          </defs>
+          <rect width="1320" height="560" fill="#fcfaf3"/>
+
+          <!-- 跨栏发布桥接路径（仅分发本体） -->
+          <path d="M219 64V30H1105V62" fill="none" stroke="#14664e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ag3)"/>
+          <text x="662" y="23" font-size="14" font-weight="650" fill="#14664e" text-anchor="middle" class="edge-label">仅校验与分发运行态本体（不含 eval/、docs/ 与 .workspace/）</text>
+
+          <!-- 柱 1：运行态 Skill 本体 -->
+          <rect x="24" y="65" width="390" height="418" rx="16" fill="#f0f4e9" stroke="#90ad98" stroke-width="1.5"/>
+          <text x="44" y="96" font-size="19" font-weight="740" fill="#14664e">运行态 Skill 本体</text>
+          <text x="394" y="96" font-size="13" font-weight="600" fill="#50695e" text-anchor="end" class="mono">skills/app-builder/</text>
+
+          <rect x="42" y="114" width="354" height="72" rx="10" fill="#14664e"/>
+          <text x="60" y="143" font-size="17" font-weight="720" fill="#fffdf1" class="mono">SKILL.md · v1.1.1-api-lite</text>
+          <text x="60" y="169" font-size="13.5" font-weight="450" fill="#e1eee4">唯一正式入口 · 契约优先 · 成品核验约束</text>
+
+          <rect x="42" y="198" width="354" height="76" rx="10" fill="#f7ead5" stroke="#cbb899" stroke-width="1.3"/>
+          <text x="60" y="226" font-size="16" font-weight="700" fill="#193f35" class="mono">references/（SKILL.md 链接校验）</text>
+          <text x="60" y="252" font-size="13.5" font-weight="450" fill="#50695e">dynamic-html · visualization · reservoir-profile</text>
+
+          <rect x="42" y="286" width="354" height="76" rx="10" fill="#e7efdf" stroke="#9db39d" stroke-width="1.3"/>
+          <text x="60" y="314" font-size="16" font-weight="700" fill="#193f35" class="mono">assets/ + versions.json</text>
+          <text x="60" y="340" font-size="12.5" font-weight="450" fill="#50695e">enterprise.css · ECharts 6.1 · MapLibre 6.21 · proj4</text>
+
+          <rect x="42" y="374" width="354" height="76" rx="10" fill="#e4eef2" stroke="#a4bac0" stroke-width="1.3"/>
+          <text x="60" y="402" font-size="16" font-weight="700" fill="#193f35" class="mono">scripts/inline-html.py</text>
+          <text x="60" y="428" font-size="13.5" font-weight="450" fill="#50695e">库摘要核验 · Worker 注入 · CSP 哈希与许可追加</text>
+
+          <!-- 柱 2：统一评测闭环 -->
+          <rect x="456" y="65" width="416" height="418" rx="16" fill="#f3f5ec" stroke="#9db39d" stroke-width="1.5"/>
+          <text x="476" y="96" font-size="19" font-weight="740" fill="#14664e">统一评测闭环</text>
+          <text x="852" y="96" font-size="13" font-weight="600" fill="#50695e" text-anchor="end" class="mono">eval/</text>
+
+          <rect x="476" y="114" width="376" height="72" rx="10" fill="#e7efdf" stroke="#9db39d" stroke-width="1.3"/>
+          <text x="494" y="143" font-size="16.5" font-weight="700" fill="#193f35" class="mono">datasets/ + suite.json</text>
+          <text x="494" y="168" font-size="13.5" font-weight="450" fill="#50695e">hydro · usgs · visual-basic · reservoir-A 评测集</text>
+
+          <rect x="476" y="198" width="376" height="76" rx="10" fill="#e4eef2" stroke="#a4bac0" stroke-width="1.3"/>
+          <text x="494" y="226" font-size="16.5" font-weight="700" fill="#193f35" class="mono">runner/（generate.py）</text>
+          <text x="494" y="252" font-size="13.5" font-weight="450" fill="#50695e">隔离分发 Skill · 自由指定模型 · 采集调用轨迹</text>
+
+          <rect x="476" y="286" width="376" height="76" rx="10" fill="#f7ead5" stroke="#cbb899" stroke-width="1.3"/>
+          <text x="494" y="314" font-size="16.5" font-weight="700" fill="#193f35" class="mono">verifiers/（Playwright + 核值）</text>
+          <text x="494" y="340" font-size="12.5" font-weight="450" fill="#50695e">自动检验真实接口、EPSG:4547 瓦片、分页与溢出</text>
+
+          <rect x="476" y="374" width="376" height="76" rx="10" fill="#eee6f1" stroke="#bbaac5" stroke-width="1.3"/>
+          <text x="494" y="402" font-size="16.5" font-weight="700" fill="#193f35" class="mono">results/（round-01~07）&amp; unit/</text>
+          <text x="494" y="428" font-size="13.5" font-weight="450" fill="#50695e">历轮产物归档、回归报告（docs/）与确定性单测</text>
+
+          <!-- 柱 3：确定性发布管线 -->
+          <rect x="914" y="65" width="382" height="418" rx="16" fill="#f6efdf" stroke="#c3b89e" stroke-width="1.5"/>
+          <text x="934" y="96" font-size="19" font-weight="740" fill="#14664e">确定性发布管线</text>
+          <text x="1276" y="96" font-size="13" font-weight="600" fill="#50695e" text-anchor="end" class="mono">release_skill.py</text>
+
+          <rect x="934" y="114" width="342" height="92" rx="10" fill="#e7efdf" stroke="#9db39d" stroke-width="1.3"/>
+          <text x="952" y="143" font-size="17" font-weight="700" fill="#193f35">完整性与安全门禁</text>
+          <text x="952" y="168" font-size="13.5" font-weight="450" fill="#50695e">校验 frontmatter、索引与库 SHA-256</text>
+          <text x="952" y="190" font-size="13" font-weight="450" fill="#50695e">拦截私钥、口令、符号链接及遗留冗余</text>
+
+          <rect x="934" y="222" width="342" height="92" rx="10" fill="#e4eef2" stroke="#a4bac0" stroke-width="1.3"/>
+          <text x="952" y="251" font-size="17" font-weight="700" fill="#193f35" class="mono">确定性输出（dist/）</text>
+          <text x="952" y="276" font-size="13.5" font-weight="450" fill="#50695e">纯净目录 · 固定时间戳 ZIP 包</text>
+          <text x="952" y="298" font-size="13" font-weight="450" fill="#50695e">manifest.json（含 gitCommit 与全量摘要）</text>
+
+          <rect x="934" y="330" width="342" height="92" rx="10" fill="#eee6f1" stroke="#bbaac5" stroke-width="1.3"/>
+          <text x="952" y="359" font-size="17" font-weight="700" fill="#193f35">独立仓库同步发布</text>
+          <text x="952" y="384" font-size="13.5" font-weight="450" fill="#50695e" class="mono">--publish-gitlab · --publish-dry-run</text>
+          <text x="952" y="406" font-size="13" font-weight="450" fill="#50695e">镜像推送至独立 Skill 仓库根目录</text>
+
+          <text x="1105" y="458" font-size="13" font-weight="600" fill="#50695e" text-anchor="middle">发布产物具备确定性哈希，支持版本溯源与独立分发</text>
+
+          <!-- 柱间箭头 -->
+          <path d="M416 260H454" fill="none" stroke="#14664e" stroke-width="2" marker-end="url(#ag3)"/>
+          <text x="435" y="246" font-size="12" font-weight="650" fill="#14664e" text-anchor="middle" class="edge-label">隔离评测</text>
+          <path d="M874 260H912" fill="none" stroke="#14664e" stroke-width="2" marker-end="url(#ag3)"/>
+          <text x="893" y="246" font-size="12" font-weight="650" fill="#14664e" text-anchor="middle" class="edge-label">准入校验</text>
+
+          <path d="M24 506H1296" fill="none" stroke="#9db39d" stroke-width="2" stroke-linecap="round"/>
+          <text x="24" y="534" font-size="16" font-weight="700" fill="#14664e">读图提示</text>
+          <text x="114" y="534" font-size="15.5" font-weight="500" fill="#50695e">评测数据集、验收报告与临时工作区均在发布门禁之外；对外分发的 Skill 包经 release_skill.py 校验后具备确定性摘要。</text>
+        </svg>
+      </div>
+      <figcaption><b>工程纪律</b>运行态（<code>skills/app-builder/</code>）与研发评测（<code>eval/</code>、<code>docs/</code>）物理分离，任何测试口令与临时产物不得进入可分发包。</figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>智造 Skill v1.1.1-api-lite · 当前实现架构（api-lite 分支）</span>
+  <a href="#architecture">返回顶部 ↑</a>
+</footer>
+
+<script>
+const mobile = matchMedia('(max-width:900px)');
+function resetZoom() {
+  document.querySelectorAll('button.zoom').forEach((b) => {
+    document.getElementById(b.dataset.target).classList.remove('zoom');
+    b.textContent = mobile.matches ? '全图预览' : '放大图示';
+    b.setAttribute('aria-pressed', 'false');
+  });
+}
+resetZoom();
+mobile.addEventListener('change', resetZoom);
+document.querySelectorAll('button.zoom').forEach((b) => {
+  b.addEventListener('click', () => {
+    const d = document.getElementById(b.dataset.target);
+    const on = d.classList.toggle('zoom');
+    d.scrollLeft = 0;
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = mobile.matches ? (on ? '可读尺寸' : '全图预览') : (on ? '适合宽度' : '放大图示');
+  });
+});
+const links = [...document.querySelectorAll('nav a')];
+function mark() {
+  let i = 0;
+  links.forEach((a, j) => {
+    if (document.querySelector(a.hash).getBoundingClientRect().top <= 100) i = j;
+  });
+  links.forEach((a, j) => {
+    a.classList.toggle('active', i === j);
+    if (i === j) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', mark, { passive: true });
+mark();
+document.getElementById('download').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob(['<!doctype html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '智造-Skill-V1.1-API精简版-技术架构-汇报精简版.html';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</body>
+</html>

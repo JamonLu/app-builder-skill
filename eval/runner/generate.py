@@ -29,7 +29,7 @@ def get_events(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
 
 
-def run(case, source, attempt, requested_commit, registry):
+def run(case, source, attempt, requested_commit, registry, *, model=None, effort=None, skip_catalog_check=False):
     source, attempt = source.resolve(), attempt.resolve()
     spec = next(entry for entry in json.loads(registry.read_text())['cases'] if entry['id']==case)
     allowed = {entry['name']:entry['sha256'] for entry in spec['inputs']}
@@ -57,28 +57,39 @@ def run(case, source, attempt, requested_commit, registry):
     prompt += '\n独立执行目录中只读本次分发资料，任务产物写入 ../out。生成时禁止联网；按需求自主完成生成和可在本环境执行的自检，真实浏览器由独立验证方运行。'
     (attempt / 'prompt.txt').write_text(prompt)
     ticket = attempt / 'ticket.json'
-    record(ticket, dict(task='API-STABILITY', case=case, attempt=1, role='eval_subject',
-                        read=[], write=[], worktree=None, pythonRuntime=True,
-                        candidates={'API-STABILITY': commit}, expectedOutputs=['index.html'],
-                        coordinatorChat='智造 Skill 持续测试与迭代优化',
-                        approvalRef='负责人 2026-12-08 首轮独立完整生成测试授权'))
+    ticket_payload = dict(task='API-STABILITY', case=case, attempt=1, role='eval_subject',
+                          read=[], write=[], worktree=None, pythonRuntime=True,
+                          candidates={'API-STABILITY': commit}, expectedOutputs=['index.html'],
+                          coordinatorChat='智造 Skill 持续测试与迭代优化',
+                          approvalRef='负责人 2026-12-08 首轮独立完整生成测试授权')
+    if model or effort:
+        override = {}
+        if model:
+            override['model'] = model
+        if effort:
+            override['effort'] = effort
+        ticket_payload['modelOverride'] = override
+    if skip_catalog_check:
+        ticket_payload['skipCatalogCheck'] = True
+    record(ticket, ticket_payload)
     role.prepare(ticket)
+    codex_bin = role._resolve_codex_bin()
     config_path = inputs / '.codex/config.toml'
     config_path.write_text(config_path.read_text().replace('include_instructions = false', 'include_instructions = true'))
     probe = subprocess.run(
-        ['codex', 'sandbox', *role.cli_context(inputs), '-P', 'task-role', '--', '/bin/cat',
+        [codex_bin, 'sandbox', *role.cli_context(inputs), '-P', 'task-role', '--', '/bin/cat',
          str(source / 'user.txt')], cwd=inputs, env=role.environment(), capture_output=True,
     )
     assert probe.returncode and any(word in probe.stderr.lower() for word in (b'not permitted', b'denied'))
     runtime = inputs / 'runtime/bin/python3'
     ready = subprocess.run(
-        ['codex', 'sandbox', *role.cli_context(inputs), '-P', 'task-role', '--', str(runtime), '--version'],
+        [codex_bin, 'sandbox', *role.cli_context(inputs), '-P', 'task-role', '--', str(runtime), '--version'],
         cwd=inputs, env=role.environment(), capture_output=True, text=True,
     )
     if ready.returncode == 0:
         prompt += '\n本次提供的 Python 标准库运行时可通过 ./runtime/bin/python3 调用；需要检索或打包时可选用正式 Skill 的脚本。'
     (attempt / 'prompt.txt').write_text(prompt)
-    cmd = ['codex', 'exec', '--ignore-user-config', '--ignore-rules', '--strict-config', '--json',
+    cmd = [codex_bin, 'exec', '--ignore-user-config', '--ignore-rules', '--strict-config', '--json',
            '--skip-git-repo-check', *role.cli_context(inputs), '-c', 'default_permissions="task-role"', '-']
     started, clock = datetime.now().astimezone().isoformat(), time.monotonic()
     log_name = attempt / 'run.jsonl'
@@ -130,8 +141,14 @@ def main():
     parser.add_argument('attempt', type=Path)
     parser.add_argument('--commit', required=True)
     parser.add_argument('--registry', type=Path, default=REPO/'eval/datasets/suite.json')
+    parser.add_argument('--model', default=None)
+    parser.add_argument('--effort', default=None)
+    parser.add_argument('--skip-catalog-check', action='store_true')
     args = parser.parse_args()
-    run(args.case, args.inputs, args.attempt, args.commit, args.registry)
+    run(
+        args.case, args.inputs, args.attempt, args.commit, args.registry,
+        model=args.model, effort=args.effort, skip_catalog_check=args.skip_catalog_check,
+    )
 
 
 if __name__ == '__main__':
