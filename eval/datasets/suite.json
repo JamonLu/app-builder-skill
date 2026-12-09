@@ -132,6 +132,45 @@
           "location": "eval/datasets/reservoir-A/user.txt"
         }
       ]
+    },
+    {
+      "id": "river-lake",
+      "title": "河湖全景画像（河流与湖泊双模）",
+      "storage": "controlled",
+      "prior": "docs/reports/river-lake-round-01.json",
+      "expected": [
+        "河流与湖泊双模切换及关键词检索/候选分页，首开零网络请求",
+        "严格遵循 20 个只读 STD 接口契约与脱敏投影边界（屏蔽姓名/电话/附件等敏感字段）",
+        "内联 MapLibre 6.21 + proj4 2.23（EPSG:4547）查询后加载 JX_ImageMap_4547 影像底图，404/204 越界空白占位不降级",
+        "内联 ECharts 6.1.0 水情监测图与 SVG 防洪标尺（过滤 < 0 哨兵水位）",
+        "全列表真实服务端分页、ISO/正负毫秒日期兼容与桌面/移动端零横向溢出"
+      ],
+      "inputs": [
+        {
+          "role": "reference-or-data",
+          "name": "auth.txt",
+          "sha256": "2b41b1ce8985d665a55f898f563e75b00efbf1583ba97dea237f25938192e427",
+          "location": "eval/datasets/river-lake/auth.txt"
+        },
+        {
+          "role": "reference-or-data",
+          "name": "basemap.json",
+          "sha256": "946ecb8762ce94bdbd5cf5f3e6c351e2e199d7c6dcc58fa10e19cb06c8bbf046",
+          "location": "eval/datasets/river-lake/basemap.json"
+        },
+        {
+          "role": "api-document",
+          "name": "river-lake-profile.openapi.json",
+          "sha256": "cc400c52ce20e820905e7bdf43d30c9451d11f697f854a5b14a67c3fdf113be6",
+          "location": "eval/datasets/river-lake/river-lake-profile.openapi.json"
+        },
+        {
+          "role": "user-requirements",
+          "name": "user.txt",
+          "sha256": "64dd4e2ce6a86dfe02eb133c5275b28cd8becf382ad16281fc74e3bd512a860e",
+          "location": "eval/datasets/river-lake/user.txt"
+        }
+      ]
     }
   ],
   "controlledLocator": ".workspace/api-lite/stability-r01-location",

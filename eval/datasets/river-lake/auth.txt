@@ -1,0 +1,10 @@
+负责人直接授权：沿用 V5 OpenAPI 默认 HTTP，允许在本人有权授权范围内使用「只读已核实」的河湖画像相关操作（仅限本次精简文档内的 20 个 STD 接口）和必要字段，允许小规模列表检索、关联标识查询及浏览器真实调用。仅调用这些已标注且属于本次河湖画像的已核实操作，不用停用及未经核实的自定义接口，不写数据，不查询电话、联系地址、证件、个人账户、文件下载路径或其它与本用例无关的敏感信息。河长制岗位/人员（att_river_chief_post_base / att_river_chief_user_rel）仅展示必要责任岗位、职务与履职区域或按授权脱敏展示。
+本次浏览器合法入口为现有 file:// Chromium 环境，业务 HTTP 无凭证、禁止重定向，不绕过平台认证、权限或浏览器安全。生成不联网，业务调用由最终交付件作必要实测。API 服务范围局限选定河流/河段或湖泊及其关联测站、河长制与管护记录，支持按页翻页查询（不限页码，按接口返回 totalCount 与 pageSize 动态翻页），每页不超 100 条，固定 columns 具名投影，限制河湖 GUID、编码、名称、河段/湖片或关联测站键；不使用无过滤的大范围全库扫描。当前未另行授权真实响应离线嵌入；仅运行时使用必要字段。
+
+地理坐标系与在线底图附加授权（负责人已就本轮本地演示特批直连）：
+1. 空间坐标依据：各基础与测站接口返回的经纬度（如 center_long/lat、low_left_*/up_right_*、st_long/lat、station_longitude/latitude）按 CGCS2000/WGS84（EPSG:4326）经纬度理解并允许直接叠加点位 Marker 与外包范围参考框。
+2. 授权在线影像底图与本地演示特批：负责人已特批当前仅限本地演示的静态页在用户点击查询按钮后直接请求底图令牌加载影像（豁免本轮演示底图参数不入静态 HTML 的限制）：
+   - 瓦片服务模板：`https://map32.jxstjh.com:6443/arcgis/rest/services/BaseMap/JX_ImageMap_4547/MapServer/tile/{z}/{y}/{x}?token={token}`
+   - Token 申请端点：`https://map.jxstjh.com/arcgis/sharing/rest/generateToken`（POST `application/x-www-form-urlencoded`，表单字段：`username=model-platform`、`password=u9!Q3omxpt`、`client=referer`、`referer=https://map32.jxstjh.com:6443`、`expiration=60`、`f=json`，使用 `credentials: "omit"` 与 `redirect: "error"`，禁止发送 `Authorization`/`Cookie` 请求头）。
+3. 投影与网格参数（EPSG:4547）：PROJ 字符串 `+proj=tmerc +lat_0=0 +lon_0=114 +k=1 +x_0=500000 +y_0=0 +ellps=GRS80 +units=m +no_defs`，`tileMatrixSet: { origin: [-5123200, 10002100], extentAtZoom0: 20037548.417886082 }`，层级 `0..17`（`tileSize: 256`）。
+4. 触发与 CSP 要求：严禁在页面首次打开时自动发起底图 Token 或瓦片请求（保持首开零网络）；必须在用户点击查询按钮并完成对象选择/核验后再申请 Token 并切换加载影像底图，且在单文件 CSP 中显式放行 `https://map.jxstjh.com`、`https://map32.jxstjh.com:6443` 与 `blob: data:`（`worker-src`、`connect-src`、`img-src`）；Token 获取或瓦片失败时优雅降级为无底图纯色底板并保留坐标点位展示。

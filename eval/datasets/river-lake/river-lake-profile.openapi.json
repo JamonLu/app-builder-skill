@@ -1,0 +1,5075 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "河湖工程画像精简接口文档（20 个只读标准接口）",
+    "version": "5",
+    "description": "从 hydro-databank-v5.openapi.json 过滤保留河流/河段与湖泊核心画像所需的 20 个只读已核实 STD 接口及其完整关联 Schema。"
+  },
+  "servers": [
+    {
+      "url": "http://dmp.jxstjh.com:22229",
+      "description": "V5 清单默认服务地址。部署可通过 HYDRO_DATABANK_BASE_URL 覆盖。"
+    }
+  ],
+  "paths": {
+    "/servers/biz01/rea_four_turmoil/api": {
+      "post": {
+        "operationId": "hydro_1894988415489089537",
+        "summary": "河长制清四乱",
+        "tags": [
+          "业务数据 / 河湖保护"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_rea_four_turmoil"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1894988415489089537",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 业务数据 / 河湖保护 / 河湖长制",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/biz01/rea_lake_health_assessment/api": {
+      "post": {
+        "operationId": "hydro_1894988848865550337",
+        "summary": "河长制河流湖泊健康评价",
+        "tags": [
+          "业务数据 / 河湖保护"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_rea_lake_health_assessment"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1894988848865550337",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 业务数据 / 河湖保护 / 河湖长制",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/biz01/rea_patrol_record_info/api": {
+      "post": {
+        "operationId": "hydro_1894988927131262977",
+        "summary": "河长制河湖巡查信息",
+        "tags": [
+          "业务数据 / 河湖保护"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_rea_patrol_record_info"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1894988927131262977",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 业务数据 / 河湖保护 / 河湖长制",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/att_rv_section/api": {
+      "post": {
+        "operationId": "hydro_1894945121770082305",
+        "summary": "河道断面基础信息",
+        "tags": [
+          "其他数据 / 河道断面"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_att_rv_section"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1894945121770082305",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 其他数据 / 河道断面 / 河道断面",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/server01/water_project_rvlkres_rel": {
+      "post": {
+        "operationId": "hydro_2067053464834871297",
+        "summary": "水利工程与河湖库关联关系",
+        "tags": [
+          "其他数据 / 项目"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_water_project_rvlkres_rel"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "2067053464834871297",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 其他数据 / 项目 / 河湖管理系统",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 10000,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 10000,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/biz01/rel_river_lake_ad_map/api": {
+      "post": {
+        "operationId": "hydro_1943580799834066946",
+        "summary": "河湖行政区划映射",
+        "tags": [
+          "其他数据 / 项目"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_rel_river_lake_ad_map"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1943580799834066946",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 其他数据 / 项目 / 河湖管理系统",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/att_board_reach/api": {
+      "post": {
+        "operationId": "hydro_1894994304493232129",
+        "summary": "河长制公示牌",
+        "tags": [
+          "基础数据 / 其他管理对象"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_att_board_reach"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1894994304493232129",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 其他管理对象 / 河段",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/att_lk_piece_base/api": {
+      "post": {
+        "operationId": "hydro_1894994228752490497",
+        "summary": "湖片基础信息",
+        "tags": [
+          "基础数据 / 其他管理对象"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_att_lk_piece_base"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1894994228752490497",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 其他管理对象 / 河段",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/att_rea_base/api": {
+      "post": {
+        "operationId": "hydro_1894993938330492930",
+        "summary": "河段基础信息",
+        "tags": [
+          "基础数据 / 其他管理对象"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_att_rea_base"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1894993938330492930",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 其他管理对象 / 河段",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/att_river_chief_post_base/api": {
+      "post": {
+        "operationId": "hydro_1894994367432957954",
+        "summary": "河长制岗位基础信息",
+        "tags": [
+          "基础数据 / 其他管理对象"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_att_river_chief_post_base"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1894994367432957954",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 其他管理对象 / 河段",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/att_river_chief_user_rel/api": {
+      "post": {
+        "operationId": "hydro_1894993858068291585",
+        "summary": "河长制人员与河段湖片关联信息",
+        "tags": [
+          "基础数据 / 其他管理对象"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_att_river_chief_user_rel"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1894993858068291585",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 其他管理对象 / 河段",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/att_rlmd_base/api": {
+      "post": {
+        "operationId": "hydro_1894994541471408130",
+        "summary": "河湖管理范围基础信息",
+        "tags": [
+          "基础数据 / 其他管理对象"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_att_rlmd_base"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1894994541471408130",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 其他管理对象 / 河湖管理范围",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/att_rv_base/api": {
+      "post": {
+        "operationId": "hydro_1895015375653117954",
+        "summary": "河流基础信息",
+        "tags": [
+          "基础数据 / 江河湖泊"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_att_rv_base"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1895015375653117954",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 江河湖泊 / 河流",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/att_rv_hydr/api": {
+      "post": {
+        "operationId": "hydro_1895015313803911169",
+        "summary": "河流水文特征",
+        "tags": [
+          "基础数据 / 江河湖泊"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_att_rv_hydr"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1895015313803911169",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 江河湖泊 / 河流",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/dim_rv_base_info/api": {
+      "post": {
+        "operationId": "hydro_1895015170648121346",
+        "summary": "河流全表基础信息",
+        "tags": [
+          "基础数据 / 江河湖泊"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_dim_rv_base_info"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1895015170648121346",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 江河湖泊 / 河流",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/st_rvfcch_b/api": {
+      "post": {
+        "operationId": "hydro_2005461329300099073",
+        "summary": "河道防洪指标表",
+        "tags": [
+          "基础数据 / 江河湖泊"
+        ],
+        "description": "提供河道防洪指标信息查询",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_st_rvfcch_b"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "2005461329300099073",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 江河湖泊 / 河流",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 10000,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 10000,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/att_lk_base/api": {
+      "post": {
+        "operationId": "hydro_1895014704006635521",
+        "summary": "湖泊基础信息",
+        "tags": [
+          "基础数据 / 江河湖泊"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_att_lk_base"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1895014704006635521",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 江河湖泊 / 湖泊",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/base01/st_rsvrfcch_b/api": {
+      "post": {
+        "operationId": "hydro_1989157298164023297",
+        "summary": "库湖防洪指标",
+        "tags": [
+          "基础数据 / 监测站（点）"
+        ],
+        "description": "提供水雨情库湖防洪指标查询",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_st_rsvrfcch_b"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1989157298164023297",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 基础数据 / 监测站（点） / 水文测站",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 999,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 999,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/monitor01/dws_rv_st_water_monitor_day/api": {
+      "post": {
+        "operationId": "hydro_1895016577342185473",
+        "summary": "河道水情监测日统计",
+        "tags": [
+          "监测服务 / 河道监测服务"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_dws_rv_st_water_monitor_day"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1895016577342185473",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 监测服务 / 河道监测服务 / 河道水位监测",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/servers/monitor01/dws_rv_st_water_monitor_real_hour/api": {
+      "post": {
+        "operationId": "hydro_1895017121834147841",
+        "summary": "河道测站水情监测小时统计",
+        "tags": [
+          "监测服务 / 河道监测服务"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "成功响应。业务状态以响应体为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/HydroPagedResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "resultList": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HydroModel_dws_rv_st_water_monitor_real_hour"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他 HTTP 响应，错误体以服务返回为准。"
+          }
+        },
+        "x-hydro": {
+          "serviceId": "1895017121834147841",
+          "serviceType": "STD",
+          "catalogPath": "江西水利数据资源 / 监测服务 / 河道监测服务 / 河道水位监测",
+          "catalogState": "UP",
+          "runningState": "OK",
+          "accessReview": "只读已核实",
+          "requestDefinition": "STD 通用查询契约",
+          "responseDefinition": "STD 通用响应结构 + 已关联模型字段",
+          "recordsPath": "$.resultList",
+          "catalogPageSize": {
+            "default": 100,
+            "maximum": 10000
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/HydroStdQuery"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "pageSize": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 100,
+                        "maximum": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HydroPagedResult": {
+        "type": "object",
+        "properties": {
+          "pageNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "记录总数；分组查询时为分组数。"
+          },
+          "resultList": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        }
+      },
+      "HydroModel_rea_four_turmoil": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "主键",
+            "x-hydro-source-type": "STRING"
+          },
+          "ev_code": {
+            "type": "string",
+            "title": "问题编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "obj_name": {
+            "type": "string",
+            "title": "水利对象名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "obj_code": {
+            "type": "string",
+            "title": "水利对象编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "obj_type": {
+            "type": "string",
+            "title": "水利对象类型",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_guid": {
+            "type": "string",
+            "title": "行政区划guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "行政区划",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ev_type": {
+            "type": "string",
+            "title": "问题大类",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ev_category": {
+            "type": "string",
+            "title": "问题小类",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ev_level": {
+            "type": "string",
+            "title": "是否重大",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "find_time": {
+            "type": "string",
+            "title": "上报日期",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "ev_desc": {
+            "type": "string",
+            "title": "问题描述",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ev_status": {
+            "type": "string",
+            "title": "处理状态",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "loc": {
+            "type": "string",
+            "title": "位置描述",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "brand_info": {
+            "type": "string",
+            "title": "公示牌河长信息是否完善",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "beget_time": {
+            "type": "string",
+            "title": "问题产生日期",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "plan_time": {
+            "type": "string",
+            "title": "要求整改日期",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "repo_name": {
+            "type": "string",
+            "title": "上报人员",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ev_lat": {
+            "type": "number",
+            "title": "纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "ev_long": {
+            "type": "number",
+            "title": "经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "to_time": {
+            "type": "string",
+            "title": "记录失效时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "is_deleted": {
+            "type": "boolean",
+            "title": "状态 0正常 1删除",
+            "description": "字典值：0:已失效,1:生效中",
+            "x-hydro-source-type": "BOOLEAN",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroStdQuery": {
+        "type": "object",
+        "properties": {
+          "pageNo": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "从 1 开始的页码"
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "每页记录数，缺省值和上限按各服务配置"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "要返回的模型字段。分组时投影字段及排序字段须来自 groups。"
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HydroStdFilter"
+            }
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HydroStdOrder"
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aggregators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HydroStdAggregator"
+            }
+          }
+        }
+      },
+      "HydroStdFilter": {
+        "type": "object",
+        "required": [
+          "name",
+          "operator",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "模型字段名"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "=",
+              "!=",
+              ">",
+              ">=",
+              "<",
+              "<=",
+              "in",
+              "not in",
+              "between",
+              "like",
+              "not like"
+            ]
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "按接口传输口径传字符串数组。多个过滤条件按 AND 处理。"
+          }
+        }
+      },
+      "HydroStdOrder": {
+        "type": "object",
+        "required": [
+          "column",
+          "direction"
+        ],
+        "properties": {
+          "column": {
+            "type": "string",
+            "description": "模型字段名"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        }
+      },
+      "HydroStdAggregator": {
+        "type": "object",
+        "required": [
+          "column",
+          "func"
+        ],
+        "properties": {
+          "column": {
+            "type": "string",
+            "description": "参与聚合的模型字段名"
+          },
+          "func": {
+            "type": "string",
+            "enum": [
+              "count",
+              "sum",
+              "min",
+              "max",
+              "avg"
+            ]
+          }
+        }
+      },
+      "HydroModel_rea_lake_health_assessment": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "guid",
+            "x-hydro-source-type": "STRING"
+          },
+          "ad_guid": {
+            "type": "string",
+            "title": "行政区划guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_name": {
+            "type": "string",
+            "title": "行政区划名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32",
+            "title": "年份",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "river_lake_name": {
+            "type": "string",
+            "title": "河湖名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "river_lake_type": {
+            "type": "integer",
+            "format": "int32",
+            "title": "幸福河湖字段：0:河流 1:湖泊",
+            "x-hydro-source-type": "SHORT",
+            "nullable": true
+          },
+          "report_time": {
+            "type": "string",
+            "title": "上报时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "river_lake_code": {
+            "type": "string",
+            "title": "河湖编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "water_system": {
+            "type": "string",
+            "title": "所在水系",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "area": {
+            "type": "string",
+            "title": "河湖总面积",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "depth_length": {
+            "type": "string",
+            "title": "河流长度或湖泊深度",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "flow_regions": {
+            "type": "string",
+            "title": "所跨行政区划或流经县级行政区划",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "evaluate_score": {
+            "type": "number",
+            "title": "评价得分",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "evaluate_status": {
+            "type": "integer",
+            "format": "int32",
+            "title": "0 非常健康 1 健康 2 亚健康 3不健康 4劣态",
+            "x-hydro-source-type": "SHORT",
+            "nullable": true
+          },
+          "evaluate_year": {
+            "type": "string",
+            "title": "评价年份",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "basic_attributes": {
+            "type": "string",
+            "title": "基础属性 河流：上一级河流名称、上一级河流编码、河流起点位置（X、Y）、河流讫点位置（X、Y） 湖泊： 湖泊中心位置（X、Y）、是否跨行政区",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "in_out_river": {
+            "type": "string",
+            "title": "主要入湖/出湖河流",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "title": "是否最新",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_rea_patrol_record_info": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "id",
+            "x-hydro-source-type": "STRING"
+          },
+          "region_code": {
+            "type": "string",
+            "title": "用户区域编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "patrol_region_code": {
+            "type": "string",
+            "title": "自由巡河区域",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "basin_guid": {
+            "type": "string",
+            "title": "流域id：1 长江江西段、2赣江流域、3抚河流域、4信江流域、5饶河流域、6修水流域、7鄱阳湖",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_lake_guid": {
+            "type": "string",
+            "title": "河流湖泊Id",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_lake_name": {
+            "type": "string",
+            "title": "河流湖泊名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "duty_type": {
+            "type": "string",
+            "title": "巡河类型App/PC",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "patrol_type": {
+            "type": "integer",
+            "format": "int32",
+            "title": "巡河类型(在线/离线) 1:在线巡河 2:离线巡河 3:自由巡河",
+            "description": "字典值：1:在线巡河,2:离线巡河,3:自由巡河",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "object_type": {
+            "type": "string",
+            "title": "巡查对象类型",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "area_obj_code": {
+            "type": "string",
+            "title": "巡查对象代码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "start_loc": {
+            "type": "string",
+            "title": "巡河开始地点",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "end_loc": {
+            "type": "string",
+            "title": "巡河结束地点",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "start_time": {
+            "type": "string",
+            "title": "巡河开始时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "end_time": {
+            "type": "string",
+            "title": "巡河结束时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "start_lng": {
+            "type": "number",
+            "title": "起点经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "start_lat": {
+            "type": "number",
+            "title": "起点纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "end_lng": {
+            "type": "number",
+            "title": "终点经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "end_lat": {
+            "type": "number",
+            "title": "终点纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "tour_duration": {
+            "type": "number",
+            "title": "巡查时长(小时)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "tour_len": {
+            "type": "number",
+            "title": "巡查长度(千米)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "content": {
+            "type": "string",
+            "title": "日志内容",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "draft": {
+            "type": "integer",
+            "format": "int32",
+            "title": "是否草稿1:草稿 0：上报",
+            "description": "字典值：1:草稿,0:上报",
+            "x-hydro-source-type": "SHORT",
+            "nullable": true
+          },
+          "media_ids": {
+            "type": "string",
+            "title": "附件",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "reach_adcode": {
+            "type": "string",
+            "title": "河段所属行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "tid": {
+            "type": "integer",
+            "format": "int64",
+            "title": "设备唯一编号",
+            "x-hydro-source-type": "LONG",
+            "nullable": true
+          },
+          "trid": {
+            "type": "integer",
+            "format": "int64",
+            "title": "轨迹唯一编号",
+            "x-hydro-source-type": "LONG",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_att_rv_section": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "guid",
+            "x-hydro-source-type": "STRING"
+          },
+          "st_code": {
+            "type": "string",
+            "title": "测站编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "st_name": {
+            "type": "string",
+            "title": "测站名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "st_type": {
+            "type": "string",
+            "title": "测站类型",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "st_class": {
+            "type": "string",
+            "title": "测站分类",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "st_long": {
+            "type": "number",
+            "title": "测站经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "st_lat": {
+            "type": "number",
+            "title": "测站纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "st_loc": {
+            "type": "string",
+            "title": "测站地址",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "bas_name": {
+            "type": "string",
+            "title": "流域名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "hydr_net_name": {
+            "type": "string",
+            "title": "水系名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_lk_name": {
+            "type": "string",
+            "title": "河湖名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_lk_area": {
+            "type": "integer",
+            "format": "int32",
+            "title": "河湖面积",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "drainage_area": {
+            "type": "integer",
+            "format": "int32",
+            "title": "集水面积",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "adm_auth": {
+            "type": "string",
+            "title": "所属流域中心",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "moni_team": {
+            "type": "string",
+            "title": "归口监测大队",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "establish_station": {
+            "type": "string",
+            "title": "建站时间",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "moni_items": {
+            "type": "string",
+            "title": "测验项目",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "auto_moni_items": {
+            "type": "string",
+            "title": "自动监测项目",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "最后采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "title": "备注",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_water_project_rvlkres_rel": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "water_project_code": {
+            "type": "string",
+            "title": "水利工程编码",
+            "x-hydro-source-type": "STRING"
+          },
+          "rel_obj_code": {
+            "type": "string",
+            "title": "关联对象编码",
+            "x-hydro-source-type": "STRING"
+          },
+          "water_project_type": {
+            "type": "string",
+            "title": "水利工程类型",
+            "x-hydro-source-type": "STRING"
+          },
+          "water_project_name": {
+            "type": "string",
+            "title": "水利工程名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rel_obj_name": {
+            "type": "string",
+            "title": "关联对象名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rel_obj_type": {
+            "type": "string",
+            "title": "关联对象类型（RV/LK/RES）",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_rel_river_lake_ad_map": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "river_code": {
+            "type": "string",
+            "title": "河湖行政区划编码",
+            "x-hydro-source-type": "STRING"
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "中台行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "river_name": {
+            "type": "string",
+            "title": "河湖行政区划名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_name": {
+            "type": "string",
+            "title": "中台行政区划名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_att_board_reach": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "guid",
+            "x-hydro-source-type": "STRING"
+          },
+          "board_code": {
+            "type": "string",
+            "title": "公示牌编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "board_name": {
+            "type": "string",
+            "title": "公示牌名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "code_number": {
+            "type": "integer",
+            "format": "int32",
+            "title": "公示牌编码序号",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "rea_guid": {
+            "type": "string",
+            "title": "河段guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_guid": {
+            "type": "string",
+            "title": "河流guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "board_level": {
+            "type": "integer",
+            "format": "int32",
+            "title": "公示牌等级",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "ad_guid": {
+            "type": "string",
+            "title": "所属行政区划guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "所属行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "board_loc": {
+            "type": "string",
+            "title": "公示牌地址",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "board_lat": {
+            "type": "number",
+            "title": "纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "board_long": {
+            "type": "number",
+            "title": "经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "duty_p": {
+            "type": "string",
+            "title": "省级河长职责",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "duty_ci": {
+            "type": "string",
+            "title": "市级河长职责",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "duty_co": {
+            "type": "string",
+            "title": "县级河长职责",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "duty_t": {
+            "type": "string",
+            "title": "镇级河长职责",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "duty_v": {
+            "type": "string",
+            "title": "村级河长职责",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "measure": {
+            "type": "string",
+            "title": "治理措施",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "target": {
+            "type": "string",
+            "title": "治理目标",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "compliant_tel": {
+            "type": "string",
+            "title": "投诉电话",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "image": {
+            "type": "string",
+            "title": "图片地址（最多8张图片）",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "qr_code": {
+            "type": "string",
+            "title": "二维码（名字和地址json数组，最多3张）",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "manage_level": {
+            "type": "integer",
+            "format": "int32",
+            "title": "管理等级",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_att_lk_piece_base": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "GUID",
+            "x-hydro-source-type": "STRING"
+          },
+          "piece_code": {
+            "type": "string",
+            "title": "湖片代码",
+            "x-hydro-source-type": "STRING"
+          },
+          "piece_name": {
+            "type": "string",
+            "title": "湖片名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "alias_name": {
+            "type": "string",
+            "title": "湖片别名",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "up_piece_code": {
+            "type": "string",
+            "title": "上一级湖片代码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "lk_guid": {
+            "type": "string",
+            "title": "所属湖泊guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_guid": {
+            "type": "string",
+            "title": "所属行政区划guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "所属行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "piece_loc": {
+            "type": "string",
+            "title": "湖片所在地",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "piece_level": {
+            "type": "integer",
+            "format": "int32",
+            "title": "湖片管理级别",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "low_left_long": {
+            "type": "number",
+            "title": "左下角经度(度)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "low_left_lat": {
+            "type": "number",
+            "title": "左下角纬度(度)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "up_right_long": {
+            "type": "number",
+            "title": "右上角经度(度)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "up_right_lat": {
+            "type": "number",
+            "title": "右上角纬度(度)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "center_long": {
+            "type": "number",
+            "title": "中心经度(度)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "center_lat": {
+            "type": "number",
+            "title": "中心纬度(度)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "has_boundary": {
+            "type": "string",
+            "title": "是否跨界",
+            "x-hydro-source-type": "FIXEDSTRING",
+            "nullable": true
+          },
+          "cr_over_type": {
+            "type": "integer",
+            "format": "int32",
+            "title": "跨界类型",
+            "description": "字典值：3:跨省,6:县界内,4:跨市,2:跨国,1:跨国并跨省,0:未知,5:跨县",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "mea_ann_len": {
+            "type": "number",
+            "title": "管辖岸线长度(米)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "main_dept_name": {
+            "type": "string",
+            "title": "管理单位名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "mea_ann_wat_area": {
+            "type": "number",
+            "title": "水面面积(平方千米)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "sal_fre_wat": {
+            "type": "integer",
+            "format": "int32",
+            "title": "咸淡水属性",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "mea_ann_wat_dept": {
+            "type": "number",
+            "title": "平均水深(米)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "max_dept": {
+            "type": "number",
+            "title": "最大水深(米)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "in_rv_guid": {
+            "type": "string",
+            "title": "流入河流代码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "out_rv_guid": {
+            "type": "string",
+            "title": "流出河流代码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "title": "备注",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_att_rea_base": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "主键",
+            "x-hydro-source-type": "STRING"
+          },
+          "rea_code": {
+            "type": "string",
+            "title": "河段编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rea_name": {
+            "type": "string",
+            "title": "河段名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_guid": {
+            "type": "string",
+            "title": "行政区划guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "full_name": {
+            "type": "string",
+            "title": "河段全名称（所有父级-子集合）",
+            "description": "完整名称路径。格式：省级-市级-区县级-乡镇级-村级（例如：江西省-南昌市-南昌县）。 由于该字段在 ClickHouse 中为 Nullable，使用 splitByChar 时必须强制包裹 ifNull(full_name, '')，否则报错。 示例：取市级名称 -> splitByChar('-', ifNull(full_name, ''))[2]';",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "full_path": {
+            "type": "string",
+            "title": "全路径，逗号分隔",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "alias_name": {
+            "type": "string",
+            "title": "河段别名",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "up_rea_code": {
+            "type": "string",
+            "title": "父河段编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "bank": {
+            "type": "integer",
+            "format": "int32",
+            "title": "岸别",
+            "description": "字典值：0:左右不分,1:左,2:右",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "up_left_rea_code": {
+            "type": "string",
+            "title": "上游左岸河段编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "left_rea_count": {
+            "type": "integer",
+            "format": "int32",
+            "title": "左岸支流数量",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "up_right_rea_code": {
+            "type": "string",
+            "title": "上游右岸河段编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "right_rea_count": {
+            "type": "integer",
+            "format": "int32",
+            "title": "右岸支流数量",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "rv_guid": {
+            "type": "string",
+            "title": "所属河流guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "start_loc": {
+            "type": "string",
+            "title": "起点位置",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "start_ad_guid": {
+            "type": "string",
+            "title": "起点行政区划guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "start_ad_code": {
+            "type": "string",
+            "title": "起点行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "start_long": {
+            "type": "number",
+            "title": "起点经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "start_lat": {
+            "type": "number",
+            "title": "起点纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "end_loc": {
+            "type": "string",
+            "title": "终点位置",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "end_ad_guid": {
+            "type": "string",
+            "title": "终点行政区划guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "end_ad_code": {
+            "type": "string",
+            "title": "终点行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "end_long": {
+            "type": "number",
+            "title": "终点经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "end_lat": {
+            "type": "number",
+            "title": "终点纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_chan_patt": {
+            "type": "integer",
+            "format": "int32",
+            "title": "河流形态",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "rea_len": {
+            "type": "number",
+            "title": "河段长度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rea_avg_width": {
+            "type": "number",
+            "title": "平均宽度(米)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_chan_type": {
+            "type": "integer",
+            "format": "int32",
+            "title": "河段类型",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "rea_level": {
+            "type": "integer",
+            "format": "int32",
+            "title": "河段级别",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "ad_rv_rel": {
+            "type": "integer",
+            "format": "int32",
+            "title": "跨界类型",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "flow_area": {
+            "type": "string",
+            "title": "流经地区",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "main_dept_name": {
+            "type": "string",
+            "title": "管理单位名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "has_hzz": {
+            "type": "string",
+            "title": "是否纳入河长制管理",
+            "x-hydro-source-type": "FIXEDSTRING",
+            "nullable": true
+          },
+          "st_num": {
+            "type": "integer",
+            "format": "int32",
+            "title": "水文站数量",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "title": "备注",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "data_source": {
+            "type": "string",
+            "title": "数据来源",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_att_river_chief_post_base": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "guid",
+            "x-hydro-source-type": "STRING"
+          },
+          "post_code": {
+            "type": "string",
+            "title": "岗位编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "post_name": {
+            "type": "string",
+            "title": "岗位名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "is_on_duty": {
+            "type": "string",
+            "title": "岗位是否有人员任职",
+            "x-hydro-source-type": "FIXEDSTRING",
+            "nullable": true
+          },
+          "users": {
+            "type": "string",
+            "title": "在岗人员（多条数据逗号分隔）",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "types": {
+            "type": "string",
+            "title": "岗位类型（多个）",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "user_type": {
+            "type": "string",
+            "title": "履职类型",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "post_level": {
+            "type": "integer",
+            "format": "int32",
+            "title": "岗位级别(2 省 3 市 4 县 5 乡 6 村)",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "position_name": {
+            "type": "string",
+            "title": "职务名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_guid": {
+            "type": "string",
+            "title": "岗位所属行政区划guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "岗位所属行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "is_concurrent_post": {
+            "type": "string",
+            "title": "是否兼任河湖长",
+            "x-hydro-source-type": "FIXEDSTRING",
+            "nullable": true
+          },
+          "is_organization_sys_area": {
+            "type": "string",
+            "title": "是否为建制区",
+            "x-hydro-source-type": "FIXEDSTRING",
+            "nullable": true
+          },
+          "focus_province_basin": {
+            "type": "string",
+            "title": "河湖归口流域",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "focus_city_basin": {
+            "type": "string",
+            "title": "岗位归口市级流域",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "focus_country_basin": {
+            "type": "string",
+            "title": "岗位归口县级流域",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "river_lake_code": {
+            "type": "string",
+            "title": "河流/湖泊编码（逗号分隔）",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "river_lake_name": {
+            "type": "string",
+            "title": "河流/湖泊名称（逗号分隔）",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "reach_lake_piece_code": {
+            "type": "string",
+            "title": "河段/湖片编码（逗号分隔）",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "reach_lake_piece_name": {
+            "type": "string",
+            "title": "河段/湖片名称（逗号分隔）",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "修改时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_att_river_chief_user_rel": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "guid",
+            "x-hydro-source-type": "STRING"
+          },
+          "user_guid": {
+            "type": "string",
+            "title": "用户guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "user_name": {
+            "type": "string",
+            "title": "用户名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "bind_type": {
+            "type": "integer",
+            "format": "int32",
+            "title": "关联类型",
+            "description": "字典值：0:河道,1:湖泊,2:水库,3:湖片",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "bind_guid": {
+            "type": "string",
+            "title": "关联(河段、湖片)guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32",
+            "title": "履职级别",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "title": "履职类型",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_guid": {
+            "type": "string",
+            "title": "履职类型所属区域行政区划guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "履职类型所属区域行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "is_assess": {
+            "type": "string",
+            "title": "是否参与考核",
+            "description": "字典值：0:不参与考核,1:参与考核",
+            "x-hydro-source-type": "FIXEDSTRING",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "修改时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_att_rlmd_base": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "guid",
+            "x-hydro-source-type": "STRING"
+          },
+          "rlmd_code": {
+            "type": "string",
+            "title": "河湖管理范围代码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rlmd_name": {
+            "type": "string",
+            "title": "河湖管理范围名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "low_left_long": {
+            "type": "number",
+            "title": "左下角经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "low_left_lat": {
+            "type": "number",
+            "title": "左下角纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "up_right_long": {
+            "type": "number",
+            "title": "右上角经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "up_right_lat": {
+            "type": "number",
+            "title": "右上角纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rlmd_rang": {
+            "type": "string",
+            "title": "河湖管理范围边界",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rlmd_clas": {
+            "type": "string",
+            "title": "管理范围分类",
+            "description": "字典值：1:河流,2:湖泊,3:水库,9:其他",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rlmd_area": {
+            "type": "number",
+            "title": "管理范围面积",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "title": "备注",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_att_rv_base": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "河流guid",
+            "x-hydro-source-type": "STRING"
+          },
+          "rv_code": {
+            "type": "string",
+            "title": "河流编码",
+            "x-hydro-source-type": "STRING"
+          },
+          "rv_name": {
+            "type": "string",
+            "title": "河流名称",
+            "x-hydro-source-type": "STRING"
+          },
+          "up_rv_guid": {
+            "type": "string",
+            "title": "上一级河流guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_guid": {
+            "type": "string",
+            "title": "行政区划guid",
+            "description": "河流所属的最高管理行政区guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "行政区划编码",
+            "description": "河流所属的最高管理行政区代码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_type": {
+            "type": "integer",
+            "format": "int32",
+            "title": "河流类型",
+            "description": "字典值：1:自然流域,3:平原水网区,2:区间流域",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "rv_grad": {
+            "type": "integer",
+            "format": "int32",
+            "title": "河流级别",
+            "description": "字典值：0:干流河流,1:一级河流,2:二级河流,3:三级河流,4:四级河流,5:五级河流,6:六级河流,7:七级河流,8:八级河流,99:未定级别",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "bank": {
+            "type": "integer",
+            "format": "int32",
+            "title": "岸别",
+            "description": "字典值：0:左右不分,1:左,2:右",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "basin": {
+            "type": "string",
+            "title": "所属水系代码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "is_survey": {
+            "type": "boolean",
+            "title": "是否在水普内",
+            "x-hydro-source-type": "BOOLEAN",
+            "nullable": true
+          },
+          "rv_len": {
+            "type": "number",
+            "title": "河流长度(km)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_bas_area": {
+            "type": "number",
+            "title": "河流流域面积(km2)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_sour_long": {
+            "type": "number",
+            "title": "河源经度（度）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_sour_lat": {
+            "type": "number",
+            "title": "河源纬度（度）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_mou_long": {
+            "type": "number",
+            "title": "河口经度（度）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_mou_lat": {
+            "type": "number",
+            "title": "河口纬度（度）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_sour_loc": {
+            "type": "string",
+            "title": "河源所在位置",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_mou_loc": {
+            "type": "string",
+            "title": "河口所在位置",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "cr_over_type": {
+            "type": "integer",
+            "format": "int32",
+            "title": "跨界类型",
+            "description": "字典值：3:跨省,6:县界内,4:跨市,2:跨国,1:跨国并跨省,0:未知,5:跨县",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "bas_guid": {
+            "type": "string",
+            "title": "所属流域guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "bas_code": {
+            "type": "string",
+            "title": "所属流域代码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "is_deleted": {
+            "type": "boolean",
+            "title": "是否失效",
+            "description": "字典值：0:已失效,1:生效中",
+            "x-hydro-source-type": "BOOLEAN",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "最后采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "title": "备注",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_att_rv_hydr": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "guid",
+            "x-hydro-source-type": "STRING"
+          },
+          "rv_guid": {
+            "type": "string",
+            "title": "河流guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "aver_slop": {
+            "type": "number",
+            "title": "平均比降(‰)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "aver_precip": {
+            "type": "number",
+            "title": "多年平均降水深（mm）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "aver_runoff": {
+            "type": "number",
+            "title": "多年平均径流深（mm）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "lon_aver_ann_flow": {
+            "type": "number",
+            "title": "多年平均流量（m3/s）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "最后采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_dim_rv_base_info": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "主键",
+            "x-hydro-source-type": "STRING"
+          },
+          "rv_code": {
+            "type": "string",
+            "title": "河流编码",
+            "x-hydro-source-type": "STRING"
+          },
+          "rv_name": {
+            "type": "string",
+            "title": "河流名称",
+            "x-hydro-source-type": "STRING"
+          },
+          "river_system": {
+            "type": "string",
+            "title": "水系名称",
+            "description": "可选值：信江水系、鄱阳湖区间水系、饶河水系、赣江水系、东江水系、修水水系、抚河水系、长江干流水系、洞庭湖水系、韩江水系、钱塘江水系、北江水系",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "bas_name": {
+            "type": "string",
+            "title": "所属流域名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "up_rv_guid": {
+            "type": "string",
+            "title": "上级河流guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "bas_guid": {
+            "type": "string",
+            "title": "所属流域guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "up_rv_code": {
+            "type": "string",
+            "title": "上级河流编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "up_rv_name": {
+            "type": "string",
+            "title": "上级河流名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_route_guid": {
+            "type": "string",
+            "title": "所属河流全路径guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_route_code": {
+            "type": "string",
+            "title": "所属河流全路径编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_route_name": {
+            "type": "string",
+            "title": "所属河流全路径名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_type": {
+            "type": "string",
+            "title": "河流类型",
+            "description": "可选值：山地河流,平原河流",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_type_enum": {
+            "type": "integer",
+            "format": "int32",
+            "title": "河流类型字典码",
+            "description": "字典值：1:自然流域,3:平原水网区,2:区间流域",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "rv_grad": {
+            "type": "string",
+            "title": "河流级别",
+            "description": "可选值：一级河流、二级河流、三级河流、四级河流、五级河流、六级河流、七级河流、八级河流、未定级别、干流河流",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_grad_enum": {
+            "type": "integer",
+            "format": "int32",
+            "title": "河流级别字典码",
+            "description": "字典值：0:干流河流,1:一级河流,2:二级河流,3:三级河流,4:四级河流,5:五级河流,6:六级河流,7:七级河流,8:八级河流,99:未定级别",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "bank": {
+            "type": "string",
+            "title": "岸别",
+            "description": "可选值：左，右，不分",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "bank_enum": {
+            "type": "integer",
+            "format": "int32",
+            "title": "岸别字典码",
+            "description": "字典值：0:左右不分,1:左,2:右",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "cr_over_type": {
+            "type": "string",
+            "title": "跨界类型",
+            "description": "可选值：未知，跨国并跨省，跨国，跨省，跨市，跨县，县界内",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "cr_over_type_enum": {
+            "type": "integer",
+            "format": "int32",
+            "title": "跨界类型字典码",
+            "description": "字典值：3:跨省,6:县界内,4:跨市,2:跨国,1:跨国并跨省,0:未知,5:跨县",
+            "x-hydro-source-type": "INTEGER",
+            "nullable": true
+          },
+          "rv_len": {
+            "type": "number",
+            "title": "河流长度(km)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_bas_area": {
+            "type": "number",
+            "title": "河流流域面积(km2)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_sour_long": {
+            "type": "number",
+            "title": "河源经度（度）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_sour_lat": {
+            "type": "number",
+            "title": "河源纬度（度）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_mou_long": {
+            "type": "number",
+            "title": "河口经度（度）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_mou_lat": {
+            "type": "number",
+            "title": "河口纬度（度）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_center_long": {
+            "type": "number",
+            "title": "河流中心经度（度）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_center_lat": {
+            "type": "number",
+            "title": "河流中心纬度（度）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_sour_loc": {
+            "type": "string",
+            "title": "河源所在位置",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_mou_loc": {
+            "type": "string",
+            "title": "河口所在位置",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "aver_slop": {
+            "type": "number",
+            "title": "平均比降(‰)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "aver_precip": {
+            "type": "number",
+            "title": "多年平均降水深（mm）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "aver_runoff": {
+            "type": "number",
+            "title": "多年平均径流深（mm）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "lon_aver_ann_flow": {
+            "type": "number",
+            "title": "多年平均流量（m3/s）",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "河流所属的最高管理行政区代码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_name": {
+            "type": "string",
+            "title": "河流所属的最高管理行政区名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "flow_area": {
+            "type": "string",
+            "title": "流经地区",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "flow_area_code": {
+            "type": "string",
+            "title": "流经地区行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "split_len": {
+            "type": "string",
+            "title": "分县河长（km）",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "is_survey": {
+            "type": "boolean",
+            "title": "是否在水普内",
+            "x-hydro-source-type": "BOOLEAN",
+            "nullable": true
+          },
+          "basin": {
+            "type": "string",
+            "title": "所属水系代码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "is_deleted": {
+            "type": "string",
+            "title": "是否失效",
+            "description": "字典值：0:已失效,1:生效中",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "create_time": {
+            "type": "string",
+            "title": "创建时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "update_time": {
+            "type": "string",
+            "title": "更新时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "最后采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "title": "备注",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_st_rvfcch_b": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "stcd": {
+            "type": "string",
+            "title": "测站编码",
+            "x-hydro-source-type": "STRING"
+          },
+          "ldkel": {
+            "type": "number",
+            "title": "左堤高程",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rdkel": {
+            "type": "number",
+            "title": "右堤高程",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "wrz": {
+            "type": "number",
+            "title": "警戒水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "wrq": {
+            "type": "number",
+            "title": "警戒流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "grz": {
+            "type": "number",
+            "title": "保证水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "grq": {
+            "type": "number",
+            "title": "保证流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "flpq": {
+            "type": "number",
+            "title": "平滩流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "obhtz": {
+            "type": "number",
+            "title": "实测最高水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "obhtztm": {
+            "type": "string",
+            "title": "实测最高水位出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "ivhz": {
+            "type": "number",
+            "title": "调查最高水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "ivhztm": {
+            "type": "string",
+            "title": "调查最高水位出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "obmxq": {
+            "type": "number",
+            "title": "实测最大流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "obmxqtm": {
+            "type": "string",
+            "title": "实测最大流量出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "ivmxq": {
+            "type": "number",
+            "title": "调查最大流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "ivmxqtm": {
+            "type": "string",
+            "title": "调查最大流量出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "hmxs": {
+            "type": "number",
+            "title": "历史最大含沙量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "hmxstm": {
+            "type": "string",
+            "title": "历史最大含沙量出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "hmxavv": {
+            "type": "number",
+            "title": "历史最大断面平均流速",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "hmxavvtm": {
+            "type": "string",
+            "title": "历史最大断面平均流速出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "hlz": {
+            "type": "number",
+            "title": "历史最低水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "hlztm": {
+            "type": "string",
+            "title": "历史最低水位出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "hmnq": {
+            "type": "number",
+            "title": "历史最小流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "hmnqtm": {
+            "type": "string",
+            "title": "历史最小流量出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "taz": {
+            "type": "number",
+            "title": "高水位告警值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "taq": {
+            "type": "number",
+            "title": "大流量告警值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "laz": {
+            "type": "number",
+            "title": "低水位告警值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "laq": {
+            "type": "number",
+            "title": "小流量告警值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "sfz": {
+            "type": "number",
+            "title": "启动预报水位标准",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "sfq": {
+            "type": "number",
+            "title": "启动预报流量标准",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "moditime": {
+            "type": "string",
+            "title": "时间戳",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_att_lk_base": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "GUID",
+            "x-hydro-source-type": "STRING"
+          },
+          "lk_code": {
+            "type": "string",
+            "title": "湖泊代码",
+            "x-hydro-source-type": "STRING"
+          },
+          "lk_name": {
+            "type": "string",
+            "title": "湖泊名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "is_survey": {
+            "type": "boolean",
+            "title": "是否在水普内",
+            "x-hydro-source-type": "BOOLEAN",
+            "nullable": true
+          },
+          "ad_guid": {
+            "type": "string",
+            "title": "行政区划guid",
+            "description": "河流所属的最高管理行政区guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "行政区划编码",
+            "description": "河流所属的最高管理行政区编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "lk_level": {
+            "type": "string",
+            "title": "湖泊级别",
+            "description": "相对九大流域的级别：干流/支流",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "low_left_long": {
+            "type": "number",
+            "title": "左下角经度(度)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "low_left_lat": {
+            "type": "number",
+            "title": "左下角纬度(度)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "up_right_long": {
+            "type": "number",
+            "title": "右上角经度(度)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "up_right_lat": {
+            "type": "number",
+            "title": "右上角纬度(度)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "lk_center_long": {
+            "type": "number",
+            "title": "中心经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "lk_center_lat": {
+            "type": "number",
+            "title": "中心纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "cr_over_type": {
+            "type": "string",
+            "title": "跨界类型",
+            "description": "字典值：3:跨省,6:县界内,4:跨市,2:跨国,1:跨国并跨省,0:未知,5:跨县",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "lk_loc": {
+            "type": "string",
+            "title": "湖泊所在位置",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "is_ind_outflow_sea": {
+            "type": "string",
+            "title": "是否独流入海",
+            "x-hydro-source-type": "FIXEDSTRING",
+            "nullable": true
+          },
+          "flow_ad": {
+            "type": "string",
+            "title": "所跨区县",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "mea_ann_wat_area": {
+            "type": "number",
+            "title": "水面面积(平方千米)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "mea_ann_lk_vol": {
+            "type": "number",
+            "title": "湖泊容积(万立方米)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "sal_fre_wat": {
+            "type": "string",
+            "title": "咸淡水属性",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "mea_ann_wat_dept": {
+            "type": "number",
+            "title": "平均水深(米)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "max_dept": {
+            "type": "number",
+            "title": "最大水深(米)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "title": "备注",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "eff_date": {
+            "type": "string",
+            "title": "记录生效时间",
+            "x-hydro-source-type": "TIMESTAMP"
+          },
+          "expr_date": {
+            "type": "string",
+            "title": "记录失效时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "river_system": {
+            "type": "string",
+            "title": "水系名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "basin": {
+            "type": "string",
+            "title": "所属水系",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_st_rsvrfcch_b": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "STCD": {
+            "type": "string",
+            "title": "测站编码",
+            "x-hydro-source-type": "STRING"
+          },
+          "RSVRTP": {
+            "type": "string",
+            "title": "水库类型",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "DAMEL": {
+            "type": "number",
+            "title": "坝顶高程",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "CKFLZ": {
+            "type": "number",
+            "title": "校核洪水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "DSFLZ": {
+            "type": "number",
+            "title": "设计洪水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "NORMZ": {
+            "type": "number",
+            "title": "正常高水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "DDZ": {
+            "type": "number",
+            "title": "死水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "ACTZ": {
+            "type": "number",
+            "title": "兴利水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "TTCP": {
+            "type": "number",
+            "title": "总库容",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "FLDCP": {
+            "type": "number",
+            "title": "防洪库容",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "ACTCP": {
+            "type": "number",
+            "title": "兴利库容",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "DDCP": {
+            "type": "number",
+            "title": "死库容",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "HHRZ": {
+            "type": "number",
+            "title": "历史最高库水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "HMXW": {
+            "type": "number",
+            "title": "历史最大蓄水量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "HHRZTM": {
+            "type": "string",
+            "title": "历史最高库水位（蓄水量）出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "HMXINQ": {
+            "type": "number",
+            "title": "历史最大入流",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "RSTDR": {
+            "type": "number",
+            "title": "历史最大入流时段长",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "HMXINQTM": {
+            "type": "string",
+            "title": "历史最大入流出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "HMXOTQ": {
+            "type": "number",
+            "title": "历史最大出流",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "HMXOTQTM": {
+            "type": "string",
+            "title": "历史最大出流出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "HLRZ": {
+            "type": "number",
+            "title": "历史最低库水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "HLRZTM": {
+            "type": "string",
+            "title": "历史最低库水位出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "HMNINQ": {
+            "type": "number",
+            "title": "历史最小日均入流",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "HMNINQTM": {
+            "type": "string",
+            "title": "历史最小日均入流出现时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "LAZ": {
+            "type": "number",
+            "title": "低水位告警值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "SFQ": {
+            "type": "number",
+            "title": "启动预报流量标准",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "MODITIME": {
+            "type": "string",
+            "title": "时间戳",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_dws_rv_st_water_monitor_day": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "st_guid": {
+            "type": "string",
+            "title": "测站guid",
+            "x-hydro-source-type": "STRING"
+          },
+          "st_code": {
+            "type": "string",
+            "title": "测站编码",
+            "x-hydro-source-type": "STRING"
+          },
+          "st_name": {
+            "type": "string",
+            "title": "测站名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "st_longitude": {
+            "type": "number",
+            "title": "测站经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "st_latitude": {
+            "type": "number",
+            "title": "测站纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "测站行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_name": {
+            "type": "string",
+            "title": "测站行政区划名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_full_code": {
+            "type": "string",
+            "title": "测站行政区划编码全路径",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_full_name": {
+            "type": "string",
+            "title": "测站行政区划名称全路径",
+            "description": "完整名称路径。格式：省级-市级-区县级-乡镇级-村级（例如：江西省-南昌市-南昌县）。 由于该字段在 ClickHouse 中为 Nullable，使用 splitByChar 时必须强制包裹 ifNull(full_name, '')，否则报错。 示例：取市级名称 -> splitByChar('-', ifNull(full_name, ''))[2]';",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "city_code": {
+            "type": "string",
+            "title": "市编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "city_name": {
+            "type": "string",
+            "title": "市名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "county_code": {
+            "type": "string",
+            "title": "区县编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "county_name": {
+            "type": "string",
+            "title": "区县名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_name": {
+            "type": "string",
+            "title": "河流名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "year": {
+            "type": "string",
+            "title": "统计年",
+            "x-hydro-source-type": "STRING"
+          },
+          "month": {
+            "type": "string",
+            "title": "统计月",
+            "x-hydro-source-type": "STRING"
+          },
+          "day": {
+            "type": "string",
+            "title": "统计年月日",
+            "x-hydro-source-type": "STRING"
+          },
+          "year_month": {
+            "type": "string",
+            "title": "统计年月",
+            "x-hydro-source-type": "STRING"
+          },
+          "p_year_month": {
+            "type": "string",
+            "title": "p_year_month",
+            "x-hydro-source-type": "STRING"
+          },
+          "month_day": {
+            "type": "string",
+            "title": "统计月日",
+            "x-hydro-source-type": "STRING"
+          },
+          "avg_level_day": {
+            "type": "number",
+            "title": "日平均水位(m)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "avg_flow_day": {
+            "type": "number",
+            "title": "日平均流量(m³/s)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "eight_level_day": {
+            "type": "number",
+            "title": "8时水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "eight_rise_fall": {
+            "type": "string",
+            "title": "8时水势",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "eight_flow_day": {
+            "type": "number",
+            "title": "8时流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "max_level_day": {
+            "type": "number",
+            "title": "当日最高水位 (m)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "max_level_time_day": {
+            "type": "string",
+            "title": "当日最高水位发生时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "min_level_day": {
+            "type": "number",
+            "title": "当日最低水位(m)",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "min_level_time_day": {
+            "type": "string",
+            "title": "当日最低水位发生时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "max_flow_day": {
+            "type": "number",
+            "title": "当日最大流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "max_flow_time_day": {
+            "type": "string",
+            "title": "当日最大流量发生时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "min_flow_day": {
+            "type": "number",
+            "title": "当日最低流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "min_flow_time_day": {
+            "type": "string",
+            "title": "当日最低流量发生时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          },
+          "gntee_level": {
+            "type": "number",
+            "title": "保证水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "warn_level": {
+            "type": "number",
+            "title": "警戒水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "his_level_max": {
+            "type": "number",
+            "title": "历史最高水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "his_level_min": {
+            "type": "number",
+            "title": "历史最低水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "TIMESTAMP",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HydroModel_dws_rv_st_water_monitor_real_hour": {
+        "type": "object",
+        "description": "模型目录字段。实际键随投影、分组或聚合变化。",
+        "properties": {
+          "st_guid": {
+            "type": "string",
+            "title": "测站guid",
+            "x-hydro-source-type": "STRING"
+          },
+          "st_name": {
+            "type": "string",
+            "title": "测站名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "st_code": {
+            "type": "string",
+            "title": "测站编码",
+            "x-hydro-source-type": "STRING"
+          },
+          "st_type": {
+            "type": "string",
+            "title": "测站类型",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_guid": {
+            "type": "string",
+            "title": "行政区划guid",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_code": {
+            "type": "string",
+            "title": "行政区划编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_name": {
+            "type": "string",
+            "title": "行政区划名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "station_longitude": {
+            "type": "number",
+            "title": "测站经度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "station_latitude": {
+            "type": "number",
+            "title": "测站纬度",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "station_location": {
+            "type": "string",
+            "title": "测站所在位置",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "rv_name": {
+            "type": "string",
+            "title": "河流名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "bas_name": {
+            "type": "string",
+            "title": "流域名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "hydr_net_name": {
+            "type": "string",
+            "title": "所属水系名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_full_code": {
+            "type": "string",
+            "title": "行政区划全路径编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "ad_full_name": {
+            "type": "string",
+            "title": "行政区划全路径名称",
+            "description": "完整名称路径。格式：省级-市级-区县级-乡镇级-村级（例如：江西省-南昌市-南昌县）。 由于该字段在 ClickHouse 中为 Nullable，使用 splitByChar 时必须强制包裹 ifNull(full_name, '')，否则报错。 示例：取市级名称 -> splitByChar('-', ifNull(full_name, ''))[2]';",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "city_code": {
+            "type": "string",
+            "title": "市编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "city_name": {
+            "type": "string",
+            "title": "市名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "county_code": {
+            "type": "string",
+            "title": "区县编码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "county_name": {
+            "type": "string",
+            "title": "区县名称",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "level": {
+            "type": "number",
+            "title": "水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "level_pre": {
+            "type": "number",
+            "title": "上一条水位监测值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "level_eight": {
+            "type": "number",
+            "title": "8时水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "level_eight_yesterday": {
+            "type": "number",
+            "title": "昨日8时水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "level_eight_his": {
+            "type": "number",
+            "title": "历史同期8时水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "level_eight_last_year": {
+            "type": "number",
+            "title": "去年同期8时水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "flow": {
+            "type": "number",
+            "title": "流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "tm": {
+            "type": "string",
+            "title": "监测时间",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "section_water_area": {
+            "type": "number",
+            "title": "断面过水面积",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "section_flow_avg": {
+            "type": "number",
+            "title": "断面平均流速",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "section_flow_max": {
+            "type": "number",
+            "title": "断面最大流速",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "rv_signature": {
+            "type": "string",
+            "title": "河水特征码",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "metric_rise_fall": {
+            "type": "string",
+            "title": "水势",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "flow_measure_way": {
+            "type": "string",
+            "title": "测流方法",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "area_measure_way": {
+            "type": "string",
+            "title": "测积方法",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "speed_measure_way": {
+            "type": "string",
+            "title": "测速方法",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "warn_level": {
+            "type": "number",
+            "title": "河道警戒水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "gntee_level": {
+            "type": "number",
+            "title": "河道保证水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "low_warn_level": {
+            "type": "number",
+            "title": "低水位告警值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "min_warn_flow": {
+            "type": "number",
+            "title": "小流量告警值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "his_avg_level": {
+            "type": "number",
+            "title": "历史同期水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "his_avg_flow": {
+            "type": "number",
+            "title": "历史同期流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "his_max_level": {
+            "type": "number",
+            "title": "历史最高水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "over_his_max_level": {
+            "type": "number",
+            "title": "超历史最高水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "his_max_level_time": {
+            "type": "string",
+            "title": "历史最高水位发生时间",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "his_max_flow": {
+            "type": "number",
+            "title": "历史最大流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "his_max_flow_time": {
+            "type": "string",
+            "title": "历史最大流量发生时间",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "his_min_level": {
+            "type": "number",
+            "title": "历史最低水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "his_min_level_time": {
+            "type": "string",
+            "title": "历史最低水位发生时间",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "his_min_flow": {
+            "type": "number",
+            "title": "历史最小流量",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "his_min_flow_time": {
+            "type": "string",
+            "title": "历史最小流量发生时间",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "over_warn_level": {
+            "type": "number",
+            "title": "河道超警戒水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "is_over_warn_level": {
+            "type": "integer",
+            "format": "int32",
+            "title": "是否超警戒水位",
+            "x-hydro-source-type": "SHORT",
+            "nullable": true
+          },
+          "over_gntee_level": {
+            "type": "number",
+            "title": "河道超保证水位",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "is_over_gntee_level": {
+            "type": "integer",
+            "format": "int32",
+            "title": "是否超保证水位",
+            "x-hydro-source-type": "SHORT",
+            "nullable": true
+          },
+          "over_his_avg_level": {
+            "type": "number",
+            "title": "超历史同期水位均值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "over_his_avg_flow": {
+            "type": "number",
+            "title": "超历史同期流量均值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "below_low_warn_level": {
+            "type": "number",
+            "title": "低于低水位告警值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "below_min_warn_flow": {
+            "type": "number",
+            "title": "低于小流量告警值",
+            "x-hydro-source-type": "DECIMAL",
+            "nullable": true
+          },
+          "mdtm": {
+            "type": "string",
+            "title": "时段监测修改入库时间",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          },
+          "collect_time": {
+            "type": "string",
+            "title": "采集时间",
+            "x-hydro-source-type": "STRING",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}
