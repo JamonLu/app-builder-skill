@@ -530,7 +530,7 @@ try {
     const els = [...document.querySelectorAll("[role=tab], button")].filter((el) => el.getClientRects().length && !el.disabled);
     return els
       .map((el) => (el.innerText || "").trim())
-      .filter((t) => t.length > 0 && t.length <= 16 && /过程|趋势|雨情|日总降雨量|日雨量|日降雨|库容|水位库容|水情/.test(t));
+      .filter((t) => t.length > 0 && t.length <= 16 && /过程|趋势|雨情|雨量|日总降雨量|日雨量|日降雨|库容|水位库容|水情/.test(t));
   });
 
   for (const label of [...new Set(tabLabels)]) {
@@ -828,7 +828,32 @@ try {
 
   const mockView1 = await capture(page2, mockErrors);
   const mockNoNegativeRawLeak = !mockView1.text.includes("-220898880000") && !mockView1.text.includes("1765065600000");
-  const mockZeroRetained = /\b0(\.0+)?\b/.test(mockView1.text);
+  let mockZeroRetained = /\b0(\.0+)?\b/.test(mockView1.text);
+  if (!mockZeroRetained) {
+    const rainTabs = await page2.evaluate(() =>
+      [...new Set([...document.querySelectorAll("[role=tab], button")].filter((el) => el.getClientRects().length && !el.disabled).map((el) => (el.innerText || "").trim()).filter((t) => /雨情|雨量|日降雨/.test(t)))]
+    );
+    for (const rainTab of rainTabs) {
+      await page2.evaluate((target) => {
+        const el = [...document.querySelectorAll("[role=tab], button")].find((x) => x.getClientRects().length && !x.disabled && (x.innerText || "").trim() === target);
+        if (el) el.click();
+      }, rainTab);
+      await page2.waitForTimeout(250);
+      const rainSnap = await capture(page2, mockErrors);
+      const hasZeroSeriesVal = (rainSnap.chartOptions || []).some((c) =>
+        (c.series || []).some((s) =>
+          (s.data || []).some((pt) => {
+            const val = Array.isArray(pt) ? pt[1] : pt && typeof pt === "object" ? (Array.isArray(pt.value) ? pt.value[1] : pt.value) : pt;
+            return val === 0 || val === "0";
+          })
+        )
+      );
+      if (/\b0(\.0+)?\b/.test(rainSnap.text) || hasZeroSeriesVal) {
+        mockZeroRetained = true;
+        break;
+      }
+    }
+  }
 
   let mockNextBtn = (await findNextButtons(page2)).find((b) => !b.disabled);
   if (!mockNextBtn) {

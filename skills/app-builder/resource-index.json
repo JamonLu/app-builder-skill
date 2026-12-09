@@ -22,7 +22,7 @@
       "description": "可视化、地图与公共 UI 组件指南",
       "dependencies": [],
       "version": "1.1",
-      "sha256": "36d1c97677c14fe8992d431d54e0fd52a34d0c27bff5f11dfce3501d544cebf8",
+      "sha256": "99e0d3216a9dca68ad4161cf62d1ddc309531b2b8c6f3bbde7cf19ce364f2522",
       "license": "项目授权随智造 Skill 核心发行并作为运行参考",
       "usage": {
         "reference": true,
@@ -52,7 +52,7 @@
       "description": "水库工程画像页面设计参考",
       "dependencies": [],
       "version": "1.1",
-      "sha256": "b957bd662a7dd26b720d2eed83e20cb43975eb58779a5ab366be1d6119860070",
+      "sha256": "54fea7d3a5caa580d17b46561d7ec97cc960e6db968c2c4318865321603cc330",
       "license": "项目授权随智造 Skill 核心发行并作为运行参考",
       "usage": {
         "reference": true,

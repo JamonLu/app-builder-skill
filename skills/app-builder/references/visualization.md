@@ -12,7 +12,7 @@
 
 ## 图表和地图
 
-- ECharts 6.1.0 提供 `echarts.init(element)`、`setOption`、`on`、`dispatchAction`、`resize`、`dispose`。时间序列校验时区和排序，混合单位用清楚的轴/图例。用 ResizeObserver 或视口事件触发 resize，隐藏容器展示后也应重测尺寸。联动以稳定业务键定位行、图或点位。来自响应的文案使用 richText 或安全文本输出。
+- **统计图表强制使用内联 ECharts `6.1.0`**：所有折线图、柱状图、散点图与趋势曲线必须内联 `vendor/echarts-6.1.0/echarts.min.js` 并调用 `echarts.init(element)` 与 `setOption` 渲染，**严禁手写原生 `<canvas>` 2D 绘图替代 ECharts**。时间序列校验时区和排序，混合单位用清楚的轴/图例。用 ResizeObserver 或视口事件触发 resize，隐藏容器展示后也应重测尺寸。联动以稳定业务键定位行、图或点位。来自响应的文案使用 richText 或安全文本输出。对于仅带前端显示尾数（如 `56.32000000000001`）的数值，`series.data` 保持接口原始数值以确保核对一致，仅在 `tooltip.valueFormatter`、`axisLabel.formatter` 或表格展示做必要格式化。
 - MapLibre GL JS 6.21.0 提供 `new maplibregl.Map`。本地 GeoJSON 用 `addSource(id, {type:"geojson", data:featureCollection})`，点、线、面分别用 circle、line、fill 图层。支持图层开关、适当缩放、`fitBounds` 和点击查看详情。弹窗使用 `setDOMContent`，业务文字用 `textContent`。
 - 当授权瓦片底图为非 Web Mercator 预切网格（如 `EPSG:4547` 严格四叉树切片）时，配合 `proj4 2.23.0` 与 MapLibre 6.21.0 `maplibregl.addProjection({ name, definition, projection: proj4("EPSG:4326", def), tileMatrixSet: { origin, extentAtZoom0 } })` 注册自定义平面投影，并在 style 中设置 `projection: { type: name }` 与栅格源 `tiles: [".../tile/{z}/{y}/{x}?token=..."]`；ArcGIS 令牌获取与瓦片加载**必须在点击查询后再触发**（保持首开零自动请求），不可用时降级为无底图。
 - 无底图用内联 style 对象（version 8、空 sources、纯色 background layer），并明确标记。仅在坐标系、经纬顺序、点线面类型和关联键有依据时叠加业务几何。GeoJSON 使用经度、纬度顺序，地图显示缺资料时交代原因，保留其它读数。无底图也能独立显示已获准的 GeoJSON。

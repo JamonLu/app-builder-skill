@@ -19,4 +19,4 @@ metadata:
 
 遇到多数据区、图表或 GIS，按需读[可视化与 UI 指引](references/visualization.md)。选择适合业务的图表、地图、组件或自定义 SVG/Canvas。大份 OpenAPI 文档可参考[接口检索指引](references/openapi.md)用系统命令按业务定位操作和字段，查阅目录时仍须单独核实实际调用权限。
 
-生成水库或水利工程全景画像时，按需读[水库工程画像设计规范](references/designs/reservoir-profile.md)，复用其视觉 Token、三栏布局、特征水位剖面与空态降级约定；字段、单位与接口仍严格以实际契约为准。若任务输入另行提供 `DESIGN.md` 或页面设计规范，优先遵循任务输入。
+生成水库或水利工程全景画像时，必须读取并遵循[水库工程画像设计规范](references/designs/reservoir-profile.md)，严格采用紧凑一屏三栏骨架、仅展示当前有真实可用接口与数据的模块（隐藏无接口占位）、强制使用内联 ECharts 6.1.0（严禁手写 `<canvas>` 图表）、过滤 `< 0` 哨兵水位，并保持业务正文清爽无开发说明；字段、单位与接口仍严格以实际契约为准。若任务输入另行提供 `DESIGN.md` 或页面设计规范，优先遵循任务输入。
