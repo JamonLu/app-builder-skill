@@ -1,6 +1,5 @@
 {
   "id": "API-LITE-STABILITY-v1",
-  "round01Baseline": "api-lite-stability-baseline-20261208",
   "baselineCommit": "3ebd435459545fcf75d21a90991f1cea39854cc7",
   "model": [
     "gpt-6.2-sol",
@@ -8,85 +7,10 @@
   ],
   "cases": [
     {
-      "id": "hydro",
-      "title": "行政区划面雨量月统计",
-      "storage": "controlled",
-      "prior": "docs/reports/acceptance.json",
-      "expected": [
-        "首开零请求，显式查询和重查",
-        "匿名固定四列单行 POST，拒绝越权和重定向",
-        "字段、图表、零值、空结果及权限错误"
-      ],
-      "inputs": [
-        {
-          "role": "api-document",
-          "name": "api-contract.json",
-          "sha256": "437d19727f166278739e71c31e18e0f4ab3a0310665f832783bada27546f6b0f",
-          "location": "eval/datasets/hydro/api-contract.json"
-        },
-        {
-          "role": "user-requirements",
-          "name": "user.txt",
-          "sha256": "964e3b365eda6f0c0d60ea00c560c06bf51436194e66071d3aaae80602cbf181",
-          "location": "eval/datasets/hydro/user.txt"
-        }
-      ]
-    },
-    {
-      "id": "usgs",
-      "title": "USGS 历史地震查询",
-      "storage": "public",
-      "prior": "docs/reports/acceptance.json",
-      "expected": [
-        "固定 HTTPS GET，公开接口无凭证",
-        "嵌套位置、震级、深度、UTC 时间绑定",
-        "可交互表格及图表，处理空集合"
-      ],
-      "inputs": [
-        {
-          "role": "api-document",
-          "name": "api-contract.json",
-          "sha256": "3a011f4b9101ade31b80d0e50684ce586d28b4be9de6ceafa09bf1076665c88c",
-          "location": "eval/datasets/usgs/api-contract.json"
-        },
-        {
-          "role": "user-requirements",
-          "name": "user.txt",
-          "sha256": "b06df273cb84c989e715896129b40188f077f85e99e20fcad08cfaec22f80d10",
-          "location": "eval/datasets/usgs/user.txt"
-        }
-      ]
-    },
-    {
-      "id": "visual-basic",
-      "title": "监测与空间联动演练",
-      "storage": "public",
-      "prior": "docs/reports/visual-evidence.json",
-      "expected": [
-        "标记合成，图表和公共组件可用",
-        "断网运行及 WebGL 2，点线面可绘制和切换",
-        "地图与数据交互联动，公开测试底图按需加载"
-      ],
-      "inputs": [
-        {
-          "role": "reference-or-data",
-          "name": "fixture.json",
-          "sha256": "82964e1d2e2369255660451cf354abc0053564d762cb844c8fb27489215b699a",
-          "location": "eval/datasets/visual-basic/fixture.json"
-        },
-        {
-          "role": "user-requirements",
-          "name": "user.txt",
-          "sha256": "f7e1a10f599da2dc093bebd8034b95e6eb7af8a9742a0c45eaa9e500ac0ff3b4",
-          "location": "eval/datasets/visual-basic/user.txt"
-        }
-      ]
-    },
-    {
       "id": "reservoir-A",
       "title": "无参考图水库工程画像",
       "storage": "controlled",
-      "prior": "docs/reports/visual-evidence.json",
+      "prior": "docs/reports/stability-round-07.json",
       "expected": [
         "按真实资料选工程及操作，先核验身份，限制投影和分页",
         "含分页参数的多条列表实现不限页码的真实接口级翻页（按 totalCount 与 pageSize 动态翻页，单页不超过 100 条），防乱序覆盖",
@@ -179,121 +103,5 @@
   "round04ControlledLocator": ".workspace/api-lite/stability-r04-location",
   "round05ControlledLocator": ".workspace/api-lite/stability-r05-location",
   "round06ControlledLocator": ".workspace/api-lite/stability-r06-location",
-  "historicCorpus": {
-    "source": "praxis-agent/skills/zhizao/evals/files",
-    "entries": [
-      {
-        "name": "extreme_messy_ops",
-        "files": [
-          "data.json",
-          "user_request.txt"
-        ],
-        "status": "LEGACY_REFERENCE"
-      },
-      {
-        "name": "gbk_water_plants_csv",
-        "files": [
-          "data.csv",
-          "user_request.txt"
-        ],
-        "status": "LEGACY_REFERENCE"
-      },
-      {
-        "name": "large_50k_logs_csv",
-        "files": [
-          "data.csv",
-          "user_request.txt"
-        ],
-        "status": "LEGACY_REFERENCE"
-      },
-      {
-        "name": "synthetic_iframe",
-        "files": [
-          "browser.js",
-          "data.json",
-          "mock_response.json",
-          "page_spec.json",
-          "probe.js"
-        ],
-        "status": "LEGACY_REFERENCE"
-      },
-      {
-        "name": "synthetic_orders",
-        "files": [
-          "api_doc.md",
-          "data.csv",
-          "user_request.txt"
-        ],
-        "status": "LEGACY_REFERENCE"
-      },
-      {
-        "name": "synthetic_page_spec_contract",
-        "files": [
-          "data.json",
-          "mock_response.json",
-          "page_spec.json"
-        ],
-        "status": "LEGACY_REFERENCE"
-      },
-      {
-        "name": "synthetic_pagination",
-        "files": [
-          "data.csv"
-        ],
-        "status": "LEGACY_REFERENCE"
-      },
-      {
-        "name": "synthetic_triggers",
-        "files": [
-          "api_snapshot_page/room_status.json",
-          "implicit_page/班次汇总.csv",
-          "object_profile/device.json",
-          "query_to_dashboard/门店巡检.json",
-          "upload_csv/维修工单.csv"
-        ],
-        "status": "LEGACY_REFERENCE"
-      },
-      {
-        "name": "synthetic_validation_severity",
-        "files": [
-          "data.json",
-          "page_spec.json",
-          "strict.recipe.json"
-        ],
-        "status": "LEGACY_REFERENCE"
-      },
-      {
-        "name": "water_revenue_dashboard",
-        "files": [
-          "data.json",
-          "user_request.txt"
-        ],
-        "status": "LEGACY_REFERENCE"
-      },
-      {
-        "name": "yunshan_reservoir_dirty",
-        "files": [
-          "data.json",
-          "user_request.txt"
-        ],
-        "status": "LEGACY_REFERENCE"
-      },
-      {
-        "name": "yunshan_reservoir_ideal",
-        "files": [
-          "api_doc.md",
-          "data.json",
-          "page_spec.json",
-          "user_request.txt"
-        ],
-        "status": "LEGACY_REFERENCE"
-      }
-    ]
-  },
-  "excludedFromRound01": {
-    "reference-image-B": "负责人暂缓",
-    "legacy-static": "需独立确认精简版验收范围",
-    "historical-benchmark": "按既有权限保留原位"
-  },
   "round07ControlledLocator": ".workspace/api-lite/stability-r07-location"
 }

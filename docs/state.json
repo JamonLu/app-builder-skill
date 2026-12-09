@@ -1,42 +1,30 @@
 {
   "workstream": "API_LITE",
-  "branch": "api-lite",
-  "status": "LOCAL_ACCEPTANCE_PASSED",
-  "archive": {
-    "branch": "archive/rev03-m1-20261207-223422",
-    "tag": "archive-rev03-m1-20261207-223422",
-    "commit": "6a0eaeb26335a0f7d79bef0a773aa81576ffa49c",
-    "frozenDesign": "ZZ-V1.0-R01-REV03"
-  },
+  "branch": "develop",
+  "status": "ROUND_08_RIVER_LAKE_PASSED",
   "proposal": "docs/README.md",
   "developmentAuthorized": true,
   "nextDecision": null,
   "authorization": "负责人于 2026-12-07 确认阶段方案并正式授权新版研发",
-  "representativeCase": "行政区划面雨量监测月统计",
+  "representativeCase": "水库工程画像（reservoir-A）与河湖全景画像（river-lake）",
   "model": {
     "id": "gpt-6.2-sol",
     "reasoningEffort": "high"
   },
-  "verifiedCases": {
-    "hydro": "PASS",
-    "usgs": "PASS"
-  },
-  "acceptanceEvidence": "docs/reports/acceptance.json",
-  "localDeliveryAvailable": true,
-  "userReceipt": "AWAITING_CONFIRMATION",
-  "visualValidation": {
-    "completedOn": "2026-12-08",
-    "status": "LOCAL_ACCEPTANCE_PASSED",
-    "baselineSnapshot": "api-lite-20261208-local-accepted",
-    "reservoirA": "大眼塘水库",
-    "referenceB": "DEFERRED_BY_OWNER",
-    "report": "docs/reports/visual-validation.md",
-    "evidence": "docs/reports/visual-evidence.json"
+  "activeDatasets": [
+    "reservoir-A",
+    "river-lake"
+  ],
+  "riverLakeValidation": {
+    "round": "08",
+    "status": "PASSED",
+    "report": "docs/reports/river-lake-round-01.md",
+    "evidence": "docs/reports/river-lake-round-01.json",
+    "artifact": "eval/results/round-08/river-lake/index.html"
   },
   "stabilityIteration": {
     "round": "07",
     "status": "LAYOUT_ALIGNED_PLAYWRIGHT_PASSED_VALUE_TZ_NOTED",
-    "tag": "api-lite-stability-baseline-20261208",
     "frozenSkillCommit": "fe16b6768e1353669273fcbd24ab0ce50d5f88bf",
     "generationAttemptsPerCase": 1,
     "testedCases": 1,

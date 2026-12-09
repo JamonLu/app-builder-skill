@@ -25,12 +25,13 @@ def baseline_record(folder):
 
 def summarize(root):
     references=read(root/'baselines.json')
-    old,visual=Path(references['previousApi']),Path(references['previousVisual'])
-    baselines={'hydro':old/'hydro-01','usgs':old/'usgs-01','visual-basic':visual/'basic-01',
-               'reservoir-A':visual/'reservoir-A-01'}
+    visual=Path(references['previousVisual'])
+    baselines={'reservoir-A':visual/'reservoir-A-01'}
     cases={}
     for case,previous in baselines.items():
         path=root/'attempts'/case
+        if not path.is_dir():
+            continue
         g=read(path/'generation.json')
         published={key:g[key] for key in ('skillCommit','observedModel','started','ended','elapsedSeconds','usage',
                                          'generationStatus','approvedInputSha256','promptSha256','traceSha256',

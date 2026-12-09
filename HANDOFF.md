@@ -1,6 +1,10 @@
 # 智造 Skill · 总协调接续（API 精简版）
 
-**当前分支 `api-lite` 已收拢为纯精简版三目录结构（`skills/app-builder/`、`eval/`、`docs/`）与发布脚本 `scripts/release_skill.py`。** 水文月统计与 USGS 历史地震查询两个单文件已通过 Chromium 实测和独立验收。[成品证据](docs/reports/acceptance.json) · [水文页面](.workspace/api-lite/deliveries/hydro/index.html) · [简版方案](docs/README.md) · [新版状态](docs/state.json)
+**仓库已收拢为 `main` / `develop` 双分支及三目录结构（`skills/app-builder/`、`eval/`、`docs/`）与发布脚本 `scripts/release_skill.py`，评测集精简聚焦于水库工程画像（`reservoir-A`）与河湖全景画像（`river-lake`）。**[简版方案](docs/README.md) · [新版状态](docs/state.json) · [河湖首轮报告](docs/reports/river-lake-round-01.md)
+
+## 2026-12-09 八轮河湖全景画像验收、Skill 1.1.1 与数据集精简
+
+完成 `river-lake`（河流与湖泊双模、20 个只读 STD 接口、脱敏投影、MapLibre 6.21 + proj4 2.23 `EPSG:4547` 影像底图及 ECharts 6.1.0 水情图）实测验收（[round-08](eval/results/round-08/river-lake/index.html) · [报告](docs/reports/river-lake-round-01.md)）；将 `app-builder` 升级至 `1.1.1-api-lite`，移除 `resource-index.json` 改为 `SKILL.md` 链接与 `[TODO:...]` 校验；整理仓库分支为 `main` / `develop`，清理 `eval/datasets/` 中的 `hydro`、`usgs`、`visual-basic` 及关联早期结果与报告，仅保留 `reservoir-A` 与 `river-lake`。
 
 ## 2026-12-09 七轮对齐参考图三栏布局与全量验收
 
@@ -22,6 +26,4 @@
 - **四轮 MapLibre 6.21 升级（`b3eba15`）**：完成 MapLibre 6.21.0 + proj4 2.23.0 单文件内联与严格 CSP 落地，Playwright `--label 05` 取得 19/20 PASS。[四轮报告](docs/reports/stability-round-04.md)
 - **三轮水库设计规范（`709603e`）**：引入 [reservoir-profile.md](skills/app-builder/references/designs/reservoir-profile.md) 并升级 `playwright-core` 校验，取得 19/19 PASS。[三轮报告](docs/reports/stability-round-03.md)
 - **二轮分页与溢出治理（`bcecd3a`）**：验证真实 `pageNo=2` 翻页与负毫秒格式化，暴露宽表溢出待修。[二轮报告](docs/reports/stability-round-02.md)
-- **首轮稳定性测试（`3ebd43545954`）**：完成 `hydro`、`usgs`、`visual-basic`、`reservoir-A` 4 用例基线生成与验收。[首轮报告](docs/reports/stability-round-01.md) · [首轮可视验证](docs/reports/visual-validation.md)
-
-> 历史 REV03 基线评审与 M1 暂停前研发记录仍完整保留在只读 Git 标签 `ZZ-V1.0-R01-REV03`、`archive-rev03-m1-20261207-223422` 与 `archive/pre-api-lite-cleanup-20261208`。
+- **首轮稳定性测试（`3ebd43545954`）**：完成 `reservoir-A` 首轮生成与独立浏览器基线验收。[首轮报告](docs/reports/stability-round-01.md)
