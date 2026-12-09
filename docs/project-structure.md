@@ -13,7 +13,7 @@
 
 | 目录 / 文件 | 职责说明 |
 |---|---|
-| [skills/app-builder/](../skills/app-builder/) | **唯一对外发布的 Skill 本体**。只包含运行必需的 `SKILL.md`、4 份现役参考手册、前端组件/主题/vendor 库及单文件打包脚本 `inline-html.py`。 |
+| [skills/app-builder/](../skills/app-builder/) | **唯一对外发布的 Skill 本体**。只包含运行必需的 `SKILL.md`、3 份现役参考手册、基础样式、vendor 库及单文件打包脚本 `inline-html.py`。 |
 | [eval/](../eval/) | **统一评测工程**（合并原 `tests/` 与 `tools/`）：按题集版本跑一次生成、留存执行日志与 Skill 资源调用轨迹、拉起浏览器核对请求和数值，并汇总报告。 |
 | [docs/](.) | **精简版文档与报告区**：含方案总纲 `README.md`、唯一状态机 `state.json`、接口缺口报告、`智造-Skill-V1.0-技术架构-汇报精简版.html` 与 `reports/` 历轮验收报告。 |
 | [scripts/release_skill.py](../scripts/release_skill.py) | 发布前校验 `skills/app-builder/` 摘要、许可与安全边界，并输出纯净目录、确定性 ZIP 与清单至 git 忽略的 `dist/`。 |
@@ -30,12 +30,11 @@
 
 - **主入口**：[SKILL.md](../skills/app-builder/SKILL.md)（`1.1-api-lite`）——AI 触发 `app-builder` 时首先读取的总指令。
 - **现役参考手册（`references/`）**与索引 [resource-index.json](../skills/app-builder/resource-index.json)：
-  - [dynamic-html.md](../skills/app-builder/references/dynamic-html.md)：API 直连认证边界、日期兼容与单文件交付。
-  - [visualization.md](../skills/app-builder/references/visualization.md)：ECharts、MapLibre 6.21 + proj4 2.23、组件复用与正文去冗余准则。
-  - [openapi.md](../skills/app-builder/references/openapi.md)：大型 OpenAPI 文档按需检索与 `$ref`/`allOf` 展开。
+  - [dynamic-html.md](../skills/app-builder/references/dynamic-html.md)：API 直连认证边界、大型 OpenAPI 按需检索、日期/分页规范与单文件交付。
+  - [visualization.md](../skills/app-builder/references/visualization.md)：ECharts、MapLibre 6.21 + proj4 2.23、基础样式复用与正文去冗余准则。
   - [designs/reservoir-profile.md](../skills/app-builder/references/designs/reservoir-profile.md)：水库工程画像页面设计规范。
 - **前端素材（`assets/`）**：
-  - `themes/enterprise-light.css`、`foundations/{layout.css,breakpoints.json}`、`common/request.js`、`components/{data-table.js,query-panel.js,enterprise.css}`
+  - `components/enterprise.css`（统一企业浅色基础样式与语义 Token）
   - `vendor/`（含 `echarts-6.1.0`、`maplibre-gl-6.21.0`、`proj4-2.23.0` 与摘要清单 [versions.json](../skills/app-builder/assets/vendor/versions.json)）
 - **运行辅助脚本（`scripts/`）**：[inline-html.py](../skills/app-builder/scripts/inline-html.py)（内联脚本/样式并自动计算严格 CSP 摘要）。
 

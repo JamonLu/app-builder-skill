@@ -1,6 +1,6 @@
 {
   "workstream": "API_LITE",
-  "branch": "codex/api-lite",
+  "branch": "api-lite",
   "status": "LOCAL_ACCEPTANCE_PASSED",
   "archive": {
     "branch": "archive/rev03-m1-20261207-223422",

@@ -1,6 +1,6 @@
 # 智造 Skill · 总协调接续（API 精简版）
 
-**当前分支 `codex/api-lite` 已收拢为纯精简版三目录结构（`skills/app-builder/`、`eval/`、`docs/`）与发布脚本 `scripts/release_skill.py`。** 水文月统计与 USGS 历史地震查询两个单文件已通过 Chromium 实测和独立验收。[成品证据](docs/reports/acceptance.json) · [水文页面](.workspace/api-lite/deliveries/hydro/index.html) · [简版方案](docs/README.md) · [新版状态](docs/state.json)
+**当前分支 `api-lite` 已收拢为纯精简版三目录结构（`skills/app-builder/`、`eval/`、`docs/`）与发布脚本 `scripts/release_skill.py`。** 水文月统计与 USGS 历史地震查询两个单文件已通过 Chromium 实测和独立验收。[成品证据](docs/reports/acceptance.json) · [水文页面](.workspace/api-lite/deliveries/hydro/index.html) · [简版方案](docs/README.md) · [新版状态](docs/state.json)
 
 ## 2026-12-09 七轮对齐参考图三栏布局与全量验收
 

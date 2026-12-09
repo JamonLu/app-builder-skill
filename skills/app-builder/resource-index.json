@@ -4,10 +4,10 @@
       "id": "guide.dynamic-html",
       "path": "references/dynamic-html.md",
       "type": "guide",
-      "description": "动态 HTML 接口直连与单文件交付指南",
+      "description": "动态 HTML 接口直连、OpenAPI 检索与单文件交付指南",
       "dependencies": [],
       "version": "1.1",
-      "sha256": "e63a80d9fef3df0fa5576e20841d07642d418ad17cefedb5e1237cd0e9273f82",
+      "sha256": "97249f7c67172a15fa93e04881affae58f222f5ae93a6360dc24ed6dabef38c9",
       "license": "项目授权随智造 Skill 核心发行并作为运行参考",
       "usage": {
         "reference": true,
@@ -22,22 +22,7 @@
       "description": "可视化、地图与公共 UI 组件指南",
       "dependencies": [],
       "version": "1.1",
-      "sha256": "99e0d3216a9dca68ad4161cf62d1ddc309531b2b8c6f3bbde7cf19ce364f2522",
-      "license": "项目授权随智造 Skill 核心发行并作为运行参考",
-      "usage": {
-        "reference": true,
-        "inline": false,
-        "redistributable": true
-      }
-    },
-    {
-      "id": "guide.openapi",
-      "path": "references/openapi.md",
-      "type": "guide",
-      "description": "大型 OpenAPI 按需检索指南",
-      "dependencies": [],
-      "version": "1.1",
-      "sha256": "187d08ce936cd50c4f5959d2e307e68769c18bf57a6d54ab9ed21ac093195cf6",
+      "sha256": "f0bf9086976abc1105235e1c6b39ef49eb85a618b986d74fa1e82b1a71633216",
       "license": "项目授权随智造 Skill 核心发行并作为运行参考",
       "usage": {
         "reference": true,
@@ -52,7 +37,7 @@
       "description": "水库工程画像页面设计参考",
       "dependencies": [],
       "version": "1.1",
-      "sha256": "54fea7d3a5caa580d17b46561d7ec97cc960e6db968c2c4318865321603cc330",
+      "sha256": "6f4bbd54ed379d698f87cd6ad9076fe8f472e2e08b779f56a188e5a518d3a4b9",
       "license": "项目授权随智造 Skill 核心发行并作为运行参考",
       "usage": {
         "reference": true,

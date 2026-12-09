@@ -1,34 +1,46 @@
-/* Optional surface and interaction styles. Keep application layout in the page. */
+/* 智造 Skill 企业浅色基础样式与语义 Token */
 .ab-ui {
-  --ab-ink: #152d43;
-  --ab-muted: #52677b;
-  --ab-surface: #fff;
-  --ab-background: #f1f5f9;
+  color-scheme: light;
+  --ab-ink: #192b3d;
+  --ab-muted: #5a6b7c;
+  --ab-surface: #ffffff;
+  --ab-background: #eff3f8;
   --ab-line: #d2dde8;
-  --ab-accent: #0b5d79;
+  --ab-accent: #15569c;
+  --ab-on-accent: #ffffff;
   --ab-focus: #075985;
-  --ab-radius: 0.75rem;
+  --ab-success: #22a055;
+  --ab-warning: #d97706;
+  --ab-danger: #dc2626;
+  --ab-chart-1: #1e7be2;
+  --ab-chart-2: #26b864;
+  --ab-chart-3: #f5a623;
+  --ab-chart-4: #e53935;
+  --ab-chart-5: #6366f1;
+  --ab-chart-6: #64748b;
+  --ab-radius: 0.5rem;
+  --ab-space: 1rem;
+  --ab-shadow: 0 1px 3px rgb(15 35 65 / 8%);
   color: var(--ab-ink);
   background: var(--ab-background);
-  font: 1rem/1.5 system-ui, sans-serif;
+  font: 0.875rem/1.5 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.ab-card, .ab-metric {
-  min-width: 0;
-  border: 1px solid var(--ab-line);
-  border-radius: var(--ab-radius);
-  background: var(--ab-surface);
-  padding: clamp(0.875rem, 2vw, 1.25rem);
-}
-.ab-metric dt, .ab-muted { color: var(--ab-muted); }
-.ab-metric dd { margin: 0.35rem 0 0; font-size: 1.65rem; font-weight: 680; font-variant-numeric: tabular-nums; }
-.ab-ui :is(button, select, input) { min-height: 2.75rem; font: inherit; }
-.ab-ui :is(button, select, input):focus-visible { outline: 2px solid var(--ab-focus); outline-offset: 3px; }
-.ab-ui button:not(.maplibregl-ctrl button) { border: 1px solid var(--ab-line); border-radius: 0.45rem; padding-inline: 0.75rem; cursor: pointer; }
+.ab-layout { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ab-space); max-inline-size: 80rem; margin-inline: auto; padding: var(--ab-space); overflow-wrap: anywhere; }
+.ab-card, .ab-metric { min-width: 0; border: 1px solid var(--ab-line); border-radius: var(--ab-radius); background: var(--ab-surface); box-shadow: var(--ab-shadow); padding: clamp(0.875rem, 2vw, 1.25rem); }
+.ab-muted { color: var(--ab-muted); font-size: max(0.75rem, 12px); }
+.ab-num, .ab-metric dd { font-variant-numeric: tabular-nums; }
+.ab-metric dt { color: var(--ab-muted); font-size: max(0.75rem, 12px); }
+.ab-metric dd { margin: 0.35rem 0 0; font-size: 1.5rem; font-weight: 680; }
+.ab-query { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; }
+.ab-query label { display: grid; gap: 0.25rem; min-width: 0; color: var(--ab-muted); font-size: max(0.75rem, 12px); }
+.ab-ui :is(button, select, input) { box-sizing: border-box; min-width: 0; max-width: 100%; min-height: 2.5rem; padding-inline: 0.75rem; font: inherit; border: 1px solid var(--ab-line); border-radius: 0.45rem; background: var(--ab-surface); color: var(--ab-ink); }
+.ab-ui :is(button, select, input):focus-visible { outline: 2px solid var(--ab-focus); outline-offset: 2px; }
+.ab-ui button { cursor: pointer; }
 .ab-ui button:disabled { opacity: 0.55; cursor: default; }
-.ab-ui .ab-primary { color: white; background: var(--ab-accent); border-color: var(--ab-accent); }
-.ab-ui .app-builder-query-panel, .ab-ui form.ab-query { display: flex; gap: 0.75rem; align-items: end; flex-wrap: wrap; }
-.ab-ui .app-builder-query-panel label, .ab-query label { display: grid; gap: 0.25rem; min-width: 0; color: var(--ab-muted); }
-.ab-ui .app-builder-data-table table { border-collapse: collapse; }
-.ab-ui .app-builder-data-table :is(th, td) { padding: 0.5rem; border-bottom: 1px solid var(--ab-line); }
-.ab-table-wrap { overflow-x: auto; }
-.ab-table-wrap :is(th, td) { text-align: start; white-space: normal; }
+.ab-ui .ab-primary { color: var(--ab-on-accent); background: var(--ab-accent); border-color: var(--ab-accent); }
+.ab-table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; }
+.ab-table-wrap table { width: 100%; border-collapse: collapse; }
+.ab-table-wrap :is(th, td) { padding: 0.5rem; border-bottom: 1px solid var(--ab-line); text-align: start; white-space: normal; overflow-wrap: anywhere; }
+@media (min-width: 640px) {
+  .ab-query { display: flex; flex-wrap: wrap; align-items: end; }
+}
