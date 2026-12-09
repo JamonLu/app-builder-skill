@@ -55,7 +55,12 @@
           "sha256": "860013b2ec9a1801ac840c41acd3ae9d367dbcf67876b04c68469ece11132a74",
           "location": "eval/datasets/reservoir-A/user.txt"
         }
-      ]
+      ],
+      "casualPrompt": {
+        "name": "user-casual.txt",
+        "sha256": "6382d84293998b5ac056ca0f93f9931acd421c9ec5b8b0751990fa51dc121909",
+        "location": "eval/datasets/reservoir-A/user-casual.txt"
+      }
     },
     {
       "id": "river-lake",
@@ -94,7 +99,12 @@
           "sha256": "3c5a1992457ac56879df2114756e062291fa8fcd572aa4145dc13df3dc416735",
           "location": "eval/datasets/river-lake/user.txt"
         }
-      ]
+      ],
+      "casualPrompt": {
+        "name": "user-casual.txt",
+        "sha256": "093a59d85e61a0f6765c114f8e8dfea13bd901d9da8ef56bbef7f9e9610a0a0a",
+        "location": "eval/datasets/river-lake/user-casual.txt"
+      }
     }
   ],
   "controlledLocator": ".workspace/api-lite/stability-r01-location",
